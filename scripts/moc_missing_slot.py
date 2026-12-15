@@ -1,6 +1,11 @@
 """Learn when a specific request construction needs an unfilled, named input."""
+import ctypes as C
 from hashlib import sha256
+import os
+from pathlib import Path
 import re
+
+from moc_native_domains_core import lib as _core_lib, raise_core, take_json as _core_take_json
 
 FORMAT = 'named-slot-clarification.v1'
 MARKER = re.compile(r'\[([A-Za-z][A-Za-z _-]{0,39})\]')
@@ -11,37 +16,37 @@ def field_name(value):
     return label.removesuffix(' name') if label.endswith(' name') else label
 
 def parts(prompt):
-    if not isinstance(prompt,str) or len(prompt)>1200 or prompt.count('[')!=1 or prompt.count(']')!=1:
+    if not isinstance(prompt, str):
         return None
-    matches=list(MARKER.finditer(prompt))
-    if len(matches)!=1:
+    out = C.c_void_p()
+    rc = _core_lib().anpm_missing_slot_parts(prompt.encode("utf-8"), C.byref(out))
+    if rc < 0:
+        raise_core(ValueError)
+    if rc == 0:
         return None
-    m=matches[0]
-    # Keep punctuation, role order, conditions and literal instructions intact.
-    raw=prompt[:m.start()]+' [ ] '+prompt[m.end():]
-    frame=' '.join(raw.casefold().split())
-    marker=' '.join(re.split(r'[ _-]+',m[1].casefold().strip()))
-    return frame,marker,m[0]
+    d = _core_take_json(out)
+    return d["frame"], d["marker"], d["raw_marker"]
 
 def contract(frame):
-    return dict(domain='clarification',operation='ask_for_named_input',policy=FORMAT,
-                frame=sha256(frame.encode()).hexdigest())
+    out = C.c_void_p()
+    if _core_lib().anpm_missing_slot_contract(frame.encode("utf-8"), C.byref(out)) != 1:
+        raise_core(ValueError)
+    return _core_take_json(out)
 
-def handle(prompt,store,run,stage,admit):
-    p=parts(prompt)
-    if not p:return False
-    ctx=contract(p[0]); rec=store.lookup_execution(ctx)
-    if not rec:return False
-    program=rec.get('program',[])
-    if len(program)<3 or program[0]!=FORMAT or not FIELD.fullmatch(program[1]) or p[1] not in program[2:]:
+def handle(prompt, store, run, stage, admit):
+    if not isinstance(prompt, str):
         return False
-    from moc_context_links import contract_id
-    field=program[1]
-    run.update(route='moc',route_kind='anpm_clarification',variant='learned_missing_slot',accepted=True,
-               answer=f'Which {field} should I use?',program=program,prompt_rows=0,decode_rows=0)
-    admit('hit','Load the verified missing-input construction','ok',contract=ctx,field=field)
-    stage('clarify_missing_slot','Ask which input the user means','ok',
-          dict(contract_id=contract_id(ctx),field=field,source_marker=p[2],teacher_verified=True))
+    root = Path(getattr(store, "path", store)).expanduser().resolve()
+    out = C.c_void_p()
+    rc = _core_lib().anpm_missing_slot_handle(os.fsencode(root), prompt.encode("utf-8"), C.byref(out))
+    if rc <= 0:
+        return False
+    res = _core_take_json(out)
+    run.update(route='moc', route_kind='anpm_clarification', variant='learned_missing_slot', accepted=True,
+               answer=res['answer'], program=res['program'], prompt_rows=0, decode_rows=0)
+    admit('hit', 'Load the verified missing-input construction', 'ok', contract=res['contract'], field=res['field'])
+    stage('clarify_missing_slot', 'Ask which input the user means', 'ok',
+          dict(contract_id=res['contract_id'], field=res['field'], source_marker=res['source_marker'], teacher_verified=True))
     return True
 
 def eligible(item):

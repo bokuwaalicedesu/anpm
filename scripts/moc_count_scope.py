@@ -424,8 +424,27 @@ def _load(payload):
 
 
 def inspect_scope(store,prompt):
-    if unresolved_alternative(prompt):return None
     if not isinstance(prompt,str) or len(prompt)>650:return None
+    import sys
+    _clf = sys.modules.get("moc_count_scope_classifier")
+    _unpatched = (_clf is None
+                  or getattr(getattr(_clf.LexicalScope, "predict", None), "__module__", "")
+                  == "moc_count_scope_classifier")
+    from moc_native_counting import lib as _cnt_lib, store_is_native_ready, take_json, to_json_bytes
+    if _unpatched and store_is_native_ready(store):
+        import ctypes as _C
+        out = _C.c_void_p()
+        req = {"action": "inspect_scope", "prompt": prompt}
+        rc = _cnt_lib().anpm_count_scope_parse(
+            str(store.path).encode("utf-8"), to_json_bytes(req), _C.byref(out)
+        )
+        if rc == 0:
+            return None
+        if rc == 1 and out.value:
+            d = take_json(out)
+            dims = Dimensions(int(d["choices"]), int(d["slots"])) if d["choices"] is not None else None
+            return dims, d["evidence"]
+    if unresolved_alternative(prompt):return None
     # Both inputs can be represented without any numeral. A fixed-arity
     # constructor and an explicitly listed alphabet still bind two cardinalities.
     if not number_spans(prompt):

@@ -149,13 +149,43 @@ def numeric_ports(link,parent_contract,parent_graph,target_contract,target_graph
         return None
 
 
-def discover_numeric(store,check=lambda:None):
-    """Index by structural hash. Choose the largest disjoint port matches in each receiver."""
-    folder=store.path/"context-links"
-    ensure_dir(folder)
-    with (folder/".numeric-discovery.lock").open("a") as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX)
-        return _discover_locked(store,check)
+def discover_numeric(store, check=lambda: None):
+    """Index by structural hash and publish certified numeric dendrites (C++20 libanpm_sleep.so)."""
+    import ctypes as C
+    import os
+    from pathlib import Path
+    from moc_native_sleep import (
+        ANPM_SLEEP_ERR_FOREGROUND,
+        ANPM_SLEEP_ERR_LOW_MEMORY,
+        SLEEP_CHECK_FN,
+        lib as _sleep_lib,
+        raise_sleep,
+        take_json as _sleep_take_json,
+    )
+    from moc_ram_guard import LowMemoryError
+
+    captured = []
+
+    @SLEEP_CHECK_FN
+    def cb(_ctx):
+        try:
+            check()
+            return 0
+        except LowMemoryError as exc:
+            captured.append(exc)
+            return ANPM_SLEEP_ERR_LOW_MEMORY
+        except Exception as exc:
+            captured.append(exc)
+            return ANPM_SLEEP_ERR_FOREGROUND
+
+    root = Path(getattr(store, "path", store)).expanduser().resolve()
+    out = C.c_void_p()
+    rc = _sleep_lib().anpm_dendrite_discover_numeric(os.fsencode(root), cb, None, C.byref(out))
+    if captured:
+        raise captured[0]
+    if rc != 1:
+        raise_sleep(rc, ValueError)
+    return _sleep_take_json(out)
 
 
 def _discover_locked(store,check):

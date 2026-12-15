@@ -101,6 +101,16 @@ def calculate(family, a, b, store):
 
 
 def handle(q, store, run, stage, admission):
+    from moc_native_science import apply_serve, lib as _sci_lib, store_is_native_ready, take_json
+    if isinstance(q, str) and store_is_native_ready(store):
+        import ctypes as _C
+        out = _C.c_void_p()
+        rc = _sci_lib().anpm_two_port_serve(str(store.path).encode("utf-8"), q.encode("utf-8"), _C.byref(out))
+        if rc == 0:
+            return False
+        if rc == 1:
+            apply_serve(take_json(out), run, stage, admission)
+            return True
     parsed = parse(q)
     if not parsed:
         return False

@@ -193,7 +193,19 @@ def comparison_frame(prompt):
 
 
 def nominate(prompt, path):
-    """A prediction can fill only the comparison slot of a fully consumed typed request."""
+    """A prediction can fill only the comparison slot of a fully consumed typed request (C++20 libanpm_engine.so)."""
+    if isinstance(prompt, str):
+        import ctypes as _C
+        from moc_native_engine import lib as _eng_lib, take_json, to_json_bytes
+        out = _C.c_void_p()
+        rc = _eng_lib().anpm_next_concept_rank(
+            to_json_bytes({"action": "nominate", "prompt": prompt, "model_path": str(path)}), _C.byref(out))
+        if rc in (0, 1) and out.value:
+            return take_json(out)
+    return _py_nominate(prompt, path)
+
+
+def _py_nominate(prompt, path):
     result=dict(decision="abstained",reason="The complete request did not bind to the guarded conditional frame",
                 label=None,comparison=None,scores={},margin=None,cue=None,model_sha256=None)
     b, cue, error = comparison_frame(prompt)

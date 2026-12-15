@@ -61,6 +61,35 @@ class MissingEventCount:
 
 
 def bind(prompt, instant, zone="Asia/Tokyo"):
+    if not isinstance(prompt, str) or not instant:
+        return None
+    if isinstance(instant, datetime):
+        if instant.tzinfo is None:
+            return None
+        ref_iso = instant.isoformat()
+    elif isinstance(instant, str):
+        ref_iso = instant
+    else:
+        return None
+    import ctypes as _C
+    from moc_native_relations import lib as _rel_lib, take_json
+    out = _C.c_void_p()
+    rc = _rel_lib().anpm_event_count_bind(
+        prompt.encode("utf-8"),
+        ref_iso.encode("utf-8"),
+        zone.encode("utf-8") if isinstance(zone, str) else b"",
+        _C.byref(out),
+    )
+    if rc != 1:
+        return None
+    d = take_json(out)
+    return MissingEventCount(
+        d["action"], d["symbol"], d["unit"], int(d["initial"]), int(d["final"]),
+        tuple(d["days"]), tuple(d["actual_clock_days"]), d["qualifier"],
+    )
+
+
+def _py_bind(prompt, instant, zone="Asia/Tokyo"):
     if not isinstance(prompt,str) or not 0<len(prompt)<=1250 or not instant:
         return None
     try:

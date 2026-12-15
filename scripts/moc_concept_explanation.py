@@ -257,6 +257,22 @@ def handle(prompt, store, reference, run, stage, admission, call, budget, on_eve
     frame=parse(prompt)
     if frame is None or not frame.subject:
         return False
+    from moc_native_science import apply_serve, lib as _sci_lib, store_is_native_ready, take_json
+    if isinstance(prompt, str) and store_is_native_ready(store):
+        import ctypes as _C
+        out = _C.c_void_p()
+        rc = _sci_lib().anpm_concept_explanation_serve(str(store.path).encode("utf-8"), prompt.encode("utf-8"), _C.byref(out))
+        if rc == 1 and out.value:
+            data = take_json(out)
+            run.update(graph={"primitives": {}}, training_junctions=[])
+            apply_serve(data, run, stage, admission)
+            from moc_component_curriculum import connect as schedule_component
+            src_id = (data.get("concept_explanation") or {}).get("source_id")
+            if src_id:
+                schedule_component(store, frame, src_id, run)
+            return True
+        if out.value:
+            _sci_lib().anpm_science_free(out)
     trace=dict(subject=frame.subject,facet=frame.facet,root_id=frame.root_id,graph_id=frame.graph_id,
                refinement=frame.refinement,setting=frame.setting,node_ids=[],links=[],scope="unknown")
     run.update(variant="concept_explanation",skill="explanation",concept_explanation=trace,

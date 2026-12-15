@@ -1,4 +1,5 @@
 """Conversation state depends on independently verified executions, even on a compound turn."""
+import gc
 import os
 from pathlib import Path
 import sys
@@ -125,6 +126,7 @@ class ConversationWindowTests(unittest.TestCase):
         from moc_desktop import CompositionView
         release = Event()
         root = tk.Tk()
+        self.addCleanup(gc.collect)
         self.addCleanup(root.destroy)
         def run(q, **kwargs):
             callback = kwargs["on_event"]
@@ -160,6 +162,7 @@ class ConversationWindowTests(unittest.TestCase):
         from moc_desktop import CompositionView
         from moc_client import ask_moc
         root = tk.Tk()
+        self.addCleanup(gc.collect)
         self.addCleanup(root.destroy)
         seen = []
         def run(prompt, **kwargs):

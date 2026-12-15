@@ -90,7 +90,16 @@ def _code(data, key):
 
 
 def lookup(store_path, context_key, cue):
-    """Read the compact decision without opening an observation or an audit receipt."""
+    """Read the compact decision without opening an observation or an audit receipt (C++20 libanpm_engine.so)."""
+    if isinstance(context_key, str) and isinstance(cue, str):
+        import ctypes as _C
+        from moc_native_engine import lib as _eng_lib, take_json
+        out = _C.c_void_p()
+        rc = _eng_lib().anpm_phrase_memory_match(str(store_path).encode("utf-8"), context_key.encode("utf-8"),
+                                                 cue.encode("utf-8"), _C.byref(out))
+        if rc in (0, 1) and out.value:
+            d = take_json(out)
+            return d.get("label") if d.get("status") in ("known", "rejected") else None
     key = _key(context_key, cue)
     try:
         code = _code(_index(_directory(store_path)), key)

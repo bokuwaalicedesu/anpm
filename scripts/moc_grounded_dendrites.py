@@ -139,6 +139,17 @@ def observe(row, ocr, path, rec):
 
 
 def discover(store, lesson=None, changed_contract=None, *, check=None):
+    if lesson is None and changed_contract is None and check is None:
+        import ctypes as C
+        import os
+        from moc_native_grounded import lib as _glib, raise_grounded, take_json as _gtake
+
+        root = Path(getattr(store, "path", store)).expanduser().resolve()
+        out = C.c_void_p()
+        rc = _glib().anpm_grounded_dendrites_discover(os.fsencode(root), C.byref(out))
+        if rc < 0:
+            raise_grounded(ValueError)
+        return _gtake(out) if out.value else {k: [] for k in ("candidates", "registered", "existing", "rejected")}
     result={k:[] for k in ("candidates","registered","existing","rejected")}
     directory=Path(store.path)/"grounded-lessons"
     if lesson and lesson.get("schema")!=SCHEMA and changed_contract is None:

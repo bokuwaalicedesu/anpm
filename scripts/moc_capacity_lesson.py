@@ -334,6 +334,19 @@ def evaluate(frame, program):
 def handle(prompt,store,reference,run,stage,admission,call,budget,on_event=None):
     from moc_capacity_followup import bind as followup
     inherited = followup(prompt)
+    if not inherited and isinstance(prompt, str):
+        from moc_native_science import apply_serve, lib as _sci_lib, store_is_native_ready, take_json
+        if store_is_native_ready(store):
+            import ctypes as _C
+            out = _C.c_void_p()
+            rc = _sci_lib().anpm_capacity_serve(str(store.path).encode("utf-8"), prompt.encode("utf-8"), _C.byref(out))
+            if rc == 1 and out.value:
+                run.pop("artifact_sha256", None)
+                run.update(graph={"primitives": {}}, training_junctions=[])
+                apply_serve(take_json(out), run, stage, admission)
+                return True
+            if out.value:
+                _sci_lib().anpm_science_free(out)
     frame = inherited[0] if inherited else bind(prompt)
     if frame is None:
         from moc_capacity_wording import candidate, resolve

@@ -31,18 +31,12 @@ DEPENDENT = re.compile(
 
 
 def sections(prompt):
-    if not RATE_MENTION.search(prompt):
-        return None
-    explicit = "||" in prompt
-    lines = (
-        [p.strip() for p in re.split(r"\|\||\r?\n", prompt.strip())]
-        if explicit
-        else [p.strip() for p in prompt.splitlines() if p.strip()]
-    )
-    if len(lines) >= 2 and (
-        any(bind(line) for line in lines) or len([x for x in lines if RATE_MENTION.search(x)]) >= 2
-    ):
-        return lines
+    import ctypes as _C
+    from moc_native_domains_core import lib as _core_lib, take_json
+    out = _C.c_void_p()
+    rc = _core_lib().anpm_numeric_sections(prompt.encode("utf-8"), _C.byref(out))
+    if rc == 1 and out.value:
+        return take_json(out)
     return None
 
 

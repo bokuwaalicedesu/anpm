@@ -4,6 +4,18 @@ from moc_transfer_learning import bind, learn, serve
 
 
 def handle(prompt, store, reference, run, stage, admission, call, budget):
+    from moc_native_science import apply_serve, lib as _sci_lib, store_is_native_ready, take_json
+    if isinstance(prompt, str) and store_is_native_ready(store):
+        import ctypes as _C
+        out = _C.c_void_p()
+        rc = _sci_lib().anpm_transfer_serve(str(store.path).encode("utf-8"), prompt.encode("utf-8"), _C.byref(out))
+        if rc == 1 and out.value:
+            run.update(graph={"primitives": {}}, training_junctions=[])
+            run.pop("artifact_sha256", None)
+            apply_serve(take_json(out), run, stage, admission)
+            return True
+        if out.value:
+            _sci_lib().anpm_science_free(out)
     frame = bind(prompt)
     if frame is None:
         return False

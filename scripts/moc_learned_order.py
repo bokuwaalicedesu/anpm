@@ -9,9 +9,11 @@ from pathlib import Path
 import re
 from time import perf_counter_ns
 
+import ctypes as C
 from moc_curriculum import write_durable
 from moc_money_learning import cents, scalar_answer, contract
-from moc_money_composition import evaluate, serve_binding
+from moc_money_composition import evaluate, serve_binding, _ORIG_EVALUATE
+from moc_native_retail import lib as _retail_lib, raise_retail, take_json, to_json_bytes
 
 SCHEMA = "anpm.order-model.v1"
 ROUTER_FILE = Path("routers/money-order-v1.json")
@@ -69,10 +71,11 @@ def checkpoint_path(store):
 
 @lru_cache(maxsize=12)
 def _load(path, inode, size, modified):
-    model = json.loads(path.read_bytes())
-    if model.get("schema") != SCHEMA or not isinstance(model["features"],dict):
-        raise ValueError("Invalid learned order classifier")
-    return model
+    out = C.c_void_p()
+    rc = _retail_lib().anpm_order_checkpoint_load(str(path.parent.parent).encode("utf-8"), C.byref(out))
+    if rc != 1:
+        raise_retail(ValueError)
+    return take_json(out)
 
 
 def load_model(store):
@@ -206,6 +209,15 @@ def bind_order(prompt, model):
 
 
 def serve(store, prompt):
+    if (evaluate is _ORIG_EVALUATE and hasattr(store, "path")
+            and (not hasattr(store, "measure") or store.measure().get("pending_records", 0) == 0)):
+        out = C.c_void_p()
+        rc = _retail_lib().anpm_learned_order_serve(str(store.path).encode("utf-8"), prompt.encode("utf-8"), C.byref(out))
+        if rc == 0:
+            return None
+        if rc == 1:
+            return take_json(out)
+        raise_retail(ValueError)
     start=perf_counter_ns()
     model=load_model(store)
     binding=bind_order(prompt,model)
@@ -248,22 +260,13 @@ def label_observation(teacher, obs, expected_totals):
 
 def fit(rows):
     # A cue is promoted only after two matching observations covering BOTH operation-mention orders.
-    counts=defaultdict(Counter)
-    role_coverage=defaultdict(set)
-    for row in rows:
-        if row["label"]=="rejected":
-            continue
-        for feat in row["features"]:
-            counts[feat][row["label"]]+=1
-            if row["label"] in ("forward","reverse"):
-                role_coverage[feat].add(tuple(row["mention_order"]))
-    selected={}
-    for feat,seen in counts.items():
-        if len(seen)==1 and len(role_coverage[feat])==2:
-            label,num=next(iter(seen.items()))
-            if num>=2:
-                selected[feat]={"direction":label,"support":num}
-    return selected,{k:dict(v) for k,v in counts.items()}
+    req = {"rows": list(rows), "include_counts": True}
+    out = C.c_void_p()
+    rc = _retail_lib().anpm_learned_order_train(to_json_bytes(req), C.byref(out))
+    if rc != 1:
+        raise_retail(ValueError)
+    model = take_json(out)
+    return model["features"], model.get("feature_counts", {})
 
 
 def fit_and_publish(store, receipts, output, manifest_sha, guard):

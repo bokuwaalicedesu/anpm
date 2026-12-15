@@ -51,6 +51,34 @@ def ground(folder,q,symbol):
 
 def handle(q,store,run,stage,decision):
     if not isinstance(q,str) or len(q)>850 or '$' not in q:return False
+    if (hasattr(store, "path")
+            and (not hasattr(store, "measure") or store.measure().get("pending_records", 0) == 0)):
+        import ctypes as _C
+        from moc_native_purchase import lib as _pur_lib, take_json
+        out = _C.c_void_p()
+        rc = _pur_lib().anpm_receipt_equation_serve(
+            str(store.path).encode("utf-8"), q.encode("utf-8"), _C.byref(out)
+        )
+        if rc == 0:
+            return False
+        if rc == 1:
+            d = take_json(out)
+            run.update(
+                route="moc",
+                accepted=True,
+                variant="learned_two_item_receipt",
+                answer=d["answer"],
+                prompt_rows=0,
+                decode_rows=0,
+                program=d["program"],
+                contract_id=d["contract_id"],
+            )
+            dec = d["decision"]
+            decision(dec["kind"], dec["summary"], dec["status"],
+                     contract=dec["contract"], receipt_contract_id=dec["receipt_contract_id"])
+            st = d["stage"]
+            stage(st["name"], st["summary"], st["status"], st["details"])
+            return True
     key=contract(q)
     if not key:return False
     rec=store.lookup_execution(key) or {};program=rec.get('program',[])

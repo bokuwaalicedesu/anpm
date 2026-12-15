@@ -187,6 +187,51 @@ def bind(family, vocab, prompt):
 
 
 def handle(prompt, store, run, stage, admission):
+    if (hasattr(store, "path")
+            and (not hasattr(store, "measure") or store.measure().get("pending_records", 0) == 0)):
+        import ctypes as _C
+        from moc_native_relations import lib as _rel_lib, raise_relations, take_json
+        out = _C.c_void_p()
+        rc = _rel_lib().anpm_discrete_relation_serve(
+            str(store.path).encode("utf-8"), prompt.encode("utf-8"), _C.byref(out)
+        )
+        if rc == 0:
+            return False
+        if rc < 0:
+            raise_relations(ValueError)
+        data = take_json(out)
+        cid = data["contract_id"]
+        contract = data["admission"]["contract"]
+        admission(
+            "hit",
+            "Bind the complete integer question to the verified inputs",
+            "ok",
+            contract=contract,
+            receipt_contract_id=cid,
+        )
+        stage(
+            "discrete_equation",
+            "Evaluate the ordered integer operations",
+            "ok",
+            dict(
+                roles=data["bindings"],
+                postfix=data["program"][1],
+                output=int(data["answer"]),
+                graph_contract_id=cid,
+            ),
+        )
+        run.update(
+            route="moc",
+            accepted=True,
+            variant="learned_integer_relation",
+            answer=str(data["answer"]),
+            prompt_rows=0,
+            decode_rows=0,
+            program=data["program"][:2],
+            bindings=data["bindings"],
+            contract_id=cid,
+        )
+        return True
     if not plausibility(prompt):
         return False
     readings = []

@@ -70,6 +70,19 @@ def numerical_handoff(prompt,store,run,stage,admission):
     selected=SELECTED.get()
     if not selected or selected["prompt"]!=prompt or not selected.get("source_contract"):
         return False
+    from moc_native_counting import apply_serve, lib as _cnt_lib, store_is_native_ready, take_json, to_json_bytes
+    if isinstance(prompt, str) and store_is_native_ready(store):
+        import ctypes as _C
+        out = _C.c_void_p()
+        req = {"prompt": prompt, "selected": selected}
+        rc = _cnt_lib().anpm_count_numerical_handoff(
+            str(store.path).encode("utf-8"), to_json_bytes(req), _C.byref(out)
+        )
+        if rc == 0:
+            return False
+        if rc == 1 and out.value:
+            apply_serve(take_json(out), run, stage, admission)
+            return True
     if selected.get("rule")=="position_correspondence":
         from moc_count_correspondence import lookup as port_lookup, missing
         current=port_lookup(store,selected["source"])
@@ -161,6 +174,18 @@ def lookup(store, prompt):
 
 
 def handle(prompt, store, run, stage, admission):
+    from moc_native_counting import apply_serve, lib as _cnt_lib, store_is_native_ready, take_json
+    if isinstance(prompt, str) and store_is_native_ready(store):
+        import ctypes as _C
+        out = _C.c_void_p()
+        rc = _cnt_lib().anpm_count_clarification_serve(
+            str(store.path).encode("utf-8"), prompt.encode("utf-8"), _C.byref(out)
+        )
+        if rc == 0:
+            return False
+        if rc == 1 and out.value:
+            apply_serve(take_json(out), run, stage, admission)
+            return True
     bound = lookup(store,prompt)
     if not bound:
         from moc_count_equivalence import handle as ask_classes

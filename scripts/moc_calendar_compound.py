@@ -1,39 +1,22 @@
 """Compose independently scoped calendar questions on one request clock."""
+import ctypes as C
 import re
 
 from moc_core import ZONE_RE, ZONES
 from moc_live_router import default_calendar_request
-
-# A new question must open on the far side. This preserves “weekday and ISO date”.
-BOUNDARY = re.compile(r"(?:\?\s*(?:and\s+)?|\s+and\s+)(?=(?:what|which|give|tell)\s)", re.I)
-EXPLICIT = re.compile(
-    r"(?:give|tell) me (?:(?:today|tomorrow|yesterday)'s (?:weekday and ISO date|ISO date)"
-    r"|the (?:weekday and ISO date|ISO date) for (?:today|tomorrow|yesterday))(?: in <zone>)?[?.]?",
-    re.I,
-)
+from moc_native_domains_core import lib as _core_lib, raise_core, take_json as _core_take_json
 
 
 def independent_questions(prompt):
-    parts = [q.strip() for q in BOUNDARY.split(prompt)]
-    if not 2 <= len(parts) <= 4:
+    if not isinstance(prompt, str):
         return None
-    explicit_zones = []
-    for part in parts:
-        if "<" in part or ">" in part:
-            return None
-        # Preserve the original words for the teacher. A delimiter question mark
-        # may be removed by the split; each remaining clause must stand on its own.
-        zones = ZONE_RE.findall(part)
-        if len(zones) > 1:
-            return None
-        canonical = ZONE_RE.sub("<zone>", part.strip().replace("’", "'"))
-        if default_calendar_request(part) is None and not EXPLICIT.fullmatch(canonical):
-            return None
-        explicit_zones.append(bool(zones))
-    # A single trailing zone across a conjunction may qualify both dates.
-    if not explicit_zones[0] and any(explicit_zones):
+    out = C.c_void_p()
+    rc = _core_lib().anpm_calendar_compound_parse(prompt.encode("utf-8"), C.byref(out))
+    if rc < 0:
+        raise_core(ValueError)
+    if rc == 0:
         return None
-    return parts
+    return _core_take_json(out)["questions"]
 
 
 def handle(prompt, store, reference, run, stage, admission, resolve_clause, on_event):

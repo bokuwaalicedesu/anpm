@@ -1,15 +1,15 @@
-"""Serve the published retail scope at the desktop entry point, including explicit fallbacks."""
+"""Serve the published retail scope at the desktop entry point, including explicit fallbacks (C++20 libanpm_retail.so)."""
+import ctypes as C
 from functools import lru_cache
 from hashlib import sha256
 import json
 from pathlib import Path
 import re
 from time import perf_counter
-from types import SimpleNamespace
 
 from moc_context_links import contract_id
-from moc_retail_phrasing import PhrasingModel
-from moc_retail_subcall import TARGET, parent_for, reviewed_trial
+from moc_native_retail import lib as _retail_lib, raise_retail, take_json
+from moc_retail_subcall import TARGET
 
 FALLBACK_TOKENS = 2048
 FALLBACK_INSTRUCTION = (
@@ -34,10 +34,14 @@ def source_digest(path):
 
 @lru_cache(maxsize=8)
 def load_active(marker, marker_stat, checkpoint, checkpoint_stat):
+    from moc_retail_phrasing import PhrasingModel
+    from moc_retail_subcall import parent_for
     info = json.loads(marker.read_bytes())
-    parent = {**parent_for(checkpoint),"clause_reader":source_digest(Path(__file__).with_name("moc_retail_phrasing.py"))}
-    if info["parent"] != parent or any(source_digest(Path(__file__).with_name(name))!=digest
-        for name,digest in info["readers"].items()):
+    parent = {**parent_for(checkpoint), "clause_reader": source_digest(Path(__file__).with_name("moc_retail_phrasing.py"))}
+    if info["parent"] != parent or any(
+        source_digest(Path(__file__).with_name(name)) != digest
+        for name, digest in info["readers"].items()
+    ):
         raise ValueError("Retail checkpoint or reader differs from the validated version")
     return PhrasingModel.load(checkpoint), parent
 
@@ -48,45 +52,40 @@ def token(path):
 
 
 def handle(prompt,store,reference,run,stage,admission,native_control,on_event):
-    if not (MONEY.search(prompt) and RATE.search(prompt) and OFFER.search(prompt)):
+    out = C.c_void_p()
+    ref_b = reference.isoformat().encode("utf-8") if hasattr(reference, "isoformat") else (
+        str(reference).encode("utf-8") if reference else None
+    )
+    rc = _retail_lib().anpm_retail_live_serve(
+        str(store.path).encode("utf-8"),
+        prompt.encode("utf-8"),
+        ref_b,
+        b'{"error":"__DEFER_FALLBACK__"}',
+        C.byref(out),
+    )
+    if rc == 0:
         return False
-    base = Path(store.path)/"retail-context"
-    marker = base/"active.json"
-    try:
-        marker_stat = token(marker)
-    except FileNotFoundError:
-        return False
-    try:
-        # The digest-named checkpoint is installed and synced before the pointer changes.
-        info = _pointer(marker,marker_stat)
-        key = info["parent"]["checkpoint_sha256"]
-        if not re.fullmatch(r"[0-9a-f]{64}",key):
-            raise ValueError("Invalid retail checkpoint identity")
-        checkpoint = base/key/"retail.bin"
-        model,parent = load_active(marker,marker_stat,checkpoint,token(checkpoint))
-        # The qualified reader consumes only path, program and graph. Keep its signed-off
-        # source intact and supply the compact resident lookup through its original interface.
-        execution_store = SimpleNamespace(path=store.path, lookup=store.lookup_execution)
-        result = reviewed_trial(prompt,model,execution_store,parent)
-    except (OSError,ValueError,KeyError,TypeError) as exc:
-        result = dict(served=False,reason=str(exc),context_trace=[],calls=[],node_trace=[],bindings=None)
-    run.update(variant="retail_context",skill="retail_offer_scope",bindings=result["bindings"] or {},
-               graph={"primitives":{}},training_junctions=[],reason=result["reason"],context_trace=result)
+    if rc < 0:
+        raise_retail(RuntimeError)
+    res = take_json(out)
+    result = res["context_trace"]
+    run.update(variant="retail_context",skill="retail_offer_scope",bindings=res["bindings"] or {},
+               graph={"primitives":{}},training_junctions=[],reason=res["reason"],context_trace=result)
     run.pop("artifact_sha256",None)
-    for i,visit in enumerate(result["context_trace"]):
+    for i,visit in enumerate(result.get("context_trace", [])):
         stage("retail_context_"+str(i),visit["context"],visit["status"],{"evidence":visit["detail"]})
-    if result["served"]:
+    if res.get("accepted"):
         admission("hit","Retail scope supplied the price and rate","ok",contract=TARGET,execution_route="ANPM only")
         stage("context_call","Retail dendrite supplied the percentage inputs","ok",
               {"calls":result["calls"],"inputs":result["bindings"]})
         for node in result["node_trace"]:
             stage(node["name"],node["operation"],"ok",{**node,"candidate_only":False})
         run.update(accepted=True,route="moc",route_kind="anpm_only",execution_route="ANPM only",
-                   answer=result["answer"],program=[n["operation"] for n in result["node_trace"]])
+                   answer=res["answer"],program=res["program"])
         stage("native","Inkling inference","skipped",{"execution":result["reason"]})
         stage("finish","Answer from the percentage pathway","ok",{"answer":run["answer"]})
     else:
-        admission("miss","Retail context deferred to Inkling","miss",reason=result["reason"])
+        admission("miss","Retail context deferred to Inkling","miss",reason=res["reason"])
         start=perf_counter()
         try:
             teacher_prompt = fallback_prompt(prompt)

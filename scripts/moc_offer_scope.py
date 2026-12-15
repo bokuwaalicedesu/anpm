@@ -170,6 +170,16 @@ def separate_clauses(text):
 
 
 def scene(prompt):
+    import ctypes as _C
+    from moc_native_retail import lib as _retail_lib, raise_retail, take_json
+    out = _C.c_void_p()
+    rc = _retail_lib().anpm_offer_scope_parse(prompt.encode("utf-8"), _C.byref(out))
+    if rc != 1:
+        raise_retail(ValueError)
+    return take_json(out)
+
+
+def _py_scene(prompt):
     bindings, _, _ = slots(prompt)
     if bindings["unit"] not in {"dollars", "euros"} or len(prompt) > 1000 or "@" in prompt:
         raise ValueError("The retail scope requires one price and one rate")

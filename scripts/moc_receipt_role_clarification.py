@@ -264,6 +264,39 @@ def selected_reply(pending, answer):
 
 def handle(prompt,store,run,stage,admission):
     selected=SELECTED.get()
+    if (isinstance(prompt, str) and hasattr(store, "path")
+            and (not hasattr(store, "measure") or store.measure().get("pending_records", 0) == 0)):
+        import ctypes as _C
+        from moc_native_purchase import lib as _pur_lib, take_json, to_json_bytes
+        out = _C.c_void_p()
+        sel_b = to_json_bytes(selected) if selected else None
+        rc = _pur_lib().anpm_receipt_role_clarification_serve_ex(
+            str(store.path).encode("utf-8"), prompt.encode("utf-8"), sel_b, _C.byref(out)
+        )
+        if rc == 0:
+            return False
+        if rc == 1:
+            d = take_json(out)
+            run.update(
+                route="moc",
+                route_kind=d["route_kind"],
+                accepted=True,
+                variant="purchase_total_clarification",
+                answer=d["answer"],
+                purchase_scope=d["purchase_scope"],
+                contract_id=d["contract_id"],
+            )
+            if "purchase_clarification_pending" in d and d["purchase_clarification_pending"] is not None:
+                run["purchase_clarification_pending"] = d["purchase_clarification_pending"]
+            for st in d.get("stages", ()):
+                stage(st["name"], st["summary"], st["status"], st["details"])
+            adm = d.get("admission")
+            if adm:
+                admission(adm["kind"], adm["summary"], adm["status"], contract=adm["contract"])
+            else:
+                admission("served", "Resolve the missing scope of the purchase amount", "ok",
+                          contract=d.get("contract"))
+            return True
     resumed=selected and selected['reply']==prompt
     source=selected['source'] if resumed else prompt
     result=frame(source)

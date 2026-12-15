@@ -609,6 +609,19 @@ def _latest(store):
 
 def lookup(store,prompt):
     if not isinstance(prompt,str) or len(prompt)>1000:return None
+    if (hasattr(store, "path")
+            and (not hasattr(store, "measure") or store.measure().get("pending_records", 0) == 0)):
+        import ctypes as _C
+        from moc_native_purchase import lib as _pur_lib, take_json
+        out = _C.c_void_p()
+        rc = _pur_lib().anpm_purchase_roles_lookup(
+            str(store.path).encode("utf-8"), prompt.encode("utf-8"), _C.byref(out)
+        )
+        if rc == 1:
+            d = take_json(out)
+            return int(d["cents"]), d["binding"]
+        if rc == 0:
+            return None
     try:
         active=_latest(store)
         if not active:return None

@@ -132,6 +132,25 @@ def _load(path, inode, mtime, size):
 def learned_binding(store, prompt):
     if not isinstance(prompt, str) or "$" not in prompt:
         return None
+    import sys
+    mod = sys.modules.get("moc_induced_teaching")
+    if (hasattr(store, "path")
+            and (mod is None or (getattr(mod, "__file__", None)
+                 and getattr(getattr(mod, "active_records", None), "__module__", "") == "moc_induced_teaching"))
+            and (not hasattr(store, "measure") or store.measure().get("pending_records", 0) == 0)):
+        import ctypes as _C
+        from moc_induced_route import CountRequest
+        from moc_native_purchase import lib as _pur_lib, take_json
+        out = _C.c_void_p()
+        rc = _pur_lib().anpm_purchase_wording_learned_binding(
+            str(store.path).encode("utf-8"), prompt.encode("utf-8"), _C.byref(out)
+        )
+        if rc == 1:
+            d = take_json(out)
+            req = d["request"]
+            return CountRequest(int(req["count"]), req["alias"], req["cents"]), d["evidence"]
+        if rc == 0:
+            return None
     path = Path(store.path) / FOLDER / "active.json"
     try:
         info = path.stat()

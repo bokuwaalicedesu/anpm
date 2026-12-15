@@ -244,6 +244,15 @@ def admit_observation(store, prompt, teacher, call, stage=lambda *args: None):
 
 
 def handle(prompt, store, reference, run, stage, admission, call, budget):
+    from moc_native_counting import apply_serve, lib as _cnt_lib, store_is_native_ready, take_json
+    if isinstance(prompt, str) and store_is_native_ready(store):
+        import ctypes as _C
+        out = _C.c_void_p()
+        rc = _cnt_lib().anpm_count_lesson_serve(str(store.path).encode("utf-8"), prompt.encode("utf-8"), _C.byref(out))
+        if rc == 1 and out.value:
+            run.pop("artifact_sha256", None)
+            apply_serve(take_json(out), run, stage, admission)
+            return True
     frame = bind(prompt)
     if frame is None:
         return False

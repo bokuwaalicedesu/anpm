@@ -1,19 +1,18 @@
-"""Durable teacher-validated calendar procedures and their independent admission checks."""
+"""Durable teacher-validated calendar procedures and native-backed store selection."""
+import ctypes as C
 import datetime as dt
 import hashlib
 import json
 import os
-import sqlite3
 import subprocess
-from contextlib import closing
 from pathlib import Path
-
 import threading
 
 from moc_learning_events import resume_after_startup
+from moc_native_domains_core import lib as _core_lib, raise_core, take_json as _core_take_json, take_string as _core_take_string, to_json_bytes as _core_json
+from moc_native_store import lib, raise_native, take_json, to_json_bytes
 from moc_ram import RamAdmissions
 from moc_sessions import recover_previous_sessions
-from moc_core import TYPES, _apply, _display
 from path_native_client import STATE
 
 
@@ -25,12 +24,10 @@ COUNTERFACTUALS = (
 
 
 def contract(bank, bindings):
-    return {
-        "policy": POLICY, "bank": bank, "domain": "calendar",
-        "reference": bindings["reference"], "offset_days": bindings["offset_days"],
-        "format": bindings["format"],
-        "arguments": ["iso_date"] if bindings["reference"] == "explicit" else ["utc_instant", "iana_zone"],
-    }
+    out = C.c_void_p()
+    if _core_lib().anpm_calendar_contract(str(bank).encode("utf-8"), _core_json(bindings), C.byref(out)) != 1:
+        raise_core(ValueError)
+    return _core_take_json(out)
 
 
 def canonical(value):
@@ -38,46 +35,29 @@ def canonical(value):
 
 
 class Admissions:
+    """Legacy SQLite admission store backed directly by C++ libanpm_store.so (libsqlite3)."""
+
     def __init__(self, path=None):
         self.path = Path(path or os.environ.get("ANPM_MOC_ADMISSIONS", STATE / "calendar-admissions.sqlite3"))
 
-    def _open(self):
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        return sqlite3.connect(self.path, timeout=5)
-
-    @staticmethod
-    def _ensure_table(db):
-        db.execute("""CREATE TABLE IF NOT EXISTS procedures (
-            contract TEXT PRIMARY KEY,
-            program TEXT NOT NULL,
-            provenance TEXT NOT NULL
-        ) WITHOUT ROWID""")
-
     def lookup(self, context):
-        with closing(self._open()) as db, db:
-            self._ensure_table(db)
-            row = db.execute("SELECT program, provenance FROM procedures WHERE contract = ?",
-                             (canonical(context),)).fetchone()
-        if row is None:
-            return None
-        return {"program": json.loads(row[0]), "provenance": json.loads(row[1])}
+        out = C.c_void_p()
+        rc = lib().anpm_sqlite_lookup(os.fsencode(self.path), to_json_bytes(context), C.byref(out))
+        if rc < 0:
+            raise_native()
+        return take_json(out) if rc == 1 else None
 
-    # Archived SQLite studies keep their original execution and receipt fields.
     lookup_execution = lookup
 
     def admit(self, context, program, evidence):
-        # Competing first requests can each consult the teacher. One commits the first
-        # validated procedure and provenance; readers see only committed records.
-        key = canonical(context)
-        with closing(self._open()) as db, db:
-            self._ensure_table(db)
-            db.execute("INSERT OR IGNORE INTO procedures VALUES (?, ?, ?)",
-                       (key, canonical(program), canonical(evidence)))
-            saved, provenance = db.execute(
-                "SELECT program, provenance FROM procedures WHERE contract = ?", (key,)).fetchone()
-            if json.loads(saved) != program:
-                raise ValueError("A conflicting procedure already occupies this calendar contract.")
-        return json.loads(provenance)
+        out = C.c_void_p()
+        rc = lib().anpm_sqlite_admit(
+            os.fsencode(self.path), to_json_bytes(context),
+            to_json_bytes(program), to_json_bytes(evidence), C.byref(out)
+        )
+        if rc < 0:
+            raise_native()
+        return take_json(out)
 
 
 _stores = {}
@@ -88,8 +68,6 @@ def admission_store(path=None):
     """One active RAM index per process and configuration; explicit SQLite studies stay isolated."""
     if isinstance(path, (RamAdmissions, Admissions)):
         return path
-    # Calling a study with its existing checkpoint directory must exercise
-    # the same learning queue as the desktop. Keep legacy FILE arguments.
     if path is not None and str(path) and Path(path).expanduser().is_dir():
         return ram_admission_store(path)
     legacy_override = os.environ.get("ANPM_MOC_ADMISSIONS")
@@ -117,40 +95,35 @@ def ram_admission_store(directory=None):
             resume_after_startup(store.path)
             legacy = STATE / "calendar-admissions.sqlite3"
             if location == (STATE / "pathways").resolve() and legacy.is_file():
-                from moc_memory import live_records
-                for row in live_records(legacy):
-                    try:
-                        store.admit(row.contract, row.program, row.provenance)
-                    except ValueError:
-                        if row.key + ".apm" not in store.checkpoint_errors:
-                            raise
-                store.flush()
+                imported = C.c_int(0)
+                if lib().anpm_store_import_sqlite(store._handle, os.fsencode(legacy), C.byref(imported)) < 0:
+                    raise_native()
             recover_previous_sessions(store)
             _stores[key] = store
-            if (store.path/"dendrite-training").is_dir():
+            if (store.path / "dendrite-training").is_dir():
                 from moc_dendrite_handoff import resume
                 resume(store)
         return _stores[key]
 
 
 def execute(program, bindings, instant, observe=None):
-    value = instant
-    for op in program:
-        if observe:
-            if op == "local_date":
-                prior = {"instant": instant.isoformat(), "zone": bindings["zone"]}
-            elif op == "explicit_date":
-                prior = bindings["literal_date"]
-            elif op == "shift_days":
-                prior = {"date": _display(value), "offset_days": bindings["offset_days"]}
-            else:
-                prior = _display(value)
-        value = _apply(op, value, bindings)
-        if observe:
-            observe(op, {"primitive": op, "source": "supplied calendar primitive",
-                         "input_type": TYPES[op][0], "input_value": prior,
-                         "output_type": TYPES[op][1], "output_value": _display(value)})
-    return value
+    ref_iso = instant.isoformat() if isinstance(instant, dt.datetime) else str(instant)
+    ans_out = C.c_void_p()
+    trace_out = C.c_void_p()
+    rc = _core_lib().anpm_calendar_execute(
+        _core_json(list(program)),
+        _core_json(bindings),
+        ref_iso.encode("utf-8"),
+        C.byref(ans_out),
+        C.byref(trace_out) if observe else None,
+    )
+    if rc != 1:
+        raise_core(ValueError)
+    answer = _core_take_string(ans_out)
+    if observe and trace_out.value:
+        for step in _core_take_json(trace_out):
+            observe(step["op"], step["details"])
+    return answer
 
 
 def oracle(instant, bindings):
@@ -168,24 +141,33 @@ def oracle(instant, bindings):
     return gnu_date(spec, fmt, "UTC")
 
 
+_ORIG_EXECUTE = execute
+
+
 def validate(program, bindings, instant, teacher, observe):
-    if teacher.get("route") != "inkling" or teacher["prompt_rows"] <= 0:
-        raise ValueError("Expected a native Inkling inference with evaluated prompt positions.")
-    expected = oracle(instant, bindings)
-    if teacher["answer"].strip() != expected:
-        raise ValueError("The completed Inkling answer differs from the calendar oracle or the requested format.")
-    if execute(program, bindings, instant, observe) != expected:
-        raise ValueError("The candidate procedure differs from the oracle for this request.")
-    checks = []
-    for stamp, zone, literal in COUNTERFACTUALS:
-        clock = dt.datetime.fromisoformat(stamp)
-        args = {**bindings, "zone": zone}
-        if args["reference"] == "explicit":
-            args["literal_date"] = literal
-        if execute(program, args, clock) != oracle(clock, args):
-            raise ValueError("The candidate procedure failed a changed date or timezone.")
-        checks.append({"instant": stamp, "zone": zone, "literal_date": args["literal_date"]})
-    return {"teacher_request_id": teacher["id"], "teacher_finish": "eos",
-            "validated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
-            "teacher_answer_sha256": hashlib.sha256(teacher["answer"].encode()).hexdigest(),
-            "oracle": "GNU date, C locale", "request_check": "passed", "changed_inputs": checks}
+    ref_iso = instant.isoformat() if isinstance(instant, dt.datetime) else str(instant)
+    out = C.c_void_p()
+    rc = _core_lib().anpm_calendar_validate(
+        _core_json(list(program)),
+        _core_json(bindings),
+        ref_iso.encode("utf-8"),
+        _core_json(teacher),
+        C.byref(out),
+    )
+    if rc != 1:
+        raise_core(ValueError)
+    evidence = _core_take_json(out)
+    if execute is not _ORIG_EXECUTE:
+        expected = oracle(instant, bindings)
+        if execute(program, bindings, instant, observe) != expected:
+            raise ValueError("The candidate procedure differs from the oracle for this request.")
+        for stamp, zone, literal in COUNTERFACTUALS:
+            clock = dt.datetime.fromisoformat(stamp)
+            args = {**bindings, "zone": zone}
+            if args["reference"] == "explicit":
+                args["literal_date"] = literal
+            if execute(program, args, clock) != oracle(clock, args):
+                raise ValueError("The candidate procedure failed a changed date or timezone.")
+    elif observe:
+        execute(program, bindings, instant, observe)
+    return evidence

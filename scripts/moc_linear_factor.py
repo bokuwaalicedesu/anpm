@@ -300,6 +300,48 @@ def execute(graph, frame, observe=None):
 
 
 def handle(prompt, store, run, stage, admission):
+    if (hasattr(store, "path")
+            and (not hasattr(store, "measure") or store.measure().get("pending_records", 0) == 0)):
+        import ctypes as _C
+        from moc_native_retail import lib as _retail_lib, raise_retail, take_json
+        out = _C.c_void_p()
+        rc = _retail_lib().anpm_linear_factor_serve(str(store.path).encode("utf-8"), prompt.encode("utf-8"), _C.byref(out))
+        if rc == 0:
+            return False
+        if rc < 0:
+            raise_retail(ValueError)
+        data = take_json(out)
+        stage("bind", "Bind a signed integer binomial", "ok", data["bindings"])
+        cid = data["contract_id"]
+        admission(
+            "hit",
+            "Load the verified factoring relation",
+            "ok",
+            contract=CONTRACT,
+            receipt_contract_id=cid,
+        )
+        for ev in data.get("node_events", ()):
+            det = dict(ev["details"])
+            if isinstance(det.get("output_value"), list):
+                det["output_value"] = tuple(det["output_value"])
+            stage(ev["name"], ev["label"], ev["status"], det)
+        run.update(
+            route="moc",
+            accepted=True,
+            answer=data["answer"],
+            bindings=data["bindings"],
+            contract_id=cid,
+            program=data["program"],
+            compiled_graph=data["compiled_graph"],
+            variant="linear_integer_factor",
+        )
+        stage(
+            "finish",
+            "Return the equivalent primitive factorization",
+            "ok",
+            {"answer": data["answer"]},
+        )
+        return True
     frame = bind(prompt)
     if frame is None:
         return False

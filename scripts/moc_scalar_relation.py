@@ -81,6 +81,37 @@ def self_dot(norm):
 
 
 def handle(prompt, store, run, stage, admission):
+    if (hasattr(store, "path")
+            and (not hasattr(store, "measure") or store.measure().get("pending_records", 0) == 0)):
+        import ctypes as _C
+        from moc_native_relations import lib as _rel_lib, raise_relations, take_json
+        out = _C.c_void_p()
+        rc = _rel_lib().anpm_scalar_relation_serve(
+            str(store.path).encode("utf-8"), prompt.encode("utf-8"), _C.byref(out)
+        )
+        if rc == 0:
+            return False
+        if rc < 0:
+            raise_relations(ValueError)
+        data = take_json(out)
+        bindings = data["bindings"]
+        identity = data["contract_id"]
+        stage("bind", "Bind the Euclidean norm and both vector operands", "ok", bindings)
+        admission("hit", "Load the verified scalar relation", "ok", contract=CONTRACT, receipt_contract_id=identity)
+        for ev in data.get("trace", ()):
+            stage(ev["label"], "Evaluate the teacher's scalar graph", "ok", ev["details"])
+        run.update(
+            variant="euclidean_self_dot",
+            route="moc",
+            accepted=True,
+            answer=data["answer"],
+            bindings=bindings,
+            program=data["program"],
+            compiled_graph=data["compiled_graph"],
+            contract_id=identity,
+        )
+        stage("finish", "Return the scalar product", "ok", {"answer": data["answer"]})
+        return True
     frame = bind(prompt)
     if frame is None:
         return False

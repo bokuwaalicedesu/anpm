@@ -145,6 +145,76 @@ def execute(record, dims, stage=None):
 
 
 def handle(prompt, store, run, stage, admission):
+    if (hasattr(store, "path")
+            and (not hasattr(store, "measure") or store.measure().get("pending_records", 0) == 0)):
+        import ctypes as _C
+        from moc_native_induced import lib as _ind_lib, raise_induced, take_optional_json
+        out = _C.c_void_p()
+        rc = _ind_lib().anpm_repeated_choices_serve(str(store.path).encode("utf-8"), prompt.encode("utf-8"), _C.byref(out))
+        if rc < 0:
+            raise_induced(ValueError)
+        data = take_optional_json(out)
+        if rc == 1 and data is not None:
+            if "router_binding" in data:
+                run["router_binding"] = data["router_binding"]
+            admitted_emitted = False
+            for st in data.get("stages", ()):
+                sk = st.get("key") or st.get("name")
+                if sk == "admission":
+                    det = st.get("details", {})
+                    admission(det.get("kind", "hit"), st.get("label", ""), st.get("status", "ok"),
+                              contract=det.get("contract", CONTRACT),
+                              receipt_contract_id=det.get("receipt_contract_id", data["contract_id"]))
+                    admitted_emitted = True
+                else:
+                    if not admitted_emitted and sk == "choice_node_0":
+                        admission("hit", "Load the qualified finite-choice graph", "ok",
+                                  contract=CONTRACT, receipt_contract_id=data["contract_id"])
+                        admitted_emitted = True
+                    stage(sk, st["label"], st["status"], st.get("details", {}))
+            if not admitted_emitted:
+                admission("hit", "Load the qualified finite-choice graph", "ok",
+                          contract=CONTRACT, receipt_contract_id=data["contract_id"])
+            run.update(
+                route="moc",
+                accepted=True,
+                answer=str(data["answer"]),
+                variant="ordered_independent_choices",
+                bindings=data["bindings"],
+                program=data["program"],
+                compiled_graph=data["compiled_graph"],
+                contract_id=data["contract_id"],
+            )
+            return True
+        if data is not None and "choice_role_veto" in data:
+            run["choice_role_veto"] = data["choice_role_veto"]
+            stage("choice_role_guard", "Check the learned wording guard", "deferred", data["choice_role_veto"])
+            return False
+        # Unmatched by C++ repeated choices; still check count_scope nomination if present
+        from moc_count_scope import inspect_scope
+        resolved = inspect_scope(store, prompt)
+        if resolved is None:
+            return False
+        if resolved[0] is None:
+            run["count_scope_nomination"] = resolved[1]
+            stage("count_scope_nomination", "Suggest a counting lesson for the teacher", "observed", resolved[1])
+            return False
+        dims, learned = resolved
+        record = store.lookup_execution(CONTRACT)
+        if not record or not record.get("numeric_qualified") or record.get("graph") != graph():
+            return False
+        if learned:
+            run["router_binding"] = learned
+            stage("learned_choice_roles", "Teacher-verified wording · choices and slots", "ok", learned)
+        bindings = {"choices": dims.choices, "slots": dims.slots, "repetition": True, "ordered": True, "empty_slots": False}
+        stage("bind", "Bind ordered, filled positions and repeatable choices", "ok", bindings)
+        identity = contract_id(CONTRACT)
+        admission("hit", "Load the qualified finite-choice graph", "ok", contract=CONTRACT, receipt_contract_id=identity)
+        total = execute(record["graph"], dims, stage)
+        run.update(route="moc", accepted=True, answer=str(total), variant="ordered_independent_choices",
+                   bindings=bindings, program=record["program"], compiled_graph=record["graph"], contract_id=identity)
+        stage("finish", "Return the number of possible ordered outcomes", "ok", {"answer": str(total)})
+        return True
     from moc_choice_role_forms import resolve_form
     resolved = resolve_form(store, prompt)
     learned = None

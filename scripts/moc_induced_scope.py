@@ -85,7 +85,21 @@ def _clauses(text, unit, order):
 
 
 def validate_scope(lesson, per_unit_quote, once_per_order_quote):
-    """Require literal unit and order counts to be owned by their stated source clauses."""
+    """Require literal unit and order counts to be owned by their stated source clauses via C++20 libanpm_induced.so."""
+    if (not isinstance(lesson, str) or not isinstance(per_unit_quote, str)
+            or not isinstance(once_per_order_quote, str)):
+        raise ValueError("A count role needs a short exact quotation")
+    from moc_native_induced import lib as _ind_lib, raise_induced
+    rc = _ind_lib().anpm_induced_validate_scope(
+        lesson.encode("utf-8"),
+        per_unit_quote.encode("utf-8"),
+        once_per_order_quote.encode("utf-8"),
+    )
+    if rc != 1:
+        raise_induced(ValueError)
+
+
+def _py_validate_scope(lesson, per_unit_quote, once_per_order_quote):
     if (not isinstance(lesson, str) or not 1 <= len(lesson) <= 4000
             or not isinstance(once_per_order_quote, str)):
         raise ValueError("Invalid count-source text")

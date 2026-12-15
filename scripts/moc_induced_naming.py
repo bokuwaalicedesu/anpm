@@ -53,7 +53,26 @@ def _unit_owner(source, quote, singular):
 
 
 def naming_ones(source, operational_quote, order_quote, singular, aliases):
-    """Return exact source offsets only when the observed alias and physical unit agree."""
+    """Return exact source offsets only when the observed alias and physical unit agree via C++20 libanpm_induced.so."""
+    if not isinstance(source, str) or not isinstance(operational_quote, str) or not isinstance(singular, str):
+        return []
+    import ctypes as _C
+    from moc_native_induced import lib as _ind_lib, raise_induced, take_json, to_json_bytes
+    req = {
+        "source": source,
+        "operational_quote": operational_quote,
+        "order_quote": order_quote or "",
+        "singular": singular,
+        "aliases": list(aliases),
+    }
+    out = _C.c_void_p()
+    rc = _ind_lib().anpm_induced_naming_ones(to_json_bytes(req), _C.byref(out))
+    if rc != 1:
+        raise_induced(ValueError)
+    return take_json(out)
+
+
+def _py_naming_ones(source, operational_quote, order_quote, singular, aliases):
     if not _clean_name(singular) or singular not in aliases or any(not _clean_name(a) for a in aliases):
         return []
     owner = _unit_owner(source, operational_quote, singular)

@@ -232,24 +232,15 @@ def _installed(store, packet, verified, result):
 
 def export_evidence(store, lesson_id):
     store = teaching._store(store)
-    root = store.path / teaching.FOLDER
-    job = _job(store, lesson_id)
-    if not (job/"result.json").is_file():
-        raise ValueError("Only an admitted example lesson can be transferred")
-    with _lock(job/"job.lock"), _lock(root/"publish.lock"):
-        result = _read(job/"result.json")
-        if result.get("status") != "admitted":
-            raise ValueError("Only an admitted example lesson can be transferred")
-        files = {name:_read(job/(name+".json")) for name in FILES}
-        meta = teaching._catalog(root).get(result["graph_id"])
-        if not meta:
-            raise ValueError("Missing published lesson")
-        proof = {k:result[k] for k in ("lesson_id","graph_id","source_id","evidence_id")}
-        proof.update(contract=meta["contract"], code_sha256=meta["code_sha256"], checks=CHECKS)
-        packet = _packet(files, proof)
-        verified = _verify(store, packet)
-        _installed(store, packet, verified, result)
-        return packet
+    import ctypes as _C
+    from moc_native_induced import lib as _ind_lib, raise_induced, take_json
+    out = _C.c_void_p()
+    rc = _ind_lib().anpm_induced_export_evidence(
+        str(store.path).encode("utf-8"), str(lesson_id).encode("utf-8"), _C.byref(out)
+    )
+    if rc != 1:
+        raise_induced(ValueError)
+    return take_json(out)
 
 
 def _check_collisions(store, packet, aliases):
@@ -332,10 +323,27 @@ def recover_import_locked(store, job, *, expected_lesson):
         return _install_locked(store, job, packet, guard)
 
 
+_ORIG_SAVE = _save
+
+
 def import_evidence(store, packet):
-    """Verify and publish into an explicit destination with the original consumer interfaces."""
+    """Verify and publish into an explicit destination with the original consumer interfaces via C++20 libanpm_induced.so."""
     store = teaching._store(store)
-    if not isinstance(packet, dict) or not isinstance(packet.get("observations"), dict):
+    if not isinstance(packet, dict):
+        raise ValueError("Expected a versioned induced evidence packet")
+    if _save is _ORIG_SAVE:
+        import ctypes as _C
+        from moc_native_induced import lib as _ind_lib, raise_induced, take_json, to_json_bytes
+        out = _C.c_void_p()
+        try:
+            payload = to_json_bytes(packet)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("Invalid induced evidence packet") from exc
+        rc = _ind_lib().anpm_induced_import_evidence(str(store.path).encode("utf-8"), payload, _C.byref(out))
+        if rc != 1:
+            raise_induced(ValueError)
+        return take_json(out)
+    if not isinstance(packet.get("observations"), dict):
         raise ValueError("Expected a versioned induced evidence packet")
     request = packet["observations"].get("request")
     if not isinstance(request, dict):

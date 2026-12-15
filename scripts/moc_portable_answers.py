@@ -1,47 +1,38 @@
-"""Bind a single purchase and connect the two admitted integer programs by subtotal."""
-
-import re
+"""Bind a single purchase and connect admitted integer programs (backed by C++20 libanpm_portable.so)."""
+import ctypes as C
+import os
+from pathlib import Path
 
 from moc_admission import ram_admission_store
 from moc_goods_apps import _load, context
 from moc_goods_ir import PORTS, expressions, order_for_ports
+from moc_native_portable import lib, raise_portable, take_json
 from moc_ram import RamAdmissions
 
-PURCHASE = re.compile(
-    r"(?P<request>what is the total|how much tax and total) for "
-    r"(?P<quantity>[0-9]{1,9}) (?P<item>[a-z]+(?:[ -][a-z]+){0,2}) at "
-    r"\$(?P<price>[0-9]{1,9}(?:\.[0-9]{1,2})?) each with "
-    r"(?P<rate>[0-9]{1,3}(?:\.[0-9]{1,2})?)% sales tax[?.]?",
-    re.ASCII,
-)
+_ORIG_EXPRESSIONS = expressions
 
-
-def _hundredths(value):
-    whole, _, fraction = value.partition(".")
-    return 100 * int(whole) + int(fraction.ljust(2, "0"))
-
-
-def _money(cents):
-    return f"${cents // 100}.{cents % 100:02d}"
+TRACE_PORT = {
+    "price": "unit_price_cents",
+    "quantity": "quantity",
+    "rate": "rate_bps",
+    "subtotal": "subtotal_cents",
+    "tax": "tax_cents",
+    "total": "total_cents",
+}
+TRACE_ROOT = {"math": "line_subtotal", "economics": "exclusive_tax"}
 
 
 def _purchase(prompt):
     if not isinstance(prompt, str) or len(prompt) > 512:
         return None
-    match = PURCHASE.fullmatch(" ".join(prompt.casefold().split()))
-    if not match:
+    out = C.c_void_p()
+    rc = lib().anpm_portable_bind_purchase(prompt.encode("utf-8"), C.byref(out))
+    if rc < 0:
+        raise_portable(ValueError)
+    if rc == 0 or not out.value:
         return None
-    rate = _hundredths(match["rate"])
-    if rate > 10000 or re.search(
-        r"\b(exempt|untaxed|taxable|discounted|refunded|free|inclusive)\b", match["item"]
-    ):
-        return None
-    return match["item"], (
-        int(match["quantity"]),
-        _hundredths(match["price"]),
-        rate,
-        match["request"] == "how much tax and total",
-    )
+    d = take_json(out)
+    return d["item"], (d["quantity"], d["unit_price_cents"], d["rate_bps"], d["show_tax"])
 
 
 def bind_purchase(prompt):
@@ -61,20 +52,17 @@ def _defer(reason):
     )
 
 
-# External trace and API names for the integer ABI. These are labels only; edge
-# discovery and execution order use the canonical component port declarations.
-TRACE_PORT = {
-    "price": "unit_price_cents",
-    "quantity": "quantity",
-    "rate": "rate_bps",
-    "subtotal": "subtotal_cents",
-    "tax": "tax_cents",
-    "total": "total_cents",
-}
-TRACE_ROOT = {"math": "line_subtotal", "economics": "exclusive_tax"}
+def _money(cents):
+    return f"${cents // 100}.{cents % 100:02d}"
 
 
-def _run(store, purchase):
+def _run(store, purchase, prompt=None):
+    if expressions is _ORIG_EXPRESSIONS and prompt is not None:
+        root = Path(getattr(store, "path", store)).expanduser().resolve()
+        out = C.c_void_p()
+        if lib().anpm_portable_offline_answer(os.fsencode(root), prompt.encode("utf-8"), C.byref(out)) != 1:
+            raise_portable(ValueError)
+        return take_json(out)
     quantity, price, rate, show_tax = purchase
     values = {"price": price, "quantity": quantity, "rate": rate}
     try:
@@ -123,16 +111,18 @@ def _dispatch(store, prompt):
     purchase = _purchase(prompt)
     if purchase is not None:
         from moc_induced_route import contains_quantity_unit
-        item,bound = purchase
-        if contains_quantity_unit(store,item):
+
+        item, bound = purchase
+        if contains_quantity_unit(store, item):
             return _defer("Specify an item-price calculation for this learned unit. The taxed pricing basis is unresolved."), True
-        return _run(store, bound), False
+        return _run(store, bound, prompt=prompt), False
     from moc_induced_route import bind, route
 
     request = bind(prompt)
     if request is not None:
         return route(store, request), True
     from moc_purchase_wording import learned_binding
+
     learned = learned_binding(store, prompt)
     if learned:
         bound, evidence = learned

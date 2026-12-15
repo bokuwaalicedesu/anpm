@@ -5,6 +5,16 @@ from moc_part_quantity_teaching import evaluate, qualify
 
 
 def handle(prompt, store, reference, run, stage, admission, call, budget, on_event):
+    from moc_native_science import apply_serve, lib as _sci_lib, store_is_native_ready, take_json
+    if isinstance(prompt, str) and store_is_native_ready(store):
+        import ctypes as _C
+        out = _C.c_void_p()
+        rc = _sci_lib().anpm_part_quantity_serve(str(store.path).encode("utf-8"), prompt.encode("utf-8"), _C.byref(out))
+        if rc == 1 and out.value:
+            apply_serve(take_json(out), run, stage, admission)
+            return True
+        if out.value:
+            _sci_lib().anpm_science_free(out)
     frame = inspect_binding(prompt)
     if frame is None:
         return False

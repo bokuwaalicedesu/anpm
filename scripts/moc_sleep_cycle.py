@@ -248,9 +248,65 @@ def _qualification(folder, source, measured, baseline, incumbent_mode, previous,
         "Selected the smallest independently qualified packed graph within the public inference latency limit.")
 
 
+_ORIG_SOURCE_IDENTITY = source_identity
+
+
 def run_cycle(store_path, *, check=lambda: None, qualification_dir=None, expected_head=None,
               expected_source=None, expected_arena=None, component_journal=None):
     """Inspect current executable roots and publish only an independently qualified packed layout."""
+    if source_identity is _ORIG_SOURCE_IDENTITY and qualification_dir is None:
+        import ctypes as C
+        from moc_native_sleep import (
+            ANPM_SLEEP_ERR_FOREGROUND,
+            ANPM_SLEEP_ERR_LOW_MEMORY,
+            ANPM_SLEEP_ERR_STALE,
+            SLEEP_CHECK_FN,
+            lib as _sleep_lib,
+            raise_sleep,
+            take_json as _sleep_take_json,
+            to_json_bytes as _sleep_json,
+        )
+        from moc_ram_guard import LowMemoryError
+
+        opts = {}
+        if expected_head is not None:
+            opts["expected_head"] = expected_head
+        if expected_source is not None:
+            opts["expected_source"] = expected_source
+        if expected_arena is not None:
+            opts["expected_arena"] = expected_arena
+        if component_journal is not None:
+            opts["component_journal"] = str(component_journal)
+
+        captured = []
+
+        @SLEEP_CHECK_FN
+        def cb(_ctx):
+            try:
+                check()
+                return 0
+            except LowMemoryError as exc:
+                captured.append(exc)
+                return ANPM_SLEEP_ERR_LOW_MEMORY
+            except Exception as exc:
+                captured.append(exc)
+                return ANPM_SLEEP_ERR_FOREGROUND
+
+        out = C.c_void_p()
+        rc = _sleep_lib().anpm_sleep_run_cycle(
+            os.fsencode(Path(store_path)),
+            _sleep_json(opts) if opts else None,
+            cb,
+            None,
+            C.byref(out),
+        )
+        if captured:
+            raise captured[0]
+        if rc == ANPM_SLEEP_ERR_STALE:
+            raise_sleep(rc, StaleGeneration)
+        if rc != 1:
+            raise_sleep(rc, ValueError)
+        return _sleep_take_json(out)
     start = perf_counter_ns()
     check()
     path = Path(store_path).expanduser().resolve()

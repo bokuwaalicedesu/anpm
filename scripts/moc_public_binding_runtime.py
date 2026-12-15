@@ -1,32 +1,17 @@
-"""Read a promoted source-trained binder for the active RAM graph store."""
-from functools import lru_cache
+"""Load the latest verified public-binding router checkpoint for a store (backed by C++20 libanpm_domains_core.so)."""
+import ctypes as C
+import os
 from pathlib import Path
 
-from moc_percentage import contract
-from moc_public_binding import Router
-from moc_teacher_graph import POLICY, SCHEMA
-
-
-def active_path(store):
-    return Path(store.path) / "public-binding" / "active.bin"
-
-
-@lru_cache(maxsize=8)
-def _reader(path, device, inode, timestamp, size):
-    return Router.load(path)
+from moc_native_domains_core import lib, raise_core, take_json
 
 
 def admitted_binding(store, prompt):
-    path = active_path(store)
-    try:
-        st = path.stat()
-        router = _reader(path, st.st_dev, st.st_ino, st.st_mtime_ns, st.st_size)
-    except FileNotFoundError:
+    if not isinstance(prompt, str):
         return None
-    bindings = router.bind(prompt)
-    if not bindings:
-        return None
-    key = {**contract(bindings), "policy": POLICY, "graph_schema": SCHEMA}
-    if store.lookup_execution(key) is None:
-        return None
-    return bindings
+    root = Path(getattr(store, "path", store)).expanduser().resolve()
+    out = C.c_void_p()
+    rc = lib().anpm_public_binding_admitted(os.fsencode(root), prompt.encode("utf-8"), C.byref(out))
+    if rc < 0:
+        raise_core(ValueError)
+    return take_json(out) if rc == 1 else None

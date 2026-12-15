@@ -1,16 +1,29 @@
-"""Trusted, versioned compilers and independent verifiers advertised to portable teachers."""
-
+"""Trusted, versioned compilers and independent verifiers (backed by C++20 libanpm_portable.so)."""
+from contextlib import contextmanager
+import ctypes as C
 from dataclasses import dataclass
 from functools import partial
 from hashlib import sha256
 from importlib import import_module
-import ast
+import json
 import os
 import re
 from typing import Callable
 
-from moc_goods_apps import context
-from moc_goods_ir import check_actions, check_math, compile_actions, compile_function, expressions
+from moc_native_portable import (
+    CAP_CHECK_CB,
+    CAP_COMPILE_CB,
+    CAP_DIAGNOSE_CB,
+    CapabilityDef,
+    alloc_c_bytes,
+    alloc_c_string,
+    lib,
+    raise_portable,
+    take_bytes,
+    take_json,
+    take_string,
+    to_json_bytes,
+)
 from moc_ram import encode
 
 IMPLEMENTATION = {
@@ -19,6 +32,14 @@ IMPLEMENTATION = {
     "required": ["implementation"],
     "additionalProperties": False,
 }
+
+INTEGER_LANGUAGE = (
+    " Supply a single Python function as the implementation string. Two nonnegative integer parameters. "
+    "Use integer literals up to 65535, local assignments, +, -, *, floor division by positive literal "
+    "integers and a final return. No imports, annotation requirements, external tools or floating point."
+)
+
+_BUILTINS = {"line_subtotal", "exclusive_tax", "receipt_cli"}
 
 
 @dataclass(frozen=True)
@@ -62,178 +83,184 @@ class Capability:
         )
 
 
+def _native_compile(name, proposal):
+    out = C.c_void_p()
+    out_len = C.c_size_t()
+    if lib().anpm_portable_compile(name.encode("utf-8"), to_json_bytes(proposal), C.byref(out), C.byref(out_len)) != 1:
+        raise_portable(ValueError)
+    return take_bytes(out, out_len)
+
+
+def _native_check(name, blob):
+    if not isinstance(blob, (bytes, bytearray)):
+        raise ValueError("Expected compiled bytes")
+    raw = bytes(blob)
+    out = C.c_void_p()
+    if lib().anpm_portable_check(name.encode("utf-8"), raw, len(raw), C.byref(out)) != 1:
+        raise_portable(ValueError)
+    return take_json(out)
+
+
+def _native_diagnose(name, proposal):
+    out = C.c_void_p()
+    rc = lib().anpm_portable_diagnose(name.encode("utf-8"), to_json_bytes(proposal), C.byref(out))
+    if rc < 0:
+        raise_portable(ValueError)
+    return take_string(out) if rc == 1 else ""
+
+
 def integer(kind, proposal):
-    if "implementation" in proposal:
-        return compile_function(kind, proposal["implementation"])
-
-    def expression(key):
-        # Parse a single expression. An assignment, return statement or second
-        # statement cannot escape into the function that the compiler inspects.
-        tree = ast.parse(proposal[key].strip(), mode="eval")
-        return ast.unparse(tree.body)
-
-    if kind == "math":
-        return compile_function(
-            kind, "def extend(unit_price_cents, quantity):\n    return " + expression("subtotal_cents")
-        )
-
-    source = (
-        "def levy(subtotal_cents, rate_bps):\n    tax_cents = "
-        + expression("tax_cents")
-        + "\n    return tax_cents, "
-        + expression("total_cents")
-    )
-    return compile_function(kind, source)
+    cap_name = {"math": "line_subtotal", "economics": "exclusive_tax"}[kind]
+    return _native_compile(cap_name, proposal)
 
 
 def integer_diagnostic(kind, proposal):
-    """Describe syntax mistakes without supplying the candidate under evaluation."""
-    if "implementation" not in proposal:
-        issues = []
-        for key, expression in proposal.items():
-            try:
-                tree = ast.parse(expression, mode="eval")
-            except SyntaxError as exc:
-                issues.append(f"{key} has invalid expression syntax ({exc.msg}).")
-                continue
-            for node in ast.walk(tree):
-                if isinstance(node, ast.BinOp) and not isinstance(
-                    node.op, (ast.Add, ast.Sub, ast.Mult, ast.FloorDiv)
-                ):
-                    issues.append(f"{key} uses {type(node.op).__name__}, which is outside the contract.")
-                if isinstance(node, ast.Call):
-                    issues.append(f"{key} calls a function, which is outside the contract.")
-        if kind == "math":
-            issues.append("Give one expression that takes unit_price_cents and quantity to subtotal_cents.")
-            return " ".join(issues)
-        if not issues:
-            try:
-                blob = integer("economics", proposal)
-            except (TypeError, ValueError, SyntaxError):
-                blob = None
-            if blob:
-                for base, rate, expected in ((850, 1000, (85, 935)), (10, 2500, (3, 13))):
-                    actual = expressions(blob, (base, rate), 2)
-                    if actual != expected:
-                        issues.append(
-                            f"On the supplied example ({base}, {rate}) your expressions yielded "
-                            f"{actual}; the expected output was {expected}."
-                        )
-        # This is guidance on the integer representation, independent of the
-        # requested good, its price, its tax or the frozen evaluation cases.
-        issues.append(
-            "Keep the numerator exact through multiplication. Rounding the rate before "
-            "multiplication loses the fractional rate. For half-up rounding of an integer "
-            "ratio, the threshold lies halfway between consecutive multiples of the denominator. "
-            "For example, 37 eighths rounds to 5: (37 + 4) // 8. "
-            "Use only the declared variables and + - * // in your expressions."
-        )
-        return " ".join(issues)
-    code = proposal["implementation"]
-    issues = []
-    try:
-        ast.parse(code)
-    except SyntaxError as exc:
-        issues.append(f"Line {exc.lineno} is invalid Python ({exc.msg}).")
-    if re.search(r"(?<!/)/(?!/)", code):
-        issues.append("Single slash / produces a float and is forbidden. Use // for integer floor division.")
-    if re.search(r"\b(?:int|float|round)\s*\(", code) or re.search(r"\b\d+\.\d+", code):
-        issues.append("Remove conversion calls, floating-point literals and rounding calls.")
-    issues.append(
-        "For example, a different task, the rounded-up midpoint of whole numbers, can be written "
-        "as def midpoint(a, b): followed by a newline and four spaces then return (a + b + 1) // 2. "
-        "Use a closing brace only in the outer JSON, never in the Python function."
-    )
-    return " ".join(issues)
+    cap_name = {"math": "line_subtotal", "economics": "exclusive_tax"}[kind]
+    return _native_diagnose(cap_name, proposal)
 
 
 def cli(proposal):
-    return compile_actions(proposal["implementation"])
+    return _native_compile("receipt_cli", proposal)
 
 
-INTEGER_LANGUAGE = (
-    " Supply a single Python function as the implementation string. Two nonnegative integer parameters. "
-    "Use integer literals up to 65535, local assignments, +, -, *, floor division by positive literal "
-    "integers and a final return. No imports, annotation requirements, external tools or floating point."
-)
-
-
-def registry():
-    caps = [
-        Capability(
-            "line_subtotal",
-            "goods-integer-v1",
-            context("math"),
-            "goods_app_component",
-            ("unit_price_cents", "quantity"),
-            ("subtotal_cents",),
-            "Teach extended line price. Define extend(unit_price_cents, quantity) returning the subtotal "
-            "in integer cents for that many identical items." + INTEGER_LANGUAGE,
-            IMPLEMENTATION,
-            partial(integer, "math"),
-            partial(check_math, "math"),
-            diagnose=partial(integer_diagnostic, "math"),
-            revision_schema={
-                "type": "object",
-                "properties": {"subtotal_cents": {"type": "string"}},
-                "required": ["subtotal_cents"],
-                "additionalProperties": False,
-            },
-            revision_instruction="Use the one-expression response format. The subtotal_cents field must contain "
-            "only an arithmetic expression using unit_price_cents and quantity. Choose the "
-            "operation that gives the extended line price. No assignment, function or return.",
-        ),
-        Capability(
-            "exclusive_tax",
-            "goods-integer-v1",
-            context("economics"),
-            "goods_app_component",
-            ("subtotal_cents", "rate_bps"),
-            ("tax_cents", "total_cents"),
-            "Teach a fictional exclusive sales tax. Define levy(subtotal_cents, rate_bps). "
-            "The rate is given in basis points: 10000 means 100 percent. Calculate tax on the entire line, "
-            "round to the nearest cent with exact halves rounded up, then return a tuple "
-            "(tax_cents, total_cents_including_tax)." + INTEGER_LANGUAGE,
-            IMPLEMENTATION,
-            partial(integer, "economics"),
-            partial(check_math, "economics"),
-            (
-                "On 850 cents at 1000 basis points, tax is 85 cents and total is 935 cents.",
-                "On 10 cents at 2500 basis points, tax is 3 cents and total is 13 cents.",
-            ),
-            partial(integer_diagnostic, "economics"),
-            {
-                "type": "object",
-                "properties": {"tax_cents": {"type": "string"}, "total_cents": {"type": "string"}},
-                "required": ["tax_cents", "total_cents"],
-                "additionalProperties": False,
-            },
-            "Use the two-expression response format for this revision. Return one bare integer arithmetic "
-            "expression string per output, with no assignment, function, prose or line breaks. "
-            "Inputs are subtotal_cents and rate_bps. The second expression may also use tax_cents. "
-            "Allowed operators: +, -, *, //, parentheses and integer literals. Write each output "
-            "expression yourself. A basis point is one ten-thousandth. At exact half cents, round up.",
-        ),
-        Capability(
-            "receipt_cli",
-            "goods-cli-v1",
-            context("python"),
-            "goods_app_component",
-            ("argv", "calculation", "labels"),
-            ("stdout", "exit_status"),
-            "Teach a positional command-line interface. Order these action names into a space-separated "
-            "implementation: APPLY calculates, ARGS reads arguments, ARITY checks their count, LABEL prints "
-            "the requested outputs, NATURAL checks nonnegative integers, PARSE converts arguments.",
-            IMPLEMENTATION,
-            cli,
-            check_actions,
-        ),
-    ]
+def _load_env_plugins():
+    caps = []
     for driver in filter(None, os.environ.get("ANPM_TEACHING_PLUGINS", "").split(",")):
         module, sep, name = driver.strip().partition(":")
         if not sep or not name.isidentifier() or not all(s.isidentifier() for s in module.split(".")):
             raise ValueError("Expected a trusted capability provider as module:function")
         caps.extend(getattr(import_module(module), name)())
+    return caps
+
+
+def _builtin_capabilities():
+    out = C.c_void_p()
+    if lib().anpm_portable_registry_json(C.byref(out)) != 1:
+        raise_portable(ValueError)
+    rows = take_json(out)
+    caps = []
+    for row in rows:
+        name = row["capability"]
+        if name not in _BUILTINS:
+            continue
+        schema = row["proposal_schema"]
+        if isinstance(schema, dict) and "anyOf" in schema and len(schema["anyOf"]) == 2:
+            prop_schema, rev_schema = schema["anyOf"][0], schema["anyOf"][1]
+        else:
+            prop_schema, rev_schema = schema, None
+        caps.append(
+            Capability(
+                name=name,
+                version=row["version"],
+                contract=row["contract"],
+                claim_domain="goods_app_component",
+                inputs=tuple(row["inputs"]),
+                outputs=tuple(row["outputs"]),
+                instruction=row["task"],
+                proposal_schema=prop_schema,
+                compile=partial(_native_compile, name),
+                check=partial(_native_check, name),
+                teaching_examples=tuple(row.get("teaching_examples") or ()),
+                diagnose=partial(_native_diagnose, name) if name != "receipt_cli" else None,
+                revision_schema=rev_schema,
+            )
+        )
+    return caps
+
+
+@contextmanager
+def sync_native_plugins():
+    """Temporarily register any ANPM_TEACHING_PLUGINS Python callbacks with libanpm_portable.so."""
+    plugins = _load_env_plugins()
+    if not plugins:
+        yield
+        return
+    registered = []
+    keepalive = []
+    dll = lib()
+    try:
+        for cap in plugins:
+            if not isinstance(cap, Capability) or not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", cap.name):
+                raise ValueError("Invalid registered teaching capability")
+            if not cap.version or not cap.claim_domain or not callable(cap.compile) or not callable(cap.check):
+                raise ValueError("Capability needs executable verification and a versioned claim domain")
+
+            def make_compile(c):
+                @CAP_COMPILE_CB
+                def cb(prop_b, _ctx, out_bytes, out_len, err_out):
+                    try:
+                        res = c.compile(json.loads(prop_b.decode("utf-8")))
+                        if not isinstance(res, (bytes, bytearray)):
+                            raise ValueError("The verifier must compile a bounded binary program")
+                        raw = bytes(res)
+                        out_bytes[0] = alloc_c_bytes(raw)
+                        out_len[0] = len(raw)
+                        return 1
+                    except Exception as exc:
+                        err_out[0] = alloc_c_string(str(exc))
+                        return -1
+                return cb
+
+            def make_check(c):
+                @CAP_CHECK_CB
+                def cb(blob_p, blob_len, _ctx, checks_out, err_out):
+                    try:
+                        raw = C.string_at(blob_p, blob_len)
+                        res = c.check(raw)
+                        checks_out[0] = alloc_c_string(json.dumps(res, ensure_ascii=False, allow_nan=False))
+                        return 1
+                    except Exception as exc:
+                        err_out[0] = alloc_c_string(str(exc))
+                        return -1
+                return cb
+
+            def make_diag(c):
+                if c.diagnose is None:
+                    return CAP_DIAGNOSE_CB(0)
+                @CAP_DIAGNOSE_CB
+                def cb(prop_b, _ctx, text_out):
+                    try:
+                        txt = c.diagnose(json.loads(prop_b.decode("utf-8")))
+                        if not txt:
+                            return 0
+                        text_out[0] = alloc_c_string(str(txt))
+                        return 1
+                    except Exception:
+                        return -1
+                return cb
+
+            c_cb = make_compile(cap)
+            k_cb = make_check(cap)
+            d_cb = make_diag(cap)
+            cdef = CapabilityDef(
+                name=cap.name.encode("utf-8"),
+                version=cap.version.encode("utf-8"),
+                contract_json=to_json_bytes(cap.contract),
+                claim_domain=cap.claim_domain.encode("utf-8"),
+                inputs_json=to_json_bytes(list(cap.inputs)),
+                outputs_json=to_json_bytes(list(cap.outputs)),
+                instruction=cap.instruction.encode("utf-8"),
+                proposal_schema_json=to_json_bytes(cap.proposal_schema),
+                teaching_examples_json=to_json_bytes(list(cap.teaching_examples)),
+                revision_schema_json=to_json_bytes(cap.revision_schema) if cap.revision_schema else None,
+                revision_instruction=cap.revision_instruction.encode("utf-8") if cap.revision_instruction else None,
+                compile=c_cb,
+                check=k_cb,
+                diagnose=d_cb,
+                ctx=None,
+            )
+            keepalive.extend((c_cb, k_cb, d_cb, cdef))
+            if dll.anpm_portable_register_capability(C.byref(cdef)) != 1:
+                raise_portable(ValueError)
+            registered.append(cap.name)
+        yield
+    finally:
+        for name in reversed(registered):
+            dll.anpm_portable_unregister_capability(name.encode("utf-8"))
+
+
+def registry():
+    caps = _builtin_capabilities() + _load_env_plugins()
     out = {}
     graphs = set()
     for cap in caps:

@@ -85,38 +85,18 @@ def _quantity(lesson, quote):
 
 
 def check_source(lesson, audit, program, domain, *, singular=None, aliases=()):
-    if audit["rule"] != "uniform" or re.search(
-        r"\b(?:unless|except|depending|sometimes|up to|at most|at least)\b", lesson, re.I
-    ):
-        raise ValueError("The source does not support an unconditional uniform-count relationship")
-    validate_scope(lesson, audit["per_unit_quote"], audit["once_per_order_quote"])
-    unit = _quantity(lesson, audit["per_unit_quote"])
-    offset = 0
-    used = [unit]
-    if audit["once_per_order_quote"]:
-        offset = _quantity(lesson, audit["once_per_order_quote"])
-        used.append(offset)
-    ignored = []
-    if Counter(_numbers(lesson)) != Counter(used):
-        from moc_induced_naming import naming_ones
-        ignored = naming_ones(lesson, audit["per_unit_quote"], audit["once_per_order_quote"], singular, aliases)
-        remaining = list(lesson)
-        for span in ignored:
-            remaining[span["start"]:span["end"]] = " " * (span["end"] - span["start"])
-        if Counter(_numbers("".join(remaining))) != Counter(used):
-            raise ValueError("The source audit did not account for every explicitly stated count")
-    for count in range(domain[0], domain[1] + 1):
-        value = evaluate(program, count)
-        if value != count * unit + offset:
-            raise ValueError(
-                f"Source audit failed at input {count}: the inferred program gives {value}, "
-                f"the quoted unit and order counts give {count * unit + offset}"
-            )
-    return {
-        "per_unit": unit,
-        "once_per_order": offset,
-        "per_unit_quote": audit["per_unit_quote"],
-        "once_per_order_quote": audit["once_per_order_quote"],
-        "inputs_checked": domain[1] - domain[0] + 1,
-        **({"naming_number_spans": ignored} if ignored else {}),
+    import ctypes as _C
+    from moc_native_induced import lib as _ind_lib, raise_induced, take_json, to_json_bytes
+    req = {
+        "lesson": lesson,
+        "audit": audit,
+        "program": program.hex() if isinstance(program, (bytes, bytearray)) else program,
+        "domain": list(domain),
+        "singular": singular,
+        "aliases": list(aliases),
     }
+    out = _C.c_void_p()
+    rc = _ind_lib().anpm_induced_check_source(to_json_bytes(req), _C.byref(out))
+    if rc != 1:
+        raise_induced(ValueError)
+    return take_json(out)

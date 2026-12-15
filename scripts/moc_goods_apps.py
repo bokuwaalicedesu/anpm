@@ -1,4 +1,5 @@
-"""Compose separately qualified integer economics, arithmetic and Python CLI components."""
+"""Compose separately qualified integer economics, arithmetic and Python CLI components (C++20 libanpm_retail.so)."""
+import ctypes as C
 from dataclasses import dataclass
 from decimal import Decimal
 from hashlib import sha256
@@ -7,6 +8,7 @@ import re
 
 from moc_goods_ir import (ACTIONS, PORTS, action_names, check_actions, check_math, cli_lines,
                           compile_actions, compile_function, decode_integer, source_assignments, extract_actions, order_for_ports)
+from moc_native_retail import lib as _retail_lib, raise_retail, take_json, take_optional_string, take_string, to_json_bytes
 from moc_ram import encode
 from moc_router_unanswered import completion_issue
 from moc_teaching_loop import claim_status, record_trial
@@ -23,17 +25,11 @@ def identifier(kind):
 
 
 def subject(prompt):
-    low=prompt.casefold().strip()
-    if not re.match(r"(?:teach|explain|learn|show)\b",low):
-        return None
-    if "def extend(" in low and re.search(r"\b(unit|quantity)\b",low):
-        return "math"
-    if "def levy(" in low and "basis points" in low and "tax-exclusive" in low:
-        return "economics"
-    if ("python" in low and "positional" in low and "command-line" in low
-            and "nonnegative" in low and re.search(r"\b(procedure|skill|method)\b",low)):
-        return "python"
-    return None
+    out = C.c_void_p()
+    rc = _retail_lib().anpm_goods_subject(prompt.encode("utf-8"), C.byref(out))
+    if rc < 0:
+        raise_retail(ValueError)
+    return take_string(out) if rc == 1 else None
 
 
 @dataclass(frozen=True)
@@ -53,50 +49,15 @@ class Spec:
 
 
 def bind(prompt):
-    low=" ".join(prompt.casefold().split()).strip(" .?")
-    if (not re.match(r"(build|make|create|write|generate|produce|design)\b",low)
-            or not re.search(r"\bpython\b",low) or not re.search(r"\b(cli|command.line)\b",low)
-            or not re.search(r"\b(tax|levy)\b",low)):
-        return None, None
-    fail=lambda reason:(None,reason)
-    if re.search(r"\b(included|inclusive|exempt\w*|voucher|discount|multiple|separate|each individual|jurisdiction|actual|today|current|threshold|band|refund|gui|web|per.item|per.piece|banker\w*)\b",low):
-        return fail("This request specifies a tax, application, or rounding policy outside the learned contract.")
-    # Consume every clause. Unrecognized additions must not quietly alter the requested policy.
-    pieces=[s.strip() for s in re.split(r"(?<=[a-z])\.\s+",low)]
-    opening=re.fullmatch(r"(?:build|make|create|write|generate|produce|design) (?:a |an )?python (?:cli(?: app)?|command.line (?:app|tool|program)) for ([a-z]+(?: [a-z]+){0,2}) sales(?: with (.+))?",pieces[0])
-    if opening is None:
-        return fail("Could not bind the goods application and price convention.")
-    good, policy=opening.groups()
-    rate=None
-    if policy:
-        fixed=re.fullmatch(r"(?:a |an )?(?:fictional |made.up |hypothetical )?(\d{1,3}(?:\.\d{1,2})?)% (?:add.on (?:sales )?tax|tax on the (?:pre.tax|tax.exclusive) price)",policy)
-        if not fixed:
-            return fail("Provide a fictional tax-exclusive rate or request a rate input.")
-        rate=int(Decimal(fixed[1])*100)
-        if rate>10000:
-            return fail("This rate exceeds the verified component range of 10,000 basis points.")
-    out=None; has_inputs=False; has_rounding=False; exclusive=bool(policy)
-    for clause in pieces[1:]:
-        if re.fullmatch(r"(?:prices|unit prices) (?:exclude tax|are tax.exclusive)",clause):
-            exclusive=True
-        elif re.fullmatch(r"(?:round (?:the )?(?:line )?tax (?:once )?(?:on the line )?(?:to the nearest cent,? half up|half.up to cents)|use half.up cent rounding on the line)",clause):
-            has_rounding=True
-        elif re.fullmatch(r"(?:the user enters|take|accept|read) (?:a )?unit price in cents (?:and (?:a )?quantity)",clause):
-            if has_inputs or rate is None: return fail("Conflicting or missing rate input declaration.")
-            has_inputs=True
-        elif re.fullmatch(r"(?:the user enters|take|accept|read) (?:a )?unit price in cents, (?:a )?quantity,? and (?:a )?(?:user.supplied )?(?:tax )?rate in basis points",clause):
-            if has_inputs or rate is not None: return fail("The requested rate is both fixed and user-supplied.")
-            has_inputs=True
-        else:
-            output=re.fullmatch(r"(?:show|output|print|display) ((?:subtotal|tax|total)(?:(?:,? (?:then |and )?|,)(?:subtotal|tax|total)){0,2})(?:,? in that order)?",clause)
-            if output and not out:
-                out=tuple(re.findall(r"\b(subtotal|tax|total)\b",output[1]))
-                if len(set(out))!=len(out): return fail("Repeated output role.")
-            else:
-                return fail("An instruction in the application specification could not be bound.")
-    if not (has_inputs and has_rounding and exclusive and out and set(out)&{"tax","total"}):
-        return fail("Specify inputs, a tax-exclusive rate, half-up line rounding, and the requested outputs.")
-    return Spec(good,rate,out),None
+    spec_out = C.c_void_p()
+    reason_out = C.c_void_p()
+    rc = _retail_lib().anpm_goods_bind(prompt.encode("utf-8"), C.byref(spec_out), C.byref(reason_out))
+    if rc < 0:
+        raise_retail(ValueError)
+    if rc == 1:
+        data = take_json(spec_out)
+        return Spec(data["good"], data["rate"], tuple(data["outputs"])), None
+    return None, take_optional_string(reason_out)
 
 
 def _load(store, kind):
@@ -118,34 +79,15 @@ def _load(store, kind):
 
 
 def link(spec, available):
-    """Demand-driven linking from output ports. The caller's declarations supply input ports."""
-    ordered=order_for_ports(spec.outputs,{"price","quantity","rate"},PORTS)
-    links=[]
-    for kind in ordered:
-        if kind not in available:
-            raise ValueError("Missing verified component: "+kind)
-    if "python" not in available: raise ValueError("Missing verified component: python")
-    fields=("unit_price_cents","quantity") + (("rate_bps",) if spec.rate is None else ())
-    src=["#!/usr/bin/env python3",f'"""Receipt for {spec.good} sales. Amounts are integer cents. Verified rates span 0 to 10,000 basis points."""',
-         "import sys","",f"fields = {fields!r}",f"labels = {spec.outputs!r}","",
-         "def calculate("+", ".join(fields)+"):", "    price = unit_price_cents",
-         "    rate = "+("rate_bps" if spec.rate is None else str(spec.rate))]
-    if spec.rate is None:
-        src.extend(["    if rate > 10000:", "        sys.exit('rate exceeds verified range of 10000 basis points')"])
-    producers=dict(price="input:unit_price_cents",quantity="input:quantity",
-                   rate="input:rate_bps" if spec.rate is None else "spec:fixed_rate")
-    for kind in ordered:
-        ports,outputs=PORTS[kind]
-        code,_=available[kind]
-        for name in ports: links.append(dict(source=producers[name],port=name,target=identifier(kind)))
-        for name,value in source_assignments(code,ports,outputs):
-            src.append("    "+name+" = "+value)
-        for name in outputs:
-            producers[name]=identifier(kind)
-    src.append("    return ("+", ".join(spec.outputs)+",)")
-    src.extend(["","if __name__ == '__main__':",*("    "+line for line in cli_lines(available["python"][0]))])
-    links += [dict(source=producers[name],port=name,target=identifier("python")) for name in spec.outputs]
-    return "\n".join(src)+"\n",[available[k][1] for k in [*ordered,"python"]],links
+    """Demand-driven linking from output ports via C++20 libanpm_retail.so."""
+    spec_obj = {"good": spec.good, "rate": spec.rate, "outputs": list(spec.outputs)}
+    avail_obj = {k: {"code_hex": v[0].hex(), "receipt": v[1]} for k, v in available.items()}
+    out = C.c_void_p()
+    rc = _retail_lib().anpm_goods_link(to_json_bytes(spec_obj), to_json_bytes(avail_obj), C.byref(out))
+    if rc != 1:
+        raise_retail(ValueError)
+    data = take_json(out)
+    return data["code"], data["roots"], data["links"]
 
 
 def _ordinary(prompt, call, reference, budget, on_event, run):

@@ -166,84 +166,54 @@ def _program(data):
 
 
 def describe(program):
-    """Decode the operation, its signed parameters and inclusive input bounds."""
-    opcode, low, high, rule = _program(program)
-    return dict(operation=OPERATIONS[opcode], minimum=low, maximum=high,
-                factor=rule.factor, offset=rule.offset)
+    """Decode the operation, its signed parameters and inclusive input bounds via C++20 libanpm_induced.so."""
+    if type(program) is not bytes or not 3 <= len(program) <= 18:
+        raise InductionError("An induced program must be between 3 and 18 packed bytes")
+    import ctypes as _C
+    from moc_native_induced import lib as _ind_lib, last_error, take_json, to_json_bytes
+    out = _C.c_void_p()
+    rc = _ind_lib().anpm_induced_describe_program(to_json_bytes(program.hex()), _C.byref(out))
+    if rc != 1:
+        raise InductionError(last_error() or "Invalid induced program")
+    return take_json(out)
 
 
 def evaluate(program, value):
-    """Run this verified mapping on a single value inside its declared interval."""
-    _, low, high, rule = _program(program)
-    if not _is_value(value) or not low <= value <= high:
+    """Run this verified mapping on a single value inside its declared interval via C++20 libanpm_induced.so."""
+    if type(program) is not bytes or not 3 <= len(program) <= 18:
+        raise InductionError("An induced program must be between 3 and 18 packed bytes")
+    if not _is_value(value):
         raise InductionError("Input outside the verified integer domain")
-    return rule.apply(value)
-
-
-def _hypotheses(x, y):
-    for operation, factors in ((AFFINE, range(-MAX_PARAMETER, MAX_PARAMETER + 1)),
-                               (FLOOR, range(2, MAX_PARAMETER + 1)),
-                               (CEIL, range(2, MAX_PARAMETER + 1))):
-        for factor in factors:
-            base = _Rule(operation, factor, 0)
-            offset = y - base.apply(x)
-            if abs(offset) <= LIMIT:
-                yield _Rule(operation, factor, offset)
+    import ctypes as _C
+    from moc_native_induced import lib as _ind_lib, last_error, take_json, to_json_bytes
+    out = _C.c_void_p()
+    rc = _ind_lib().anpm_induced_eval_program(to_json_bytes(program.hex()), value, _C.byref(out))
+    if rc != 1:
+        raise InductionError(last_error() or "Induced program evaluation error")
+    return int(take_json(out)["value"])
 
 
 def synthesize(demonstrations, challenges, *, minimum, maximum):
-    """Return (packed program, audit counts) or raise InductionError with its counts.
-
-    Freeze the shortest demo-consistent candidate before reading challenge outputs.
-    Fresh observations must confirm it. All surviving candidates must then agree at
-    every integer in the declared domain. Finite evidence does not identify rules
-    outside this family and serving declines inputs outside the checked interval.
-    """
+    """Return (packed program, audit counts) or raise InductionError with its counts via C++20 libanpm_induced.so."""
     _check_domain(minimum, maximum)
     stats = dict(domain_points=maximum - minimum + 1, candidate_count=0,
                  in_range_candidates=0, demo_survivors=0, challenge_survivors=0)
     training = _samples(demonstrations, minimum, maximum, stats)
-    stats["demonstrations"] = len(training)
-    if len(training) < 3:
-        raise InductionError("At least three distinct demonstrations are required", stats)
-
-    x, y = min(training.items())
-    fits = []
-    for rule in _hypotheses(x, y):
-        stats["candidate_count"] += 1
-        if not (_is_value(rule.apply(minimum)) and _is_value(rule.apply(maximum))):
-            continue
-        stats["in_range_candidates"] += 1
-        if all(rule.apply(arg) == value for arg, value in training.items()):
-            fits.append((rule.pack(minimum, maximum), rule))
-    stats["demo_survivors"] = len(fits)
-    if not fits:
-        raise InductionError("No bounded integer rule fits the demonstrations", stats)
-    # Executable length is the description length. Lexicographic byte order is the
-    # stable tie break and never depends on challenge targets or evidence order.
-    fits.sort(key=lambda entry: (len(entry[0]), entry[0]))
-    program, chosen = fits[0]
-    stats["demo_candidate"] = describe(program)
-
     evidence = _samples(challenges, minimum, maximum, stats)
-    stats["challenges"] = len(evidence)
-    if len(evidence) < 2 or training.keys() & evidence.keys():
-        raise InductionError("At least two disjoint fresh challenges are required", stats)
-    seen = training.keys() | evidence.keys()
-    first, last = min(seen), max(seen)
-    if (2 * (last - first) < maximum - minimum
-            or not 2 * first < minimum + maximum < 2 * last):
-        raise InductionError("Examples must span half the interval and cover both sides of its midpoint", stats)
-    survivors = [rule for _, rule in fits if all(rule.apply(arg) == value for arg, value in evidence.items())]
-    stats["challenge_survivors"] = len(survivors)
-    if chosen not in survivors:
-        raise InductionError("Independent challenges refuted the frozen demonstration candidate", stats)
-    for other in survivors:
-        if other == chosen:
-            continue
-        for arg in range(minimum, maximum + 1):
-            if chosen.apply(arg) != other.apply(arg):
-                stats["disagreement_input"] = arg
-                raise InductionError("Surviving rules disagree inside the declared domain", stats)
-    stats["program_bytes"] = len(program)
-    return program, stats
+    import ctypes as _C
+    from moc_native_induced import lib as _ind_lib, last_error, take_json, to_json_bytes
+    req = {
+        "demonstrations": [[k, v] for k, v in training.items()],
+        "challenges": [[k, v] for k, v in evidence.items()],
+        "minimum": minimum,
+        "maximum": maximum,
+    }
+    out = _C.c_void_p()
+    rc = _ind_lib().anpm_induced_synthesize(to_json_bytes(req), _C.byref(out))
+    if rc == 1:
+        data = take_json(out)
+        return bytes.fromhex(data["program_hex"]), data["stats"]
+    if rc == 0 and out.value:
+        data = take_json(out)
+        raise InductionError(data.get("error") or last_error() or "Induction failed", data.get("stats") or stats)
+    raise InductionError(last_error() or "Induction failed", stats)

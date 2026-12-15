@@ -1,8 +1,9 @@
-"""Packed node opcodes and ordered operand indices. Disk opcode order is append-only."""
-
+"""Thin Python FFI bridge to C++20 libanpm_store.so graph codec."""
+import ctypes as C
 from functools import lru_cache
 import sys
 
+from moc_native_store import lib, raise_native, take_bytes, take_json, to_json_bytes
 
 EXPRESSION = "anpm.expression-dag.v1"
 GROUNDED = "anpm.grounded-dag.v1"
@@ -15,21 +16,17 @@ EXPR_SIGNATURES = {name: ((("number", "number") if 4 <= i < 8 else ()), "number"
                    for i, name in enumerate(NAMES)}
 
 
+@lru_cache(maxsize=8)
 def registry(schema):
-    if schema == EXPRESSION:
-        return EXPR_SIGNATURES
-    if schema == GROUNDED:
-        from moc_grounded_ops import CODEC_OPS
-        return CODEC_OPS
-    if schema == CLARIFICATION:
-        from moc_clarification import SIGNATURES
-        return SIGNATURES
-    raise ValueError("Unknown graph schema")
+    out = C.c_void_p()
+    if lib().anpm_graph_registry_json(schema.encode("utf-8"), C.byref(out)) < 0:
+        raise_native()
+    rows = take_json(out)
+    return {r["name"]: (tuple(r["inputs"]), r["output"]) for r in rows}
 
 
 @lru_cache(maxsize=1)
 def shared_table_bytes():
-    """Size of distinct Python objects reachable from the opcode tables and name tuple."""
     seen = set()
 
     def size(value):
@@ -49,7 +46,7 @@ def shared_table_bytes():
 def width_for(count):
     if 1 <= count <= 256:
         return 1
-    if count <= 65536 and count > 0:
+    if 256 < count <= 65536:
         return 2
     if 65536 < count <= 2**32:
         return 4
@@ -57,86 +54,40 @@ def width_for(count):
 
 
 def layout(codes, edges):
-    if not codes:
-        raise ValueError("Missing graph header")
-    if codes[0] & 192 not in SCHEMAS:
-        raise ValueError("Unknown packed graph dialect")
-    width = codes[0] & 63
-    if width not in (1, 2, 4) or len(codes) <= 1 + width or len(edges) % width:
-        raise ValueError("Invalid packed graph dimensions")
-    return width, len(codes)-1-width, len(edges)//width
+    w, n, e = C.c_uint32(), C.c_uint32(), C.c_uint32()
+    cb = bytes(codes)
+    eb = bytes(edges)
+    if lib().anpm_graph_layout(cb, len(cb), eb, len(eb), C.byref(w), C.byref(n), C.byref(e)) < 0:
+        raise_native()
+    return w.value, n.value, e.value
 
 
 def pack_graph(graph, program):
-    schema = graph["schema"]
-    signatures = registry(schema)
-    indices = {name: i for i, name in enumerate(signatures)}
-    nodes, output = graph["nodes"], graph["output"]
-    if (not isinstance(nodes, list) or type(output) is not int or not 0 <= output < len(nodes)
-            or program != [node["op"] for node in nodes]):
+    if not isinstance(graph, dict) or not isinstance(program, list):
         raise ValueError("Invalid graph output or operation sequence")
-    width = width_for(len(nodes))
-    codes = bytearray([width | DIALECT[schema]])
-    codes.extend(output.to_bytes(width, "little"))
-    edges, types = bytearray(), []
-    for index, node in enumerate(nodes):
-        name = node["op"]
-        if schema == EXPRESSION and name == "constant":
-            if node.get("value") not in ("1", "100") or set(node) != {"op", "inputs", "value"}:
-                raise ValueError("Unsupported expression literal")
-            name = node["value"]
-        elif set(node) != {"op", "inputs"} or (schema == EXPRESSION and name in ("1", "100")):
-            raise ValueError("Unexpected node fields")
-        if name not in signatures:
-            raise ValueError("Unsupported operation")
-        inputs, out_type = signatures[name]
-        refs = node["inputs"]
-        if not isinstance(refs, list) or len(refs) != len(inputs):
-            raise ValueError("Incorrect number of operands")
-        for ref, expected in zip(refs, inputs):
-            if type(ref) is not int or not 0 <= ref < index or types[ref] != expected:
-                raise ValueError("Invalid operand reference or type")
-            edges.extend(ref.to_bytes(width, "little"))
-        types.append(out_type)
-        codes.append(indices[name])
-    return bytes(codes), bytes(edges)
+    codes_p, edges_p = C.c_void_p(), C.c_void_p()
+    codes_n, edges_n = C.c_size_t(), C.c_size_t()
+    if lib().anpm_graph_pack(to_json_bytes(graph), to_json_bytes(program),
+                             C.byref(codes_p), C.byref(codes_n),
+                             C.byref(edges_p), C.byref(edges_n)) < 0:
+        raise_native()
+    return take_bytes(codes_p, codes_n), take_bytes(edges_p, edges_n)
 
 
 def unpack_graph(codes, edges):
-    width, count, _ = layout(codes, edges)
-    schema = SCHEMAS[codes[0] & 192]
-    signatures = registry(schema)
-    names = tuple(signatures)
-    output = int.from_bytes(codes[1:1+width], "little")
-    if output >= count:
-        raise ValueError("Invalid graph output")
-    nodes, cursor = [], 0
-    for opcode in codes[1+width:]:
-        if opcode >= len(names):
-            raise ValueError("Unknown opcode")
-        name = names[opcode]
-        end = cursor + len(signatures[name][0])*width
-        if end > len(edges):
-            raise ValueError("Truncated operands")
-        refs = [int.from_bytes(edges[p:p+width], "little") for p in range(cursor,end,width)]
-        node = {"op": name, "inputs": refs}
-        if schema == EXPRESSION and name in ("1", "100"):
-            node.update(op="constant", value=name)
-        nodes.append(node)
-        cursor = end
-    if cursor != len(edges):
-        raise ValueError("Surplus operand bytes")
-    return {"schema": schema, "output": output, "nodes": nodes}
+    cb = bytes(codes)
+    eb = bytes(edges)
+    out = C.c_void_p()
+    if lib().anpm_graph_unpack(cb, len(cb), eb, len(eb), C.byref(out)) < 0:
+        raise_native()
+    return take_json(out)
 
 
 def node_encoding(graph, index):
-    """Bytes from the current encoder for this inspected node, excluding the shared header."""
     nodes = graph["nodes"]
-    codes, edges = pack_graph(graph, [node["op"] for node in nodes])
-    width, count, _ = layout(codes, edges)
-    if not 0 <= index < count:
+    if not 0 <= index < len(nodes):
         raise IndexError(index)
-    first = width * sum(len(node["inputs"]) for node in nodes[:index])
-    size = width * len(nodes[index]["inputs"])
-    return {"opcode": codes[1+width+index], "operand_width_bytes": width,
-            "edge_bytes_hex": edges[first:first+size].hex(" "), "storage_bytes": 1+size}
+    out = C.c_void_p()
+    if lib().anpm_graph_node_encoding(to_json_bytes(graph), index, C.byref(out)) < 0:
+        raise_native()
+    return take_json(out)

@@ -33,6 +33,15 @@ class NeedsTeacher(Exception):
 def frame(prompt):
     if not isinstance(prompt, str):
         return None
+    import ctypes as _C
+    from moc_native_engine import lib as _eng_lib, take_json
+    out = _C.c_void_p()
+    rc = _eng_lib().anpm_router_text_frame(prompt.encode("utf-8"), _C.byref(out))
+    if rc == 1 and out.value:
+        d = take_json(out)
+        return d["prefix"], d["core"]
+    if rc == 0:
+        return None
     m = PREFIX.fullmatch(prompt.strip())
     if not m:
         return None

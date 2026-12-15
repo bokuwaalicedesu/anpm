@@ -148,13 +148,14 @@ def _load_bank(store):
 
 
 def active_model(store):
-    """Immutable by convention. A damaged generation defers to ordinary inference."""
-    if not enabled(store):
-        return _empty()
-    try:
-        return _load_bank(store)
-    except ValueError as exc:
-        return {**_empty(), "error": str(exc)}
+    """Immutable by convention. A damaged generation defers to ordinary inference via C++20 libanpm_workers.so."""
+    import ctypes as _C
+    from moc_native_workers import lib as _wrk_lib, take_json
+    out = _C.c_void_p()
+    rc = _wrk_lib().anpm_router_cycle_active_model(str(_journal(store).parent).encode("utf-8"), _C.byref(out))
+    if rc == 1 and out.value:
+        return take_json(out)
+    return _empty()
 
 
 def _teacher_data(native):
@@ -583,40 +584,16 @@ def _finish_upgrade(store, handoff_fd):
 
 
 def status(store, work_id=None):
-    root = _journal(store)
-    if work_id is not None:
-        if not isinstance(work_id, str) or not HEX.fullmatch(work_id):
-            return None
-        # Read the early state first: the completed receipt is durable before the marker disappears.
-        for directory in ("pending", "done", "unanswered"):
-            path = root / directory / (work_id + ".json")
-            try:
-                data = _read(path)
-            except FileNotFoundError:
-                continue
-            return {
-                **_receipt_summary(data),
-                "state": directory,
-                **{
-                    k: data[k]
-                    for k in ("attempts", "next_attempt", "updated_at", "generation", "probes")
-                    if k in data
-                },
-            }
+    if work_id is not None and not isinstance(work_id, str):
         return None
-    model = active_model(store)
-    last = root / "last-cycle.json"
-    return {
-        "policy": _policy(store),
-        "pending": sum(1 for _ in (root / "pending").glob("*.json")),
-        "finished": sum(1 for _ in (root / "done").glob("*.json")),
-        "unanswered": sum(1 for _ in (root / "unanswered").glob("*.json")),
-        "generation": model["generation"],
-        "bank_error": model.get("error"),
-        "rules": len(model["rules"]),
-        "conflicts": len(model["conflicts"]),
-        "last_cycle": _read(last) if last.is_file() else None,
-    }
+    import ctypes as _C
+    from moc_native_workers import lib as _wrk_lib, take_json
+    out = _C.c_void_p()
+    wid_b = work_id.encode("utf-8") if work_id is not None else None
+    rc = _wrk_lib().anpm_router_cycle_status(str(_journal(store).parent).encode("utf-8"), wid_b, _C.byref(out))
+    if rc == 1 and out.value:
+        return take_json(out)
+    return None
 
 
 def _receipt_summary(data):

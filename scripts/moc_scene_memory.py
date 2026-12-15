@@ -115,23 +115,25 @@ def _project_scene(key, blob, context, scene_module):
 
 
 def from_store_row(store, row):
-    """Keep normal records unchanged; resolve only an explicit scene marker in this store."""
+    """Keep normal records unchanged; resolve only an explicit scene marker in this store via C++20 libanpm_grounded.so."""
     context = row["contract"]
     if context.get("domain") != "scene_generation":
         return Record(**row)
-    marker = row.get("program")
-    key = marker[1] if isinstance(marker,list) and len(marker)==2 and isinstance(marker[1],str) else ""
-    try:
-        scene_module = scene_modules()
-        if (not re.fullmatch(r"[0-9a-f]{64}",key) or marker[0] != scene_module.OP
-                or context.get("operation") != scene_module.OP):
-            raise ValueError("Missing or invalid scene admission marker")
-        blob = _read_blob(Path(store.path)/scene_module.FOLDER,key,scene_module.MAX_IMAGE)
-        scene = _project_scene(key,blob,context,scene_module)
+    import ctypes as _C
+    from moc_native_grounded import lib as _grd_lib, take_json, to_json_bytes
+    spec = {"contract": context, "program": row.get("program")}
+    out = _C.c_void_p()
+    rc = _grd_lib().anpm_scene_memory_lookup(str(Path(store.path)).encode("utf-8"), to_json_bytes(spec), _C.byref(out))
+    if rc == 1 and out.value:
+        scene = take_json(out)
         return Record(contract=context, program=[n["primitive"] for n in scene["nodes"]],
                       provenance=row["provenance"], scene=scene)
-    except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError, RecursionError, zlib.error) as exc:
-        valid_key = key if re.fullmatch(r"[0-9a-f]{64}",key) else ""
-        return Record(contract=context, program=["execute_scene_ir"], provenance=row["provenance"],
-                      scene={"id":valid_key, "error":str(exc),
-                             "title":"Unavailable scene" + (" · " + valid_key[:8] if valid_key else "")})
+    if out.value:
+        err_scene = take_json(out)
+        return Record(contract=context, program=["execute_scene_ir"], provenance=row["provenance"], scene=err_scene)
+    marker = row.get("program")
+    key = marker[1] if isinstance(marker, list) and len(marker) == 2 and isinstance(marker[1], str) else ""
+    valid_key = key if re.fullmatch(r"[0-9a-f]{64}", key) else ""
+    return Record(contract=context, program=["execute_scene_ir"], provenance=row["provenance"],
+                  scene={"id": valid_key, "error": "Unavailable scene",
+                         "title": "Unavailable scene" + (" · " + valid_key[:8] if valid_key else "")})

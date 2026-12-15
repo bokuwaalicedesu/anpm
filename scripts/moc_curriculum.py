@@ -38,8 +38,10 @@ def fingerprint(example):
 
 
 def write_durable(path, value):
-    save_report(path, value)
-    fsync_dir(path.parent)
+    from moc_native_workers import lib as _wrk_lib, raise_workers, to_json_bytes
+    rc = _wrk_lib().anpm_curriculum_write_durable(str(Path(path)).encode("utf-8"), to_json_bytes(value))
+    if rc != 1:
+        raise_workers(OSError)
 
 
 class CurriculumTrainer:

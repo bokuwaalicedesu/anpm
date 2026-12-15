@@ -1,9 +1,8 @@
-"""Locate durable desktop stores and recover pathways from the original session layout."""
+"""Thin Python FFI bridge for durable session recovery via libanpm_store.so."""
 from datetime import datetime, timezone
 import re
 
-from moc_ram import Packed
-
+from moc_native_store import lib, raise_native
 
 RUN_NAME = re.compile(r"\d{8}T\d{6}Z-[a-z0-9_]+")
 
@@ -22,17 +21,5 @@ def run_directories(parent):
 
 
 def recover_previous_sessions(store):
-    """Carry accepted checkpoints forward; isolated benchmarks use a different directory."""
-    parent = store.path.with_name(store.path.name + "-sessions")
-    for source, _ in run_directories(parent):
-        for checkpoint in sorted(source.glob("*.apm")):
-            try:
-                key = bytes.fromhex(checkpoint.stem)
-                if len(key) != 32 or checkpoint.is_symlink():
-                    raise ValueError("Invalid source checkpoint")
-                row = Packed.read(checkpoint, key).public()
-                store.admit(row["contract"], row["program"], row["provenance"], graph=row.get("graph"))
-            except (ValueError, OSError) as exc:
-                # The first valid computation for a contract stays authoritative.
-                # Keep a bad or conflicting original available for inspection.
-                store.checkpoint_errors[str(checkpoint.relative_to(parent.parent))] = str(exc)
+    if lib().anpm_store_recover_sessions(store._handle) < 0:
+        raise_native()

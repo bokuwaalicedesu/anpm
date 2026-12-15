@@ -1,4 +1,4 @@
-"""Immutable C++ execution index built from verified, committed ANPM checkpoints."""
+"""Immutable C++ execution index built directly in C++ from canonical checkpoints."""
 
 import ctypes as C
 from functools import lru_cache
@@ -8,11 +8,12 @@ from pathlib import Path
 import struct
 import sys
 
+from moc_native_store import lib as store_lib, raise_native
 from moc_ram import Packed, RamAdmissions, Resident, encode, executable_fields
 
 
 UINT32_MAX = (1 << 32) - 1
-ENTRY = struct.Struct("=32sII")  # Native endian, fixed-width C directory entry.
+ENTRY = struct.Struct("=32sII")
 
 
 class _View(C.Structure):
@@ -71,11 +72,16 @@ class PackedIndex:
         if not isinstance(store, RamAdmissions):
             raise TypeError("Expected a checkpoint-backed RamAdmissions store")
         self._lib = _load(library_path())
-        # Pin the committed filenames while writers finish publishing. The store
-        # never modifies a committed checkpoint. Pending admissions stay pending.
+        # Note: PackedIndex builds strictly from committed checkpoints on disk (excluding dirty pending).
+        # If the store has no dirty records and uses the default library, build directly in C++.
+        pointer = C.c_void_p()
+        if os.getenv("ANPM_INDEX_LIBRARY") is None and store.measure()["pending_records"] == 0:
+            if store_lib().anpm_store_build_packed_index(store._handle, C.byref(pointer)) < 0:
+                raise_native()
+            self._ptr = pointer.value
+            return
         with store._read_lock() as exists:
             files = sorted(store.path.glob("*.apm")) if exists else []
-
         if len(files) > UINT32_MAX:
             raise ValueError("Snapshot directory exceeds the 32-bit count range")
         directory, payload = bytearray(), bytearray()
@@ -90,10 +96,6 @@ class PackedIndex:
             directory.extend(ENTRY.pack(key, len(payload), len(record.nodes) << 1 | record.numeric_qualified))
             payload.extend(record.nodes)
             payload.extend(record.edges or record.program)
-
-        # Byte buffers are build scratch. The C constructor copies both into one
-        # owned allocation. The read handle retains neither the store nor the input.
-        pointer = C.c_void_p()
         status = self._lib.anpm_index_create(
             (C.c_ubyte * len(directory)).from_buffer(directory), len(files),
             (C.c_ubyte * len(payload)).from_buffer(payload), len(payload), C.byref(pointer))
@@ -135,7 +137,6 @@ class PackedIndex:
         return self._execution(RamAdmissions._digest_key(digest))
 
     def batch_probe(self, keys, repeats=1):
-        """Count full-key hits in packed groups of 32 bytes. Does not decode rows."""
         if not isinstance(keys, bytes) or len(keys) % 32 or len(keys) // 32 > UINT32_MAX:
             raise ValueError("Expected contiguous 32-byte keys")
         if type(repeats) is not int or not 0 <= repeats <= UINT32_MAX:
@@ -145,7 +146,6 @@ class PackedIndex:
     def measure(self):
         stats = self._lib.anpm_index_measure(self._ptr)
         values = {name: getattr(stats, name) for name, _ in stats._fields_}
-        # The CDLL and ctypes function prototypes are shared by every snapshot.
         adapter = sys.getsizeof(self) + sys.getsizeof(self._ptr)
         return dict(values, python_adapter_bytes=adapter,
                     resident_bytes=stats.native_requested_bytes + adapter,

@@ -51,19 +51,39 @@ def _source_files(store):
 
 
 def source_identity(path, *, check=None):
-    store = _store(path)
-    hasher = sha256()
-    for index, file in enumerate(sorted(_source_files(store))):
-        if check is not None and index % 32 == 0:
-            check()
-        part = sha256()
-        with file.open("rb") as stream:
-            for n, block in enumerate(iter(lambda: stream.read(65536), b"")):
-                if check is not None and n > 0 and n % 16 == 0:
-                    check()
-                part.update(block)
-        hasher.update(file.relative_to(store).as_posix().encode("utf-8") + b"\0" + part.digest())
-    return hasher.hexdigest()
+    import ctypes as C
+    from moc_native_sleep import (
+        ANPM_SLEEP_ERR_FOREGROUND,
+        ANPM_SLEEP_ERR_LOW_MEMORY,
+        SLEEP_CHECK_FN,
+        lib as _sleep_lib,
+        raise_sleep,
+    )
+    from moc_ram_guard import LowMemoryError
+
+    captured = []
+    if check is None:
+        cb = SLEEP_CHECK_FN(0)
+    else:
+        @SLEEP_CHECK_FN
+        def cb(_ctx):
+            try:
+                check()
+                return 0
+            except LowMemoryError as exc:
+                captured.append(exc)
+                return ANPM_SLEEP_ERR_LOW_MEMORY
+            except Exception as exc:
+                captured.append(exc)
+                return ANPM_SLEEP_ERR_FOREGROUND
+
+    out_hex = (C.c_char * 65)()
+    rc = _sleep_lib().anpm_sleep_source_identity(os.fsencode(_store(path)), cb, None, out_hex)
+    if captured:
+        raise captured[0]
+    if rc != 1:
+        raise_sleep(rc, ValueError)
+    return out_hex.value.decode("ascii")
 
 
 def _epoch(store, watched=()):
@@ -125,8 +145,14 @@ def _head(folder):
 
 
 def head(path):
-    # HEAD is one atomic file. The token includes revision to reject ABA publication.
-    return _head(_store(path) / DIRECTORY)
+    import ctypes as C
+    from moc_native_sleep import lib as _sleep_lib, raise_sleep, take_json as _sleep_take_json
+
+    out = C.c_void_p()
+    rc = _sleep_lib().anpm_sleep_read_head(os.fsencode(_store(path)), C.byref(out))
+    if rc != 1:
+        raise_sleep(rc, ValueError)
+    return _sleep_take_json(out)
 
 
 def _write(path, data):
@@ -391,47 +417,30 @@ def pin(path):
 
 
 def rollback(path, *, expected_head):
-    folder = _store(path) / DIRECTORY
-    with _lock(folder, True):
-        state = _head(folder)
-        if state != expected_head or not state["revision"]:
-            raise StaleGeneration("No matching generation to roll back")
-        previous = state["previous"]
-        if previous is not None:
-            _generation(folder, previous).read()
-        return _switch(folder, state, previous)
+    import ctypes as C
+    from moc_native_sleep import ANPM_SLEEP_ERR_STALE, lib as _sleep_lib, raise_sleep, take_json as _sleep_take_json, to_json_bytes as _sleep_json
+
+    out = C.c_void_p()
+    rc = _sleep_lib().anpm_sleep_rollback_generation(
+        os.fsencode(_store(path)), _sleep_json(expected_head), C.byref(out)
+    )
+    if rc == ANPM_SLEEP_ERR_STALE:
+        raise_sleep(rc, StaleGeneration)
+    if rc != 1:
+        raise_sleep(rc, ValueError)
+    return _sleep_take_json(out)
 
 
 def collect(path):
-    """Reclaim only unreachable arena files once all cross-process leases have ended."""
-    folder = _store(path) / DIRECTORY
-    removed, busy = [], []
-    if not (folder / "writer.lock").exists():
-        return {"removed": removed, "leased": busy}
-    with _lock(folder, True):
-        state = _head(folder)
-        protected = {state["active"], state["previous"]}
-        for arena in sorted((folder / "arenas").glob("*.arena")):
-            if not _id(arena.stem) or arena.stem in protected:
-                continue
-            with arena.open("rb") as lease:
-                try:
-                    fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                except BlockingIOError:
-                    busy.append(arena.stem)
-                    continue
-                arena.unlink()
-                removed.append(arena.stem)
-        if removed:
-            fsync_dir(folder / "arenas")
-        # Incomplete writes cannot be live while the generation writer lock is held.
-        for parent in (folder, folder / "arenas", folder / "evidence"):
-            stale = list(parent.glob(".writing-*"))
-            for temp in stale:
-                temp.unlink()
-            if stale:
-                fsync_dir(parent)
-    return {"removed": removed, "leased": busy}
+    """Reclaim only unreachable arena files once all cross-process leases have ended (C++20)."""
+    import ctypes as C
+    from moc_native_sleep import lib as _sleep_lib, raise_sleep, take_json as _sleep_take_json
+
+    out = C.c_void_p()
+    rc = _sleep_lib().anpm_sleep_prune_generations(os.fsencode(_store(path)), C.byref(out))
+    if rc != 1:
+        raise_sleep(rc, ValueError)
+    return _sleep_take_json(out)
 
 
 @contextmanager

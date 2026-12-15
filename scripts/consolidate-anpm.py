@@ -1,6 +1,7 @@
 """Scan an ANPM store read-only and report candidate layouts. No inference or publication."""
 
 import argparse
+import ctypes as C
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -8,9 +9,15 @@ import sys
 import tempfile
 import os
 
-from moc_sleep_priority import plan_scan, trace_uses
-from moc_ram_guard import guarded_training
-from moc_sleep import MAX_CANDIDATES, candidates, describe, discover, load_roots, pack
+from moc_native_sleep import (
+    ANPM_SLEEP_ERR_FOREGROUND,
+    ANPM_SLEEP_ERR_LOW_MEMORY,
+    SLEEP_CHECK_FN,
+    lib as _sleep_lib,
+    raise_sleep,
+    take_json as _sleep_take_json,
+)
+from moc_ram_guard import LowMemoryError, guarded_training
 
 
 def revision(path):
@@ -22,50 +29,30 @@ def revision(path):
 
 
 def scan(source, check):
+    source = Path(source)
     if not source.is_dir():
         raise ValueError("Choose an existing checkpoint directory (an empty directory is valid).")
-    version = revision(source)
-    roots = load_roots(source, check)
-    if revision(source) != version:
-        raise RuntimeError("Checkpoint records changed during the scan. Retry on the new generation.")
-    heat = trace_uses(source, check)
-    queue = plan_scan(roots, source, heat)
-    order = [row["contract"] for row in queue["roots"]]
-    groups = discover(roots, check, priority={key:i for i,key in enumerate(order)})
-    arrangements = []
-    identities = set()
-    for names, nested in candidates(groups):
-        check()
-        blob, charges = pack(roots, groups, names, nested)
-        ident = sha256(blob).hexdigest()
-        if ident in identities:
-            continue
-        identities.add(ident)
-        arrangements.append(
-            dict(
-                helpers=list(names),
-                nested=nested,
-                packed_bytes=len(blob),
-                payload_sha256=ident,
-                charges=charges,
-            )
-        )
-    smallest = min(arrangements, key=lambda r: (r["packed_bytes"], len(r["helpers"])))
-    return dict(
-        mode="read-only structural scan",
-        published=False,
-        source_records=len(roots),
-        qualified_numeric_roots=sum(bool(r.pattern) for r in roots),
-        source_revision={k: list(v) for k, v in sorted(version.items())},
-        scan_order=order, scan_priority=queue,
-        discovered=describe(groups),
-        candidates=arrangements,
-        candidate_limit=MAX_CANDIDATES,
-        smallest_examined=smallest,
-        study_status="Unmeasured workload. This report prices candidate encodings only.",
-        teacher_positions=0,
-        note="Run a behavioral and latency study on this checkpoint before choosing a generation.",
-    )
+    captured = []
+
+    @SLEEP_CHECK_FN
+    def cb(_ctx):
+        try:
+            check()
+            return 0
+        except LowMemoryError as exc:
+            captured.append(exc)
+            return ANPM_SLEEP_ERR_LOW_MEMORY
+        except Exception as exc:
+            captured.append(exc)
+            return ANPM_SLEEP_ERR_FOREGROUND
+
+    out = C.c_void_p()
+    rc = _sleep_lib().anpm_sleep_scan(os.fsencode(source), cb, None, C.byref(out))
+    if captured:
+        raise captured[0]
+    if rc != 1:
+        raise_sleep(rc, RuntimeError if "changed during the scan" in _sleep_lib().anpm_sleep_last_error().decode("utf-8", "replace") else ValueError)
+    return _sleep_take_json(out)
 
 
 def protected_output(file, source):

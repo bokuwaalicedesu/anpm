@@ -28,6 +28,16 @@ def labels_ok(words):
 
 
 def handle(prompt, store, run, stage, admission):
+    from moc_native_science import apply_serve, lib as _sci_lib, store_is_native_ready, take_json
+    if isinstance(prompt, str) and store_is_native_ready(store):
+        import ctypes as _C
+        out = _C.c_void_p()
+        rc = _sci_lib().anpm_three_port_serve(str(store.path).encode("utf-8"), prompt.encode("utf-8"), _C.byref(out))
+        if rc == 0:
+            return False
+        if rc == 1:
+            apply_serve(take_json(out), run, stage, admission)
+            return True
     candidate = parse(prompt)
     if candidate is None:
         return False

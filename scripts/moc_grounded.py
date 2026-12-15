@@ -37,65 +37,38 @@ GRAMMARS = {
 
 
 def bind(prompt):
-    text = " ".join(prompt.split()).strip(".?!").casefold()
-    t = moc_temperature.bind(prompt)
-    if t and t["source_unit"] == "C" and t["target_unit"] == "F" and t["presentation"] == "worked":
-        return {"domain":"temperature","prompt":prompt,"number":t["number"]}
-    if t and t["source_unit"] == "F" and t["presentation"] == "worked":
-        return {"domain":"temperature","source_unit":"F","prompt":prompt,"number":t["number"]}
-    for domain, patterns in GRAMMARS.items():
-        for pattern in patterns:
-            m = re.fullmatch(pattern,text)
-            if not m:
-                continue
-            b = {"domain":domain,"prompt":prompt}
-            if domain == "retail":
-                word = m["count"]
-                count = QUANTITIES.index(word)+1 if word in QUANTITIES else int(word) if word.isdigit() else 0
-                if not 1 <= count <= 9999:
-                    return None
-                b["count"] = count
-            if domain == "calendar":
-                zone = CITIES.get(m["city"])
-                if not zone:
-                    return None
-                b["zone"] = zone
-            return b
-    return None
+    if not isinstance(prompt, str):
+        return None
+    import ctypes as C
+    from moc_native_grounded import lib as _glib, raise_grounded, take_json as _gtake
+
+    out = C.c_void_p()
+    rc = _glib().anpm_grounded_bind(prompt.encode("utf-8"), None, C.byref(out))
+    if rc < 0:
+        raise_grounded(ValueError)
+    return _gtake(out) if rc == 1 else None
 
 
 def contract(binding):
-    domain = binding["domain"]
-    if domain == "temperature" and binding.get("source_unit") == "F":
-        return {"domain":domain,"operation":"worked_fahrenheit_conversion","format":"Reverse conversion","policy":POLICY}
-    return {"domain":domain,"operation":OPERATION[domain],"format":OUTPUTS[domain],"policy":POLICY}
+    import ctypes as C
+    from moc_native_grounded import lib as _glib, raise_grounded, take_json as _gtake, to_json_bytes as _gjson
+
+    out = C.c_void_p()
+    if _glib().anpm_grounded_contract(_gjson(binding), C.byref(out)) != 1:
+        raise_grounded(ValueError)
+    return _gtake(out)
 
 
 def validate(graph, target):
-    if not isinstance(graph,dict) or graph.get("schema") != SCHEMA:
-        raise ValueError("Missing compatible teacher graph")
-    nodes = graph.get("nodes")
-    if not isinstance(nodes,list) or not 1<=len(nodes)<=32 or type(graph.get("output")) is not int or graph["output"] != len(nodes)-1:
-        raise ValueError("Invalid output index or graph size")
-    used = set()
-    signatures = set()
-    for i,n in enumerate(nodes):
-        if not isinstance(n,dict) or set(n) != {"op","inputs"} or n["op"] not in GROUND_OPS:
-            raise ValueError("Instruction outside primitive vocabulary")
-        op,refs = n["op"],n["inputs"]
-        args,_ = GROUND_OPS[op]
-        if not isinstance(refs,list) or len(refs) != len(args):
-            raise ValueError(f"{op} needs {len(args)} ordered operands")
-        for j,(ref,arg) in enumerate(zip(refs,args)):
-            if type(ref) is not int or not 0<=ref<i or GROUND_OPS[nodes[ref]["op"]][1] != arg:
-                raise ValueError(f"Invalid edge to node {i} ({op}) input {j}, expected {arg}")
-            used.add(ref)
-        key = op,tuple(refs)
-        if key in signatures:
-            raise ValueError("Duplicate instruction")
-        signatures.add(key)
-    if used != set(range(len(nodes)-1)) or GROUND_OPS[nodes[-1]["op"]][1] != target:
-        raise ValueError("Unused nodes or incorrect output type")
+    import ctypes as C
+    from moc_native_grounded import lib as _glib, raise_grounded, take_json as _gtake, to_json_bytes as _gjson
+
+    out = C.c_void_p()
+    rc = _glib().anpm_grounded_validate(_gjson(graph), _gjson({"target": target}), None, C.byref(out))
+    if out.value:
+        _gtake(out)
+    if rc != 1:
+        raise_grounded(ValueError)
 
 
 def multiply_price(price, count):
@@ -301,6 +274,17 @@ def try_serve(store,binding,*,quote=None,instant=None,image=None):
         saved = store.lookup_execution(contract(binding))
         if saved is None:
             return None,"No pathway admitted for this contract"
+        if image is None:
+            import ctypes as _C
+            from moc_native_grounded import lib as _grd_lib, last_error, take_json, to_json_bytes
+            inputs = {"binding": binding, "evidence": {"quote": quote, "instant": instant, "image": None}}
+            out = _C.c_void_p()
+            rc = _grd_lib().anpm_grounded_execute(
+                to_json_bytes(saved["graph"]), to_json_bytes(inputs), _C.byref(out)
+            )
+            if rc == 1 and out.value:
+                return take_json(out), "Executed the admitted teacher-proposed graph with the current inputs"
+            return None, "Input or graph guard: " + (last_error() or "Grounded execution failed")
         result,_ = evaluate(saved["graph"],binding,{"quote":quote,"instant":instant,"image":image})
         return result,"Executed the admitted teacher-proposed graph with the current inputs"
     except EXPECTED_ERRORS as exc:

@@ -63,19 +63,13 @@ def study_facet(store, item):
 
 
 def review_issue(item, result):
-    if item["kind"] == "facet":
-        return "verified facet" if result.get("decision") == "verified" else "unverified facet"
-    if result.get("decision") in ("verified", "admitted"):
-        return "verified binding"
-    if item.get("execution_status") == "error":
-        return "execution failed"
-    if item["kind"] == "scene" and not item.get("qualified"):
-        return "scene qualification withheld"
-    if result.get("proposed_domain") in ("UNCLEAR", "MULTIPLE"):
-        return "ambiguous or compound request"
-    if result.get("proposed_domain") == "NEW":
-        return "unrepresented capability"
-    return "missing verified binding"
+    import ctypes as _C
+    from moc_native_workers import lib as _wrk_lib, raise_workers, take_string, to_json_bytes
+    out = _C.c_void_p()
+    rc = _wrk_lib().anpm_agenda_review_issue(to_json_bytes(item), to_json_bytes(result), _C.byref(out))
+    if rc != 1:
+        raise_workers(ValueError)
+    return take_string(out)
 
 
 def enqueue_inquiry(store, item, result):

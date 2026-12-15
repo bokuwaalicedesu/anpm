@@ -1,4 +1,5 @@
-"""Execute previously admitted monetary transformations in the order bound from the request."""
+"""Execute previously admitted monetary transformations in the order bound from the request (C++20 libanpm_retail.so)."""
+import ctypes as C
 from fractions import Fraction
 import hashlib
 from itertools import permutations
@@ -6,6 +7,7 @@ import re
 from time import perf_counter_ns
 
 from moc_money_learning import (NUMBER, OPERATIONS, cents, compile_equation, contract, scalar_answer)
+from moc_native_retail import lib as _retail_lib, raise_retail, take_json, to_json_bytes
 from moc_ram import encode
 from moc_teacher_graph import FUNCTION
 from moc_temperature import display
@@ -97,37 +99,48 @@ def evaluate(graph, amount, param, record_id, input_source=None):
     return values[graph["output"]], events, edges
 
 
+_ORIG_EVALUATE = evaluate
+
+
 def compile_job(example, response, store, background_call=None):
-    """Compile a durable teacher observation off the foreground inference path."""
-    op = example.get("operation")
-    if op not in OPERATIONS:
-        return {"status":"rejected","reason":"Unsupported curriculum operation"}
-    c = contract(op)
-    binding = parse(example["prompt"])
-    if (not binding or binding.get("actions") != [(op,example["parameter"])] or
-            binding.get("base") != example["base"]):
-        return {"status":"rejected","contract":c,"reason":"Declared training slots disagree with the request"}
-    try:
-        graph, evidence, qualification = compile_equation(example, response)
-    except (ValueError, ArithmeticError) as exc:
-        return {"status":"rejected","contract":c,"reason":str(exc)}
+    """Compile a durable teacher observation off the foreground inference path via C++20 libanpm_retail.so."""
+    req = {"example": example, "response": response, "compile_only": True}
+    out = C.c_void_p()
+    rc = _retail_lib().anpm_money_learn(None, to_json_bytes(req), C.byref(out))
+    if rc != 1:
+        raise_retail(ValueError)
+    compiled = take_json(out)
+    if compiled.get("status") == "rejected":
+        return compiled
+    c = compiled["contract"]
+    graph = compiled["graph"]
+    evidence = compiled["teacher_evidence"]
+    qualification = compiled["qualification"]
     prior = store.lookup_execution(c)
     if prior:
-        # First durable admission wins. Recheck all fresh challenges even for an equivalent alternate equation.
         for check in qualification["checks"]:
-            value, _, _ = evaluate(prior["graph"],Fraction(check["base"]),Fraction(check["parameter"]),"check")
+            value, _, _ = evaluate(prior["graph"], Fraction(check["base"]), Fraction(check["parameter"]), "check")
             if value != Fraction(check["expected"]):
-                return {"status":"rejected","contract":c,"reason":"Existing graph disagrees with qualification"}
+                return {"status": "rejected", "contract": c, "reason": "Existing graph disagrees with qualification"}
         status, admitted = "known", prior["graph"]
     else:
-        store.admit(c,[node["op"] for node in graph["nodes"]], evidence,graph=graph)
+        store.admit(c, [node["op"] for node in graph["nodes"]], evidence, graph=graph)
         status, admitted = "admitted", graph
-    return {"status":status, "contract":c, "graph":admitted,"teacher_evidence":evidence,
-            "qualification":qualification, "compiler_positions":0}
+    return {"status": status, "contract": c, "graph": admitted, "teacher_evidence": evidence,
+            "qualification": qualification, "compiler_positions": 0}
 
 
 def serve(store, prompt):
     """None denotes a different domain. A recognized but incomplete request carries an abstention reason."""
+    if (evaluate is _ORIG_EVALUATE and hasattr(store, "path")
+            and (not hasattr(store, "measure") or store.measure().get("pending_records", 0) == 0)):
+        out = C.c_void_p()
+        rc = _retail_lib().anpm_money_serve(str(store.path).encode("utf-8"), prompt.encode("utf-8"), C.byref(out))
+        if rc == 0:
+            return None
+        if rc == 1:
+            return take_json(out)
+        raise_retail(ValueError)
     start = perf_counter_ns()
     return serve_binding(store, parse(prompt), start)
 

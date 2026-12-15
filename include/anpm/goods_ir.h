@@ -35,6 +35,8 @@ int anpm_goods_order_for_ports(const char *requested_json,
                                const char *bound_json,
                                const char *interfaces_json,
                                char **json_out);
+int anpm_goods_compile_function(const char *kind, const char *answer,
+                                uint8_t **out, size_t *out_len);
 int anpm_goods_extract_actions(const char *answer, uint8_t **out, size_t *out_len);
 int anpm_goods_compile_actions(const char *answer, uint8_t **out, size_t *out_len);
 int anpm_goods_action_names(const uint8_t *blob, size_t blob_len, char **json_out);

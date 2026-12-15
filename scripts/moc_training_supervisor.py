@@ -1,13 +1,16 @@
-"""Run an acquisition command under the physical-RAM reserve, including during blocking calls."""
-from datetime import datetime, timezone
+"""Run an acquisition command under the physical-RAM reserve (backed by C++20 libanpm_transport.so)."""
+import ctypes as C
 import json
 import os
+import platform
 import signal
 import subprocess
 import sys
 
-from inkling import save_report
+from moc_native_transport import HEADROOM_SAMPLE_CB, alloc_c_string, lib, raise_native, take_string
 from moc_ram_guard import FLOOR_PERCENT, LowMemoryError, require_headroom
+
+_WSL = "microsoft" in platform.release().lower()
 
 
 def stop_child(proc):
@@ -23,39 +26,46 @@ def stop_child(proc):
 
 
 def supervise(cmd, report=None, interval=0.5, sample=require_headroom):
-    def record():
-        return datetime.now(timezone.utc).isoformat()
+    argv_bytes = [os.fsencode(str(part)) for part in cmd]
+    argv_arr = (C.c_char_p * len(argv_bytes))(*argv_bytes)
+    report_b = os.fsencode(report) if report else None
 
-    proc = None
-    data = {"schema":"anpm.memory-stop.v1","started":record(),"floor_percent":FLOOR_PERCENT,
-            "interval_seconds":interval,"sample_count":0,"minimum_percent":{}}
-    try:
-        while True:
-            snapshot = sample()
-            for scope, counter in snapshot.items():
-                data["minimum_percent"][scope] = min(data["minimum_percent"].get(scope,100),
-                                                     counter["available_percent"])
-            data["sample_count"] += 1
-            if proc is None:
-                proc = subprocess.Popen(cmd, start_new_session=True,
-                                        env={**os.environ,"ANPM_RAM_SUPERVISOR_PID": str(os.getpid())})
+    if sample is require_headroom:
+        cb = HEADROOM_SAMPLE_CB(0)
+    else:
+        @HEADROOM_SAMPLE_CB
+        def cb(_ctx, out_json):
             try:
-                status = proc.wait(timeout=interval)
-                data["status"] = "complete" if status == 0 else "child_failed"
-                break
-            except subprocess.TimeoutExpired:
-                continue
-    except LowMemoryError as exc:
-        stop_child(proc)
-        status = 75
-        data.update(status="stopped_for_ram",reason=str(exc),stop_sample=exc.snapshot)
-        print(str(exc), file=sys.stderr, flush=True)
-    finally:
-        stop_child(proc)
-    data.update(finished=record(),exit_code=status)
-    if report:
-        save_report(report,data)
-    return status
+                snap = sample()
+                out_json[0] = alloc_c_string(json.dumps(snap, ensure_ascii=False))
+                return 1
+            except LowMemoryError as exc:
+                payload = {"message": str(exc), "snapshot": exc.snapshot}
+                out_json[0] = alloc_c_string(json.dumps(payload, ensure_ascii=False))
+                return 0
+            except Exception as exc:
+                out_json[0] = alloc_c_string(str(exc))
+                return -1
+
+    exit_code = C.c_int(0)
+    report_out = C.c_void_p()
+    rc = lib().anpm_supervise_command_ex(
+        argv_arr,
+        len(argv_bytes),
+        report_b,
+        float(interval),
+        int(FLOOR_PERCENT),
+        1 if _WSL else 0,
+        cb,
+        None,
+        C.byref(exit_code),
+        C.byref(report_out),
+    )
+    if report_out.value:
+        take_string(report_out)
+    if rc != 1:
+        raise_native(OSError)
+    return exit_code.value
 
 
 def training_cli(main, script):

@@ -167,6 +167,46 @@ def qualify(item, store, guess):
 
 
 def handle(prompt, store, run, stage, admission):
+    if (hasattr(store, "path")
+            and (not hasattr(store, "measure") or store.measure().get("pending_records", 0) == 0)):
+        import ctypes as _C
+        from moc_native_retail import lib as _retail_lib, raise_retail, take_json
+        out = _C.c_void_p()
+        rc = _retail_lib().anpm_fixed_price_serve(str(store.path).encode("utf-8"), prompt.encode("utf-8"), _C.byref(out))
+        if rc == 0:
+            return False
+        if rc < 0:
+            raise_retail(ValueError)
+        data = take_json(out)
+        guard = data["contract"]
+        source = data["contract_id"]
+        admission(
+            "hit",
+            "Bind the given price and verify the written factor",
+            "ok",
+            contract=guard,
+            receipt_contract_id=source,
+        )
+        sd = data["stage"]
+        locs = [tuple(x) for x in sd["locations"]]
+        stage(
+            "relative_price",
+            "Sum the known price and the related price",
+            "ok",
+            {**sd, "locations": locs},
+        )
+        run.update(
+            route="moc",
+            accepted=True,
+            variant="learned_fixed_factor",
+            answer=data["answer"],
+            prompt_rows=0,
+            decode_rows=0,
+            bindings=data["bindings"],
+            program=data["program"],
+            contract_id=source,
+        )
+        return True
     parsed = parse(prompt)
     if not parsed:
         return False

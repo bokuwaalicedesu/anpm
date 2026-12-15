@@ -295,6 +295,23 @@ def isolated_fields(bank, model, q, e):
 
 
 def infer(prompt, store):
+    if (isinstance(prompt, str) and hasattr(store, "path")
+            and (not hasattr(store, "measure") or store.measure().get("pending_records", 0) == 0)):
+        import ctypes as _C
+        from moc_native_relations import lib as _rel_lib, take_json
+        out = _C.c_void_p()
+        rc = _rel_lib().anpm_role_projection_serve(
+            str(store.path).encode("utf-8"), prompt.encode("utf-8"), _C.byref(out)
+        )
+        if rc == 0:
+            return None
+        if rc == 1:
+            link = take_json(out)["bindings"]
+            if "spans" in link:
+                link["spans"] = [tuple(s) for s in link["spans"]]
+            if "span" in link and isinstance(link["span"], list):
+                link["span"] = tuple(link["span"])
+            return link
     fields = parse(prompt)
     if not fields:
         return None
