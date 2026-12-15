@@ -21,6 +21,9 @@ from moc_memory_live import PROMPTS
 @unittest.skipUnless(os.environ.get("DISPLAY"), "WSLg or X required")
 class LiveMemoryTests(unittest.TestCase):
     def setUp(self):
+        # Other suites can leave Tcl finalizers pending. They must run before
+        # this case creates a background worker on a different thread.
+        gc.collect()
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = tk.Tk()

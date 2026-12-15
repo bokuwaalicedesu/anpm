@@ -1898,7 +1898,7 @@ std::vector<SentenceParse> PurchaseReader::parse_sentence(const std::vector<Toke
 }
 
 std::optional<RoleResult> PurchaseReader::join_choices(
-    const std::vector<std::vector<SentenceParse>> &choices) const {
+    const std::vector<std::vector<SentenceParse>> &choices, bool evaluate) const {
     using Sig = std::vector<std::pair<int, int>>;
     std::map<Sig, RoleResult> out;
     std::set<Sig> assignments;
@@ -1953,8 +1953,8 @@ std::optional<RoleResult> PurchaseReader::join_choices(
                 assignments.insert(result);
                 std::vector<Rat> values;
                 values.reserve(operand_order_.size());
-                for (const auto &n : operand_order_) values.push_back(Rat::from_json(ports[n]["value"]));
-                Rat cents_r = Rat(100) * receipt_run_postfix(code_, values);
+                if(evaluate) for (const auto &n : operand_order_) values.push_back(Rat::from_json(ports[n]["value"]));
+                Rat cents_r = evaluate ? Rat(100) * receipt_run_postfix(code_, values) : Rat(0);
                 if (!cents_r.is_int() || cents_r.is_neg()) return;
                 int64_t cents = cents_r.to_int64();
                 std::set<std::string> uniq_proofs(proofs.begin(), proofs.end());
@@ -1969,6 +1969,7 @@ std::optional<RoleResult> PurchaseReader::join_choices(
                     {"graph_contract_id", contract_id_cpp(model_.at("graph_key"))},
                     {"postfix", model_.at("code")},
                 };
+                if (!evaluate) binding.erase("cents");
                 if (package.has_value()) binding["price_unit"] = facts["E"];
                 auto bit = actors.find("Sbuyer");
                 if (bit != actors.end() && bit->second.contains("buyer_type")) {
@@ -3251,7 +3252,30 @@ json wording_run(const fs::path &store_dir, anpm_store *store, const fs::path &j
             throw std::invalid_argument(
                 "Missing saved observation; a replay may never call a teacher");
         }
-        json obs = tc.observe_structured(job, name, messages, schema, identity, replay);
+        // Historical v1 requests used insertion order in the JSON user turn.
+        // Reconstruct that exact serialization from current inputs on replay
+        // only. The teacher client still compares every field and receipt.
+        json expected = messages;
+        if (replay) {
+            std::vector<std::string> keys;
+            if (name.starts_with("variants-")) keys = {"previous_wording", "counted_unit"};
+            if (name.starts_with("audit-")) keys = {"shop", "queries"};
+            if (name.starts_with("scaffold-")) keys = {"role", "existing_wording", "assignment"};
+            if (!keys.empty()) {
+                const auto body = json::parse(messages.at(1).at("content").get<std::string>());
+                std::string text = "{";
+                for (const auto &key : keys) {
+                    if (text.size() > 1) text += ", ";
+                    text += json(key).dump() + ": " + py_json_dumps(body.at(key), false, false);
+                }
+                auto legacy = messages;
+                legacy[1]["content"] = text + "}";
+                if (body.size() == keys.size() &&
+                    read_json_file(job / (name + "-query.json")).at("messages") == legacy)
+                    expected = std::move(legacy);
+            }
+        }
+        json obs = tc.observe_structured(job, name, expected, schema, identity, replay);
         std::string oid = obs.at("id").get<std::string>();
         if (!seen_receipt_ids.insert(oid).second)
             throw std::invalid_argument("Repeated teacher observation");
@@ -5179,3 +5203,35 @@ int anpm_purchase_relationships_eval(const char *req_json,
 }
 
 } // extern "C"
+
+#include "semantic_contracts.hpp"
+
+namespace anpm::semantic {
+Json purchase_capability(anpm_store *store, const Json &fields) {
+    using namespace anpm::purchase_detail;
+    auto active = purchase_roles_latest(store);
+    if (!active) return {{"status", "missing_capability"}};
+    auto [generation, payload] = *active;
+    auto reader = purchase_roles_decode(payload);
+    const auto &model = reader->model();
+    const auto &dependency = model.at("graph_key");
+    auto checked = check_graph(store, dependency);
+    Bytes code;
+    from_hex(model.at("code").get<std::string>(), code);
+    auto order = model.at("operand_order").get<std::vector<std::string>>();
+    auto rec = store_lookup_execution(store, dependency);
+    if (!checked || !rec || checked->code != code || checked->operand_order != order ||
+        sha256_hex(rec->at("program").at(1).get<std::string>()) != model.at("dependency").get<std::string>())
+        return {{"status", "invalid_dependency"}};
+    Json result={{"status","ok"},{"reader",purchase_roles_key(generation)},{"generation",generation},
+                 {"contract",dependency},{"contract_id",contract_id_cpp(dependency)},
+                 {"operand_order",order},{"postfix",model.at("code")},{"digest",model.at("dependency")}};
+    if (!fields.empty()) {
+        SentenceParse parts{fields.get<std::map<std::string,Json>>(),{}};
+        auto bound=reader->join_choices({{parts}}, false);
+        if (!bound) return {{"status","contradiction"}};
+        result["binding"]=bound->binding;
+    }
+    return result;
+}
+}

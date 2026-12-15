@@ -10,6 +10,10 @@ extern "C" {
 
 typedef struct anpm_store anpm_store;
 
+/* Per-thread monotonic directory probes through the four public lookup functions.
+   No global synchronization or counting of loads performed by other indexes. */
+uint64_t anpm_store_thread_lookups(void);
+
 /* Optional fault-injection / I/O hooks (leave NULL for direct POSIX calls in production). */
 typedef int (*anpm_io_fsync_fd)(void *ctx, int fd);
 typedef int (*anpm_io_fsync_dir)(void *ctx, const char *dir_path);

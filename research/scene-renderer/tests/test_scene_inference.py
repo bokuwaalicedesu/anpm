@@ -121,6 +121,12 @@ class SceneInferenceTests(unittest.TestCase):
             result = moc_client.ask_moc('Describe the colors of an abstract sculpture.', save=False, grounded=True,
                                         admissions_path=ram_admission_store(Path(temp)))
         self.assertEqual(result['route'], 'inkling')
-        self.assertEqual(self.calls[-1]['max_tokens'], moc_client.GENERAL_BUDGET)
+        # The general text control fits the fully templated request into the
+        # slot, leaving the same reserve tested by tests/test_moc_client.py.
+        expected = self.context - self.formatted_tokens - 8
+        self.assertEqual(self.calls[-1]['max_tokens'], expected)
+        budget = result["native"]["token_budget"]
+        self.assertIsNone(budget["requested"])
+        self.assertEqual((budget["effective"], budget["reserve"]), (expected, 8))
         self.assertEqual([m['role'] for m in self.calls[-1]['messages']], ['system', 'user'])
         self.assertEqual(result['answer'], SUFFIX)

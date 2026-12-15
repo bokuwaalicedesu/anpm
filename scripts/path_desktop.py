@@ -5,6 +5,7 @@ import tkinter as tk
 from desktop_style import BG, DARK, FONT, INK, label
 from moc_research_desktop import ResearchView, RUN_ROOT
 from moc_training_desktop import TrainingView
+from moc_learning_cycle_view import LearningCycleView
 from moc_evidence import DEFAULT_ARCHIVE, SUBTASK_REPORT, WARM_CONTROL_REPORT
 from moc_plan_inspector import PLANNER_REPORT, SLEEP_REPORT
 from moc_phrase_memory import receipt as phrase_receipt
@@ -15,7 +16,8 @@ from moc_desktop import CompositionView
 from moc_memory_desktop import LIVE, MemoryView
 from moc_pipeline_desktop import PipelineView
 from moc_admission import admission_store
-from moc_client import ask_moc
+from moc_desktop import native_desktop_request as ask_moc
+from moc_desktop_maintenance import Maintenance
 
 
 class Desktop:
@@ -25,6 +27,7 @@ class Desktop:
         root.geometry("1280x825")
         root.minsize(910, 700)
         root.configure(bg=BG)
+        self._apply_window_icon(root)
         root.protocol("WM_DELETE_WINDOW", self.close)
         root.columnconfigure(0, weight=1)
         root.rowconfigure(1, weight=1)
@@ -40,14 +43,14 @@ class Desktop:
         subtitle = label(head, "   /   Composition console", bg=DARK, color="#cce0d4", size=13)
         subtitle.pack(side="left")
         head.bind("<Configure>", lambda event: subtitle.configure(
-            text="   /   Console" if event.width < 1040 else "   /   Composition console"))
+            text="" if event.width < 1060 else "   /   Composition console"))
 
         nav = tk.Frame(head, bg=DARK)
         nav.pack(side="right")
         self.nav = {}
-        for title in ("Inference", "Pipeline", "Memory", "Training", "Benchmarks", "Experiments"):
+        for title in ("Inference", "Pipeline", "Memory", "Learning", "Training", "Benchmarks", "Experiments"):
             button = tk.Button(nav, text=title, command=lambda name=title: self.open_page(name),
-                               font=(FONT, 11, "bold"), bd=0, padx=12, pady=5, relief="flat",
+                               font=(FONT, 11, "bold"), bd=0, padx=8, pady=5, relief="flat",
                                cursor="hand2", activebackground="#c9e2d2", activeforeground=INK)
             button.pack(side="left", padx=2)
             self.nav[title] = button
@@ -56,21 +59,22 @@ class Desktop:
         self.pipeline_page = tk.Frame(root, bg=BG)
         self.memory_page = tk.Frame(root, bg=BG)
         self.training_page = tk.Frame(root, bg=BG)
-        for page in (self.live_page, self.pipeline_page, self.study_page, self.memory_page, self.training_page):
+        self.learning_page = tk.Frame(root, bg=BG)
+        for page in (self.live_page, self.pipeline_page, self.study_page, self.memory_page, self.training_page, self.learning_page):
             page.grid(row=1, column=0, sticky="nsew")
-        self.store = admission_store()
-        if self.store.path.is_dir():
-            from moc_router_cycle import resume
-            try:
-                resume(self.store)
-            except (OSError, ValueError) as exc:
-                import logging
-                logging.getLogger(__name__).warning("Router teacher recovery: %s", exc)
+        self.store = admission_store(native_owner=True)
+        self.maintenance = Maintenance(self.store) if hasattr(self.store, "_handle") else None
+        root.bind("<Destroy>", self._stop_maintenance, add="+")
         self.composition = CompositionView(
             self.live_page, client=client or partial(ask_moc, admissions_path=self.store, grounded=True), history=history,
             scene_store=self.store, open_scene_graph=self.open_scene_graph,
             read_phrase_receipt=partial(phrase_receipt, self.store.path))
         self.training = TrainingView(self.training_page, archive, RUN_ROOT, self.store)
+        self.training.router_teaching.maintenance = self.maintenance
+        self.learning = LearningCycleView(
+            self.learning_page, self.store.path,
+            open_sleep=lambda: self._show_training(self.training.consolidation),
+            open_queue=lambda: self._show_training(self.training.router_teaching))
         self.research = ResearchView(self.study_page, archive)
         self.pipeline = PipelineView(self.pipeline_page, archive, open_warm_comparison=self.open_warm_comparison,
                                      open_subtask_study=lambda: self.open_study("Experiments", SUBTASK_REPORT),
@@ -78,9 +82,15 @@ class Desktop:
         self.memory = MemoryView(self.memory_page, archive, database=self.store, client=client or partial(ask_moc, grounded=True))
         self.open_page("Inference")
 
+    def _show_training(self, tab):
+        self.open_page("Training")
+        self.training.tabs.select(tab)
+
     def open_page(self, name):
         previous = getattr(self, "current_page", None)
         self.current_page = name
+        if name != "Learning":
+            self.learning.hide()
         self.training.consolidation.page_visible = name == "Training"
         if name != "Training":
             self.training.consolidation.stop_polling()
@@ -92,6 +102,9 @@ class Desktop:
         elif name == "Pipeline":
             self.pipeline_page.tkraise()
             self.pipeline.open()
+        elif name == "Learning":
+            self.learning_page.tkraise()
+            self.learning.show()
         elif name == "Training":
             self.training.show()
             self.training_page.tkraise()
@@ -129,8 +142,31 @@ class Desktop:
             view.iteration.current(view.iteration_ids.index(study.iteration))
             view.choose_iteration(preferred=study.title)
 
+    def _apply_window_icon(self, root):
+        from pathlib import Path
+        assets = Path(__file__).resolve().parents[1] / "web" / "assets"
+        icons = []
+        for size in (64, 32, 16):
+            png = assets / f"anpm-icon-{size}.png"
+            if png.is_file():
+                try:
+                    icons.append(tk.PhotoImage(master=root, file=str(png)))
+                except tk.TclError:
+                    pass
+        if icons:
+            self._window_icons = icons
+            try:
+                root.iconphoto(True, *icons)
+            except tk.TclError:
+                pass
+
+    def _stop_maintenance(self, event=None):
+        if (event is None or event.widget is self.root) and self.maintenance:
+            self.maintenance.close()
+
     def close(self):
         self.composition.close()
+        self._stop_maintenance()
         self.root.destroy()
 
 
@@ -191,7 +227,7 @@ def enable_wslg_fonts():
 def main():
     from argparse import ArgumentParser
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--page", choices=("Inference", "Pipeline", "Memory", "Training", "Benchmarks", "Experiments"), default="Inference")
+    parser.add_argument("--page", choices=("Inference", "Pipeline", "Memory", "Learning", "Training", "Benchmarks", "Experiments"), default="Inference")
     reports = {
         "conditional": PLANNER_REPORT,
         "consolidation": SLEEP_REPORT,
@@ -227,7 +263,7 @@ def main():
         enable_wslg_fonts()
     except OSError:
         pass  # Tk can still use the fonts supplied by the display.
-    root = tk.Tk()
+    root = tk.Tk(className="anpm-desktop")
     app = Desktop(root)
     if options.study:
         report = reports[options.study]

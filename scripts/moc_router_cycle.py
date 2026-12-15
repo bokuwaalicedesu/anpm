@@ -178,6 +178,15 @@ def _teacher_data(native):
 
 
 def enqueue_text(store, *, prompt, run, kick=True):
+    if os.getenv("ANPM_DESKTOP_NATIVE_QUEUE") == "1":
+        import ctypes as C
+        import moc_native_workers as native_queue
+        out = C.c_void_p()
+        if native_queue.lib().anpm_router_cycle_enqueue_text(
+                os.fsencode(_path(store)), prompt.encode(), native_queue.to_json_bytes(run),
+                0, C.byref(out)) != 1:
+            native_queue.raise_workers()
+        return native_queue.take_json(out)
     from moc_teaching_agenda import BACKGROUND
     native = _teacher_data(run.get("native"))
     route = run.get("route")
@@ -213,9 +222,25 @@ def enqueue_text(store, *, prompt, run, kick=True):
     )
 
 
+def _native_scene_receipt(store, request):
+    import ctypes as C
+    import moc_native_workers as native_queue
+    out = C.c_void_p()
+    if native_queue.lib().anpm_router_cycle_enqueue_scene(
+            os.fsencode(_path(store)), native_queue.to_json_bytes(request), 0, C.byref(out)) != 1:
+        native_queue.raise_workers()
+    return native_queue.take_json(out)
+
+
 def enqueue_scene(
     store, *, prompt, inference, learning=None, teacher_program=None, candidate_ids=(), kick=True, parent_scene=None
 ):
+    if os.getenv("ANPM_DESKTOP_NATIVE_QUEUE") == "1":
+        request = dict(prompt=prompt, inference=inference, learning=learning, parent_scene=parent_scene,
+                       candidate_ids=list(candidate_ids),
+                       teacher_program_b64=base64.b64encode(teacher_program).decode("ascii")
+                       if isinstance(teacher_program, bytes) else None)
+        return _native_scene_receipt(store, request)
     if (
         inference.get("mode") != "anpm-enabled"
         or inference.get("engine_route") != "inkling"
@@ -267,6 +292,8 @@ def _journal(store):
 
 
 def _enqueue(store, item, kick):
+    if os.getenv("ANPM_DESKTOP_NATIVE_QUEUE") == "1" and item.get("variant") == "preservation":
+        return _native_scene_receipt(store, {"preservation_review": item})
     cfg = _policy(store)
     if cfg["mode"] == "off":
         return {"decision": "disabled"}
@@ -304,6 +331,8 @@ def _enqueue(store, item, kick):
 
 
 def _launch(store, *, upgrade_handoff=False):
+    if os.getenv("ANPM_DESKTOP_NATIVE_QUEUE") == "1":
+        return False
     root = _journal(store)
     filename = "upgrade-handoff.lock" if upgrade_handoff else "service.lock"
     with (root / filename).open("a") as lease:

@@ -1,0 +1,1173 @@
++ set -euo pipefail
++ cd /home/david/projects/anpm
++ export CMAKE_BUILD_PARALLEL_LEVEL=2
++ CMAKE_BUILD_PARALLEL_LEVEL=2
++ export ANPM_BUILD_DIR=/home/david/.cache/anpm/20a8e6a8079f/build-Release
++ ANPM_BUILD_DIR=/home/david/.cache/anpm/20a8e6a8079f/build-Release
+++ mktemp -d
++ export ANPM_STUDY_DIR=/tmp/tmp.MHxU97HskN
++ ANPM_STUDY_DIR=/tmp/tmp.MHxU97HskN
++ B=/home/david/.cache/anpm/20a8e6a8079f/build-Release
++ W=/tmp/tmp.MHxU97HskN
++ D=/home/david/projects/anpm/docs/experiments/2026-12-15-semantic
++ E=/home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation
++ sha256sum -c /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/frozen.sha256 /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/transfer.sha256 /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/lsm/freeze.sha256
+docs/experiments/2026-12-15-semantic/evaluation/sealed.json: OK
+docs/experiments/2026-12-15-semantic/evaluation/transfer.json: OK
+docs/experiments/2026-12-15-semantic/lsm/train.txt: OK
+docs/experiments/2026-12-15-semantic/lsm/dev.txt: OK
+docs/experiments/2026-12-15-semantic/lsm/retention.txt: OK
+docs/experiments/2026-12-15-semantic/lsm/sealed.txt: OK
+docs/experiments/2026-12-15-semantic/lsm/verified.txt: OK
++ /home/david/.cache/anpm/20a8e6a8079f/build-Release/anpm-lsm fit /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/lsm/train.txt /tmp/tmp.MHxU97HskN/base.lsm encoder
+{
+  "artifact_sha256": "ec22d050be186b3f8baf5c85b9e7b56ca21e7d24b5e1d410b4cd8aa0f6668e8e",
+  "corpus_sha256": "c980da1b7f450b86e401f777d665391653f96cfc48b5335b32e55b8e2a75baa4",
+  "directed_pairs": 26836,
+  "elapsed_ms": 1124.509932,
+  "logit_alignment": true,
+  "model_bytes": 3069022,
+  "model_id": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+  "peak_kib": 43476,
+  "ram_samples": [
+    {
+      "linux": {
+        "available_bytes": 15157596160,
+        "available_percent": 90.994,
+        "total_bytes": 16657866752
+      },
+      "windows_host": {
+        "available_bytes": 6114226176,
+        "available_percent": 17.91,
+        "total_bytes": 34138931200
+      }
+    }
+  ],
+  "token_examples": 9259,
+  "training_rows": 550,
+  "width": 32
+}
++ sha256sum /tmp/tmp.MHxU97HskN/base.lsm
+ec22d050be186b3f8baf5c85b9e7b56ca21e7d24b5e1d410b4cd8aa0f6668e8e  /tmp/tmp.MHxU97HskN/base.lsm
++ cp -a /home/david/.cache/anpm/semantic/study/base /tmp/tmp.MHxU97HskN/base
++ cp -a /tmp/tmp.MHxU97HskN/base /tmp/tmp.MHxU97HskN/candidate
++ mkdir /tmp/tmp.MHxU97HskN/empty
++ for item in fixture checks evaluation dialogue memory report teacher
++ bash /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/verification/compile.sh fixture
++ for item in fixture checks evaluation dialogue memory report teacher
++ bash /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/verification/compile.sh checks
++ for item in fixture checks evaluation dialogue memory report teacher
++ bash /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/verification/compile.sh evaluation
++ for item in fixture checks evaluation dialogue memory report teacher
++ bash /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/verification/compile.sh dialogue
++ for item in fixture checks evaluation dialogue memory report teacher
++ bash /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/verification/compile.sh memory
++ for item in fixture checks evaluation dialogue memory report teacher
++ bash /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/verification/compile.sh report
++ for item in fixture checks evaluation dialogue memory report teacher
++ bash /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/verification/compile.sh teacher
++ unshare -Urn /tmp/tmp.MHxU97HskN/fixture.bin --qualify-isolated-copy /tmp/tmp.MHxU97HskN/candidate
++ unshare -Urn /tmp/tmp.MHxU97HskN/memory.bin /tmp/tmp.MHxU97HskN/base /tmp/tmp.MHxU97HskN/candidate
++ unshare -Urn /tmp/tmp.MHxU97HskN/checks.bin /tmp/tmp.MHxU97HskN/base /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm /tmp/tmp.MHxU97HskN/empty
+0 checks failed
++ unshare -Urn /tmp/tmp.MHxU97HskN/dialogue.bin /tmp/tmp.MHxU97HskN/candidate assist
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm counterfactual 0
+{"decision":"contradiction","pass":true,"reason":"A quantity crosses another item boundary.","test":"swap quantity owners"}
+{"decision":"contradiction","pass":true,"reason":"Reader and language model disagree on item ownership.","test":"swap price and target"}
+{"decision":"language_gap","pass":true,"reason":"Misaligned or uncertain evidence.","test":"invalid source offsets"}
+{"decision":"language_gap","pass":true,"reason":"Uncertain language could change the requested relationship.","test":"uncertain qualifier"}
+{"decision":"contradiction","pass":true,"reason":"Inconsistent event references.","test":"two people assigned one placing"}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm manual 1
++ for mode in off assist shadow assist-no-reader
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm off 11
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/transfer.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm off 1
++ for mode in off assist shadow assist-no-reader
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm assist 11
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/transfer.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm assist 1
++ for mode in off assist shadow assist-no-reader
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm shadow 11
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/transfer.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm shadow 1
++ for mode in off assist shadow assist-no-reader
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm assist-no-reader 11
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/transfer.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm assist-no-reader 1
++ for mode in off assist
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm off 1 0
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm off 1 1
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm off 1 2
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm off 1 3
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm off 1 4
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm off 1 5
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm off 1 6
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm off 1 7
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm off 1 8
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm off 1 9
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm off 1 10
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm off 1 11
++ for mode in off assist
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm assist 1 0
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm assist 1 1
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm assist 1 2
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm assist 1 3
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm assist 1 4
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm assist 1 5
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm assist 1 6
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm assist 1 7
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm assist 1 8
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm assist 1 9
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm assist 1 10
++ for i in {0..11}
++ unshare -Urn /tmp/tmp.MHxU97HskN/evaluation.bin /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/sealed.json /tmp/tmp.MHxU97HskN/candidate /tmp/tmp.MHxU97HskN/base.lsm assist 1 11
++ cp /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/teacher-interrupted-2.jsonl /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/teacher-interrupted.jsonl /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/teacher-start.jsonl /home/david/projects/anpm/docs/experiments/2026-12-15-semantic/evaluation/teacher.jsonl /tmp/tmp.MHxU97HskN/
++ cd /tmp/tmp.MHxU97HskN
++ ./report.bin
++ /home/david/.cache/anpm/20a8e6a8079f/build-Release/anpm-train --store /tmp/tmp.MHxU97HskN/candidate --evidence-audit
+{
+  "audited_at": "2026-12-15T09:33:58.722272+00:00",
+  "domains": {
+    "basic_economics": 16,
+    "basic_math": 65,
+    "calendar": 3,
+    "capacity_comparison": 1,
+    "capacity_wording": 1,
+    "clarification": 5,
+    "counting_clarification": 2,
+    "event_scope": 12,
+    "explanation_boundary": 1,
+    "induced_count": 3,
+    "integer_expression": 9,
+    "inventory_count": 5,
+    "museum": 1,
+    "oven": 1,
+    "percentage_change": 3,
+    "purchase": 1,
+    "purchase_adjustment": 2,
+    "purchase_clarification": 2,
+    "python_coding": 1,
+    "quantity_reference": 3,
+    "radio": 1,
+    "retail": 1,
+    "scene_generation": 17,
+    "temperature": 2,
+    "text_relation": 12
+  },
+  "issues": [],
+  "schema": "anpm.evidence-audit.v1",
+  "store": "/tmp/tmp.MHxU97HskN/candidate",
+  "studies": [],
+  "summary": {
+    "checkpoints_invalid": 0,
+    "checkpoints_numeric_qualified": 10,
+    "checkpoints_total": 170,
+    "checkpoints_valid": 170,
+    "claims_invalid": 0,
+    "claims_total": 70,
+    "claims_valid": 70,
+    "explanations_present": true,
+    "explanations_proofs": 54,
+    "explanations_topics": 54,
+    "explanations_valid": true,
+    "language_proofs_verified": 10,
+    "links_total": 69,
+    "portable_lessons_total": 0,
+    "portable_secrets_clean": true,
+    "router_bank_present": true,
+    "router_bank_valid": true,
+    "router_conflicts": 0,
+    "router_done": 715,
+    "router_generation": 41,
+    "router_pending": 0,
+    "router_receipts_invalid": 0,
+    "router_rules": 59,
+    "router_unanswered": 151,
+    "studies_errors": 0,
+    "studies_loaded": 0,
+    "witnesses_invalid": 0,
+    "witnesses_total": 75,
+    "witnesses_valid": 75
+  },
+  "tamper_detected": false,
+  "valid": true
+}
++ /home/david/.cache/anpm/20a8e6a8079f/build-Release/anpm-serve --store /tmp/tmp.MHxU97HskN/candidate --offline --check-live --json --semantic-mode assist --semantic-model /tmp/tmp.MHxU97HskN/base.lsm --prompt 'I paid $46 for three pins and two shirts. The pins cost $2. How much was each shirt?'
+{
+  "accepted": true,
+  "admission": {
+    "contract_id": "",
+    "decision": "deferred",
+    "detail": "Both unit and line interpretations remain possible."
+  },
+  "answer": "Was $2 the price per item or for all pins together?",
+  "artifact_sha256": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+  "bindings": {
+    "alternatives": [
+      "unit",
+      "line"
+    ],
+    "domain": "purchase",
+    "fields": {
+      "C": {
+        "end": 50,
+        "mention": 5,
+        "start": 46,
+        "text": "pins",
+        "turn": 1,
+        "value": "pins"
+      },
+      "D": {
+        "end": 83,
+        "mention": 8,
+        "start": 78,
+        "text": "shirt",
+        "turn": 1,
+        "value": "shirt"
+      },
+      "I0": {
+        "end": 25,
+        "mention": 2,
+        "start": 21,
+        "text": "pins",
+        "turn": 1,
+        "value": "pins"
+      },
+      "I1": {
+        "end": 40,
+        "mention": 4,
+        "start": 34,
+        "text": "shirts",
+        "turn": 1,
+        "value": "shirts"
+      },
+      "P": {
+        "currency": "USD",
+        "end": 58,
+        "mention": 6,
+        "minor": 200,
+        "precision": 2,
+        "start": 56,
+        "text": "$2",
+        "turn": 1,
+        "value": "$2"
+      },
+      "Q0": {
+        "dimension": "count",
+        "end": 20,
+        "mention": 1,
+        "start": 15,
+        "text": "three",
+        "turn": 1,
+        "value": 3
+      },
+      "Q1": {
+        "dimension": "count",
+        "end": 33,
+        "mention": 3,
+        "start": 30,
+        "text": "two",
+        "turn": 1,
+        "value": 2
+      },
+      "T": {
+        "currency": "USD",
+        "end": 10,
+        "mention": 0,
+        "minor": 4600,
+        "precision": 2,
+        "start": 7,
+        "text": "$46",
+        "turn": 1,
+        "value": "$46"
+      }
+    },
+    "goals": [
+      "target_unit"
+    ],
+    "mentions": [
+      {
+        "begin": 7,
+        "confidence": 0.9999516010284424,
+        "end": 10,
+        "id": 0,
+        "label": "TOTAL",
+        "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+        "question": false,
+        "sentence": 0,
+        "text": "$46",
+        "turn": 1
+      },
+      {
+        "begin": 15,
+        "confidence": 0.9990247488021851,
+        "end": 20,
+        "id": 1,
+        "label": "QTY",
+        "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+        "question": false,
+        "sentence": 0,
+        "text": "three",
+        "turn": 1
+      },
+      {
+        "begin": 21,
+        "confidence": 0.9990804195404053,
+        "end": 25,
+        "id": 2,
+        "label": "ITEM",
+        "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+        "question": false,
+        "sentence": 0,
+        "text": "pins",
+        "turn": 1
+      },
+      {
+        "begin": 30,
+        "confidence": 0.9987408518791199,
+        "end": 33,
+        "id": 3,
+        "label": "QTY",
+        "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+        "question": false,
+        "sentence": 0,
+        "text": "two",
+        "turn": 1
+      },
+      {
+        "begin": 34,
+        "confidence": 0.9870201349258423,
+        "end": 40,
+        "id": 4,
+        "label": "ITEM",
+        "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+        "question": false,
+        "sentence": 0,
+        "text": "shirts",
+        "turn": 1
+      },
+      {
+        "begin": 46,
+        "confidence": 0.9995169639587402,
+        "end": 50,
+        "id": 5,
+        "label": "OWNER",
+        "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+        "question": false,
+        "sentence": 1,
+        "text": "pins",
+        "turn": 1
+      },
+      {
+        "begin": 56,
+        "confidence": 0.9992610812187195,
+        "end": 58,
+        "id": 6,
+        "label": "PRICE",
+        "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+        "question": false,
+        "sentence": 1,
+        "text": "$2",
+        "turn": 1
+      },
+      {
+        "begin": 73,
+        "confidence": 0.999444305896759,
+        "end": 77,
+        "id": 7,
+        "label": "GOAL_UNIT",
+        "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+        "question": true,
+        "sentence": 2,
+        "text": "each",
+        "turn": 1
+      },
+      {
+        "begin": 78,
+        "confidence": 0.9884108304977417,
+        "end": 83,
+        "id": 8,
+        "label": "TARGET",
+        "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+        "question": true,
+        "sentence": 2,
+        "text": "shirt",
+        "turn": 1
+      }
+    ],
+    "owner": "0",
+    "relations": [
+      {
+        "confidence": 0.9981921315193176,
+        "from": 1,
+        "label": "quantity_of",
+        "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+        "spans": [
+          [
+            15,
+            20
+          ],
+          [
+            21,
+            25
+          ]
+        ],
+        "to": 2,
+        "turn": 1
+      },
+      {
+        "confidence": 0.9981921315193176,
+        "from": 3,
+        "label": "quantity_of",
+        "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+        "spans": [
+          [
+            30,
+            33
+          ],
+          [
+            34,
+            40
+          ]
+        ],
+        "to": 4,
+        "turn": 1
+      },
+      {
+        "confidence": 0.9963162541389465,
+        "from": 5,
+        "label": "refers_to",
+        "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+        "spans": [
+          [
+            46,
+            50
+          ],
+          [
+            21,
+            25
+          ]
+        ],
+        "to": 2,
+        "turn": 1
+      },
+      {
+        "confidence": 0.9984378218650818,
+        "from": 6,
+        "label": "price_of",
+        "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+        "spans": [
+          [
+            56,
+            58
+          ],
+          [
+            46,
+            50
+          ]
+        ],
+        "to": 5,
+        "turn": 1
+      },
+      {
+        "confidence": 0.9916225075721741,
+        "from": 8,
+        "label": "asks_about",
+        "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+        "spans": [
+          [
+            78,
+            83
+          ],
+          [
+            34,
+            40
+          ]
+        ],
+        "to": 4,
+        "turn": 1
+      }
+    ],
+    "span_units": "UTF-8 bytes",
+    "turn": 1,
+    "unresolved": [
+      "price_of.basis"
+    ]
+  },
+  "candidate_program": [],
+  "clock_source": "live",
+  "created_at": "2026-12-15T18:33:58.739+09:00",
+  "decode_rows": 0,
+  "default_zone": "Asia/Tokyo",
+  "elapsed_ms": 26.512849,
+  "foreground_teacher_calls": [],
+  "graph": {
+    "primitives": {},
+    "training_junctions": []
+  },
+  "id": "77f1141960534bdcaa30b578ccf71133",
+  "instant": "2026-12-15T09:33:58.726939+00:00",
+  "new_junctions": [],
+  "program": [],
+  "prompt": "I paid $46 for three pins and two shirts. The pins cost $2. How much was each shirt?",
+  "prompt_rows": 0,
+  "reason": "Both unit and line interpretations remain possible.",
+  "route": "moc",
+  "route_kind": "clarify",
+  "router_work": {},
+  "semantic": {
+    "answer": "Was $2 the price per item or for all pins together?",
+    "decision": "clarify",
+    "elapsed_us": 7315.151,
+    "forwards": 1,
+    "graph": {
+      "alternatives": [
+        "unit",
+        "line"
+      ],
+      "domain": "purchase",
+      "fields": {
+        "C": {
+          "end": 50,
+          "mention": 5,
+          "start": 46,
+          "text": "pins",
+          "turn": 1,
+          "value": "pins"
+        },
+        "D": {
+          "end": 83,
+          "mention": 8,
+          "start": 78,
+          "text": "shirt",
+          "turn": 1,
+          "value": "shirt"
+        },
+        "I0": {
+          "end": 25,
+          "mention": 2,
+          "start": 21,
+          "text": "pins",
+          "turn": 1,
+          "value": "pins"
+        },
+        "I1": {
+          "end": 40,
+          "mention": 4,
+          "start": 34,
+          "text": "shirts",
+          "turn": 1,
+          "value": "shirts"
+        },
+        "P": {
+          "currency": "USD",
+          "end": 58,
+          "mention": 6,
+          "minor": 200,
+          "precision": 2,
+          "start": 56,
+          "text": "$2",
+          "turn": 1,
+          "value": "$2"
+        },
+        "Q0": {
+          "dimension": "count",
+          "end": 20,
+          "mention": 1,
+          "start": 15,
+          "text": "three",
+          "turn": 1,
+          "value": 3
+        },
+        "Q1": {
+          "dimension": "count",
+          "end": 33,
+          "mention": 3,
+          "start": 30,
+          "text": "two",
+          "turn": 1,
+          "value": 2
+        },
+        "T": {
+          "currency": "USD",
+          "end": 10,
+          "mention": 0,
+          "minor": 4600,
+          "precision": 2,
+          "start": 7,
+          "text": "$46",
+          "turn": 1,
+          "value": "$46"
+        }
+      },
+      "goals": [
+        "target_unit"
+      ],
+      "mentions": [
+        {
+          "begin": 7,
+          "confidence": 0.9999516010284424,
+          "end": 10,
+          "id": 0,
+          "label": "TOTAL",
+          "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+          "question": false,
+          "sentence": 0,
+          "text": "$46",
+          "turn": 1
+        },
+        {
+          "begin": 15,
+          "confidence": 0.9990247488021851,
+          "end": 20,
+          "id": 1,
+          "label": "QTY",
+          "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+          "question": false,
+          "sentence": 0,
+          "text": "three",
+          "turn": 1
+        },
+        {
+          "begin": 21,
+          "confidence": 0.9990804195404053,
+          "end": 25,
+          "id": 2,
+          "label": "ITEM",
+          "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+          "question": false,
+          "sentence": 0,
+          "text": "pins",
+          "turn": 1
+        },
+        {
+          "begin": 30,
+          "confidence": 0.9987408518791199,
+          "end": 33,
+          "id": 3,
+          "label": "QTY",
+          "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+          "question": false,
+          "sentence": 0,
+          "text": "two",
+          "turn": 1
+        },
+        {
+          "begin": 34,
+          "confidence": 0.9870201349258423,
+          "end": 40,
+          "id": 4,
+          "label": "ITEM",
+          "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+          "question": false,
+          "sentence": 0,
+          "text": "shirts",
+          "turn": 1
+        },
+        {
+          "begin": 46,
+          "confidence": 0.9995169639587402,
+          "end": 50,
+          "id": 5,
+          "label": "OWNER",
+          "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+          "question": false,
+          "sentence": 1,
+          "text": "pins",
+          "turn": 1
+        },
+        {
+          "begin": 56,
+          "confidence": 0.9992610812187195,
+          "end": 58,
+          "id": 6,
+          "label": "PRICE",
+          "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+          "question": false,
+          "sentence": 1,
+          "text": "$2",
+          "turn": 1
+        },
+        {
+          "begin": 73,
+          "confidence": 0.999444305896759,
+          "end": 77,
+          "id": 7,
+          "label": "GOAL_UNIT",
+          "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+          "question": true,
+          "sentence": 2,
+          "text": "each",
+          "turn": 1
+        },
+        {
+          "begin": 78,
+          "confidence": 0.9884108304977417,
+          "end": 83,
+          "id": 8,
+          "label": "TARGET",
+          "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+          "question": true,
+          "sentence": 2,
+          "text": "shirt",
+          "turn": 1
+        }
+      ],
+      "owner": "0",
+      "relations": [
+        {
+          "confidence": 0.9981921315193176,
+          "from": 1,
+          "label": "quantity_of",
+          "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+          "spans": [
+            [
+              15,
+              20
+            ],
+            [
+              21,
+              25
+            ]
+          ],
+          "to": 2,
+          "turn": 1
+        },
+        {
+          "confidence": 0.9981921315193176,
+          "from": 3,
+          "label": "quantity_of",
+          "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+          "spans": [
+            [
+              30,
+              33
+            ],
+            [
+              34,
+              40
+            ]
+          ],
+          "to": 4,
+          "turn": 1
+        },
+        {
+          "confidence": 0.9963162541389465,
+          "from": 5,
+          "label": "refers_to",
+          "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+          "spans": [
+            [
+              46,
+              50
+            ],
+            [
+              21,
+              25
+            ]
+          ],
+          "to": 2,
+          "turn": 1
+        },
+        {
+          "confidence": 0.9984378218650818,
+          "from": 6,
+          "label": "price_of",
+          "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+          "spans": [
+            [
+              56,
+              58
+            ],
+            [
+              46,
+              50
+            ]
+          ],
+          "to": 5,
+          "turn": 1
+        },
+        {
+          "confidence": 0.9916225075721741,
+          "from": 8,
+          "label": "asks_about",
+          "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+          "spans": [
+            [
+              78,
+              83
+            ],
+            [
+              34,
+              40
+            ]
+          ],
+          "to": 4,
+          "turn": 1
+        }
+      ],
+      "span_units": "UTF-8 bytes",
+      "turn": 1,
+      "unresolved": [
+        "price_of.basis"
+      ]
+    },
+    "loads": 1,
+    "mode": "assist",
+    "model_id": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+    "owned": true,
+    "reader_disabled": false,
+    "reason": "Both unit and line interpretations remain possible.",
+    "schema": "anpm.semantic.v1",
+    "tokens": 21,
+    "turn": 1
+  },
+  "stages": [
+    {
+      "details": {
+        "answer": "Was $2 the price per item or for all pins together?",
+        "decision": "clarify",
+        "elapsed_us": 7315.151,
+        "forwards": 1,
+        "graph": {
+          "alternatives": [
+            "unit",
+            "line"
+          ],
+          "domain": "purchase",
+          "fields": {
+            "C": {
+              "end": 50,
+              "mention": 5,
+              "start": 46,
+              "text": "pins",
+              "turn": 1,
+              "value": "pins"
+            },
+            "D": {
+              "end": 83,
+              "mention": 8,
+              "start": 78,
+              "text": "shirt",
+              "turn": 1,
+              "value": "shirt"
+            },
+            "I0": {
+              "end": 25,
+              "mention": 2,
+              "start": 21,
+              "text": "pins",
+              "turn": 1,
+              "value": "pins"
+            },
+            "I1": {
+              "end": 40,
+              "mention": 4,
+              "start": 34,
+              "text": "shirts",
+              "turn": 1,
+              "value": "shirts"
+            },
+            "P": {
+              "currency": "USD",
+              "end": 58,
+              "mention": 6,
+              "minor": 200,
+              "precision": 2,
+              "start": 56,
+              "text": "$2",
+              "turn": 1,
+              "value": "$2"
+            },
+            "Q0": {
+              "dimension": "count",
+              "end": 20,
+              "mention": 1,
+              "start": 15,
+              "text": "three",
+              "turn": 1,
+              "value": 3
+            },
+            "Q1": {
+              "dimension": "count",
+              "end": 33,
+              "mention": 3,
+              "start": 30,
+              "text": "two",
+              "turn": 1,
+              "value": 2
+            },
+            "T": {
+              "currency": "USD",
+              "end": 10,
+              "mention": 0,
+              "minor": 4600,
+              "precision": 2,
+              "start": 7,
+              "text": "$46",
+              "turn": 1,
+              "value": "$46"
+            }
+          },
+          "goals": [
+            "target_unit"
+          ],
+          "mentions": [
+            {
+              "begin": 7,
+              "confidence": 0.9999516010284424,
+              "end": 10,
+              "id": 0,
+              "label": "TOTAL",
+              "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+              "question": false,
+              "sentence": 0,
+              "text": "$46",
+              "turn": 1
+            },
+            {
+              "begin": 15,
+              "confidence": 0.9990247488021851,
+              "end": 20,
+              "id": 1,
+              "label": "QTY",
+              "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+              "question": false,
+              "sentence": 0,
+              "text": "three",
+              "turn": 1
+            },
+            {
+              "begin": 21,
+              "confidence": 0.9990804195404053,
+              "end": 25,
+              "id": 2,
+              "label": "ITEM",
+              "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+              "question": false,
+              "sentence": 0,
+              "text": "pins",
+              "turn": 1
+            },
+            {
+              "begin": 30,
+              "confidence": 0.9987408518791199,
+              "end": 33,
+              "id": 3,
+              "label": "QTY",
+              "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+              "question": false,
+              "sentence": 0,
+              "text": "two",
+              "turn": 1
+            },
+            {
+              "begin": 34,
+              "confidence": 0.9870201349258423,
+              "end": 40,
+              "id": 4,
+              "label": "ITEM",
+              "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+              "question": false,
+              "sentence": 0,
+              "text": "shirts",
+              "turn": 1
+            },
+            {
+              "begin": 46,
+              "confidence": 0.9995169639587402,
+              "end": 50,
+              "id": 5,
+              "label": "OWNER",
+              "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+              "question": false,
+              "sentence": 1,
+              "text": "pins",
+              "turn": 1
+            },
+            {
+              "begin": 56,
+              "confidence": 0.9992610812187195,
+              "end": 58,
+              "id": 6,
+              "label": "PRICE",
+              "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+              "question": false,
+              "sentence": 1,
+              "text": "$2",
+              "turn": 1
+            },
+            {
+              "begin": 73,
+              "confidence": 0.999444305896759,
+              "end": 77,
+              "id": 7,
+              "label": "GOAL_UNIT",
+              "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+              "question": true,
+              "sentence": 2,
+              "text": "each",
+              "turn": 1
+            },
+            {
+              "begin": 78,
+              "confidence": 0.9884108304977417,
+              "end": 83,
+              "id": 8,
+              "label": "TARGET",
+              "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+              "question": true,
+              "sentence": 2,
+              "text": "shirt",
+              "turn": 1
+            }
+          ],
+          "owner": "0",
+          "relations": [
+            {
+              "confidence": 0.9981921315193176,
+              "from": 1,
+              "label": "quantity_of",
+              "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+              "spans": [
+                [
+                  15,
+                  20
+                ],
+                [
+                  21,
+                  25
+                ]
+              ],
+              "to": 2,
+              "turn": 1
+            },
+            {
+              "confidence": 0.9981921315193176,
+              "from": 3,
+              "label": "quantity_of",
+              "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+              "spans": [
+                [
+                  30,
+                  33
+                ],
+                [
+                  34,
+                  40
+                ]
+              ],
+              "to": 4,
+              "turn": 1
+            },
+            {
+              "confidence": 0.9963162541389465,
+              "from": 5,
+              "label": "refers_to",
+              "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+              "spans": [
+                [
+                  46,
+                  50
+                ],
+                [
+                  21,
+                  25
+                ]
+              ],
+              "to": 2,
+              "turn": 1
+            },
+            {
+              "confidence": 0.9984378218650818,
+              "from": 6,
+              "label": "price_of",
+              "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+              "spans": [
+                [
+                  56,
+                  58
+                ],
+                [
+                  46,
+                  50
+                ]
+              ],
+              "to": 5,
+              "turn": 1
+            },
+            {
+              "confidence": 0.9916225075721741,
+              "from": 8,
+              "label": "asks_about",
+              "origin": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+              "spans": [
+                [
+                  78,
+                  83
+                ],
+                [
+                  34,
+                  40
+                ]
+              ],
+              "to": 4,
+              "turn": 1
+            }
+          ],
+          "span_units": "UTF-8 bytes",
+          "turn": 1,
+          "unresolved": [
+            "price_of.basis"
+          ]
+        },
+        "loads": 1,
+        "mode": "assist",
+        "model_id": "abefb5c98715a2b65b3333ebfa2db463d1f967186ff3d94c7a5bfe1f738c909a",
+        "owned": true,
+        "reader_disabled": false,
+        "reason": "Both unit and line interpretations remain possible.",
+        "schema": "anpm.semantic.v1",
+        "tokens": 21,
+        "turn": 1
+      },
+      "elapsed_us": 26466.278,
+      "label": "Interpret source evidence and plan admitted operations",
+      "name": "semantic",
+      "status": "clarify"
+    },
+    {
+      "details": {
+        "contract_id": "",
+        "decision": "deferred",
+        "detail": "Both unit and line interpretations remain possible."
+      },
+      "elapsed_us": 24.783,
+      "label": "Semantic request decision",
+      "name": "admission",
+      "status": "clarify"
+    }
+  ],
+  "store_lookups": 1,
+  "training_junctions": [],
+  "variant": "semantic_v1"
+}

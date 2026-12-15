@@ -1,3 +1,4 @@
+#include "percentage_keys.hpp"
 #include "workers_internal.hpp"
 
 #include "anpm/domains_core.h"
@@ -211,8 +212,7 @@ json compile_curriculum_numeric(const json &example,
     }
     json context = json::parse(ctx_c);
     anpm_domains_core_free(ctx_c);
-    context["policy"] = "teacher-graph-v1";
-    context["graph_schema"] = "moc.numeric-graph.v1";
+    context = anpm::pct_keys::canonical(std::move(context));
 
     json ord = answer;
     if (!ord.contains("route")) ord["route"] = "inkling";
@@ -1931,7 +1931,8 @@ int anpm_phase3_batch_run(const char *store_path,
         bool skip_ram = opts.value("skip_ram_check", false);
         bool require_sup = opts.value("require_supervisor", false);
         bool allow_manual = opts.value("allow_manual", false);
-        bool drain_inline = opts.value("drain_inline", true);
+        const bool queue_only = opts.value("queue_only", false);
+        bool drain_inline = !queue_only && opts.value("drain_inline", true);
         int review_timeout = opts.value("review_timeout_s", 300);
 
         if (require_sup) {
@@ -2085,7 +2086,11 @@ int anpm_phase3_batch_run(const char *store_path,
                 row["router_feedback"].contains("id") && row["router_feedback"]["id"].is_string()) {
                 job_id = row["router_feedback"]["id"].get<std::string>();
             }
-            if (!job_id.empty() && !row.contains("review")) {
+            if (queue_only && job_id.empty()) {
+                set_error("Foreground response did not create a reviewable observation. Check the saved receipt.");
+                return -1;
+            }
+            if (!queue_only && !job_id.empty() && !row.contains("review")) {
                 if (drain_inline) {
                     json drain_opts = {{"force", true}, {"skip_ram_check", skip_ram}};
                     char *dc = nullptr;

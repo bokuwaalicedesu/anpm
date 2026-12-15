@@ -888,3 +888,43 @@ std::string prepare_race_delta(void *reader, const Json &delta) {
     return Json::array({"event-language.v1", encoded}).dump();
 }
 } // namespace anpm
+
+#include "semantic_contracts.hpp"
+namespace anpm::semantic {
+// The semantic front end supplies grounded roles. Keep the same selector and
+// partial-answer semantics as the published race reader.
+Json select_positions(const Json &facts, const Json &query) {
+    auto reading = [](const Json &v) {
+        return Reading{rank_of(v.at("rank")), read_enum<Stage>(v.at("scope"), stages),
+                       read_enum<Basis>(v.at("basis"), bases)};
+    };
+    try {
+        std::vector<Fact> items;
+        for (const auto &f : facts) {
+            items.push_back(Fact{f.at("actor"),
+                                 f.at("predicate"),
+                                 f.at("span").get<Range>(),
+                                 f.at("evidence_span").get<Range>(),
+                                 reading(f),
+                                 {},
+                                 f.at("sentence"),
+                                 {}});
+            if (f.contains("markers"))
+                for (const auto &m : f.at("markers"))
+                    items.back().marks.push_back(Mark{nullptr, m.at("phrase"), m.at("span").get<Range>(),
+                                                      read_enum<Stage>(m.at("scope"), stages), Any});
+        }
+        const auto groups = group_facts(items);
+        const auto request = reading(query);
+        const auto decision = select(groups, request);
+        return {{"outcome", decision.kind},
+                {"reason", decision.reason},
+                {"graph_contract_id", selector_id},
+                {"reader_contract_id", reader_id},
+                {"answer", report(decision, groups.at(decision.observed), request)},
+                {"selected_span", decision.value ? Json(decision.value->name_pos) : Json(nullptr)}};
+    } catch (const Miss &) {
+        return {{"outcome", "contradiction"}};
+    }
+}
+} // namespace anpm::semantic

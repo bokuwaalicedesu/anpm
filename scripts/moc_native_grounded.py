@@ -78,3 +78,20 @@ def take_json(ptr):
 
 def to_json_bytes(value):
     return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode("utf-8")
+
+
+def qualify_scene(store, action, **request):
+    """Marshal an independent render observation to the C++ admission gate."""
+    try:
+        function = lib().anpm_scene_qualify
+    except AttributeError as exc:
+        raise RuntimeError("The native scene qualifier is unavailable. Rebuild anpm_grounded.") from exc
+    function.argtypes = [C.c_void_p, C.c_char_p, C.c_char_p, C.POINTER(C.c_void_p)]
+    function.restype = C.c_int
+    result = C.c_void_p()
+    code = function(store._handle, os.fsencode(store.path), to_json_bytes(dict(action=action, **request)),
+                    C.byref(result))
+    payload = take_json(result) if result.value else {}
+    if code != 1:
+        raise ValueError(payload.get("reason") or last_error() or "Native scene qualification failed")
+    return payload

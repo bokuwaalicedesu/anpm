@@ -1,4 +1,5 @@
 #include "workers_internal.hpp"
+#include "semantic_teaching.hpp"
 
 #include "anpm/graph_codec.h"
 #include "anpm/links.h"
@@ -236,6 +237,16 @@ json verify_checkpoint_file(const fs::path &file_path) {
         }
     }
 
+    bool language_proof = false;
+    if (domain == "event_scope" && operation == "extend_language") {
+        try {
+            verify_language_proof(file_path.parent_path(), prov);
+            language_proof = true;
+        } catch (const std::exception &e) {
+            errors.push_back(std::string("Language proof verification failed: ") + e.what());
+        }
+    }
+
     bool ok = errors.empty();
     return {
         {"valid", ok},
@@ -247,6 +258,7 @@ json verify_checkpoint_file(const fs::path &file_path) {
         {"domain", domain},
         {"operation", operation},
         {"numeric_qualified", numeric_qual},
+        {"language_proof_verified", language_proof},
         {"provenance_present", prov.is_object() && !prov.empty()},
         {"errors", errors}
     };
@@ -680,6 +692,7 @@ int anpm_evidence_audit_store(const char *store_path,
         json records_list = json::array();
 
         /* 1. Root .apm checkpoints */
+        int language_proofs = 0;
         int ckpt_total = 0, ckpt_valid = 0, ckpt_invalid = 0, ckpt_numeric = 0;
         {
             std::vector<fs::path> apms;
@@ -693,6 +706,7 @@ int anpm_evidence_audit_store(const char *store_path,
                 json r = verify_checkpoint_file(p);
                 if (r.value("valid", false)) {
                     ++ckpt_valid;
+                    if (r.value("language_proof_verified", false)) ++language_proofs;
                     std::string dom = r.value("domain", "unknown");
                     domains[dom] = domains.value(dom, 0) + 1;
                     if (r.value("numeric_qualified", false)) ++ckpt_numeric;
@@ -826,14 +840,19 @@ int anpm_evidence_audit_store(const char *store_path,
         int links_total = 0;
         {
             char *inv_c = nullptr;
-            if (anpm_link_inventory(root.c_str(), &inv_c) == 1 && inv_c) {
-                try {
-                    json inv = json::parse(inv_c);
-                    if (inv.is_array()) links_total = static_cast<int>(inv.size());
-                } catch (...) {
-                }
-                anpm_store_free(inv_c);
+            int rc = anpm_link_inventory(root.c_str(), &inv_c);
+            try {
+                if (rc != 1 || !inv_c) throw std::runtime_error(anpm_store_last_error());
+                json inv = json::parse(inv_c);
+                if (!inv.at("links").is_array() || !inv.at("errors").is_array())
+                    throw std::runtime_error("Malformed link inventory");
+                links_total = static_cast<int>(inv.at("links").size());
+                if (!inv.at("errors").empty())
+                    issues.push_back({{"kind", "dendrite"}, {"errors", inv.at("errors")}});
+            } catch (const std::exception &e) {
+                issues.push_back({{"kind", "dendrite"}, {"errors", json::array({e.what()})}});
             }
+            if (inv_c) anpm_store_free(inv_c);
         }
 
         /* 7. Optional desktop studies archive validation (moc_evidence.load_studies parity) */
@@ -862,6 +881,7 @@ int anpm_evidence_audit_store(const char *store_path,
                 {"checkpoints_invalid", ckpt_invalid},
                 {"checkpoints_numeric_qualified", ckpt_numeric},
                 {"links_total", links_total},
+                {"language_proofs_verified", language_proofs},
                 {"claims_total", claims_total},
                 {"claims_valid", claims_valid},
                 {"claims_invalid", claims_invalid},

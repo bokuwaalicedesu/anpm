@@ -63,8 +63,8 @@ class SleepControls(ttk.Frame):
 
     def backend(self):
         if self.service is None:
-            import moc_auto_sleep
-            self.service = moc_auto_sleep
+            import moc_desktop_maintenance
+            self.service = moc_desktop_maintenance
         return self.service
 
     def on_map(self, event):

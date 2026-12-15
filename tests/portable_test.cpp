@@ -1188,6 +1188,15 @@ void test_http_server() {
 
     anpm_portable_server_stop(srv);
 
+    // Base library users can opt out of discovery hooks. Fail explicitly.
+    anpm_portable_server *bare = nullptr;
+    uint16_t bare_port = 0;
+    REQUIRE(anpm_portable_server_start(tmp.path.c_str(), "127.0.0.1", 0, nullptr, &bare, &bare_port) == 1);
+    auto unavailable = http_request("127.0.0.1", bare_port, false, "POST", "/v1/discover",
+                                    auth, R"({"lesson_id":"sample","lesson":"No hook"})");
+    REQUIRE(unavailable.status == 503);
+    anpm_portable_server_stop(bare);
+
     // IPv6 loopback test (::1) if kernel IPv6 loopback is available
     ::unsetenv("ANPM_TEACHING_SERVER_TOKEN");
     anpm_portable_server *srv6 = nullptr;

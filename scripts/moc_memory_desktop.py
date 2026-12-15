@@ -458,7 +458,7 @@ class MemoryView:
             self.subtitle.configure(text=f"{len(total['checkpoint_errors'])} checkpoint recovery issue(s). See Memory use for details.")
         self.measure_packed()
         if total:
-            amounts = "Pathway RAM (Python)  " + format_size(total["resident_bytes"])
+            amounts = ("Pathway RAM (C++)  " if isinstance(self.active_store, RamAdmissions) else "Archived pathway RAM  ") + format_size(total["resident_bytes"])
             if self.packed_measurement:
                 packed = self.packed_measurement["native_requested_bytes"]
                 life = "resident" if self.packed_measurement.get("live_store") else "snapshot"
@@ -599,14 +599,14 @@ class MemoryView:
             sizes.append(("Packed C++ index unavailable", self.packed_error))
         self.write(self.memory_fields, [
             *sizes,
-            ("Pathway RAM · Python store", f"{format_size(m['resident_bytes'], exact=True)} · {m['resident_records']} resident records\n"
-             "Counts the resident store’s program, node and edge bytes objects, digest keys, containers and indexes. "
+            ("Pathway RAM · C++ store" if isinstance(self.active_store, RamAdmissions) else "Archived pathway RAM", f"{format_size(m['resident_bytes'], exact=True)} · {m['resident_records']} resident records\n"
+             "Counts resident programs, nodes, edges, digest keys, containers and indexes. "
              "Pending records and any cached operands count while resident. See the breakdown below."),
             ("SSD checkpoints", f"{format_size(m['checkpoint_bytes'], exact=True)} · {m['checkpoint_records']} files"
              f" · {m['pending_records']} pending\nPathway files include contract and validation evidence."),
             ("Reading the sizes", "1 KiB = 1,024 B. Each larger unit is 1,024 times the previous one. "
-             "A resident native index and a live Python store own separate RAM allocations and may contain the same pathway payloads. "
-             "Both allocations contribute to desktop process RAM while the race service is loaded. Their sum excludes the compiled reader, UI, allocator overhead and other process memory. The standalone C++ race process loads no Python pathway store. A comparison snapshot exists only during measurement."),
+             "The growing native store and the packed index use separate RAM allocations and can contain the same payloads. "
+             "Both allocations contribute to desktop process RAM while the race service is loaded. Their sum excludes the compiled reader, UI, allocator overhead and other process memory. A comparison snapshot exists only during measurement."),
             *native_fields,
             (scope, m["measured_at_utc"]),
             ("Dendrite checkpoints in this source", f"{format_size(sum(len(link.pack()) for link in self.full_projection.context_links), exact=True)}"
@@ -622,7 +622,7 @@ class MemoryView:
             ("Shared opcode table", (f"{format_size(m['shared_opcode_table_bytes'], exact=True)} of shared constants, reported separately."
                                      if "shared_opcode_table_bytes" in m else "Outside the recorded pathway measurement.")),
             ("Process RSS", f"{format_size(m['process_rss_bytes'], exact=True)} for the measuring process"),
-            ("Measurement scope", "Retained pathway payloads, indexes and their Python containers. Router parameters, interpreter, GUI, "
+            ("Measurement scope", "Retained pathway payloads, indexes and their containers. Router parameters, interpreter, GUI, "
              "temporary decoded objects, configuration and the separate Inkling process fall outside this count. SSD and RSS are separate readings.")])
 
     def style_mode(self):

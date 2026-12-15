@@ -1,4 +1,6 @@
+#include "percentage_keys.hpp"
 #include "engine_internal.hpp"
+#include "semantic.hpp"
 
 #include <openssl/rand.h>
 #include <openssl/sha.h>
@@ -1531,6 +1533,13 @@ json engine_teacher_request_cpp(const json &req, anpm_engine_teacher_cb teacher_
 json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
                     const json &options, anpm_engine_teacher_cb teacher_cb, void *teacher_ctx,
                     anpm_engine_event_cb event_cb, void *event_ctx) {
+    const auto request_start=perf_now_ns();
+    const auto initial_probes=anpm_store_thread_lookups();
+    const char *mode_env=std::getenv("ANPM_SEMANTIC_MODE");
+    std::string semantic_mode=options.value("semantic_mode",mode_env?mode_env:"assist");
+    if(semantic_mode!="off" && semantic_mode!="shadow" && semantic_mode!="assist")
+        throw std::invalid_argument("Semantic mode must be off, shadow or assist.");
+    if(is_router_probing()) semantic_mode="off";
     /* 1. Validate request parameters strictly before touching model or disk */
     std::optional<int> general_max_tokens;
     if (options.contains("general_max_tokens") && !options["general_max_tokens"].is_null()) {
@@ -1592,6 +1601,8 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             auto *d = static_cast<DispatchCtx *>(c);
             try {
                 json r = json::parse(req_j);
+                d->opts.erase("turn_state");
+                if(r.contains("turn_state")) d->opts["turn_state"]=r.at("turn_state");
                 json out = engine_ask_cpp(d->store_path, r.at("prompt").get<std::string>(), d->opts,
                                           d->tcb, d->tctx, d->ecb, d->ectx);
                 *resp_out = dup_string(out.dump());
@@ -1620,7 +1631,8 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             out["conversation_state"] = json::parse(new_st);
             anpm_engine_free(new_st);
         }
-        return finish_request_cpp(std::move(out), perf_now_ns(), save, history_override);
+        out["store_lookups"]=anpm_store_thread_lookups()-initial_probes;
+        return finish_request_cpp(std::move(out), request_start, save, history_override);
     }
 
     std::optional<std::string> clock_str;
@@ -1787,6 +1799,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
     std::vector<json> observations;
     auto call_inkling = [&](const std::string &q, const json &call_opts) -> json {
         if (is_router_probing()) throw NeedsTeacherError();
+        if (is_teacher_blocked()) throw TeacherBlockedError();
         if (observations.empty() && scene_spec.is_null() && is_ram_store) {
             try {
                 json model = router_text_load_active_model(store_path);
@@ -1849,7 +1862,14 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
     };
 
     auto ask_clause = [&](const std::string &q, const json &sub_opts) -> json {
-        json child = engine_ask_cpp(store_path, q, sub_opts, teacher_cb, teacher_ctx, event_cb,
+        json nested=sub_opts;
+        nested["semantic_mode"]=semantic_mode;
+        for(auto name:{"semantic_model","semantic_timeout_ms","semantic_work_limit","semantic_parallel","semantic_disable_links","semantic_skip_fast"})
+            if(options.contains(name)) nested[name]=options.at(name);
+        nested.erase("turn_state");
+        if(read_only) nested["read_only"]=true;
+        if(teacher_blocked) nested["teacher_blocked"]=true;
+        json child = engine_ask_cpp(store_path, q, nested, teacher_cb, teacher_ctx, event_cb,
                                     event_ctx);
         if (child.contains("foreground_teacher_calls") &&
             child["foreground_teacher_calls"].is_array()) {
@@ -1885,6 +1905,8 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             int rc = h.cb(h.ctx, store_path.c_str(), req_str.c_str(), &patch_out);
             std::string pstr = patch_out ? std::string(patch_out) : "";
             if (patch_out) std::free(patch_out);
+            run["handler_attempts"].push_back({{"name",h.name},{"priority",h.priority},{"result",rc}});
+            if(rc<0) throw std::runtime_error("Request handler failed: "+h.name);
             if (!pstr.empty()) {
                 json patch = json::parse(pstr);
                 merge_domain_run(patch, run, stage_fn, adm_fn);
@@ -1900,7 +1922,9 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             r["route"] = "teacher";
         }
         if (!read_only && scene_spec.is_null() && !is_router_probing() && !observations.empty() &&
-            is_ram_store) {
+            is_ram_store && !teacher_blocked && !is_teacher_blocked() &&
+            !(r.contains("semantic") && r["semantic"].value("mode","")=="assist" &&
+              r["semantic"].value("requires_context",false))) {
             const json &primary = observations[0];
             std::string question =
                 (r.value("route", "") == "hybrid" || r.value("route", "") == "error")
@@ -1955,6 +1979,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
                 }
             }
         }
+        r["store_lookups"]=anpm_store_thread_lookups()-initial_probes;
         return finish_request_cpp(std::move(r), begin_ns, save, history_override);
     };
 
@@ -1992,10 +2017,37 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
 
     /* ========== Text-only RAM Store Waterfall (Priorities 100..349) ========== */
     if (image_val.is_null() && is_ram_store) {
+        json turn=options.value("turn_state",json::object());
+        if(turn.contains("count_question")) {
+            char *raw=nullptr;
+            int rc=anpm_count_clarification_resolve_reply(turn.at("count_question").dump().c_str(),prompt.c_str(),&raw);
+            if(rc<0) throw std::runtime_error(anpm_counting_last_error());
+            if(raw) {
+                auto choice=json::parse(raw);anpm_counting_free(raw);
+                if(choice.at("resolved").is_string() && choice.at("handoff").is_object()) {
+                    json bound={{"prompt",choice["resolved"]},{"selected",choice["handoff"]}};
+                    char *result=nullptr;
+                    rc=anpm_count_numerical_handoff(store_path.c_str(),bound.dump().c_str(),&result);
+                    if(rc<0) throw std::runtime_error(anpm_counting_last_error());
+                    if(rc==1 && result) {
+                        auto patch=json::parse(result);anpm_counting_free(result);
+                        merge_domain_run(patch,run,stage_fn,adm_fn);
+                        return finalize(run);
+                    }
+                    if(result) anpm_counting_free(result);
+                }
+            }
+        }
         /* 100: receipt_role_clarification (libanpm_purchase.so) + 1..109 plugins */
         {
             char *rrc_out = nullptr;
-            int rrc = anpm_receipt_role_clarification_serve(store_path.c_str(), prompt.c_str(), &rrc_out);
+            char *prev=nullptr;
+            if(turn.contains("receipt_question") && anpm_receipt_role_clarification_selected_reply(
+                   turn.at("receipt_question").dump().c_str(),prompt.c_str(),&prev)<0)
+                throw std::runtime_error(anpm_purchase_last_error());
+            int rrc=anpm_receipt_role_clarification_serve_ex(store_path.c_str(),prompt.c_str(),prev,&rrc_out);
+            if(prev) anpm_purchase_free(prev);
+            if(rrc<0) throw std::runtime_error(anpm_purchase_last_error());
             if (rrc == 1 && rrc_out) {
                 json rrcj = json::parse(rrc_out);
                 anpm_purchase_free(rrc_out);
@@ -2004,11 +2056,61 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             }
             if (rrc_out) anpm_purchase_free(rrc_out);
         }
-        if (run_plugins(1, 109)) return finalize(run);
+
+        if(semantic_mode!="off") {
+            auto so=options;
+            so["semantic_mode"]=semantic_mode;
+            auto sem=anpm::semantic::semantic_request(*ram_store,prompt,so);
+            std::string decision=sem.at("decision");
+            run["semantic"]=sem;
+            stage_fn("semantic","Interpret source evidence and plan admitted operations",decision,sem);
+            if(semantic_mode=="assist" && sem.at("owned").get<bool>()) {
+                run["variant"]="semantic_v1";
+                run["reason"]=sem.value("reason",decision);
+                if(decision=="execute" || decision=="clarify" || decision=="cancel") {
+                    run["route"]="moc";
+                    run["answer"]=sem.at("answer");
+                    run["accepted"]=true;
+                    run["bindings"]=sem.at("graph");
+                    run["route_kind"]=decision;
+                    if(sem.contains("selected")) {
+                        run["contract_id"]=sem.at("selected").at("contract_id");
+                        run["program"]=sem.at("selected").value("program",json::array());
+                    }
+                    adm_fn(decision=="execute"?"hit":"deferred","Semantic request decision",decision,
+                           {{"contract_id",run.value("contract_id","")},{"detail",run["reason"]}});
+                    return finalize(run);
+                }
+                // A failed semantic check cannot re-enter the first-match waterfall.
+                adm_fn("withheld","No safe local plan",decision,{{"reason",run["reason"]}});
+                if(teacher_blocked || is_teacher_blocked()) {
+                    run["route"]="error";return finalize(run);
+                }
+                try {
+                    json native=call_inkling(prompt,{{"general_text",true},{"max_tokens",
+                              general_max_tokens ? json(*general_max_tokens) : json(nullptr)}});
+                    run["native"]=native;
+                    run["answer"]=native.value("answer",json(nullptr));
+                    run["route"]=native.value("route","inkling");
+                    run["prompt_rows"]=native.value("prompt_rows",json(nullptr));
+                    run["decode_rows"]=native.value("decode_rows",json(nullptr));
+                    stage_fn("native","Inkling receives the unresolved request","executed",
+                             {{"request_id",native.value("id",json(nullptr))}});
+                } catch(const std::exception &ex) {
+                    run["route"]="error";
+                    run["reason"]=ex.what();
+                    stage_fn("native","Inkling inference","error",{{"error",ex.what()}});
+                }
+                return finalize(run);
+            }
+        }
+
+        if (run_plugins(1, 110)) return finalize(run);
 
         /* 110: missing_slot (libanpm_domains_core.so) */
         {
             char *ms_out = nullptr;
+            run["reader_attempts"].push_back("anpm_missing_slot_handle");
             int mrc = anpm_missing_slot_handle(store_path.c_str(), prompt.c_str(), &ms_out);
             if (mrc == 1 && ms_out) {
                 json ms = json::parse(ms_out);
@@ -2022,6 +2124,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
         /* 120..130: count_clarification handoff & serve (libanpm_counting.so) + 111..139 plugins */
         {
             char *nh_out = nullptr;
+            run["reader_attempts"].push_back("anpm_count_numerical_handoff");
             int nhrc = anpm_count_numerical_handoff(store_path.c_str(), prompt.c_str(), &nh_out);
             if (nhrc == 1 && nh_out) {
                 json nhj = json::parse(nh_out);
@@ -2032,6 +2135,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             if (nh_out) anpm_counting_free(nh_out);
 
             char *cc_out = nullptr;
+            run["reader_attempts"].push_back("anpm_count_clarification_serve");
             int ccrc = anpm_count_clarification_serve(store_path.c_str(), prompt.c_str(), &cc_out);
             if (ccrc == 1 && cc_out) {
                 json ccj = json::parse(cc_out);
@@ -2041,11 +2145,12 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             }
             if (cc_out) anpm_counting_free(cc_out);
         }
-        if (run_plugins(111, 139)) return finalize(run);
+        if (run_plugins(111, 140)) return finalize(run);
 
         /* 140: repeated_choices (libanpm_induced.so) + choice_role_veto */
         {
             char *rc_out = nullptr;
+            run["reader_attempts"].push_back("anpm_repeated_choices_serve");
             int rrc = anpm_repeated_choices_serve(store_path.c_str(), prompt.c_str(), &rc_out);
             if (rc_out) {
                 json rcj = json::parse(rc_out);
@@ -2089,7 +2194,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
         }
 
         /* 141..149 plugins */
-        if (run_plugins(141, 149)) return finalize(run);
+        if (run_plugins(141, 150)) return finalize(run);
 
         /* 150: portable_purchase + induced_route */
         if (handle_portable_and_induced_cpp(store_path, prompt, run, stage_fn, adm_fn)) {
@@ -2097,11 +2202,12 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
         }
 
         /* 151..159 plugins */
-        if (run_plugins(151, 159)) return finalize(run);
+        if (run_plugins(151, 160)) return finalize(run);
 
         /* 160: linear_factor (libanpm_retail.so) */
         {
             char *lf_out = nullptr;
+            run["reader_attempts"].push_back("anpm_linear_factor_serve");
             int lrc = anpm_linear_factor_serve(store_path.c_str(), prompt.c_str(), &lf_out);
             if (lrc == 1 && lf_out) {
                 json lf = json::parse(lf_out);
@@ -2115,6 +2221,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
         /* 170..180: receipt_equation & purchase_roles (libanpm_purchase.so) + 161..189 plugins */
         {
             char *re_out = nullptr;
+            run["reader_attempts"].push_back("anpm_receipt_equation_serve");
             int rerc = anpm_receipt_equation_serve(store_path.c_str(), prompt.c_str(), &re_out);
             if (rerc == 1 && re_out) {
                 json rej = json::parse(re_out);
@@ -2126,6 +2233,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
 
             if (prompt.find('$') != std::string::npos) {
                 char *pr_out = nullptr;
+                run["reader_attempts"].push_back("anpm_purchase_roles_lookup");
                 int prrc = anpm_purchase_roles_lookup(store_path.c_str(), prompt.c_str(), &pr_out);
                 if (prrc == 1 && pr_out) {
                     json prj = json::parse(pr_out);
@@ -2157,11 +2265,12 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
                 if (pr_out) anpm_purchase_free(pr_out);
             }
         }
-        if (run_plugins(161, 189)) return finalize(run);
+        if (run_plugins(161, 190)) return finalize(run);
 
         /* 190: discrete_relation (libanpm_relations.so) */
         {
             char *dr_out = nullptr;
+            run["reader_attempts"].push_back("anpm_discrete_relation_serve");
             int drc = anpm_discrete_relation_serve(store_path.c_str(), prompt.c_str(), &dr_out);
             if (drc == 1 && dr_out) {
                 json dr = json::parse(dr_out);
@@ -2175,6 +2284,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
         /* 200: two_port_frames (libanpm_science.so) + 191..209 plugins */
         {
             char *tp_out = nullptr;
+            run["reader_attempts"].push_back("anpm_two_port_serve");
             int tprc = anpm_two_port_serve(store_path.c_str(), prompt.c_str(), &tp_out);
             if (tprc == 1 && tp_out) {
                 json tpj = json::parse(tp_out);
@@ -2184,11 +2294,12 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             }
             if (tp_out) anpm_science_free(tp_out);
         }
-        if (run_plugins(191, 209)) return finalize(run);
+        if (run_plugins(191, 210)) return finalize(run);
 
         /* 210: fixed_price (libanpm_retail.so) */
         {
             char *fp_out = nullptr;
+            run["reader_attempts"].push_back("anpm_fixed_price_serve");
             int frc = anpm_fixed_price_serve(store_path.c_str(), prompt.c_str(), &fp_out);
             if (frc == 1 && fp_out) {
                 json fpj = json::parse(fp_out);
@@ -2200,7 +2311,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
         }
 
         /* 211..219 plugins */
-        if (run_plugins(211, 219)) return finalize(run);
+        if (run_plugins(211, 220)) return finalize(run);
 
         /* 220: interval_induction (src/interval_induction.cpp) */
         if (auto iv = interval_serve_cpp(store_path, prompt)) {
@@ -2211,6 +2322,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
         /* 230..250: three_port_induction, rate_alias, rate_composition (libanpm_science.so) + plugins */
         {
             char *s_out = nullptr;
+            run["reader_attempts"].push_back("anpm_three_port_serve");
             if (anpm_three_port_serve(store_path.c_str(), prompt.c_str(), &s_out) == 1 && s_out) {
                 json sj = json::parse(s_out);
                 anpm_science_free(s_out);
@@ -2219,6 +2331,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             }
             if (s_out) { anpm_science_free(s_out); s_out = nullptr; }
 
+            run["reader_attempts"].push_back("anpm_rate_alias_serve");
             if (anpm_rate_alias_serve(store_path.c_str(), prompt.c_str(), &s_out) == 1 && s_out) {
                 json sj = json::parse(s_out);
                 anpm_science_free(s_out);
@@ -2227,6 +2340,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             }
             if (s_out) { anpm_science_free(s_out); s_out = nullptr; }
 
+            run["reader_attempts"].push_back("anpm_rate_composition_serve");
             if (anpm_rate_composition_serve(store_path.c_str(), prompt.c_str(), &s_out) == 1 && s_out) {
                 json sj = json::parse(s_out);
                 anpm_science_free(s_out);
@@ -2235,11 +2349,12 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             }
             if (s_out) { anpm_science_free(s_out); s_out = nullptr; }
         }
-        if (run_plugins(221, 259)) return finalize(run);
+        if (run_plugins(221, 260)) return finalize(run);
 
         /* 260: event_scope (libanpm_relations.so) */
         {
             char *es_out = nullptr;
+            run["reader_attempts"].push_back("anpm_event_scope_serve");
             int erc = anpm_event_scope_serve(store_path.c_str(), prompt.c_str(), &es_out);
             if (erc == 1 && es_out) {
                 json es = json::parse(es_out);
@@ -2250,9 +2365,11 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             if (es_out) anpm_relations_free(es_out);
         }
 
+        if (run_plugins(261, 270)) return finalize(run);
         /* 270: role_projection (libanpm_relations.so) */
         {
             char *rp_out = nullptr;
+            run["reader_attempts"].push_back("anpm_role_projection_serve");
             int rrc = anpm_role_projection_serve(store_path.c_str(), prompt.c_str(), &rp_out);
             if (rrc == 1 && rp_out) {
                 json rp = json::parse(rp_out);
@@ -2263,9 +2380,11 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             if (rp_out) anpm_relations_free(rp_out);
         }
 
+        if (run_plugins(271, 280)) return finalize(run);
         /* 280: scalar_relation (libanpm_relations.so) */
         {
             char *sr_out = nullptr;
+            run["reader_attempts"].push_back("anpm_scalar_relation_serve");
             int src = anpm_scalar_relation_serve(store_path.c_str(), prompt.c_str(), &sr_out);
             if (src == 1 && sr_out) {
                 json sr = json::parse(sr_out);
@@ -2279,6 +2398,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
         /* 290..300: capacity_lesson, food_science (libanpm_science.so) + 281..309 plugins */
         {
             char *s_out = nullptr;
+            run["reader_attempts"].push_back("anpm_capacity_serve");
             if (anpm_capacity_serve(store_path.c_str(), prompt.c_str(), &s_out) == 1 && s_out) {
                 json sj = json::parse(s_out);
                 anpm_science_free(s_out);
@@ -2287,6 +2407,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             }
             if (s_out) { anpm_science_free(s_out); s_out = nullptr; }
 
+            run["reader_attempts"].push_back("anpm_food_serve");
             if (anpm_food_serve(store_path.c_str(), prompt.c_str(), &s_out) == 1 && s_out) {
                 json sj = json::parse(s_out);
                 anpm_science_free(s_out);
@@ -2295,7 +2416,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             }
             if (s_out) { anpm_science_free(s_out); s_out = nullptr; }
         }
-        if (run_plugins(281, 309)) return finalize(run);
+        if (run_plugins(281, 310)) return finalize(run);
 
         /* 310: goods_apps (libanpm_retail.so) */
         {
@@ -2402,6 +2523,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
         /* 320..340: part_quantity_runtime (science), count_lesson (counting), transfer_inference (science) + plugins */
         {
             char *s_out = nullptr;
+            run["reader_attempts"].push_back("anpm_part_quantity_serve");
             if (anpm_part_quantity_serve(store_path.c_str(), prompt.c_str(), &s_out) == 1 && s_out) {
                 json sj = json::parse(s_out);
                 anpm_science_free(s_out);
@@ -2410,6 +2532,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             }
             if (s_out) { anpm_science_free(s_out); s_out = nullptr; }
 
+            run["reader_attempts"].push_back("anpm_count_lesson_serve");
             if (anpm_count_lesson_serve(store_path.c_str(), prompt.c_str(), &s_out) == 1 && s_out) {
                 json sj = json::parse(s_out);
                 anpm_counting_free(s_out);
@@ -2418,6 +2541,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             }
             if (s_out) { anpm_counting_free(s_out); s_out = nullptr; }
 
+            run["reader_attempts"].push_back("anpm_transfer_serve");
             if (anpm_transfer_serve(store_path.c_str(), prompt.c_str(), &s_out) == 1 && s_out) {
                 json sj = json::parse(s_out);
                 anpm_science_free(s_out);
@@ -2426,7 +2550,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
             }
             if (s_out) { anpm_science_free(s_out); s_out = nullptr; }
         }
-        if (run_plugins(311, 399)) return finalize(run);
+        if (run_plugins(311, 400)) return finalize(run);
     }
 
     /* ========== Priority 400: Conditional Plan (oven + oats) ========== */
@@ -2438,6 +2562,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
         }
     }
 
+    if (is_ram_store && run_plugins(401,410)) return finalize(run);
     /* ========== Priority 410-420: Calendar Compound & Numeric Desktop ========== */
     if (image_val.is_null()) {
         /* 410: Calendar compound (libanpm_domains_core.so) */
@@ -2485,9 +2610,11 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
         }
         if (cc_out) anpm_domains_core_free(cc_out);
 
+    if (is_ram_store && run_plugins(411,420)) return finalize(run);
         /* 420: Numeric desktop (libanpm_domains_core.so) */
         if (is_ram_store) {
             char *nd_out = nullptr;
+            run["reader_attempts"].push_back("anpm_numeric_bind_and_serve");
             int ndrc = anpm_numeric_bind_and_serve(store_path.c_str(), prompt.c_str(),
                                                    reference.iso_utc().c_str(), &nd_out);
             if (ndrc == 1 && nd_out) {
@@ -2500,6 +2627,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
         }
     }
 
+    if (is_ram_store && run_plugins(421,430)) return finalize(run);
     /* ========== Priority 430: Money Composition & Learned Order ========== */
     std::optional<json> money;
     if (is_ram_store && image_val.is_null()) {
@@ -2510,12 +2638,14 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
 
         if (has_order_model) {
             char *lo_out = nullptr;
+            run["reader_attempts"].push_back("anpm_learned_order_serve");
             int lrc = anpm_learned_order_serve(store_path.c_str(), prompt.c_str(), &lo_out);
             if (lrc == 1 && lo_out) money = json::parse(lo_out);
             if (lo_out) anpm_retail_free(lo_out);
         }
         if (!money.has_value()) {
             char *ms_out = nullptr;
+            run["reader_attempts"].push_back("anpm_money_serve");
             int mrc = anpm_money_serve(store_path.c_str(), prompt.c_str(), &ms_out);
             if (mrc == 1 && ms_out) money = json::parse(ms_out);
             if (ms_out) anpm_retail_free(ms_out);
@@ -2581,9 +2711,11 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
         run["execution_route"] = "ANPM \xe2\x86\x92 Inkling fallback";
     }
 
+    if (is_ram_store && run_plugins(431,440)) return finalize(run);
     /* ========== Priority 440: Retail Live (libanpm_retail.so) ========== */
     if (!money.has_value() && image_val.is_null() && is_ram_store) {
         char *rl_out = nullptr;
+        run["reader_attempts"].push_back("anpm_retail_live_serve");
         int rrc = anpm_retail_live_serve(store_path.c_str(), prompt.c_str(),
                                          reference.iso_utc().c_str(), nullptr, &rl_out);
         if (rrc == 1 && rl_out) {
@@ -2595,10 +2727,12 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
         if (rl_out) anpm_retail_free(rl_out);
     }
 
+    if (is_ram_store && run_plugins(441,450)) return finalize(run);
     /* ========== Priority 450: Grounded Desktop (libanpm_grounded.so) ========== */
     if (!money.has_value() && (grounded || !image_val.is_null())) {
         std::string img_str = image_val.is_null() ? "" : image_val.dump();
         char *gh_out = nullptr;
+        run["reader_attempts"].push_back("anpm_grounded_handle");
         int grc = anpm_grounded_handle(store_path.c_str(), prompt.c_str(),
                                        reference.iso_utc().c_str(),
                                        image_val.is_null() ? nullptr : img_str.c_str(), &gh_out);
@@ -2611,6 +2745,7 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
         if (gh_out) anpm_grounded_free(gh_out);
     }
 
+    if (is_ram_store && run_plugins(451,499)) return finalize(run);
     /* ========== Core Domain Recognition: Task Facets, Temp, Percentage, Calendar ========== */
     {
         char *td_out = nullptr;
@@ -2911,13 +3046,21 @@ json engine_ask_cpp(const std::string &store_path_in, const std::string &prompt,
         }
         context = json::parse(c_out);
         anpm_domains_core_free(c_out);
-        if (compiled_pct) {
-            context["policy"] = "teacher-graph-v1";
-            context["graph_schema"] = "numeric-dag-v1";
-        }
-
         try {
-            auto record = lookup_exec(context);
+            std::optional<json> record;
+            if (compiled_pct) {
+                const auto keys = anpm::pct_keys::candidates(context);
+                context = keys.front();
+                for (const auto &key : keys) {
+                    record = lookup_exec(key);
+                    if (record) {
+                        context = key;
+                        break;
+                    }
+                }
+            } else {
+                record = lookup_exec(context);
+            }
             if (!record) {
                 adm_fn("miss", "First encounter \xc2\xb7 teacher required", "miss",
                        {{"contract", context}});
@@ -3278,6 +3421,7 @@ int anpm_engine_ask(const char *store_path, const char *prompt,
                 return -1;
             }
         }
+        opts.erase("turn_state");
         std::string sp = (store_path && *store_path) ? std::string(store_path) : "";
         json run = engine_ask_cpp(sp, prompt, opts, teacher_cb, teacher_ctx, event_cb, event_ctx);
         *run_json_out = dup_string(run.dump());

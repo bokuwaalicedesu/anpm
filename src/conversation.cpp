@@ -860,6 +860,7 @@ json normalize_conversation_state(const char *state_json) {
     }
     if (parsed.contains("turn") && parsed["turn"].is_number_integer()) state["turn"] = parsed["turn"];
     if (parsed.contains("scene_run")) state["scene_run"] = parsed["scene_run"];
+    if (parsed.contains("semantic_context")) state["semantic_context"] = parsed["semantic_context"];
     if (parsed.contains("receipt_question")) state["receipt_question"] = parsed["receipt_question"];
     if (parsed.contains("count_question")) state["count_question"] = parsed["count_question"];
     if (parsed.contains("holdings") && parsed["holdings"].is_object()) {
@@ -1528,6 +1529,11 @@ int anpm_conversation_resolve(const char *state_json, const char *prompt,
         json work = state["holdings"];
         bool attached = opts.value("attached", false);
 
+        // A pending clarification belongs to exactly the next top-level turn.
+        json turn_state={{"id",state["id"]},{"turn",turn}};
+        if(!attached) for(auto key:{"semantic_context","receipt_question","count_question"})
+            if(state.contains(key) && state[key].is_object()) turn_state[key]=state[key];
+        state.erase("semantic_context");
         state["receipt_question"] = nullptr;
         state["count_question"] = nullptr;
 
@@ -1543,6 +1549,7 @@ int anpm_conversation_resolve(const char *state_json, const char *prompt,
         auto do_dispatch = [&](const std::string &q) -> json {
             if (dispatch_cb) {
                 json req = {{"kind", "dispatch"}, {"prompt", q}};
+                if(q==pstr) req["turn_state"]=turn_state;
                 char *resp = nullptr;
                 char *err = nullptr;
                 int rc = dispatch_cb(dispatch_ctx, req.dump().c_str(), &resp, &err);
@@ -1557,6 +1564,7 @@ int anpm_conversation_resolve(const char *state_json, const char *prompt,
             }
             json sub_opts = opts;
             sub_opts.erase("conversation");
+            if(q==pstr) sub_opts["turn_state"]=turn_state;
             sub_opts["save"] = false;
             std::string sp = opts.value("store_path", "");
             return engine_ask_cpp(sp, q, sub_opts, nullptr, nullptr, nullptr, nullptr);
@@ -1753,6 +1761,11 @@ int anpm_conversation_resolve(const char *state_json, const char *prompt,
             }
         }
 
+        if(out.contains("semantic") && out["semantic"].value("mode","")=="assist" &&
+           out["semantic"].contains("context"))
+            state["semantic_context"]=out["semantic"]["context"];
+        if(out.value("variant","")=="learned_count_clarification" && out.contains("clarification_binding"))
+            state["count_question"]={{"source",pstr},{"binding",out["clarification_binding"]}};
         if (out.contains("purchase_clarification_pending")) {
             state["receipt_question"] = out["purchase_clarification_pending"];
         }

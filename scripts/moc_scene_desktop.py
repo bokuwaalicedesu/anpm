@@ -7,18 +7,17 @@ from pathlib import Path
 import shutil
 import signal
 import subprocess
-import sys
 import tempfile
 import tkinter as tk
 from tkinter import ttk
 
+from moc_native_grounded import grounded_library_path
 from desktop_sizes import format_size
 from desktop_style import BG, FONT, INK, MUTED, PANEL, duration, flat_button, label
 from path_native_client import STATE
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULE = ROOT / "research/scene-renderer"
 STUDIES = ROOT / "docs/experiments"
 STUDY_MODE = "ANPM only · original studio"
 STUDIO_CHECKPOINT = STUDIES / "2026-12-12-scene-router-transfer/verified-store"
@@ -349,14 +348,14 @@ class SceneDialog:
                 store = STUDIO_CHECKPOINT
                 if not (store / "scene-pathways-v1").is_dir():
                     raise OSError("The original studio study checkpoint is unavailable.")
-            args = [sys.executable, str(MODULE / "generate.py"), "--mode", mode, "--prompt", prompt,
+            args = [str(grounded_library_path().with_name("anpm-scene")), "--mode", mode, "--prompt", prompt,
                     "--out", str(self.folder), "--backend", "software"]
             chat = self.conversation() if getattr(self, "conversation", None) and self.run_mode != STUDY_MODE else None
             self.render_context = chat.scene_context() if chat else None
             if self.render_context is not None:
                 chat_id, previous = self.render_context
                 args.extend(["--conversation-id", chat_id])
-                if previous and mode != "inkling-only":
+                if previous:
                     args.extend(["--parent-run", previous])
             if mode != "anpm-only" and self.budget.get() != "Auto":
                 args.extend(["--max-tokens", self.budget.get()])
@@ -364,7 +363,8 @@ class SceneDialog:
                 args.extend(["--store", str(store)])
             with (job / "run.log").open("wb") as log:
                 self.process = subprocess.Popen(args, cwd=ROOT, stdin=subprocess.DEVNULL,
-                                                stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+                                                stdout=log, stderr=subprocess.STDOUT, start_new_session=True,
+                                                env=dict(os.environ, ANPM_DESKTOP_NATIVE_QUEUE="1"))
         except (OSError, KeyError) as exc:
             self.status.set(f"Could not start the run. {exc}")
             return

@@ -1,3 +1,4 @@
+#include "anpm/maintenance.h"
 #include "anpm/graph_codec.h"
 #include "anpm/ram_guard.h"
 #include "anpm/store.h"
@@ -120,6 +121,7 @@ void print_usage(std::ostream &os) {
        << "  --retry-failed               retry failed curriculum compilation jobs using saved answers\n"
        << "  --phase3-batch FILE          run Phase 3 external-stimuli training batch\n"
        << "  --out DIR                    output directory for --phase3-batch\n"
+       << "  --queue-only                 queue answer evidence for later manual review (--phase3-batch)\n"
        << "  --review-timeout SEC         review wait timeout for --phase3-batch (default: 300)\n"
        << "  --evidence-audit             run read-only cryptographic provenance & tamper audit\n"
        << "  --archive DIR                optional desktop-study archive directory for --evidence-audit\n"
@@ -134,6 +136,9 @@ void print_usage(std::ostream &os) {
 } // namespace
 
 int main(int argc, char **argv) {
+#ifdef ANPM_V2
+    anpm_attach_learning_thread();
+#endif
     std::string store = default_store();
     bool do_once = false;
     bool do_daemon = false;
@@ -144,7 +149,7 @@ int main(int argc, char **argv) {
     bool do_revisit = false;
     bool retry_failed = false;
     bool include_records = false;
-    bool allow_manual = false;
+    bool allow_manual = false, queue_only = false;
     int max_cycles = 0;
     int poll_ms = 200;
     int review_timeout = 300;
@@ -219,6 +224,8 @@ int main(int argc, char **argv) {
             out_dir = need_arg(i, "--out");
         } else if (arg == "--review-timeout") {
             review_timeout = std::atoi(need_arg(i, "--review-timeout").c_str());
+        } else if (arg == "--queue-only") {
+            queue_only = true;
         } else if (arg == "--allow-manual") {
             allow_manual = true;
         } else if (arg == "--evidence-audit") {
@@ -384,7 +391,7 @@ int main(int argc, char **argv) {
             }
             json opts = {
                 {"review_timeout_s", review_timeout},
-                {"allow_manual", allow_manual}
+                {"allow_manual", allow_manual || queue_only}, {"queue_only", queue_only}
             };
             char *out = nullptr;
             int rc = anpm_phase3_batch_run(store.c_str(), phase3_path.c_str(), out_dir.c_str(),

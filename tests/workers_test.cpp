@@ -322,6 +322,71 @@ void test_router_cycle_dedup_publish_and_cold_proof() {
     REQUIRE(anpm_workers_unregister_qualifier("override:proposal") == 1);
 }
 
+void test_semantic_preflight_and_cold_recovery() {
+    ++g_tests_run;
+    TempDir tmp;
+    EnvGuard mode("ANPM_ROUTER_TEACHING", "manual");
+    EnvGuard adapter("ANPM_TEACHER_ADAPTER", "native");
+    MockTeacher teacher;
+    teacher.fail_if_called = true;
+    char *out = nullptr;
+    const auto root = tmp.path / "router-teaching-v1";
+    for (const char *reason : {"read_only", "offline", "teacher_blocked", "requires_context",
+                               "previous_turn"}) {
+        auto rec = make_text_run("do-not-retain-this-fragment");
+        auto &sem = rec["semantic"];
+        sem = {{"schema", "anpm.semantic.v1"}, {"mode", "assist"},
+               {"decision", "missing_capability"}, {"graph", {{"private_turn", "sensitive"}}}};
+        const std::string policy = reason;
+        if (policy == "requires_context") sem["requires_context"] = true;
+        else if (policy == "previous_turn") sem["graph"]["previous_turn"] = 1;
+        else rec[policy] = true;
+        REQUIRE(anpm_router_cycle_enqueue_text(tmp.path.c_str(), "Each pin.", rec.dump().c_str(),
+                                               0, &out) == 1);
+        REQUIRE(json::parse(take_worker_json(out)).at("decision") == "skipped");
+        REQUIRE(!fs::exists(root));
+    }
+    REQUIRE(anpm_router_cycle_verified_example(tmp.path.c_str(), "../missing", &out) == -1);
+    REQUIRE(out == nullptr && !fs::exists(root));
+    auto enqueue = [&](const std::string &name, const std::string &diagnosis) {
+        auto rec = make_text_run(name);
+        rec["semantic"] = {{"schema", "anpm.semantic.v1"}, {"mode", "assist"},
+                           {"decision", diagnosis}, {"graph", {{"private_turn", "not retained"}}}};
+        REQUIRE(anpm_router_cycle_enqueue_text(tmp.path.c_str(), "Question", rec.dump().c_str(),
+                                               0, &out) == 1);
+        json decision = json::parse(take_worker_json(out));
+        REQUIRE(decision.at("decision") == "queued");
+        return decision.at("id").get<std::string>() + ".json";
+    };
+    for (const char *reason : {"contradiction","clarify","backend_failure","invalid_dependency","resource_limit"}) {
+        auto file = enqueue(reason, reason);
+        json item = read_json_file(root / "pending" / file);
+        REQUIRE(item.at("semantic_gap") == reason);
+        REQUIRE(item.dump().find("private_turn") == std::string::npos);
+        REQUIRE(anpm_router_cycle_run_once(tmp.path.c_str(), R"({"skip_ram_check":true})",
+                                           MockTeacher::callback, &teacher, &out) == 1);
+        REQUIRE(json::parse(take_worker_json(out))["completed"] == 1);
+        REQUIRE(read_json_file(root / "done" / file).at("decision") == "withheld");
+    }
+    auto file = enqueue("prepared-before-interruption", "language_gap");
+    auto pending = root / "pending" / file;
+    auto item = read_json_file(pending);
+    item["curriculum"] = nullptr;
+    item["variant"] = nullptr;
+    write_json_durable(pending, item);
+    ensure_dir(root / "prepared");
+    write_json_durable(root / "prepared" / file, {
+        {"id", item.at("id")}, {"kind","request"}, {"decision","admitted"},
+        {"rules",json::array()}, {"probes",json::array()}});
+    REQUIRE(anpm_router_cycle_run_once(tmp.path.c_str(),
+            R"({"skip_ram_check":true,"enqueue_followups":true})",
+            MockTeacher::callback, &teacher, &out) == 1);
+    REQUIRE(json::parse(take_worker_json(out))["completed"] == 1);
+    REQUIRE(fs::is_regular_file(root / "done" / file));
+    REQUIRE(!fs::exists(root / "prepared" / file));
+    REQUIRE(teacher.calls == 0);
+}
+
 void test_router_cycle_capture_limits_scene_and_interrupted() {
     ++g_tests_run;
     TempDir tmp;
@@ -1071,6 +1136,15 @@ void test_evidence_audit_and_tamper_detection() {
     REQUIRE(clean["summary"]["claims_valid"] == 1);
     REQUIRE(clean["summary"]["witnesses_valid"] == 1);
     REQUIRE(clean["summary"]["explanations_valid"] == true);
+    /* Link inventory is an object. Even one rejected file must invalidate the audit. */
+    ensure_dir(tmp.path / "context-links");
+    const auto bad_link = tmp.path / "context-links" / (std::string(64, '0') + ".acl");
+    write_json_durable(bad_link, {{"kind", "not-an-edge"}});
+    REQUIRE(anpm_evidence_audit_store(tmp.path.c_str(), nullptr, &out) == 1);
+    auto broken = json::parse(take_worker_json(out));
+    REQUIRE(broken.at("valid") == false);
+    REQUIRE(broken.at("issues").at(0).at("kind") == "dendrite");
+    REQUIRE(fs::remove(bad_link));
 
     /* 2. Verify individual desktop-study manifest & case_status parity */
     json study = {
@@ -1143,6 +1217,7 @@ void test_evidence_audit_and_tamper_detection() {
 int main() {
     test_bplist_and_router_bank();
     test_router_cycle_dedup_publish_and_cold_proof();
+    test_semantic_preflight_and_cold_recovery();
     test_router_cycle_capture_limits_scene_and_interrupted();
     test_router_cycle_concurrency_retry_conflict_corrupt_and_ram();
     test_router_worker_stale_claim_and_revisit();

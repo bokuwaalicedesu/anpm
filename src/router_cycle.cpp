@@ -1,4 +1,7 @@
+#include "percentage_keys.hpp"
 #include "workers_internal.hpp"
+#include "scene_review.hpp"
+#include "semantic_teaching.hpp"
 
 #include "anpm/domains_core.h"
 #include "anpm/graph_codec.h"
@@ -743,16 +746,18 @@ std::optional<std::pair<json, json>> router_text_preview(const std::string &core
         if (anpm_pct_contract(pbind.dump().c_str(), &ctx_c) == 1 && ctx_c) {
             json base_ctx = json::parse(ctx_c);
             anpm_domains_core_free(ctx_c);
-            json graph_ctx = base_ctx;
-            graph_ctx["policy"] = "teacher-graph-v1";
-            graph_ctx["graph_schema"] = "moc.numeric-graph.v1";
             char *rec_c = nullptr;
-            json used_ctx = graph_ctx;
-            int found = anpm_store_lookup_execution(st, graph_ctx.dump().c_str(), &rec_c);
-            if (found != 1) {
-                used_ctx = base_ctx;
-                found = anpm_store_lookup_execution(st, base_ctx.dump().c_str(), &rec_c);
+            json used_ctx = base_ctx;
+            int found = 0;
+            for (const auto &key : anpm::pct_keys::candidates(base_ctx)) {
+                found = anpm_store_lookup_execution(st, key.dump().c_str(), &rec_c);
+                if (found != 0) {
+                    used_ctx = key;
+                    break;
+                }
             }
+            if (found == 0)
+                found = anpm_store_lookup_execution(st, base_ctx.dump().c_str(), &rec_c);
             if (found == 1 && rec_c) {
                 json rec = json::parse(rec_c);
                 anpm_store_free(rec_c);
@@ -972,6 +977,18 @@ json teach_default(const fs::path &root, const std::string &store_path, const js
                 if (rc < 0) throw std::runtime_error("Scene qualifier failed");
             }
         }
+        if (item.contains("parent_scene") && item.contains("child_revision")) {
+            auto nominate = [&](const std::string &question, const std::vector<std::string> &options) {
+                const auto labels = options.empty()
+                    ? std::optional<std::vector<std::string>>{}
+                    : std::optional<std::vector<std::string>>(options);
+                json observation = router_nomination_internal(root, item, question, labels, teacher_cb,
+                                                             teacher_ctx, probes, reserve, skip_ram);
+                return observation.at("label").get<std::string>();
+            };
+            auto result = anpm::scene::review_scene(store_path, item, nominate);
+            if (result) return *result;
+        }
         if (!item.value("qualified", false) ||
             !item.contains("candidate_ids") || !item["candidate_ids"].is_array() ||
             item["candidate_ids"].empty()) {
@@ -992,6 +1009,19 @@ json teach_default(const fs::path &root, const std::string &store_path, const js
                 {"proposed_domain", rec.value("label", "UNCLEAR")},
                 {"rules", json::array()},
                 {"reason", "The foreground teacher completed, but the original request subsequently failed."}};
+    }
+
+    if (kind == "request") {
+        const auto diagnosis = item.value("semantic_gap", "");
+        if (diagnosis == "clarify" || diagnosis == "contradiction" ||
+            diagnosis == "invalid_dependency" || diagnosis == "resource_limit" ||
+            diagnosis == "backend_failure") {
+            return {{"decision", "withheld"}, {"rules", json::array()},
+                    {"teaching_issue", diagnosis},
+                    {"suppress_inquiry", true},
+                    {"reason", "This request requires user evidence or a healthy dependency."}};
+        }
+        if (auto prior = replay_language_example(store_path, item)) return *prior;
     }
 
     /* Concept explanation wording review */
@@ -2628,6 +2658,7 @@ json router_enqueue_internal(const std::string &store_path, const json &item, bo
         saved["id"] = key;
         saved["created_at"] = now_unix_s();
         saved["attempts"] = 0;
+        if (kind == "request") saved["learning_protocol"] = 2;
         write_json_durable(pending, saved);
     }
     return {{"decision", duplicate ? "duplicate" : "queued"}, {"id", key}, {"work_id", key}};
@@ -2830,8 +2861,9 @@ json router_receipt_summary(const json &data) {
             }
         }
     }
-    if (data.contains("quantity_probes") && data["quantity_probes"].is_array()) {
-        for (const auto &p : data["quantity_probes"]) {
+    for (const char *field : {"quantity_probes", "language_probes"}) {
+        if (!data.contains(field) || !data[field].is_array()) continue;
+        for (const auto &p : data[field]) {
             if (p.is_object() && !p.value("reused_from_review", json(nullptr)).is_string()) {
                 add_count(p.contains("prompt_rows") ? p["prompt_rows"] : json(nullptr));
                 add_count(p.contains("decode_rows") ? p["decode_rows"] : json(nullptr));
@@ -2843,7 +2875,8 @@ json router_receipt_summary(const json &data) {
     json out = json::object();
     static const char *kSummaryKeys[] = {
         "id", "kind", "decision", "reason", "proposed_domain", "classification", "facet",
-        "root_id", "teaching_issue", "claim_id", "scope", "five_w", "contract_id", "component", "source_id"
+        "root_id", "teaching_issue", "claim_id", "scope", "five_w", "contract_id", "component", "source_id",
+        "verified_example", "semantic_gap", "reuse", "language_probe_count"
     };
     for (const char *k : kSummaryKeys) {
         if (data.contains(k)) out[k] = data[k];
@@ -3279,7 +3312,10 @@ std::optional<json> router_text_serve_internal(const std::string &store_path,
 
 using namespace anpm::workers_detail;
 
+static thread_local anpm_semantic_trainer_cb attached_trainer = nullptr;
 extern "C" {
+void anpm_router_attach_trainer(anpm_semantic_trainer_cb cb) { attached_trainer = cb; }
+
 
 const char *anpm_workers_last_error(void) { return last_error(); }
 int anpm_workers_last_errno(void) { return last_errno(); }
@@ -3361,6 +3397,23 @@ int anpm_router_cycle_enqueue_text(const char *store_path,
             set_error("run_json must be a JSON object");
             return -1;
         }
+        // Standalone queue API callers cannot override the no-write contract by
+        // supplying a stale native response from another request. Never make a
+        // conversation-dependent fragment into an independent training example.
+        for (const char *key : {"read_only", "offline", "teacher_blocked"}) {
+            if (run.contains(key) && run.at(key) == true) {
+                assign_json(json_out, {{"decision", "skipped"}, {"reason", "Observation disabled"}});
+                return 1;
+            }
+        }
+        if (auto it = run.find("semantic"); it != run.end() && it->is_object() &&
+            it->value("schema", "") == "anpm.semantic.v1" && it->value("mode", "") == "assist" &&
+            (it->value("requires_context", false) ||
+             (it->contains("graph") && it->at("graph").contains("previous_turn")))) {
+            assign_json(json_out, {{"decision", "skipped"},
+                                   {"reason", "A prior turn is required to interpret this fragment."}});
+            return 1;
+        }
         json native_in = run.contains("native") ? run["native"] : json(nullptr);
         auto native_opt = extract_teacher_data(native_in);
         std::string route = run.value("route", "");
@@ -3404,6 +3457,12 @@ int anpm_router_cycle_enqueue_text(const char *store_path,
             {"concept", concept_obj},
             {"request_id", run.contains("id") ? run["id"] : json(nullptr)}
         };
+        if (auto it = run.find("semantic"); it != run.end() && it->is_object() &&
+            it->value("schema", "") == "anpm.semantic.v1" && it->value("mode", "") == "assist") {
+            item["semantic_gap"] = it->value("decision", "unmatched");
+            // Keep the suggestion out of the independent verifier's evidence and history.
+            item["semantic_trace_sha256"] = sha256_hex(canonical_json(*it));
+        }
         for (auto it = native_opt->begin(); it != native_opt->end(); ++it) {
             item[it.key()] = it.value();
         }
@@ -3431,6 +3490,30 @@ int anpm_router_cycle_enqueue_scene(const char *store_path,
     }
     try {
         json req = json::parse(req_json);
+        // A preserved-object edit has two teacher receipts and two sealed
+        // revisions. It is a review candidate, never a verified rule here.
+        if (req.contains("preservation_review")) {
+            const auto &item = req.at("preservation_review");
+            const auto &parent = item.at("parent_scene").at("revision");
+            const auto &child = item.at("child_revision");
+            const auto &confirmation = item.at("role_check");
+            const auto session = item.at("conversation_id").get<std::string>();
+            if (item.at("kind") != "scene" || item.at("variant") != "preservation" ||
+                item.contains("review_key") || item.contains("rules") || item.contains("qualified") ||
+                item.at("teacher_id").get<std::string>().empty() || item.at("teacher_finish") != "eos" ||
+                confirmation.at("teacher_id").get<std::string>().empty() ||
+                confirmation.at("teacher_id") == item.at("teacher_id") ||
+                confirmation.at("teacher_finish") != "eos" ||
+                confirmation.at("teacher_provider") != item.at("teacher_provider") ||
+                session.empty() || parent.at("conversation_id") != session || child.at("conversation_id") != session ||
+                child.at("request_id") != item.at("request_id") || child.at("parent") != parent.at("revision_id") ||
+                !is_hex64(parent.at("revision_id").get<std::string>()) ||
+                !is_hex64(child.at("revision_id").get<std::string>()) ||
+                !item.at("binding").is_object())
+                throw std::invalid_argument("Invalid scene preservation review");
+            assign_json(json_out, router_enqueue_internal(store_path, item, false));
+            return 1;
+        }
         std::string prompt = req.value("prompt", "");
         json inf = req.contains("inference") && req["inference"].is_object() ? req["inference"] : json::object();
         if (inf.value("mode", "") != "anpm-enabled" ||
@@ -3743,6 +3826,13 @@ int anpm_router_cycle_run_once(const char *store_path,
                 }
             }
 
+            if (kind == "request" && attached_trainer && !teacher_cb && !skip_ram &&
+                !override_verifier && item.value("learning_protocol", 0) == 2 &&
+                !attached_trainer(resolved_store.c_str(), marker.stem().c_str())) {
+                retry_marker(marker, item, "Semantic lesson paused, receipt retained");
+                continue;
+            }
+
             /* Claim file during active evaluation (cleaned up in RAII guard) */
             fs::path claim_file = root / "pending" / (marker.filename().string() + ".claim");
             struct ClaimGuard {
@@ -3830,6 +3920,7 @@ int anpm_router_cycle_run_once(const char *store_path,
                     ensure_dir(staged.parent_path());
                     write_json_durable(staged, result);
                 }
+                retain_language_example(store_path, item, result);
                 packets.push_back(Packet{marker, item, result});
             } catch (const std::exception &exc) {
                 retry_marker(marker, item, exc.what());
@@ -3879,10 +3970,12 @@ int anpm_router_cycle_run_once(const char *store_path,
             std::string pkind = p.item.value("kind", "");
             std::string pdec = p.result.value("decision", "");
             if (enqueue_followups && (pkind == "scene" || pkind == "request") &&
-                !p.item.value("curriculum", false) &&
+                (!p.item.contains("curriculum") || p.item.at("curriculum").is_null() ||
+                 p.item.at("curriculum") == false) && !p.result.contains("reuse") &&
+                !p.result.value("suppress_inquiry", false) &&
                 (pdec == "withheld" ||
                  ((pdec == "admitted" || pdec == "verified") &&
-                  p.item.value("variant", "") != "concept_explanation"))) {
+                  p.item.value("variant", json(nullptr)) != "concept_explanation"))) {
                 try {
                     agenda_enqueue_inquiry_internal(store_path, p.item, p.result);
                 } catch (...) {
@@ -3921,6 +4014,8 @@ int anpm_router_cycle_run_once(const char *store_path,
             {"updated_at", now_unix_s()},
             {"items", items}
         };
+        if (attached_trainer && !teacher_cb && !skip_ram && !override_verifier)
+            report["semantic_review_complete"] = attached_trainer(resolved_store.c_str(), "") == 1;
         write_json_durable(root / "last-cycle.json", report);
         assign_json(json_out, report);
         return 1;

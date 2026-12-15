@@ -129,57 +129,37 @@ def render_file(source, out, width, height, backend):
 
 def qualify(prompt, target, store, receipt, report, backend, *, observe_link=None):
     """Admit only a completed teacher whose reconstruction independently rendered the same PNG."""
-    from scene_binding import learn
-    from scene_program import compile_scene, emit_scene, inspect_scene, material_meshes
-    from scene_pathways import save
+    from moc_native_grounded import qualify_scene
+    from scene_program import compile_scene, inspect_scene
+    from scene_edit_learning import ask_models, subject, teach
 
     started = perf_counter()
     result = {"decision": "withheld", "teacher_request_id": receipt.get("teacher_request_id")}
     try:
-        if not (receipt.get("engine_route") == "inkling" and receipt.get("finish_reason") == "eos"
-                and receipt.get("teacher_request_id") and receipt.get("prompt_positions", 0) > 0):
-            raise ValueError("A completed native teacher observation is required")
-        if not report.get("ok") or report.get("status") != "rendered":
-            raise ValueError("Teacher scene needs a successful render observation")
-        source = (target / "scene.mjs").read_bytes()
-        if sha256(source).hexdigest() != receipt["module_sha256"]:
-            raise ValueError("Teacher module digest mismatch")
-        graph = compile_scene(source.decode("utf-8"))
-        meshes = material_meshes(graph)
-        binding = learn(prompt, meshes)
-        from scene_edit_learning import ask_models, descriptor_for_link, subject, teach
+        graph = compile_scene((target / "scene.mjs").read_text(encoding="utf-8"))
         primary = subject(prompt)
-        if binding is None and primary is None:
-            raise ValueError("Could not ground an unambiguous editable object and material in the teacher scene")
+        request = dict(prompt=prompt, original=str(target), receipt=receipt, renderer=report,
+                       program={"asg1_hex": graph.hex()}, can_check_link=primary is not None)
+        prepared = qualify_scene(store, "prepare", **request)
         with tempfile.TemporaryDirectory(prefix="scene-qualification-") as scratch:
             run_dir = Path(scratch)
             module_path = run_dir / "scene.mjs"
-            module_path.write_text(emit_scene(graph))
+            module_path.write_text(prepared["module"], encoding="utf-8")
             check = render_file(module_path, run_dir, receipt["width"], receipt["height"], backend)
-            original_hash = sha256((target / "scene.png").read_bytes()).hexdigest()
-            rebuilt_hash = sha256((run_dir / "scene.png").read_bytes()).hexdigest()
-        result.update(original_png_sha256=original_hash, reconstructed_png_sha256=rebuilt_hash,
-                      validation_render_ms=check["sandbox"]["wall_ms"])
-        if (original_hash != rebuilt_hash or report["scene"] != check["scene"] or
-                report["three_revision"] != check["three_revision"] or report["backend"] != check["backend"]):
-            raise ValueError("Compiled graph did not reproduce the observed scene and image")
-        if primary is not None:
-            try:
-                connection = teach(store, prompt, target, graph, report, backend, render=render_file,
-                                   receipt=receipt, observe=observe_link or ask_models)
-            except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:
-                connection = {"decision":"withheld", "reason":str(exc)}
-            result["scene_connection"] = connection
-            if binding is None and connection and connection["decision"] in ("verified","already_verified"):
-                binding = descriptor_for_link(prompt, graph, connection)
-        if binding is None:
-            raise ValueError("Could not verify the primary material relationship in this teacher scene")
-        info = inspect_scene(graph)
-        proof = {"source": "Inkling visible scene and independent compiled render",
-                 "teacher_request_id": receipt["teacher_request_id"], "teacher_module_sha256": receipt["module_sha256"],
-                 "original_png_sha256": original_hash, "reconstructed_png_sha256": rebuilt_hash,
-                 "renderer_revision": report["three_revision"], "backend": check["backend"]}
-        payload = save(store, prompt, receipt["width"], receipt["height"], binding, graph, proof)
+            request.update(reconstruction=check, rebuilt=scratch)
+            result.update(qualify_scene(store, "validate", **request),
+                          validation_render_ms=check["sandbox"]["wall_ms"])
+            if primary is not None:
+                try:
+                    request["connection"] = teach(store, prompt, target, graph, report, backend,
+                                                  render=render_file, receipt=receipt,
+                                                  observe=observe_link or ask_models)
+                except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:
+                    request["connection"] = {"decision": "withheld", "reason": str(exc)}
+                result["scene_connection"] = request["connection"]
+            info = inspect_scene(graph)
+            payload = qualify_scene(store, "admit", **request)
+        binding = payload.pop("binding")
         result.update(payload, decision="admitted", nodes=len(info["nodes"]), edges=len(info["edges"]),
                       editable_ports=binding["ports"])
         write_json(target / "scene-graph.json", info)

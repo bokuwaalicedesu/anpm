@@ -77,8 +77,9 @@ class TrainingDesktopTest(unittest.TestCase):
         with patch("moc_training_desktop.subprocess.Popen") as popen:
             v.control.invoke()
             command = popen.call_args.args[0]
-            self.assertTrue(any(x.endswith("bench-learned-order.py") for x in command))
-            self.assertIn("--inkling-only", command)
+            self.assertEqual(Path(command[0]).name, "anpm-order-training")
+            self.assertEqual(command[command.index("--panel")+1], "order")
+            self.assertEqual(command[command.index("--mode")+1], "inkling-only")
             self.assertNotIn("--store", command)
             v.log.close()
 
@@ -93,4 +94,34 @@ class TrainingDesktopTest(unittest.TestCase):
             self.assertNotIn("--store",args)
             v.compare.invoke()
             self.assertEqual(popen.call_count,1)
+            v.log.close()
+
+    def test_teaching_buttons_dispatch_native_programs_and_show_native_report(self):
+        import json
+        from types import SimpleNamespace
+        v = self.view
+        v.store = SimpleNamespace(path=self.folder / "store")
+        with patch("moc_training_desktop.subprocess.Popen") as popen:
+            popen.return_value.poll.return_value = 0
+            popen.return_value.returncode = 0
+            v.train_button.invoke()
+            command = popen.call_args.args[0]
+            self.assertEqual(Path(command[0]).name, "anpm-train")
+            self.assertEqual(command[command.index("--store")+1], str(v.store.path))
+            self.assertIn("--ram-guard", command)
+            self.assertNotIn(".py", " ".join(command))
+            json.dump(dict(event="curriculum", answers=[dict(id="flat-fee-v1", answer="USD 71",
+                      teacher_ms=45.0, durable_handoff_ms=0.2)], budget=dict(taught=1, reused=0, teacher_positions=91),
+                      qualifications=[dict(id="flat-fee-v1", status="admitted", reason=None, training_ms=0.13)]),
+                      v.native_report)
+            v.poll()
+            self.assertIn("91 teacher positions", v.lesson_note["text"])
+            self.assertIn("USD 71", v.lessons.get("1.0", "end"))
+            self.assertTrue((v.output / "native-curriculum.json").exists())
+            v.topic.set(ORDER_TOPIC)
+            v.train_button.invoke()
+            command = popen.call_args.args[0]
+            self.assertEqual(Path(command[0]).name, "anpm-order-training")
+            self.assertTrue(command[command.index("--curriculum")+1].endswith("money-order-teaching-v1.json"))
+            self.assertEqual(command[command.index("--store")+1], str(v.store.path))
             v.log.close()

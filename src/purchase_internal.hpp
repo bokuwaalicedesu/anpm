@@ -529,7 +529,7 @@ public:
                                                      std::string_view prompt) const;
     std::optional<RoleResult> read(std::string_view prompt) const;
     std::optional<RoleResult> join_choices(
-        const std::vector<std::vector<SentenceParse>> &choices) const;
+        const std::vector<std::vector<SentenceParse>> &choices, bool evaluate = true) const;
 
     const json &model() const { return model_; }
     const PurchaseVocabulary *semantics() const { return semantics_.get(); }

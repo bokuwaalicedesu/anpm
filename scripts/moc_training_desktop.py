@@ -3,7 +3,6 @@ from datetime import datetime
 import json
 from pathlib import Path
 import subprocess
-import sys
 import tkinter as tk
 from tkinter import ttk
 
@@ -14,14 +13,12 @@ from moc_experiment_assets import asset_files
 from desktop_sizes import format_size
 from desktop_style import ANPM, BG, DARK, EDGE, INK, MUTED, NEURAL, PANEL, card, flat_button, label
 
-SCRIPT = Path(__file__).with_name("bench-continual-composition.py").resolve()
 STUDY = "2026-12-07-continual-composition"
 ORDER_STUDY = "2026-12-07-learned-order"
 SCOPE_STUDY = "2026-12-07-order-scope-transfer"
 ORDER_TOPIC = "Learn execution order"
 LEAF_TOPIC = "Learn fee and discount"
-ORDER_SCRIPT = SCRIPT.with_name("bench-learned-order.py")
-ORDER_TRAINER = SCRIPT.with_name("train-money-order.py")
+CURRICULA = Path(__file__).resolve().parents[1] / "benchmarks" / "curriculum"
 DEFAULT_PROMPT = "A purchase starts at USD 120. Add a fixed handling fee of USD 8, then apply a 25% discount. What is the final total?"
 
 
@@ -39,8 +36,10 @@ def read(path):
 
 class TrainingView:
     def __init__(self, page, archive, run_root, store):
+        self._poll_id = None
+        page.bind("<Destroy>", self._stop_poll, add="+")
         self.page, self.archive, self.run_root, self.store = page, Path(archive), Path(run_root), store
-        self.process = self.log = None
+        self.process = self.log = self.native_report = None
         self.paths, self.trace, self.node_map = {}, {}, {}
         self.selected_id = None
         self.asset_folder = None
@@ -174,6 +173,8 @@ class TrainingView:
             run = folder / "run.json"
             if order_mode and (folder/"training.json").exists():
                 self.paths[title + " / teacher lessons"] = folder/"training.json"
+            elif not order_mode and (folder/"native-curriculum.json").is_file():
+                self.paths[title + " / teacher lessons"] = folder/"native-curriculum.json"
             elif not traces and run.exists():
                 info = read(run)
                 if info.get("mode") == "train" and info.get("status") == "complete":
@@ -201,6 +202,22 @@ class TrainingView:
             self.load_lessons(published)
 
     def load_lessons(self, folder):
+        native_path = folder / "native-curriculum.json"
+        if native_path.is_file():
+            data = read(native_path)
+            prompts = {row["id"]: row.get("prompt") for row in read(CURRICULA / "money-v1.json")["examples"]}
+            jobs = {row["id"]: row for row in data["qualifications"]}
+            budget = data.get("budget", {})
+            self.lesson_note.configure(text=f'{len(data["answers"])} lessons   ·   {budget.get("taught", 0)} new   ·   '
+                                      f'{budget.get("reused", 0)} recovered   ·   {budget.get("teacher_positions", 0):,} teacher positions')
+            chunks = []
+            for row in data["answers"]:
+                job = jobs.get(row["id"], {})
+                chunks.append(f"{row['id']}   /   {job.get('status', 'Pending')}\n{prompts.get(row['id'], '')}\n{row['answer']}\n"
+                              f"Inkling {timing(row.get('teacher_ms'))}    Handoff {timing(row.get('durable_handoff_ms'))}    "
+                              f"Qualification {timing(job.get('training_ms'))}\n{job.get('reason') or ''}")
+            self.set_lesson_text(chunks)
+            return
         order_report = folder / "training.json"
         linked_lessons = False
         if self.topic.get() == ORDER_TOPIC and not order_report.exists():
@@ -274,7 +291,7 @@ class TrainingView:
         self.previous_card.grid_remove()
         self.compare_row.columnconfigure(2,weight=0, minsize=0, uniform="")
         self.arm_labels[1][0].master.grid_configure(column=1)
-        if path.name in ("run.json","training.json"):
+        if path.name in ("run.json","training.json", "native-curriculum.json"):
             self.trace = {}
             self.summary.configure(text="Teacher lessons in the growing ANPM")
             for title,answer in self.arm_labels:
@@ -429,20 +446,35 @@ class TrainingView:
         order_mode = self.topic.get() == ORDER_TOPIC
         prefix = "order-" if order_mode else "curriculum-"
         self.output = self.run_root / (prefix+datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
-        script = (ORDER_TRAINER if mode == "train" else ORDER_SCRIPT) if order_mode else SCRIPT
-        args = [sys.executable,"-u",str(script),"--output",str(self.output)]
-        if not order_mode:
-            args += ["--mode",mode]
-        elif mode == "inkling-only":
-            args.append("--inkling-only")
-        if mode != "inkling-only" and hasattr(self.store, "path"):
-            args += ["--store", str(self.store.path)]
-        if mode != "train":
-            args += ["--prompt",prompt]
+        from moc_native_workers import workers_library_path
+        path = getattr(self.store, "path", self.store)
+        if mode != "inkling-only" and path is None:
+            self.status.configure(text="Please open a pathway store first.")
+            return
+        if mode == "train":
+            binary = workers_library_path().with_name("anpm-order-training" if order_mode else "anpm-train")
+            manifest = CURRICULA / ("money-order-teaching-v1.json" if order_mode else "money-v1.json")
+            args = [str(binary), "--store", str(path), "--curriculum", str(manifest)]
+            if order_mode:
+                args += ["--output", str(self.output)]
+            else:
+                self.output.mkdir()
+                self.native_report = (self.output / "native-curriculum.pending").open("w")
+                args += ["--ram-guard"]
+        else:
+            binary = workers_library_path().with_name("anpm-order-training")
+            args = [str(binary), "--mode", mode, "--panel", "order" if order_mode else "amount",
+                    "--output", str(self.output), "--prompt", prompt]
+            if mode != "inkling-only":
+                args += ["--store", str(path)]
         self.log = (self.run_root / (self.output.name+".log")).open("w")
         try:
-            self.process = subprocess.Popen(args,stdout=self.log,stderr=subprocess.STDOUT)
+            self.process = subprocess.Popen(args, stdout=self.native_report or self.log,
+                                            stderr=self.log if self.native_report else subprocess.STDOUT)
         except OSError as exc:
+            if self.native_report:
+                self.native_report.close()
+                self.native_report = None
             self.log.close()
             self.status.configure(text=str(exc))
             return
@@ -450,11 +482,17 @@ class TrainingView:
             button.configure(state="disabled")
         self.topic.configure(state="disabled")
         self.status.configure(text="Training / recovering lessons…" if mode=="train" else "Waiting for Inkling…")
-        self.page.after(150,self.poll)
+        self._poll_id = self.page.after(150, self.poll)
+
+    def _stop_poll(self, event=None):
+        if self._poll_id is not None and (event is None or event.widget is self.page):
+            self.page.after_cancel(self._poll_id)
+            self._poll_id = None
 
     def poll(self):
+        self._stop_poll()
         if self.process.poll() is None:
-            self.page.after(200,self.poll)
+            self._poll_id = self.page.after(200, self.poll)
             return
         self.log.close()
         code = self.process.returncode
@@ -465,6 +503,19 @@ class TrainingView:
         run = self.output/"run.json"
         data = read(run) if run.exists() else {}
         training = self.output/"training.json"
+        if self.native_report:
+            self.native_report.close()
+            report = Path(self.native_report.name)
+            self.native_report = None
+            if not code:
+                try:
+                    if read(report).get("event") != "curriculum":
+                        raise ValueError("Unexpected training report format.")
+                    training = self.output / "native-curriculum.json"
+                    report.rename(training)
+                except (OSError, ValueError, AttributeError) as exc:
+                    self.status.configure(text="Unable to display the training report. " + str(exc))
+                    return
         if code == 75:
             self.status.configure(text="Stopped at the RAM reserve. Completed lessons are saved.")
         elif code:
@@ -479,6 +530,17 @@ class TrainingView:
             self.refresh(training if training.exists() else run)
             self.status.configure(text="Training complete. The checkpoint is ready.")
         else:
-            self.refresh(self.output/"composition-trace.json")
+            # Preview formatting is deliberately outside native comparison timing.
+            from moc_curriculum_assets import save_assets
+            trace = self.output / "composition-trace.json"
+            preview_issue = ""
+            for arm, result in ((k, v) for k,v in read(trace).items() if k in ("anpm", "inkling")):
+                if result.get("answer"):
+                    try:
+                        save_assets(self.output, Path("assets") / arm, result["route"], result["answer"])
+                    except (OSError, subprocess.SubprocessError):
+                        preview_issue = " Receipt preview unavailable. Text saved."
+            self.refresh(trace)
             self.tabs.select(0)
-            self.status.configure(text="Request timings recorded." if data["mode"]=="compare" else "Inkling control finished.")
+            self.status.configure(text="Warm-up excluded. " + (
+                "Request timings recorded." if data["mode"]=="compare" else "Inkling control finished.") + preview_issue)

@@ -64,19 +64,19 @@ _stores = {}
 _stores_lock = threading.Lock()
 
 
-def admission_store(path=None):
+def admission_store(path=None, *, native_owner=False):
     """One active RAM index per process and configuration; explicit SQLite studies stay isolated."""
     if isinstance(path, (RamAdmissions, Admissions)):
         return path
     if path is not None and str(path) and Path(path).expanduser().is_dir():
-        return ram_admission_store(path)
+        return ram_admission_store(path, native_owner=native_owner)
     legacy_override = os.environ.get("ANPM_MOC_ADMISSIONS")
     if path is not None or legacy_override:
         return Admissions(path or legacy_override)
-    return ram_admission_store()
+    return ram_admission_store(native_owner=native_owner)
 
 
-def ram_admission_store(directory=None):
+def ram_admission_store(directory=None, *, native_owner=False):
     """Use the configured RAM and checkpoint policies in the selected directory."""
     if directory is None:
         directory = os.environ.get("ANPM_CHECKPOINT_DIR", STATE / "pathways")
@@ -92,7 +92,8 @@ def ram_admission_store(directory=None):
         if key not in _stores:
             store = RamAdmissions(location, budget_bytes=budget, sync_policy=policy, batch_size=batch,
                                   root_policies=rules.get("roots"), operation_policies=rules.get("operations"))
-            resume_after_startup(store.path)
+            if not native_owner:
+                resume_after_startup(store.path)
             legacy = STATE / "calendar-admissions.sqlite3"
             if location == (STATE / "pathways").resolve() and legacy.is_file():
                 imported = C.c_int(0)

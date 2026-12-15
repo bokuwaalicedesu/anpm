@@ -1,4 +1,4 @@
-#include "anpm/portable.h"
+#include "anpm/portable_host.h"
 
 #include <nlohmann/json.hpp>
 
@@ -25,7 +25,7 @@ void handle_signal(int) {
 }
 
 void print_usage(const char *prog) {
-    std::cerr << "Usage: " << prog << " --store PATH [--host 127.0.0.1] [--port 18871]\n";
+    std::cerr << "Usage: " << prog << " --store PATH [--host 127.0.0.1] [--port 18871] [--teach CAPABILITY LESSON_ID]\n";
 }
 
 } // namespace
@@ -33,12 +33,16 @@ void print_usage(const char *prog) {
 int main(int argc, char **argv) {
     std::string store_path;
     std::string host = "127.0.0.1";
+    std::string capability, lesson_id;
     long port = 18871;
 
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
         if (arg == "--store" && i + 1 < argc) {
             store_path = argv[++i];
+        } else if (arg == "--teach" && i + 2 < argc) {
+            capability = argv[++i];
+            lesson_id = argv[++i];
         } else if (arg == "--host" && i + 1 < argc) {
             host = argv[++i];
         } else if (arg == "--port" && i + 1 < argc) {
@@ -64,6 +68,18 @@ int main(int argc, char **argv) {
         return 2;
     }
 
+    if (!capability.empty()) {
+        char *out = nullptr;
+        int rc = anpm_portable_host_teach(store_path.c_str(), capability.c_str(), lesson_id.c_str(), &out);
+        if (rc != 1 || !out) {
+            std::cerr << "Native lesson failed: " << anpm_portable_last_error() << "\n";
+            return 1;
+        }
+        std::cout << out << "\n";
+        anpm_portable_free(out);
+        return 0;
+    }
+
     if (::pipe2(g_sig_pipe, O_CLOEXEC | O_NONBLOCK) != 0) {
         std::cerr << "Could not initialize signal handler pipe\n";
         return 1;
@@ -79,8 +95,8 @@ int main(int argc, char **argv) {
 
     anpm_portable_server *srv = nullptr;
     uint16_t bound_port = 0;
-    if (anpm_portable_server_start(store_path.c_str(), host.c_str(),
-                                   static_cast<uint16_t>(port), nullptr, &srv, &bound_port) != 1) {
+    if (anpm_portable_host_start(store_path.c_str(), host.c_str(),
+                                   static_cast<uint16_t>(port), &srv, &bound_port) != 1) {
         std::cerr << "Could not start local teaching service: " << anpm_portable_last_error() << "\n";
         ::close(g_sig_pipe[0]);
         ::close(g_sig_pipe[1]);

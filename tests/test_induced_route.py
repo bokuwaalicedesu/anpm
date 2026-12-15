@@ -3,6 +3,7 @@ from hashlib import sha256
 from http.client import HTTPConnection
 import json
 from pathlib import Path
+import shutil
 import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
@@ -98,17 +99,21 @@ class InducedRouteTests(unittest.TestCase):
             self.assertEqual(offline_answer(self.store,priced.format(term))["status"],"deferred")
 
     def test_real_http_server_uses_induced_port_connection(self):
-        self.subtotal()
-        with create_server(self.store.path,port=0) as server:
+        # An in-process Python mock cannot furnish the native host's catalog.
+        # Use a disposable copy of a real admitted graph and its verified evidence.
+        source = Path(__file__).resolve().parents[1] / "docs/experiments/2026-12-13-topic-distillation/phase2/fix/after-store"
+        isolated = shutil.copytree(source, Path(self.temp) / "native-http")
+        with create_server(isolated,port=0) as server:
             thread=Thread(target=server.serve_forever,daemon=True)
             thread.start()
             c=HTTPConnection("127.0.0.1",server.server_port,timeout=4)
             try:
-                c.request("POST","/v1/ask",json.dumps({"prompt":"How much do 3 drims cost at $0.25 per item?"}),
+                c.request("POST","/v1/ask",json.dumps({"prompt":"How much do 3 velnits cost at $0.25 per item?"}),
                           {"Content-Type":"application/json"})
                 result=json.loads(c.getresponse().read())
-                self.assertEqual(result["outputs"],{"quantity":15,"subtotal_cents":375})
+                self.assertEqual(result["outputs"],{"quantity":25,"subtotal_cents":625})
                 self.assertEqual(result["teacher_calls"],0)
+                self.assertEqual(result["pathways"][1]["inputs"]["quantity"],25)
             finally:
                 c.close()
                 server.shutdown()

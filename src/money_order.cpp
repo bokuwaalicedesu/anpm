@@ -1,4 +1,5 @@
 #include "retail_internal.hpp"
+#include "anpm/order_lesson.h"
 
 #include <chrono>
 #include <mutex>
@@ -1349,7 +1350,7 @@ bool is_all_ascii_alpha(std::string_view s) {
 }
 
 /* Exact port of moc_learned_order.analyze(prompt). */
-std::optional<json> analyze_order_prompt(std::string_view prompt) {
+std::optional<json> analyze_order_prompt(std::string_view prompt, json *verify_slots_only = nullptr) {
     std::string s = ascii_tolower(prompt);
     s = replace_all(s, "\xe2\x80\x99", "'"); // right single quote
     s = replace_all(s, "\xe2\x80\x90", "-"); // Unicode hyphen U+2010
@@ -1477,7 +1478,7 @@ std::optional<json> analyze_order_prompt(std::string_view prompt) {
     if (has_neg_before(cash) || has_neg_before(rates) || BigRat::parse(rates[0].second) > BigRat(100)) {
         return json{{"reason", "The amounts or discount lie outside the admitted nonnegative price contract."}};
     }
-    if (match_order_unsupported_or_scoped(s)) {
+    if (!verify_slots_only && match_order_unsupported_or_scoped(s)) {
         return json{{"reason", "An unresolved condition, alternative, ambiguity or additional task prevents safe composition."}};
     }
 
@@ -1504,6 +1505,12 @@ std::optional<json> analyze_order_prompt(std::string_view prompt) {
     size_t base_index = cash[1 - fi].first;
     std::string base = cash[1 - fi].second;
 
+    if (verify_slots_only) {
+        // Negative lessons also have numeric slots. Their order must stay
+        // unbound. This mode does not return a candidate serving decision.
+        *verify_slots_only = {{"base", base}, {"flat_fee", cash[fi].second}, {"discount", rates[0].second}};
+        return std::nullopt;
+    }
     bool outside_scope = match_order_negative_scope(s);
     if (!outside_scope) {
         for (size_t k = base_index + 1; k < t.size(); ++k) {
@@ -2013,6 +2020,46 @@ int anpm_learned_order_serve(const char *store_path, const char *prompt, char **
         res["order_decision"] = binding->at("order_decision");
         *json_out = dup_string(res.dump());
         if (!*json_out) { set_error("Out of memory"); return -1; }
+        return 1;
+    } catch (const std::exception &exc) {
+        set_error(exc.what());
+        return -1;
+    }
+}
+
+int anpm_order_verify_inputs(const char *store_path, const char *lessons_json, char **json_out) {
+    clear_error();
+    if (json_out) *json_out = nullptr;
+    try {
+        if (!store_path || !*store_path || !lessons_json || !json_out)
+            throw ValueError("Invalid order verification request");
+        auto lessons = json::parse(lessons_json);
+        if (!lessons.is_array() || lessons.empty() || lessons.size() > 4096)
+            throw ValueError("Invalid order curriculum length");
+        StoreHandle store(store_path);
+        json out = json::array();
+        for (const auto &lesson : lessons) {
+            const auto &operands = lesson.at("operands");
+            json observed;
+            analyze_order_prompt(lesson.at("prompt").get<std::string>(), &observed);
+            if (!observed.is_object() || observed != operands)
+                throw ValueError("Bound order operands disagree with the lesson");
+            json totals = json::object();
+            for (bool reverse : {false, true}) {
+                std::string first = reverse ? "discount" : "flat_fee";
+                std::string last = reverse ? "flat_fee" : "discount";
+                auto actions = json::array({json::array({first, operands.at(first)}),
+                                            json::array({last, operands.at(last)})});
+                auto result = serve_money_binding(store.handle,
+                    {{"base", operands.at("base")}, {"actions", actions}},
+                    std::chrono::steady_clock::now());
+                if (!result.at("accepted").get<bool>()) throw ValueError(result.at("reason").get<std::string>());
+                totals[first + "/" + last] = result.at("total");
+            }
+            out.push_back(std::move(totals));
+        }
+        *json_out = dup_string(out.dump());
+        if (!*json_out) throw std::bad_alloc();
         return 1;
     } catch (const std::exception &exc) {
         set_error(exc.what());

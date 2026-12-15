@@ -29,7 +29,7 @@ def handle(spec, store, run, stage, admission):
         "width": width,
         "height": height,
         "require_local": require_local,
-        "run_prompt": run["prompt"],
+        "submitted_prompt": run["prompt"],
     }
     if revision is not None:
         req["revision"] = [revision[0], revision[1]]

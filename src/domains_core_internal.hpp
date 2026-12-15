@@ -1,5 +1,6 @@
 #pragma once
 
+#include "percentage_keys.hpp"
 #include "anpm/arena.h"
 #include "anpm/domains_core.h"
 #include "anpm/graph_codec.h"
@@ -752,8 +753,8 @@ json pct_contract_cpp(const json &bindings);
 BigRat pct_oracle_cpp(const json &bindings);
 
 /* Teacher graph shared with public_binding & numeric_handler */
-constexpr const char *TEACHER_GRAPH_SCHEMA = "anpm.expression-dag.v1";
-constexpr const char *TEACHER_GRAPH_POLICY = "percentage-equation-v1";
+constexpr const char *TEACHER_GRAPH_SCHEMA = ::anpm::pct_keys::schema;
+constexpr const char *TEACHER_GRAPH_POLICY = ::anpm::pct_keys::policy;
 
 struct SymTree {
     std::string op;    // "base", "rate", "constant", "add", "subtract", "multiply", "divide"

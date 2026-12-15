@@ -2,6 +2,19 @@
 
 ANPM can request a proposal from its configured teacher or accept a proposal submitted by an external client. Both routes use the same capability registry, verifier and persistent pathway store. For a registered capability, the teacher proposes an implementation and ANPM grades it against its typed inputs, changed examples and boundary controls. Through example discovery, a teacher can also introduce a new bounded quantity concept. ANPM infers its program, validates the source quantities and connects it to an existing consumer.
 
+## Native host
+
+Use the Release executable for callback lessons and the loopback API. The same C++ host now handles verified discovery, evidence export and import, wording, lesson status and offline query in both launchers. [Measured trial, limitations and reproduction](experiments/2026-12-15-semantic/api/README.md)
+
+```bash
+server="${ANPM_BUILD_DIR:?set the Release directory}/anpm-portable-server"
+store="$(mktemp -d)/pathways"
+"$server" --store "$store" --teach line_subtotal lesson-001
+"$server" --store "$store" --host 127.0.0.1 --port 18871
+```
+
+The older Python curriculum and plugin examples below document compatibility workflows. The native host uses registered native capabilities.
+
 ## Run a curriculum
 
 Run these commands from the ANPM checkout in WSL. Choose a fresh directory to reproduce the two-lesson experiment. Leaving out `--store` for ordinary teaching selects the configured persistent ANPM.

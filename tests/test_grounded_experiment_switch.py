@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1] / "scripts"))
-from moc_research_desktop import experiment_command, GROUNDED_MODES, ResearchView
+from moc_research_desktop import experiment_command, GROUNDED_MODES, ResearchView, historical_environment
 
 
 @unittest.skipUnless(os.getenv("DISPLAY"), "WSLg required")
@@ -37,3 +37,18 @@ class ExperimentModeTests(unittest.TestCase):
                 self.assertIn("ANPM_VISION_AUTO_FIT=1",cmd)
                 self.assertIn(mode,out.name)
                 worker.return_value.start.assert_called_once()
+
+
+class RerunIsolationTests(unittest.TestCase):
+    def test_legacy_experiment_does_not_inherit_active_store_or_learner(self):
+        root = Path("/tmp/anpm-test-reruns")
+        with patch.dict(os.environ, ANPM_MOC_ADMISSIONS="/live/calendar.sqlite3",
+                        ANPM_CHECKPOINT_DIR="/live/pathways", ANPM_MOC_HISTORY="/live/requests.log",
+                        ANPM_SEMANTIC_MODE="assist", ANPM_ROUTER_TEACHING="on"):
+            env = historical_environment(root)
+            self.assertNotIn("ANPM_MOC_ADMISSIONS", env)
+            for key in ("ANPM_CHECKPOINT_DIR", "ANPM_MOC_HISTORY", "XDG_STATE_HOME"):
+                self.assertTrue(Path(env[key]).is_relative_to(root / "_historical"))
+            for key in ("ANPM_SEMANTIC_MODE", "ANPM_ROUTER_TEACHING", "ANPM_SEMANTIC_TEACHING", "ANPM_AUTO_SLEEP"):
+                self.assertEqual(env[key], "off")
+            self.assertEqual(os.environ["ANPM_CHECKPOINT_DIR"], "/live/pathways")

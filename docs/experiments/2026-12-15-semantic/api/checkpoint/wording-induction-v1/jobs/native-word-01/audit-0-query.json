@@ -1,0 +1,36 @@
+{
+  "messages": [
+    {
+      "content": "Independently classify each entire purchase request using the supplied shop definition. Some prices apply to one individual end item and some apply to an entire container. For each request whose requested result is the simple subtotal with one unambiguous PER-ITEM price, return that subtotal in integer cents. If the price is per container or unspecified, the requested output differs, or there is a condition/extra charge, return -1. Judge each row independently.",
+      "role": "system"
+    },
+    {
+      "content": "{\"queries\": {\"answer0\": \"How much will I pay for 4 norets if each loose item is $1.00?\", \"answer1\": \"I am buying 2 norets. Each loose item costs $1.00. What will I pay?\", \"answer2\": \"I am buying 2 norets. Each loose shipping container costs $1.00. What will I pay?\", \"answer3\": \"How much will I pay for 4 norets if each loose shipping container is $1.00?\"}, \"shop\": \"In this fictional shop a noret is a package of five identical loose items. Staff call these packages norets. The shop charges the posted price for each loose item.\"}",
+      "role": "user"
+    }
+  ],
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "answer0": {
+        "type": "integer"
+      },
+      "answer1": {
+        "type": "integer"
+      },
+      "answer2": {
+        "type": "integer"
+      },
+      "answer3": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "answer0",
+      "answer1",
+      "answer2",
+      "answer3"
+    ],
+    "type": "object"
+  }
+}

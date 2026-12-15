@@ -60,6 +60,9 @@ class SceneDesktopTests(unittest.TestCase):
                     with patch("moc_scene_desktop.subprocess.Popen") as start:
                         SceneDialog.start(view)
                     args = start.call_args.args[0]
+                    self.assertEqual(Path(args[0]).name, "anpm-scene")
+                    self.assertFalse(any(x.endswith("generate.py") for x in args))
+                    self.assertEqual(start.call_args.kwargs["env"]["ANPM_DESKTOP_NATIVE_QUEUE"], "1")
                     value = args[args.index("--max-tokens")+1] if "--max-tokens" in args else None
                     self.assertEqual(value, expected)
 

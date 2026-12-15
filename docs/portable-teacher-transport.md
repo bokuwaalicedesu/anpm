@@ -32,10 +32,12 @@ From Python, call `moc_connected_teacher.request_teacher(messages, max_tokens=..
 
 ## Inbound teaching service
 
-Run the service in WSL against the store you intend to change. Each process serializes verifier calls and accepts at most eight concurrent local connections. By default the server accepts same-host clients on port 18871. The bearer secret for this endpoint is `ANPM_TEACHING_SERVER_TOKEN`. The service binds only to a numeric loopback address, validates Host and Origin, accepts bounded JSON bodies, and closes requests after one reply.
+The C++ executable and compatibility launcher use the same native host. To initiate an outbound capability lesson, add `--teach CAPABILITY LESSON_ID` to the executable's store arguments. That command exits after the local verifier returns. It uses the configured teacher and its receipt. Discovery, wording and offline query run through the domain-aware host. A custom embedder using the low-level server without discovery hooks receives HTTP 503 for those discovery requests. [Measured host comparison](experiments/2026-12-15-semantic/api/README.md)
+
+Run the service in WSL against the store you intend to change. The native service serializes writers and permits reads of published records during discovery. The lower-level ABI keeps custom callbacks serialized. The service accepts at most eight concurrent local connections. By default the server accepts same-host clients on port 18871. The bearer secret for this endpoint is `ANPM_TEACHING_SERVER_TOKEN`. The service binds only to a numeric loopback address, validates Host and Origin, accepts bounded JSON bodies, and closes requests after one reply.
 
 ```bash
-bash scripts/dev.sh run python scripts/moc_portable_server.py \
+"${ANPM_BUILD_DIR:?set the Release directory}/anpm-portable-server" \
   --host 127.0.0.1 --port 18871 --store /path/to/the/selected/checkpoint
 curl -sS http://127.0.0.1:18871/v1/describe
 curl -sS -H 'Content-Type: application/json' --data-binary @lesson.json \

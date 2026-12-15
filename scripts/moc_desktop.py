@@ -8,7 +8,8 @@ import threading
 import tkinter as tk
 from tkinter import ttk
 
-from moc_conversation import InventoryConversation
+import os
+from uuid import uuid4
 from moc_study_view import study_rows
 from moc_attachment import PngAttachment
 from moc_nomination_view import comparison_name
@@ -18,6 +19,92 @@ from desktop_sizes import format_size
 from desktop_style import ANPM, BG, DARK, EDGE, FONT, INK, MONO, MUTED, NEURAL, PANEL
 from desktop_style import card, duration, flat_button, label
 from desktop_throughput import ThroughputMeter
+
+
+class NativeConversation:
+    """UI owner of opaque C++ state and of the current render dialog's parent."""
+    def __init__(self):
+        self.lock = threading.RLock()
+        self.reset()
+
+    def reset(self):
+        with self.lock:
+            self.state = {"id": uuid4().hex}
+
+    @property
+    def turn(self):
+        return self.state.get("turn", 0)
+
+    def scene_context(self):
+        with self.lock:
+            return self.state["id"], self.state.get("scene_run")
+
+    def remember_render(self, context, folder):
+        with self.lock:
+            if self.scene_context() != context:
+                return False
+            self.state["scene_run"] = str(folder) if folder else None
+            return True
+
+
+def native_desktop_request(prompt, *, instant=None, default_zone="Asia/Tokyo", on_event=None,
+                           save=True, admissions_path=None, desktop_clock=None, grounded=False,
+                           image=None, general_max_tokens=None, scene_spec=None, conversation=None,
+                           semantic_mode=None, semantic_model=None, offline=False, read_only=False,
+                           history_path=None):
+    """Marshal one desktop turn. All inference and history writes belong to libanpm_engine."""
+    import ctypes as C
+    import moc_native_engine as ffi
+    from moc_admission import Admissions
+
+    location = getattr(admissions_path, "path", admissions_path)
+    if isinstance(prompt, str) and "\x00" in prompt:
+        raise ValueError("A request cannot contain a NUL character")
+    if not isinstance(prompt, str):
+        raise TypeError("A text prompt is required")
+    options = dict(default_zone=default_zone, save=save, grounded=grounded, offline=offline,
+                   read_only=read_only, general_max_tokens=general_max_tokens, scene_spec=scene_spec,
+                   image=str(image) if isinstance(image, os.PathLike) else image)
+    for key, value in (("instant", instant), ("desktop_clock", desktop_clock),
+                       ("semantic_mode", semantic_mode), ("semantic_model", semantic_model),
+                       ("history_path", history_path)):
+        if value is not None:
+            options[key] = value.isoformat() if isinstance(value, dt.datetime) else str(value)
+    if isinstance(admissions_path, Admissions):
+        options["sqlite_path"] = str(location)
+        location = None
+    if conversation is not None:
+        with conversation.lock:
+            before = conversation.scene_context()
+            options["conversation"] = conversation.state.copy()
+    errors = []
+    def emit(_ctx, raw):
+        if not errors:
+            try:
+                on_event(json.loads(raw))
+            except Exception as exc:
+                errors.append(exc)  # ctypes callbacks cannot propagate exceptions through C++.
+
+    callback = ffi.EVENT_CB_TYPE(emit) if on_event is not None else ffi.NULL_EVENT_CB
+    result = C.c_void_p()
+    rc = ffi.lib().anpm_engine_ask(os.fsencode(location) if location else None,
+                                   prompt.encode("utf-8"), ffi.to_json_bytes(options),
+                                   ffi.NULL_TEACHER_CB, None, callback, None, C.byref(result))
+    if rc != 1:
+        ffi.raise_engine()
+    run = ffi.take_json(result)
+    if conversation is not None and "conversation_state" in run:
+        with conversation.lock:
+            current = conversation.scene_context()
+            if current[0] == before[0]:
+                conversation.state = run["conversation_state"].copy()
+                if current != before:
+                    conversation.state["scene_run"] = current[1]
+    if errors:
+        raise errors[0]
+    return run
+
+
 
 
 FIXTURE = "2026-12-31T15:30:00+00:00"
@@ -172,13 +259,19 @@ class CompositionView:
         self, page, *, client=None, history=None, layer_loader=None, reference_path=REFERENCE_CAPTURE, read_phrase_receipt=None,
         scene_store=None, scene_run_root=None, open_scene_graph=None
     ):
-        if client is None or history is None:
-            from moc_client import ask_moc, load_moc_runs
-
-            client, history = client or ask_moc, history or load_moc_runs
+        if history is None:
+            from moc_client import load_moc_runs
+            history = load_moc_runs
+        client = client or native_desktop_request
+        self.native_client = getattr(client, "func", client) is native_desktop_request
         self.page = page
         self.client = client
-        self.conversation = InventoryConversation()
+        if self.native_client:
+            self.conversation = NativeConversation()
+        else:
+            # Injected clients retain their own test and archive protocol.
+            from moc_conversation import InventoryConversation
+            self.conversation = InventoryConversation()
         self.conversation_on = tk.BooleanVar(page, value=True)
         self.history = history
         self.open_scene_graph = open_scene_graph
@@ -256,6 +349,16 @@ class CompositionView:
         self.traces = ttk.Combobox(history_bar, state="readonly", width=36, font=(FONT, 10))
         self.traces.grid(row=0, column=1, sticky="ew")
         self.traces.bind("<<ComboboxSelected>>", self.pick_run)
+        mode = os.environ.get("ANPM_SEMANTIC_MODE", "assist")
+        self.semantic_mode = tk.StringVar(page, value=mode)
+        if self.native_client:
+            label(history_bar, "V2 reader", bg=BG, color=MUTED, size=10).grid(
+                row=0, column=3, padx=(12, 5))
+            self.semantic_switch = ttk.Combobox(
+                history_bar, textvariable=self.semantic_mode, values=("off", "shadow", "assist"),
+                width=7, state="readonly", font=(FONT, 10))
+            self.semantic_switch.grid(row=0, column=4)
+            self.semantic_switch.bind("<<ComboboxSelected>>", self.explain_semantic_mode)
         self.fixture_tools = tk.Frame(history_bar, bg=BG)
         self.fixture_tools.grid(row=0, column=2, padx=(12, 0))
         label(self.fixture_tools, "Fixed-clock comparison", bg=BG, color=MUTED, size=10).grid(row=0, column=0)
@@ -439,6 +542,14 @@ class CompositionView:
         self.set_inspect_mode("stages")
         self.new_request()
         self.toggle_conversation()
+
+    def explain_semantic_mode(self, _event=None):
+        self.status.configure(fg=MUTED, text={
+            "off": "Semantic reader off. Use the existing ANPM engine.",
+            "shadow": "Shadow compares a semantic plan in the trace. The original engine answers.",
+            "assist": "Assist can answer or ask for clarification when the semantic checks pass.",
+        }[self.semantic_mode.get()])
+
 
     def set_prompt(self, text):
         self.entry.delete("1.0", "end")
@@ -635,6 +746,9 @@ class CompositionView:
                 route_text += "    ·    Reused subtotal dendrite"
         elif decision in ADMISSION_LABELS and not (run or {}).get("negative_lesson"):
             route_text += "    ·    " + ADMISSION_LABELS[decision]
+        semantic = (run or {}).get("semantic") or {}
+        if semantic:
+            route_text += f"    ·    Semantic {semantic.get('mode')} · {semantic.get('decision')}"
         self.route.configure(text=route_text)
         self.set_answer(answer_text(run, live))
         elapsed = (run or {}).get("elapsed_ms")
@@ -707,6 +821,8 @@ class CompositionView:
             else:
                 primary = "task_facets" if decision == "unrecognized" and any(
                     s.get("name") == "task_facets" for s in stages) else "admission"
+                if any(s.get("name") == "semantic" for s in stages):
+                    primary = "semantic"
                 select = next((i for i in reversed(range(len(stages))) if stages[i].get("name") == primary), None)
                 if select is None:
                     select = next((i for i, s in enumerate(stages) if s.get("name") == "plan"), 0)
@@ -1160,6 +1276,48 @@ class CompositionView:
     def render_fields(self, stage):
         name = stage.get("name")
         details = dict(stage.get("details") or {})
+        if name == "semantic":
+            graph = details.get("graph") or {}
+            mode = details.get("mode", "unknown")
+            self.field("Semantic reader", "Shadow · comparison only" if mode == "shadow"
+                       else "Assist · native C++", prose=True)
+            self.field("Decision", str(details.get("decision", "unknown")).replace("_", " "), prose=True)
+            if details.get("reason"):
+                self.field("Reason", details["reason"], prose=True)
+            if details.get("answer"):
+                self.field("Candidate answer" if mode == "shadow" else "Semantic answer",
+                           details["answer"], prose=True)
+            mentions = graph.get("mentions") or []
+            if details.get("fast_path"):
+                self.field("Evidence from the verified reader", "\n".join(
+                    f"{fact.get('actor')} · {fact.get('predicate')} · {fact.get('scope')} · {fact.get('basis')}"
+                    for fact in mentions), prose=True)
+            elif mentions:
+                self.field("Source evidence · UTF-8 byte offsets", "\n".join(
+                    f"{i + 1}. {node['text']}   ·   {node['label']}   ·   "
+                    f"{node['begin']}–{node['end']}   ·   {node['confidence']:.1%}"
+                    for i, node in enumerate(mentions)))
+            if graph.get("relations"):
+                self.field("Learned relationships", "\n".join(
+                    f"{link['from'] + 1} → {link['to'] + 1}   ·   "
+                    f"{link['label'].replace('_', ' ')}   ·   {link['confidence']:.1%}"
+                    for link in graph["relations"]))
+            plan = details.get("plan") or {}
+            for index, step in enumerate(plan.get("steps") or [], 1):
+                self.field(f"Step {index} · {step.get('name', 'reader').replace('_', ' ')}",
+                           step.get("result", step.get("outcome")))
+            if plan.get("reused"):
+                self.field("Reused results", ", ".join(plan["reused"]), prose=True)
+            if details.get("checks"):
+                self.field("Checks", " · ".join(details["checks"]).replace("_", " "), prose=True)
+            if details.get("selected"):
+                self.field("Selected pathway", details["selected"].get("contract_id", ""))
+            if details.get("model_id"):
+                self.field("Model generation", details["model_id"])
+            self.field("Model work", f"{details.get('forwards', 0)} forwards · "
+                       f"{details.get('loads', 0)} loads · {duration_us(details.get('elapsed_us'))}",
+                       prose=True)
+            return
         if name == "event_scope":
             from moc_event_scope_view import explain
             sections = explain(details, (self.active or {}).get("prompt", ""))
@@ -1720,29 +1878,15 @@ class CompositionView:
                 c.create_line(x + half, y, width * (i + 1.5) / n - half, y, fill=MUTED, width=2, arrow="last")
 
     def _render_prompt(self, prompt):
-        import re
         if not self.conversation_on.get():
             return False
-        text = prompt.strip()
-        from moc_scene_edit_intent import is_edit_request
-        if is_edit_request(text):
-            return True
-        if re.match(r"^(?:please\s+)?(?:draw|render)\s+|^(?:please\s+)?(?:generate|create|make)\s+(?:an? |the )?(?:image|picture|illustration|rendering)\s+(?:of|showing)\b", text, re.I):
-            return True
-        # A short 'Generate a …' may be an existing image request. Verify that
-        # the scene store recognizes it before switching away from text.
-        if re.match(r"^(?:generate|create)\s+", text, re.I):
-            from moc_scene_bridge import scene_modules
-            from moc_admission import ram_admission_store
-            store = self.scene_store
-            try:
-                if not hasattr(store, "lookup_execution"):
-                    store = ram_admission_store(store)
-                graph, _ = scene_modules().lookup(store, text, 1024, 768)
-                return graph is not None
-            except (OSError, ValueError):
-                return False
-        return False
+        import ctypes as C
+        import moc_native_engine as ffi
+        store = getattr(self.scene_store, "path", self.scene_store)
+        function = ffi.lib().anpm_desktop_scene_requested
+        function.argtypes = (C.c_char_p, C.c_char_p)
+        function.restype = C.c_int
+        return function(os.fsencode(store) if store else None, prompt.encode("utf-8")) == 1
 
     def submit(self, fixture):
         prompt = self.entry.get("1.0", "end-1c").strip()
@@ -1765,6 +1909,9 @@ class CompositionView:
         prompts = FIXTURE_PROMPTS if fixture else (prompt,)
         instant = FIXTURE if fixture else None
         evidence = {"image": self.attachment.path} if not fixture and self.attachment.path else {}
+        if self.native_client:
+            evidence["semantic_mode"] = self.semantic_mode.get()
+            self.semantic_switch.configure(state="disabled")
 
         if self.conversation_on.get() and not fixture:
             evidence["conversation"] = self.conversation
@@ -1883,6 +2030,8 @@ class CompositionView:
             elif kind == "end":
                 self.busy = False
                 self.attachment.set_enabled(True)
+                if self.native_client:
+                    self.semantic_switch.configure(state="readonly")
                 for control in (self.ask, self.compare, self.examples, self.clear, self.new_chat, self.conversation_switch):
                     control.configure(state="normal")
         self.timer = self.page.after(45, self.poll) if self.busy else None

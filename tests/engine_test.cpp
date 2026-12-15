@@ -1305,6 +1305,43 @@ void test_request_engine_module() {
         REQUIRE(pmock.calls == 1);
         REQUIRE(ps.at("route") == "moc");
         REQUIRE(ps.at("answer").get<std::string>().rfind("2.7 litres.", 0) == 0);
+
+        // A same-version roundtrip hid divergent keys between worker, CLI and
+        // historical APMs. Pin the wire format, then restart on each old key.
+        const auto canonical = pf.at("admission").at("contract");
+        REQUIRE(canonical.at("policy") == "percentage-equation-v1");
+        REQUIRE(canonical.at("graph_schema") == "anpm.expression-dag.v1");
+        auto open = [](const TempDir &dir) {
+            return anpm_store_open(dir.path.c_str(), 64ULL << 20, "always", 1, nullptr, nullptr);
+        };
+        auto *st = open(tmp);
+        REQUIRE(st);
+        char *row = nullptr;
+        REQUIRE(anpm_store_lookup_execution(st, canonical.dump().c_str(), &row) == 1);
+        auto record = json::parse(row);
+        anpm_store_free(row);
+        anpm_store_close(st);
+        for (const char *schema : {"numeric-dag-v1", "moc.numeric-graph.v1"}) {
+            auto prior = canonical;
+            prior["policy"] = "teacher-graph-v1";
+            prior["graph_schema"] = schema;
+            TempDir saved("legacy-pct");
+            st = open(saved);
+            REQUIRE(st);
+            char *receipt = nullptr;
+            REQUIRE(anpm_store_admit(st, prior.dump().c_str(), record.at("program").dump().c_str(),
+                                     R"({"source":"graph key regression"})",
+                                     record.at("graph").dump().c_str(), &receipt) == 1);
+            anpm_store_free(receipt);
+            anpm_store_close(st);
+            REQUIRE(anpm_engine_ask(saved.path.c_str(), "What is 3% of 90 litres?",
+                                    R"({"offline":true,"read_only":true})", nullptr, nullptr,
+                                    nullptr, nullptr, &out) == 1);
+            const auto restored = take_engine_json(out);
+            REQUIRE(restored.at("answer") == ps.at("answer"));
+            REQUIRE(restored.at("admission").at("contract") == prior);
+            REQUIRE(restored.at("foreground_teacher_calls").empty());
+        }
     }
 
     /* 4. Auto-slot visible recovery runs once and accounts for both calls */
@@ -1370,6 +1407,24 @@ void test_request_engine_module() {
         json after_unreg = take_engine_json(out);
         REQUIRE(plugin_hits == 1);
         REQUIRE(after_unreg.at("route") == "error");
+        REQUIRE(after_unreg.at("foreground_teacher_calls").empty());
+        for(int priority:{100,110,140,150,160,190,210,220,260,270,280,310,400,410,420,430,440,450,500}){
+            plugin_hits=0;
+            REQUIRE(anpm_engine_register_handler("audit",priority,&test_plugin_handler,&plugin_hits)==1);
+            REQUIRE(anpm_engine_ask(tmp.path.c_str(),"plugin magic trigger",R"({"offline":true,"semantic_mode":"off"})",
+                                    nullptr,nullptr,nullptr,nullptr,&out)==1);
+            auto result=take_engine_json(out);
+            REQUIRE(plugin_hits==1);
+            REQUIRE(result.at("handler_attempts").at(0).at("priority")==priority);
+            REQUIRE(!result.contains("semantic"));
+            REQUIRE(anpm_engine_register_handler("audit",0,nullptr,nullptr)==1);
+        }
+        REQUIRE(anpm_engine_ask(tmp.path.c_str(),"example",R"({"semantic_mode":"invalid"})",nullptr,nullptr,nullptr,nullptr,&out)==-1);
+        REQUIRE(anpm_engine_ask(tmp.path.c_str(),"example",R"({"read_only":true,"offline":true,"semantic_mode":"shadow","semantic_model":"/no/artifact"})",
+                                nullptr,nullptr,nullptr,nullptr,&out)==1);
+        auto unavailable=take_engine_json(out);
+        REQUIRE(unavailable.at("semantic").at("decision")=="backend_failure");
+        REQUIRE(unavailable.at("foreground_teacher_calls").empty());
     }
 }
 

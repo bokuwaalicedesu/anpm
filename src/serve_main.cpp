@@ -37,6 +37,8 @@ void print_usage(std::ostream &os) {
        << "  --grounded           Enable grounded domain routing\n"
        << "  --max-tokens <int>   Maximum general response token budget\n"
        << "  --no-teacher         Block all teacher/network calls (local ANPM pathways only)\n"
+       << "  --semantic-mode MODE assist (default), shadow, or off\n"
+       << "  --semantic-model FILE  Local fitted encoder bundle\n"
        << "  --offline            Alias for --no-teacher\n"
        << "  --check-live         Run a strictly read-only probe without writing to --store\n"
        << "  --save               Append completed run to history JSONL (disabled under --check-live)\n"
@@ -103,7 +105,7 @@ int run_check_live_store_probe(const std::string &store_dir, bool as_json) {
 
 int main(int argc, char **argv) {
     std::string store_dir = default_store_dir();
-    std::optional<std::string> prompt;
+    std::optional<std::string> prompt, semantic_mode, semantic_model;
     std::optional<std::string> reference;
     std::string zone = "Asia/Tokyo";
     std::optional<std::string> image_path;
@@ -146,6 +148,10 @@ int main(int argc, char **argv) {
                 std::cerr << "anpm-serve: invalid --max-tokens: " << val << "\n";
                 return 2;
             }
+        } else if (arg == "--semantic-mode") {
+            semantic_mode = need_val("--semantic-mode");
+        } else if (arg == "--semantic-model") {
+            semantic_model = need_val("--semantic-model");
         } else if (arg == "--no-teacher" || arg == "--offline") {
             no_teacher = true;
         } else if (arg == "--check-live") {
@@ -186,6 +192,8 @@ int main(int argc, char **argv) {
                  {"teacher_blocked", no_teacher || check_live},
                  {"offline", no_teacher || check_live},
                  {"read_only", check_live}};
+    if(semantic_mode) opts["semantic_mode"]=*semantic_mode;
+    if(semantic_model) opts["semantic_model"]=*semantic_model;
     if (reference.has_value()) opts["instant"] = *reference;
     if (image_path.has_value()) opts["image"] = *image_path;
     if (max_tokens.has_value()) opts["general_max_tokens"] = *max_tokens;

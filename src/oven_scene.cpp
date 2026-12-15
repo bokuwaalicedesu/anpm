@@ -1,4 +1,6 @@
+#include "scene_backend.hpp"
 #include "grounded_internal.hpp"
+#include "anpm/scene_qualification.h"
 
 #include <fcntl.h>
 #include <sys/stat.h>
@@ -2988,7 +2990,7 @@ int anpm_scene_memory_lookup(const char *store_path, const char *spec_json, char
     }
 }
 
-int anpm_scene_memory_admit(const char *store_path, const char *spec_json,
+static int scene_admit_impl(anpm_store *live, const char *store_path, const char *spec_json,
                             const char *program_json, const char *provenance_json,
                             char **json_out) {
     clear_error();
@@ -3054,24 +3056,28 @@ int anpm_scene_memory_admit(const char *store_path, const char *spec_json,
                 binding = std::move(*learned);
             }
 
-            StoreHandle store(store_path);
+            StoreHandle owned;
+            if (!live) {
+                owned = StoreHandle(store_path);
+                live = owned.ptr;
+            }
             Bytes blob = pack_scn1(prompt, width, height, binding, program);
             std::string key = to_hex(sha256_bytes(blob.data(), blob.size()));
             json ctx = scene_contract(to_hex(sha256_sv(prompt)), width, height);
 
-            auto prior = store_lookup_execution_cpp(store.ptr, ctx);
+            auto prior = store_lookup_execution_cpp(live, ctx);
             if (prior && (*prior)["program"] != json::array({SCENE_OP, key})) {
                 throw GuardError("Another scene graph already occupies this admission");
             }
 
-            std::filesystem::path dir = store.path / SCENE_FOLDER;
+            std::filesystem::path dir = std::filesystem::path(store_path) / SCENE_FOLDER;
             atomic_packed_write(dir / (key + ".bin"), blob, "Conflicting immutable scene payload");
-            (void)store_admit_cpp(store.ptr, ctx, json::array({SCENE_OP, key}), evidence, nullptr);
+            (void)store_admit_cpp(live, ctx, json::array({SCENE_OP, key}), evidence, nullptr);
 
             Bytes key_bytes;
             (void)from_hex(key, key_bytes);
             if (key_bytes.size() == 32) {
-                (void)anpm_store_aux_put(store.ptr, "scene_payloads", key_bytes.data(),
+                (void)anpm_store_aux_put(live, "scene_payloads", key_bytes.data(),
                                          blob.data(), blob.size(), 0);
             }
             json out = {{"admitted", true},
@@ -3094,6 +3100,115 @@ int anpm_scene_memory_admit(const char *store_path, const char *spec_json,
     }
 }
 
+
+int anpm_scene_memory_admit(const char *store_path, const char *spec_json,
+                           const char *program_json, const char *provenance_json, char **out) {
+    return scene_admit_impl(nullptr, store_path, spec_json, program_json, provenance_json, out);
+}
+
+int anpm_scene_qualify(anpm_store *store, const char *store_path,
+                      const char *request_json, char **out) {
+    clear_error();
+    if (out) *out = nullptr;
+    try {
+        if (!store || !store_path || !*store_path || !request_json || !out)
+            throw std::invalid_argument("Invalid scene qualification request");
+        const auto req = json::parse(request_json);
+        const auto &inf = req.at("receipt");
+        const auto &report = req.at("renderer");
+        const std::string action = req.at("action");
+        const std::string prompt = req.at("prompt");
+        const std::filesystem::path first = req.at("original").get<std::string>();
+        const auto rendered = [](const json &r) {
+            return r.at("ok") == true && r.at("status") == "rendered" &&
+                   r.at("scene").is_object() && !r.at("scene").empty() &&
+                   !r.at("three_revision").is_null() && !r.at("backend").is_null();
+        };
+        if (inf.at("engine_route") != "inkling" || inf.at("finish_reason") != "eos" ||
+            inf.at("teacher_request_id").get<std::string>().empty() ||
+            !inf.at("prompt_positions").is_number_integer() || inf.at("prompt_positions").get<int>() <= 0)
+            throw GuardError("A completed native teacher observation is required");
+        if (!rendered(report) || report.at("width") != inf.at("width") ||
+            report.at("height") != inf.at("height")) throw GuardError("Teacher scene needs a successful render observation");
+        const auto hash_file = [](const std::filesystem::path &file, size_t limit) {
+            const auto data = read_file_bounded(file, limit);
+            if (data.empty()) throw GuardError("Empty scene artifact");
+            return to_hex(sha256_bytes(data.data(), data.size()));
+        };
+        if (hash_file(first / "scene.mjs", 128u << 10) != inf.at("module_sha256").get<std::string>())
+            throw GuardError("Teacher module digest mismatch");
+        const auto &payload = req.at("program");
+        Bytes program;
+        if (!from_hex(payload.at("asg1_hex").get<std::string>(), program))
+            throw GuardError("Invalid scene program");
+        auto [nodes, parents] = unpack_asg1(program);
+        auto meshes = material_meshes_from_nodes(nodes, parents);
+        auto binding = scene_binding_learn(prompt, meshes);
+        const auto source = emit_asg1_scene(nodes, parents, {});
+        if (action == "prepare") {
+            if (!binding && !req.value("can_check_link", false))
+                throw GuardError("The requested object and its material could not be grounded");
+            *out = dup_string(json{{"module", source}}.dump());
+            return 1;
+        }
+        const auto &check = req.at("reconstruction");
+        const std::filesystem::path second = req.at("rebuilt").get<std::string>();
+        if (!rendered(check) || check.at("width") != inf.at("width") ||
+            check.at("height") != inf.at("height") || std::filesystem::equivalent(first, second) ||
+            hash_file(second / "scene.mjs", 256u << 10) != to_hex(sha256_sv(source)))
+            throw GuardError("A separate rendered native reconstruction is required");
+        auto original_hash = hash_file(first / "scene.png", 16u << 20);
+        auto rebuilt_hash = hash_file(second / "scene.png", 16u << 20);
+        if (original_hash != rebuilt_hash || report.at("scene") != check.at("scene") ||
+            report.at("three_revision") != check.at("three_revision") ||
+            report.at("backend") != check.at("backend"))
+            throw GuardError("Compiled graph did not reproduce the observed scene and image");
+        json proof = {{"source", "Inkling visible scene and independent compiled render"},
+                      {"teacher_request_id", inf.at("teacher_request_id")},
+                      {"teacher_module_sha256", inf.at("module_sha256")},
+                      {"original_png_sha256", original_hash},
+                      {"reconstructed_png_sha256", rebuilt_hash},
+                      {"renderer_revision", report.at("three_revision")},
+                      {"backend", check.at("backend")}};
+        if (action == "validate") {
+            *out = dup_string(json{{"original_png_sha256", original_hash},
+                                   {"reconstructed_png_sha256", rebuilt_hash}}.dump());
+            return 1;
+        }
+        if (action != "admit") throw GuardError("Unknown scene qualification step");
+        if (!binding && req.contains("connection") && req.at("connection").is_object()) {
+            const auto &link = req.at("connection");
+            if ((link.at("decision") == "verified" || link.at("decision") == "already_verified") &&
+                link.at("source_id") == to_hex(sha256_bytes(program.data(), program.size())) &&
+                !link.at("claim_id").get<std::string>().empty()) {
+                for (auto &row : meshes) {
+                    if (row.at("mesh_id") != link.at("mesh_id") ||
+                        row.at("material_id") != link.at("material_id")) continue;
+                    const auto original = row.at("object");
+                    row["object"] = link.at("noun");
+                    auto alias = scene_binding_learn(prompt, meshes);
+                    if (alias && alias->at("ports").size() == 1 &&
+                        alias->at("ports")[0].at("material_id") == link.at("material_id")) {
+                        (*alias)["ports"][0]["object"] = original;
+                        (*alias)["ports"][0]["grounding"] = "teacher_checked_source_and_mesh";
+                        binding = std::move(alias);
+                    }
+                    break;
+                }
+            }
+        }
+        if (!binding) throw GuardError("Could not verify the primary material relationship");
+        const json spec = {{"prompt", prompt}, {"width", inf.at("width")},
+                           {"height", inf.at("height")}, {"binding", *binding}};
+        return scene_admit_impl(store, store_path, spec.dump().c_str(), payload.dump().c_str(),
+                                proof.dump().c_str(), out);
+    } catch (const std::exception &e) {
+        set_error(e.what());
+        if (!out) return -1;
+        *out = dup_string(json{{"admitted",false},{"reason",e.what()}}.dump());
+        return 0;
+    }
+}
 int anpm_scene_bridge_handle(const char *store_path, const char *scene_spec_json,
                              char **json_out) {
     clear_error();
@@ -3233,3 +3348,5 @@ int anpm_scene_bridge_handle(const char *store_path, const char *scene_spec_json
 }
 
 } // extern "C"
+
+#include "scene_backend.inc"

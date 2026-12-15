@@ -55,9 +55,21 @@ r=tk.Tk()
 d=Desktop(r,history=lambda: [])
 d.open_page("Memory")
 assert d.memory.source.get() == LIVE and d.memory.active_store is d.store
-with patch("moc_client.native_control") as teacher:
-    teacher.return_value={"id":"fixture","route":"inkling","answer":"220 litres\\n200 + 200 * 0.10 = 220 litres",
-                          "finish_reason":"eos","prompt_rows":2,"decode_rows":5,"engine_timings":{}}
+# Exercise the actual desktop ABI. Only the outbound teacher is a fixture.
+import ctypes as C
+import moc_native_engine as native
+libc = C.CDLL(None)
+libc.strdup.argtypes = [C.c_char_p]
+libc.strdup.restype = C.c_void_p
+calls = []
+@native.TEACHER_CB_TYPE
+def teacher(ctx, request, response, error):
+    calls.append(json.loads(request))
+    receipt = {"id":"fixture","route":"inkling","answer":"220 litres\\n200 + 200 * 0.10 = 220 litres",
+               "finish_reason":"eos","prompt_rows":2,"decode_rows":5,"engine_timings":{}}
+    C.cast(response, C.POINTER(C.c_void_p))[0] = libc.strdup(native.to_json_bytes(receipt))
+    return 1
+with patch.object(native, "NULL_TEACHER_CB", teacher):
     if sys.argv[1]=="learn":
         result=d.memory.lesson.client(PROMPTS[0],admissions_path=d.memory.active_store,save=False)
     else:
@@ -65,7 +77,7 @@ with patch("moc_client.native_control") as teacher:
         result=d.composition.client(PROMPTS[1],save=False)
         d.open_page("Memory")
         assert len(d.memory.projection.records)==1
-    print(json.dumps([str(d.store.path),result["route"],teacher.call_count,result["answer"]]))
+    print(json.dumps([str(d.store.path),result["route"],len(calls),result["answer"]]))
 d.close()
 """
         with tempfile.TemporaryDirectory() as state:

@@ -85,6 +85,12 @@ int anpm_workers_unregister_qualifier(const char *name);
 /* List registered qualifier names as a JSON array. Returns 1 or -1. */
 int anpm_workers_list_qualifiers(char **json_out);
 
+/* This thread may have a native semantic trainer attached by the application.
+ * It runs before a real observation is consumed. Callback returns 0 on busy.
+ * An empty id after a batch signals that specialist evidence may have changed. */
+typedef int (*anpm_semantic_trainer_cb)(const char *store,const char *id);
+void anpm_router_attach_trainer(anpm_semantic_trainer_cb cb);
+
 /* Optional process-wide RAM check hook override (pass NULL to restore default
  * libanpm_store anpm_ram_snapshot guard). */
 void anpm_router_cycle_set_ram_check_hook(anpm_worker_ram_check_cb cb, void *ctx);
@@ -112,6 +118,13 @@ int anpm_router_cycle_enqueue_scene(const char *store_path,
                                     const char *req_json,
                                     int kick,
                                     char **json_out);
+
+/* Recheck an admitted language example against the teacher receipt, durable proof,
+ * live reader and source offsets. example_id is the 64-hex sidecar stem. No
+ * connection or write. Returns 1 with checked data including prompt or -1. */
+int anpm_router_cycle_verified_example(const char *store_path,
+                                       const char *example_id,
+                                       char **json_out);
 
 /* Load active verified router bank `<store>/router-teaching-v1/model.bin` (ARTR1 binary plist).
  * Returns empty generation 0 if disabled or absent; on corruption returns empty generation 0

@@ -1,4 +1,5 @@
 #include "portable_internal.hpp"
+#include "portable_server_policy.hpp"
 
 #include <openssl/crypto.h>
 
@@ -17,6 +18,7 @@
 #include <cstring>
 #include <fcntl.h>
 #include <map>
+#include <memory>
 #include <mutex>
 #include <set>
 #include <sstream>
@@ -38,6 +40,8 @@ struct anpm_portable_server {
 
     std::atomic<bool> stopping{false};
     std::mutex state_lock;
+    std::mutex discovery_lock;
+    bool concurrent_reads = false;
 
     std::mutex worker_mu;
     size_t active_workers = 0;
@@ -407,7 +411,9 @@ std::pair<int, json> dispatch_discover_hook(anpm_portable_server *srv, const std
     char *resp_raw = nullptr;
     int rc = 0;
     {
-        std::lock_guard g(srv->state_lock);
+        // The native host holds only the writer lock while waiting for a teacher.
+        // Read-only requests can use the last fully published generation.
+        std::lock_guard g(srv->concurrent_reads ? srv->discovery_lock : srv->state_lock);
         rc = srv->hooks.on_discover(srv->store_dir.c_str(), method.c_str(), path.c_str(),
                                     body ? body_str.c_str() : nullptr, srv->hooks.ctx,
                                     &status_out, &resp_raw);
@@ -437,10 +443,10 @@ std::pair<int, json> handle_route(anpm_portable_server *srv, const HttpRequest &
                 if (srv->has_hooks && srv->hooks.on_describe_concepts) {
                     char *raw = nullptr;
                     int rc = srv->hooks.on_describe_concepts(srv->store_dir.c_str(), srv->hooks.ctx, &raw);
-                    if (rc == 1 && raw) {
-                        learned = strict_json_parse(raw);
-                    }
-                    std::free(raw);
+                    std::unique_ptr<char, decltype(&std::free)> text(raw, std::free);
+                    if (rc < 0 || (rc == 1 && !raw))
+                        throw RequestError(503, "Teaching catalog unavailable");
+                    if (rc == 1) learned = strict_json_parse(raw);
                 }
             }
             info["operations"] = json::array({"describe", "submit", "discover", "result", "ask"});
@@ -476,8 +482,10 @@ std::pair<int, json> handle_route(anpm_portable_server *srv, const HttpRequest &
                     char *raw = nullptr;
                     int rc = srv->hooks.on_lesson_fallback(srv->store_dir.c_str(), key.c_str(),
                                                            srv->hooks.ctx, &raw);
-                    if (rc == 1 && raw) row = strict_json_parse(raw);
-                    std::free(raw);
+                    std::unique_ptr<char, decltype(&std::free)> text(raw, std::free);
+                    if (rc < 0 || (rc == 1 && !raw))
+                        throw RequestError(503, "Teaching result unavailable");
+                    if (rc == 1) row = strict_json_parse(raw);
                 }
             }
             std::string st = row.value("status", "");
@@ -523,12 +531,10 @@ std::pair<int, json> handle_route(anpm_portable_server *srv, const HttpRequest &
             char *raw = nullptr;
             int rc = srv->hooks.on_discover(srv->store_dir.c_str(), "POST", "/v1/ask",
                                             body_str.c_str(), srv->hooks.ctx, &code, &raw);
-            if (rc == 1 && raw) {
-                json res = strict_json_parse(raw);
-                std::free(raw);
-                return {code, std::move(res)};
-            }
-            if (raw) std::free(raw);
+            std::unique_ptr<char, decltype(&std::free)> text(raw, std::free);
+            if (rc < 0 || (rc == 1 && !raw))
+                throw RequestError(503, "Teaching verifier unavailable");
+            if (rc == 1) return {code, strict_json_parse(raw)};
         }
         return {200, offline_answer_cpp(srv->store_dir, prompt)};
     }
@@ -549,6 +555,8 @@ std::pair<int, json> handle_route(anpm_portable_server *srv, const HttpRequest &
     check_no_transport_secrets(body);
     json row;
     {
+        std::unique_lock writer(srv->discovery_lock, std::defer_lock);
+        if (srv->concurrent_reads) writer.lock();
         std::lock_guard g(srv->state_lock);
         row = submit_lesson_cpp(srv->store_dir, body);
     }
@@ -680,13 +688,10 @@ void accept_loop(anpm_portable_server *srv) {
 
 } // namespace
 
-extern "C" {
-
-int anpm_portable_server_start(const char *store_path, const char *host,
-                               uint16_t port,
-                               const anpm_portable_server_hooks *hooks,
-                               anpm_portable_server **out,
-                               uint16_t *bound_port_out) {
+int anpm::portable_detail::start_server(const char *store_path, const char *host, uint16_t port,
+                                        const anpm_portable_server_hooks *hooks,
+                                        anpm_portable_server **out, uint16_t *bound_port_out,
+                                        bool concurrent_reads) {
     clear_error();
     try {
         if (!store_path || !*store_path || !out)
@@ -722,6 +727,7 @@ int anpm_portable_server_start(const char *store_path, const char *host,
 
         auto srv = std::make_unique<anpm_portable_server>();
         srv->store_dir = expand_and_resolve(store_path);
+        srv->concurrent_reads = concurrent_reads;
         if (hooks) {
             srv->hooks = *hooks;
             srv->has_hooks = true;
@@ -817,6 +823,16 @@ int anpm_portable_server_start(const char *store_path, const char *host,
         set_error(e.what());
         return -1;
     }
+}
+
+extern "C" {
+
+int anpm_portable_server_start(const char *store_path, const char *host,
+                               uint16_t port,
+                               const anpm_portable_server_hooks *hooks,
+                               anpm_portable_server **out,
+                               uint16_t *bound_port_out) {
+    return anpm::portable_detail::start_server(store_path, host, port, hooks, out, bound_port_out, false);
 }
 
 void anpm_portable_server_stop(anpm_portable_server *srv) {

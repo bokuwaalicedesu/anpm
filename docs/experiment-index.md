@@ -1,6 +1,6 @@
 # ANPM experiment index
 
-This inventory covers **96 experiment directories** and **9 standalone evidence files** in the WSL checkout. **96 directories** have a top-level research report. The [research log](research-log.md) links directly into **96/96 directories** and names **9/9 standalone files** through clickable links. Last checked 2026-12-15 14:21 JST.
+The [V2 study, automatic language teaching and Phase 3 resumption](experiments/2026-12-15-v2/README.md) is directory 98. The [semantic routing and teaching study](experiments/2026-12-15-semantic/README.md) adds the 97th experiment directory. The tables below preserve the earlier 96-directory audit with nine standalone evidence files, completed at 14:21 JST on 15 December 2026.
 
 ## How to read the index
 

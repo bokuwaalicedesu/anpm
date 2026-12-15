@@ -1,4 +1,6 @@
 #include "engine_internal.hpp"
+#include "anpm/workers.h"
+#include <memory>
 
 #include <sys/stat.h>
 #include <zlib.h>
@@ -600,102 +602,12 @@ std::optional<std::pair<json, json>> router_text_serve_cpp(
 
 bool router_text_enqueue_feedback(const std::filesystem::path &store_path,
                                   const std::string &prompt, const json &run, json &out_decision) {
-    std::string mode = router_teaching_mode(store_path);
-    if (mode == "off") {
-        out_decision = {{"decision", "disabled"}};
-        return true;
-    }
-    if (!run.contains("native") || !run["native"].is_object()) {
-        out_decision = {{"decision", "skipped"}, {"reason", "No ordinary fallback receipt"}};
-        return true;
-    }
-    const json &native = run["native"];
-    std::string nroute = native.value("route", "");
-    std::string nid = native.value("id", "");
-    if ((nroute != "inkling" && nroute != "teacher") || nid.empty() ||
-        anpm_teacher_valid_meter(native.dump().c_str()) != 1) {
-        out_decision = {{"decision", "skipped"}, {"reason", "No ordinary fallback receipt"}};
-        return true;
-    }
-    std::string route = run.value("route", "");
-    bool confirmed_failure = (route == "error" && run.value("direct_teacher_observed", false));
-    std::string run_mode = run.value("mode", "");
-    if ((route != "inkling" && route != "teacher" && route != "hybrid" && !confirmed_failure) ||
-        run_mode == "inkling-only" || run_mode == "control" || run_mode == "bypass" ||
-        run_mode == "anpm-only") {
-        out_decision = {{"decision", "skipped"}, {"reason", "No ordinary fallback receipt"}};
-        return true;
-    }
-    if (trim_ws(prompt).empty()) {
-        throw std::invalid_argument("Missing original request");
-    }
-
-    json item = {{"kind", "request"},
-                 {"execution_status", route},
-                 {"curriculum", nullptr},
-                 {"prompt", prompt},
-                 {"reference", run.value("instant", json(nullptr))},
-                 {"default_zone", run.value("default_zone", json(nullptr))},
-                 {"image_present", run.value("image_present", false)},
-                 {"admission", run.value("admission", json::object())},
-                 {"reason", run.value("reason", json(nullptr))},
-                 {"bindings", run.value("bindings", json::object())},
-                 {"variant", run.value("variant", json(nullptr))},
-                 {"count_scope_nomination", run.value("count_scope_nomination", json(nullptr))},
-                 {"concept", json::object()},
-                 {"request_id", run.value("id", json(nullptr))},
-                 {"teacher_id", nid},
-                 {"teacher_provider", native.value("teacher_provider", "Inkling 2 Mini")},
-                 {"teacher_adapter", native.value("teacher_adapter", "native")},
-                 {"teacher_answer", native.value("answer", "")},
-                 {"teacher_finish", native.value("finish_reason", json(nullptr))},
-                 {"prompt_positions", native.value("prompt_rows", json(nullptr))},
-                 {"decode_positions", native.value("decode_rows", json(nullptr))}};
-    if (native.contains("usage")) item["usage"] = native["usage"];
-    if (native.contains("teacher_identity")) item["teacher_identity"] = native["teacher_identity"];
-
-    std::string key_in = std::string("request") + '\0' + nid;
-    std::string key = sha256_hex(key_in.data(), key_in.size());
-
-    auto root = expand_resolve_path(store_path.string()) / kRouterFolder;
-    ensure_dir(root);
-    FileLock lk;
-    lk.acquire(root / "mail.lock", true);
-
-    auto pending = root / "pending" / (key + ".json");
-    auto done = root / "done" / (key + ".json");
-    std::optional<json> existing;
-    for (const auto &cand : {pending, done}) {
-        struct stat st {};
-        if (::stat(cand.c_str(), &st) == 0) {
-            Bytes b = read_file_bytes(cand);
-            existing = json::parse(b.begin(), b.end());
-            break;
-        }
-    }
-    bool dup = existing.has_value();
-    if (dup) {
-        for (const char *k : {"kind", "prompt", "teacher_id", "teacher_answer",
-                              "teacher_module_sha256"}) {
-            json ev = existing->contains(k) ? (*existing)[k] : json(nullptr);
-            json iv = item.contains(k) ? item[k] : json(nullptr);
-            if (ev != iv) {
-                throw std::invalid_argument(
-                    "Conflicting fallback observations claim the same teacher request ID");
-            }
-        }
-    } else {
-        item["id"] = key;
-        item["created_at"] =
-            static_cast<double>(std::chrono::duration_cast<std::chrono::microseconds>(
-                                    std::chrono::system_clock::now().time_since_epoch())
-                                    .count()) /
-            1e6;
-        item["attempts"] = 0;
-        ensure_dir(pending.parent_path());
-        write_durable_json(pending, item);
-    }
-    out_decision = {{"decision", dup ? "duplicate" : "queued"}, {"id", key}, {"work_id", key}};
+    char *raw = nullptr;
+    int rc = anpm_router_cycle_enqueue_text(store_path.c_str(), prompt.c_str(),
+                                            run.dump().c_str(), 0, &raw);
+    std::unique_ptr<char, decltype(&anpm_workers_free)> owner(raw, anpm_workers_free);
+    if (rc != 1 || !owner) throw std::runtime_error(anpm_workers_last_error());
+    out_decision = json::parse(owner.get());
     return true;
 }
 

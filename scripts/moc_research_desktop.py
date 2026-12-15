@@ -28,7 +28,7 @@ ARCHIVED_RUN = "Published study"
 GROUNDED_MODES = {
     "Empty ANPM, then repeat": ("paired", "grounded-pairs"),
     "Inkling only (bypass ANPM)": ("inkling-only", "grounded-inkling"),
-    "Growing ANPM": ("persistent", "grounded-persistent"),
+    "Growing study store": ("persistent", "grounded-persistent"),
     "Background learning and bypass": ("background", "grounded-background"),
 }
 
@@ -46,6 +46,18 @@ def experiment_family(key):
     if any(key == rerun for _, rerun in GROUNDED_MODES.values()):
         return "grounded-six"
     return None
+
+
+def historical_environment(run_root):
+    """Legacy study reruns have their own persistent store, log and queue."""
+    base = Path(run_root).resolve() / "_historical"
+    env = dict(os.environ, XDG_STATE_HOME=str(base),
+               ANPM_CHECKPOINT_DIR=str(base / "anpm" / "pathways"),
+               ANPM_MOC_HISTORY=str(base / "anpm" / "moc-runs.jsonl"),
+               ANPM_AUTO_SLEEP="off", ANPM_ROUTER_TEACHING="off",
+               ANPM_SEMANTIC_TEACHING="off", ANPM_SEMANTIC_MODE="off")
+    env.pop("ANPM_MOC_ADMISSIONS", None)
+    return env
 
 
 def experiment_command(mode, out):
@@ -194,6 +206,8 @@ def row_tags(index):
 
 class ResearchView:
     def __init__(self, page, archive=DEFAULT_ARCHIVE, run_root=RUN_ROOT):
+        self._poll_id = None
+        page.bind("<Destroy>", self._stop_poll, add="+")
         self.page = page
         self.archive = Path(archive)
         self.run_root = Path(run_root)
@@ -701,7 +715,7 @@ class ResearchView:
             chooser = ttk.Combobox(parent, state="readonly", width=26,
                                    textvariable=self.run_mode, values=list(GROUNDED_MODES))
             chooser.pack(side="left", padx=(0, 8))
-        self.start_button = flat_button(parent, "Run six" if grounded else "Run six pairs", self.start_pairs, True)
+        self.start_button = flat_button(parent, "Rerun six · legacy Python", self.start_pairs, True)
         self.start_button.pack(side="right", padx=4)
         if self.pending:
             self.start_button.configure(state="disabled")
@@ -725,21 +739,19 @@ class ResearchView:
         out = self.run_root / (family + "-" + stamp)
         self.pending_family = family
         self.pending = out
-        self.run_status = "Starting the experiment…"
+        self.run_status = "Running the historical Python study in a separate store…"
         self.progress.configure(text=self.run_status)
         self.start_button.configure(state="disabled")
         threading.Thread(target=self.run_pairs, args=(out, mode, expected_key), daemon=True).start()
-        self.page.after(100, self.poll_pairs)
+        self._poll_id = self.page.after(100, self.poll_pairs)
 
     def run_pairs(self, out, mode="legacy-pairs", expected_key="six-pairs"):
         last_line = ""
         try:
             out.parent.mkdir(parents=True, exist_ok=True)
             cmd = experiment_command(mode, out)
-            from moc_auto_sleep import activity
-            from path_native_client import STATE
-            store = Path(os.environ.get("ANPM_CHECKPOINT_DIR", STATE / "pathways"))
-            with activity(store), subprocess.Popen(cmd, cwd=PAIR_SCRIPT.parents[1], stdout=subprocess.PIPE,
+            with subprocess.Popen(cmd, cwd=PAIR_SCRIPT.parents[1], env=historical_environment(out.parent),
+                                  stdout=subprocess.PIPE,
                                   stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace") as child:
                 for line in child.stdout:
                     line = line.strip()
@@ -764,7 +776,13 @@ class ResearchView:
         else:
             self.messages.put(("done", out.name.removeprefix(experiment_family(expected_key) + "-")))
 
+    def _stop_poll(self, event=None):
+        if self._poll_id is not None and (event is None or event.widget is self.page):
+            self.page.after_cancel(self._poll_id)
+            self._poll_id = None
+
     def poll_pairs(self):
+        self._stop_poll()
         done = False
         while not self.messages.empty():
             state, value = self.messages.get_nowait()
@@ -788,7 +806,7 @@ class ResearchView:
             if done:
                 self.start_button.configure(state="normal")
         if not done:
-            self.page.after(150, self.poll_pairs)
+            self._poll_id = self.page.after(150, self.poll_pairs)
 
     def timings(self, parent):
         panel = card(parent)

@@ -1,0 +1,81 @@
+--- a/src/lsm.cpp
++++ b/src/lsm.cpp
+@@ -77,6 +77,15 @@
+             start = tokens.size();
+         }
+     }
++    std::unordered_map<std::string, size_t> first;
++    first.reserve(tokens.size());
++    for (size_t i = 0; i < tokens.size(); ++i) {
++        auto [it, inserted] = first.try_emplace(stem(tokens[i].word), i);
++        if (!inserted) {
++            tokens[it->second].repeated = Token::later;
++            tokens[i].repeated = Token::previous;
++        }
++    }
+     return tokens;
+ }
+ // A single bidirectional window over the utterance. All word/shape coefficients are fitted.
+@@ -87,15 +96,9 @@
+     Features f{"bias", "w:" + t.word, "s:" + t.shape, question + t.word, question + t.shape};
+     if (t.word.size() > 2 && static_cast<unsigned char>(t.word.back()) < 128)
+         f.push_back("last:" + t.word.substr(t.word.size() - 1));
+-    bool repeated = false;
+-    for (size_t j = 0; j < tokens.size(); ++j) {
+-        if (i != j && stem(tokens[j].word) == stem(t.word)) {
+-            f.push_back((j < i ? "previous:" : "later:") + t.shape);
+-            repeated = true;
+-            break;
+-        }
+-    }
+-    if (repeated)
++    if (t.repeated != Token::none)
++        f.push_back((t.repeated == Token::previous ? "previous:" : "later:") + t.shape);
++    if (t.repeated != Token::none)
+         f.push_back(std::string(question) + "repeated");
+     for (int off = -4; off <= 4; ++off) {
+         if (!off)
+--- a/src/lsm_internal.hpp
++++ b/src/lsm_internal.hpp
+@@ -9,7 +9,7 @@
+ using json = nlohmann::json;
+ using Features = std::vector<std::string>;
+ using Weights = std::vector<float>;
+-constexpr size_t max_tokens = 128, max_span_count = 32;
++constexpr size_t max_tokens = 512, max_span_count = 32;
+ constexpr unsigned hidden_width = 32;
+ constexpr float confidence_floor = 0.47f;
+ inline const Features labels = {"O",        "TOTAL",  "QTY",      "ITEM",      "PRICE",      "OWNER",
+@@ -21,6 +21,8 @@
+     std::string word, shape;
+     size_t begin, end, sentence;
+     bool question = false;
++    enum Repetition { none, previous, later };
++    Repetition repeated = none;
+ };
+ using Tokens = std::vector<Token>;
+ struct Net {
+--- a/tests/lsm_test.cpp
++++ b/tests/lsm_test.cpp
+@@ -78,6 +78,21 @@
+     check(first["loads"] == 1 && predict(target, "test")["loads"] == 0, "cache lifetime");
+     auto budget = predict(target, std::string(5000, 'x'));
+     check(budget["status"] == "resource_limit" && budget["forwards"] == 0, "bounds");
++    std::string full;
++    for (int i = 0; i < 512; ++i)
++        full += "x ";
++    check(tokens(full).size() == 512, "full token budget");
++    auto crowded = predict(target, full);
++    check(crowded.at("reason") == "span budget" && crowded.at("spans").empty() &&
++              crowded.at("relations").empty(),
++          "bounded evidence");
++    auto over = predict(target, full + "x");
++    check(over.at("reason") == "token budget" && over.at("forwards") == 0,
++          "token limit before inference");
++    auto repeated = tokenize("apples apple apple pears");
++    check(repeated[0].repeated == Token::later && repeated[1].repeated == Token::previous &&
++              repeated[2].repeated == Token::previous && repeated[3].repeated == Token::none,
++          "preserve original first-match direction");
+     std::atomic<bool> ok{true};
+     auto serve = [&] {
+         try {

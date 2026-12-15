@@ -27,9 +27,11 @@ class RouterTrainingView(tk.Frame):
         self.bind("<Map>", lambda e: self.refresh() if e.widget is self else None)
 
     def refresh(self):
-        from moc_router_cycle import status
+        from moc_desktop_maintenance import router_status
         try:
-            state = status(self.store)
+            state = router_status(self.store)
+            owner = getattr(self, 'maintenance', None)
+            activity = owner.status() if owner else {}
             cfg = state["policy"]
         except (OSError, ValueError, TypeError) as exc:
             self.overview.configure(text="Router journal unavailable")
@@ -42,27 +44,32 @@ class RouterTrainingView(tk.Frame):
                               f'oldest lesson {cfg["max_wait"]:g} s   ·   RAM reserve {cfg["reserve"]:g}%')
         last = state.get("last_cycle") or {}
         lines = []
+        if activity:
+            lines.append("C++ maintenance · " + activity["decision"].replace("_", " "))
+            if activity.get("error"):
+                lines.append(str(activity["error"]))
+            if "completed" in activity:
+                lines.append(f'{activity["completed"]} reviewed during this session')
+            lines.append("")
         if last.get("updated_at"):
             lines.append("Last batch  " + datetime.fromtimestamp(last["updated_at"]).astimezone().strftime("%H:%M:%S %Z"))
         from moc_teaching_loop import recent_claims
-        from moc_teaching_agenda import coverage, W_FACETS
+        from moc_desktop_maintenance import teaching_coverage
         try:
-            topics = coverage(self.store)
+            topics = teaching_coverage(self.store)
             if topics:
                 lines.append("Concept coverage")
                 for subject, facets in sorted(topics.items()):
-                    marks = [f"{w.title()} · {facets.get(w, 'open')}" for w in W_FACETS]
+                    marks = [f"{w.title()} · {facets.get(w, 'open')}" for w in ("what", "why", "who", "when", "where")]
                     lines.extend([subject, "    ".join(marks), ""])
             claims = recent_claims(self.store)
             if claims:
                 lines.append("Verified relationships and proposed transfers")
-                from moc_concept_explanation import Request
-                labels = {Request(topic, "what").root_id:topic for topic in topics}
                 for claim in claims:
                     label_text = claim["relation"]
                     if claim["domain"] == "explanation":
                         root, *parts = label_text.split("/")
-                        label_text = " · ".join([labels.get(root, "Concept")] + [p for p in parts if p])
+                        label_text = " · ".join(["Concept " + root[:10]] + [p for p in parts if p])
                     lines.append(f'{claim["domain"]} · {label_text} · {claim["scope"]} · '
                                  f'{claim["active"]}/{claim["sources"]} verified sources')
                 lines.append("")
@@ -70,7 +77,7 @@ class RouterTrainingView(tk.Frame):
             lines.append("Teaching records unavailable: " + str(error))
         for item in last.get("items", ()):
             outcome = item.get("decision", "reviewed").capitalize()
-            domain = item.get("proposed_domain") or item.get("classification") or item["kind"]
+            domain = item.get("proposed_domain") or item.get("classification") or item.get("kind", "Observation")
             if item.get("five_w"):
                 lines.append("Teacher proposal · awaiting independent verification")
                 lines.extend(f'{key.title()} · {value}' for key,value in item["five_w"].items())

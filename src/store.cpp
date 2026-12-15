@@ -1424,7 +1424,11 @@ int anpm_store_admit(anpm_store *store, const char *contract_json,
     }
 }
 
+static thread_local uint64_t directory_probes = 0;
+uint64_t anpm_store_thread_lookups(void) { return directory_probes; }
+
 int anpm_store_lookup(anpm_store *store, const char *contract_json, char **out_json) {
+    ++directory_probes;
     clear_error();
     try {
         if (!store || !contract_json || !out_json) throw std::invalid_argument("Null argument");
@@ -1472,6 +1476,7 @@ static int lookup_execution_digest(anpm_store *store, const Digest &key, char **
 }
 
 int anpm_store_lookup_execution(anpm_store *store, const char *contract_json, char **out_json) {
+    ++directory_probes;
     clear_error();
     try {
         if (!store || !contract_json || !out_json) throw std::invalid_argument("Null argument");
@@ -1487,6 +1492,7 @@ int anpm_store_lookup_execution(anpm_store *store, const char *contract_json, ch
 }
 
 int anpm_store_lookup_execution_id(anpm_store *store, const char *hex_digest, char **out_json) {
+    ++directory_probes;
     clear_error();
     try {
         if (!store || !hex_digest || !out_json) throw std::invalid_argument("Null argument");
@@ -1505,6 +1511,7 @@ int anpm_store_lookup_execution_id(anpm_store *store, const char *hex_digest, ch
 
 int anpm_store_lookup_id(anpm_store *store, const char *hex_digest, int include_evidence,
                          char **out_json) {
+    ++directory_probes;
     clear_error();
     try {
         if (!store || !hex_digest || !out_json) throw std::invalid_argument("Null argument");
