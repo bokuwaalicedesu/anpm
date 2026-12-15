@@ -37,6 +37,9 @@ const state = {
   history: [],
   activeRun: null,
   liveStages: [],
+  attachment: null, // {id, filename, size_label, url}
+  activeSceneJob: null,
+  activeTrainingJob: null,
   memory: null,
   memoryDomain: "ALL",
   memorySearch: "",
@@ -351,6 +354,7 @@ function selectRun(run) {
   } else {
     banner.classList.add("hidden");
   }
+  if ($("#scene-preview-box")) $("#scene-preview-box").classList.add("hidden");
 
   renderStages(run.stages || []);
   renderPathwayGraphSvg(run.graph, $("#inference-graph-wrap"));
@@ -492,6 +496,48 @@ function renderPathwayGraphSvg(graph, container) {
   </svg>`;
 }
 
+async function runSceneRender(prompt, mode = "hybrid") {
+  const btn = $("#btn-render-scene");
+  if (btn) btn.disabled = true;
+  $("#ask-status-hint").textContent = "Rendering native C++ scene…";
+  $("#result-pills").innerHTML = `<span class="pill pill-purple">◈ anpm-scene · ${esc(mode)}</span>`;
+  $("#result-timing").textContent = "";
+  $("#result-answer").textContent = `Rendering scene with native C++ anpm-scene (${mode})…`;
+  $("#result-learning-banner").classList.add("hidden");
+  $("#scene-preview-box").classList.add("hidden");
+  try {
+    let job = await apiPost("/api/scene/render", { prompt, mode });
+    state.activeSceneJob = job.id;
+    while (job.status === "running") {
+      await new Promise((r) => setTimeout(r, 350));
+      job = await apiGet(`/api/scene/status/${encodeURIComponent(job.id)}`);
+      $("#result-timing").textContent = `${job.elapsed_s}s`;
+    }
+    if (job.status === "completed" && job.image_url) {
+      $("#result-pills").innerHTML = `<span class="pill pill-anpm">◆ Scene rendered · ${esc(job.mode)}</span>` +
+        (job.graph_id ? `<span class="pill mono">${esc(job.graph_id.slice(0, 12))}</span>` : "");
+      $("#result-answer").textContent = prompt;
+      $("#scene-preview-img").src = `${job.image_url}?t=${Date.now()}`;
+      $("#scene-preview-meta").innerHTML = (job.details || []).slice(0, 6)
+        .map((d) => `<div class="kv-block"><div class="kv-key">${esc(d.label)}</div><div class="kv-val mono">${esc(d.value)}</div></div>`)
+        .join("");
+      $("#scene-preview-box").classList.remove("hidden");
+      $("#ask-status-hint").textContent = "Scene rendered";
+      toast("Native C++ scene rendered");
+    } else {
+      $("#result-pills").innerHTML = `<span class="pill pill-danger">✕ Scene failed</span>`;
+      $("#result-answer").textContent = job.log_tail || `anpm-scene exited with code ${job.returncode}`;
+      $("#ask-status-hint").textContent = "Scene failed";
+    }
+  } catch (err) {
+    $("#result-pills").innerHTML = `<span class="pill pill-danger">✕ Scene error</span>`;
+    $("#result-answer").textContent = err.message;
+    toast(`Scene render failed: ${err.message}`);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 async function runAskStream(e) {
   e.preventDefault();
   const prompt = ($("#prompt-input").value || "").trim();
@@ -499,6 +545,18 @@ async function runAskStream(e) {
     toast("Enter a prompt first.");
     return;
   }
+  // Auto-detect native scene render requests unless an image is attached
+  if (!state.attachment) {
+    try {
+      const check = await apiPost("/api/scene/check", { prompt });
+      if (check.scene_requested) {
+        const mode = $("#opt-offline").checked ? "anpm-only" : "hybrid";
+        await runSceneRender(prompt, mode);
+        return;
+      }
+    } catch {}
+  }
+
   const btn = $("#btn-ask");
   btn.disabled = true;
   $("#ask-status-hint").textContent = "Running…";
@@ -506,6 +564,7 @@ async function runAskStream(e) {
   $("#result-timing").textContent = "";
   $("#result-answer").textContent = "Running C++20 ANPM composition…";
   $("#result-learning-banner").classList.add("hidden");
+  $("#scene-preview-box").classList.add("hidden");
   state.liveStages = [];
   renderStages([]);
 
@@ -518,6 +577,7 @@ async function runAskStream(e) {
         grounded: $("#opt-grounded").checked,
         offline: $("#opt-offline").checked,
         semantic_mode: $("#opt-semantic-mode") ? $("#opt-semantic-mode").value : "assist",
+        attachment_id: state.attachment ? state.attachment.id : null,
         save: true,
       }),
     });
@@ -2002,6 +2062,13 @@ async function loadTraining() {
       .join("");
 
     const runs = data.runs || [];
+    const topicSel = $("#training-topic");
+    if (topicSel && !topicSel.options.length && Array.isArray(data.topics)) {
+      topicSel.innerHTML = data.topics.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+    }
+    if ($("#training-prompt") && !$("#training-prompt").value && data.default_prompt) {
+      $("#training-prompt").value = data.default_prompt;
+    }
     $("#training-runs-count").textContent = String(runs.length);
     const list = $("#training-trace-list");
     if (!runs.length) {
@@ -2183,6 +2250,40 @@ function initEvents() {
 
   // Inference
   $("#ask-form").addEventListener("submit", runAskStream);
+  $("#btn-render-scene").addEventListener("click", () => {
+    const prompt = ($("#prompt-input").value || "").trim();
+    if (!prompt) { toast("Enter a scene prompt first."); return; }
+    runSceneRender(prompt, $("#opt-offline").checked ? "anpm-only" : "hybrid");
+  });
+  $("#btn-attach-png").addEventListener("click", () => $("#png-file-input").click());
+  $("#png-file-input").addEventListener("change", async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (file.type && file.type !== "image/png" && !file.name.toLowerCase().endsWith(".png")) {
+      toast("Only PNG images are supported.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const res = await apiPost("/api/upload-image", { filename: file.name, data_base64: reader.result });
+        state.attachment = res;
+        $("#attachment-thumb").src = res.url;
+        $("#attachment-name").textContent = res.filename;
+        $("#attachment-size").textContent = res.size_label;
+        $("#attachment-bar").classList.remove("hidden");
+        toast(`Attached ${res.filename}`);
+      } catch (err) {
+        toast(`Attachment failed: ${err.message}`);
+      }
+    };
+    reader.readAsDataURL(file);
+    e.target.value = "";
+  });
+  $("#btn-clear-attachment").addEventListener("click", () => {
+    state.attachment = null;
+    $("#attachment-bar").classList.add("hidden");
+  });
   $("#prompt-input").addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
       e.preventDefault();
@@ -2301,8 +2402,12 @@ function initEvents() {
     }
   }
 
-  // Emergent Pop-Out Window (?view=cortex)
+  // Emergent Pop-Out Window (?view=cortex) — native Electron window when in Electron, else browser popup
   $("#btn-mem-popout").addEventListener("click", () => {
+    if (window.anpmDesktop && typeof window.anpmDesktop.openCortexWindow === "function") {
+      window.anpmDesktop.openCortexWindow();
+      return;
+    }
     const win = window.open(
       `${window.location.origin}/?view=cortex`,
       "anpm-neural-cortex",
@@ -2314,6 +2419,20 @@ function initEvents() {
       win.focus();
     }
   });
+
+  // Always-on-top pin toggle when running inside Electron emergent window
+  if (window.anpmDesktop && state.cortexStandalone && $("#btn-mem-pin")) {
+    const pinBtn = $("#btn-mem-pin");
+    pinBtn.classList.remove("hidden");
+    let pinned = false;
+    pinBtn.addEventListener("click", async () => {
+      pinned = !pinned;
+      await window.anpmDesktop.setAlwaysOnTop(pinned);
+      pinBtn.classList.toggle("btn-primary", pinned);
+      pinBtn.classList.toggle("btn-ghost", !pinned);
+      pinBtn.textContent = pinned ? "📌 Pinned" : "📌 Pin";
+    });
+  }
 
   // Cross-window sync (main console <-> popped-out 3D cortex window)
   if (state.cortexChannel) {
@@ -2513,6 +2632,44 @@ function initEvents() {
     }
   });
 
+  // Live continual training controls (anpm-train / anpm-order-training)
+  async function launchTrainingJob(mode) {
+    const btns = ["#btn-train-lessons", "#btn-train-compare", "#btn-train-inkling"].map((s) => $(s));
+    btns.forEach((b) => { if (b) b.disabled = true; });
+    const statusEl = $("#training-job-status");
+    statusEl.textContent = `Starting ${mode}…`;
+    statusEl.classList.remove("hidden");
+    try {
+      let job = await apiPost("/api/training/run", {
+        mode,
+        topic: $("#training-topic")?.value || "",
+        prompt: $("#training-prompt")?.value || "",
+      });
+      state.activeTrainingJob = job.id;
+      while (job.status === "running") {
+        statusEl.textContent = `${job.message} (${job.elapsed_s}s)`;
+        await new Promise((r) => setTimeout(r, 450));
+        job = await apiGet(`/api/training/status/${encodeURIComponent(job.id)}`);
+      }
+      statusEl.textContent = `${job.message} (${job.elapsed_s}s)`;
+      if (job.result) {
+        $("#training-trace-detail").innerHTML = `<pre class="code-block mono">${esc(JSON.stringify(job.result, null, 2))}</pre>`;
+      } else if (job.log_tail) {
+        $("#training-trace-detail").innerHTML = `<pre class="code-block mono">${esc(job.log_tail)}</pre>`;
+      }
+      toast(job.message);
+      await loadTraining();
+    } catch (err) {
+      statusEl.textContent = `Error: ${err.message}`;
+      toast(`Training job failed: ${err.message}`);
+    } finally {
+      btns.forEach((b) => { if (b) b.disabled = false; });
+    }
+  }
+  $("#btn-train-lessons").addEventListener("click", () => launchTrainingJob("train"));
+  $("#btn-train-compare").addEventListener("click", () => launchTrainingJob("compare"));
+  $("#btn-train-inkling").addEventListener("click", () => launchTrainingJob("inkling-only"));
+
   // Studies
   $("#studies-search").addEventListener("input", renderStudiesList);
   $("#studies-iteration").addEventListener("change", renderStudiesList);
@@ -2527,6 +2684,9 @@ function initEvents() {
 
 /* ===================== Boot ===================== */
 async function boot() {
+  if (window.anpmDesktop) {
+    document.body.classList.add("electron-app");
+  }
   initTheme();
   initEvents();
   connectLiveEvents();

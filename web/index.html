@@ -159,12 +159,25 @@
                   <div class="composer-bar">
                     <div class="example-chips" id="example-chips" aria-label="Example prompts"></div>
                     <div class="composer-submit-group">
+                      <input type="file" id="png-file-input" accept="image/png" class="sr-only">
+                      <button type="button" class="btn btn-ghost btn-sm" id="btn-attach-png" title="Attach a PNG image to this prompt">
+                        Attach PNG
+                      </button>
+                      <button type="button" class="btn btn-secondary btn-sm" id="btn-render-scene" title="Render this prompt with the native C++ anpm-scene renderer">
+                        Render scene
+                      </button>
                       <span class="hint-text" id="ask-status-hint">Ready</span>
                       <button type="submit" class="btn btn-primary" id="btn-ask">
                         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
                         <span>Run prompt</span>
                       </button>
                     </div>
+                  </div>
+                  <div class="attachment-bar hidden" id="attachment-bar">
+                    <img id="attachment-thumb" alt="Attached PNG preview" width="36" height="36" class="attachment-thumb">
+                    <span class="mono" id="attachment-name"></span>
+                    <span class="muted-note mono" id="attachment-size"></span>
+                    <button type="button" class="btn btn-ghost btn-xs" id="btn-clear-attachment">Remove ✕</button>
                   </div>
                 </form>
               </div>
@@ -182,8 +195,12 @@
                   <div class="empty-state">
                     <img src="/assets/anpm-icon.svg" alt="" width="40" height="40" class="empty-icon">
                     <p class="empty-title">Ready for live composition</p>
-                    <p class="empty-desc">Run a prompt above or select any recorded run on the right to inspect route stages, pathway graph, and admission decisions.</p>
+                    <p class="empty-desc">Run a prompt above, attach a PNG, render a native C++ scene, or select any recorded run on the right.</p>
                   </div>
+                </div>
+                <div class="scene-preview-box hidden" id="scene-preview-box">
+                  <img id="scene-preview-img" alt="Rendered ANPM scene" class="scene-preview-img">
+                  <div class="scene-preview-meta" id="scene-preview-meta"></div>
                 </div>
                 <div class="learning-banner hidden" id="result-learning-banner"></div>
               </div>
@@ -294,6 +311,7 @@
                     <button type="button" class="btn btn-ghost btn-xs" id="btn-mem-out" title="Zoom out">−</button>
                     <button type="button" class="btn btn-ghost btn-xs" id="btn-mem-in" title="Zoom in">+</button>
                     <button type="button" class="btn btn-ghost btn-xs" id="btn-mem-fit" title="Reset camera & fit">Fit</button>
+                    <button type="button" class="btn btn-ghost btn-xs hidden" id="btn-mem-pin" title="Keep this emergent 3D window always on top">📌 Pin</button>
                     <button type="button" class="btn btn-ghost btn-xs" id="btn-mem-front" title="Open front-up full overlay">⤢ Front-up</button>
                     <button type="button" class="btn btn-secondary btn-xs" id="btn-mem-popout" title="Open in a separate emergent window">↗ Pop out</button>
                   </div>
@@ -529,13 +547,28 @@
 
             <div class="card">
               <div class="card-header">
-                <h2 class="card-title">Recorded Continual Training Traces</h2>
+                <h2 class="card-title">Continual Training &amp; Traces</h2>
                 <span class="count-pill mono" id="training-runs-count">0</span>
               </div>
+              <div class="training-runner">
+                <div class="training-runner-row">
+                  <label for="training-topic" class="field-label">Curriculum</label>
+                  <select id="training-topic" class="select-field select-compact"></select>
+                  <button type="button" class="btn btn-secondary btn-xs" id="btn-train-lessons">Train / resume lessons</button>
+                </div>
+                <div class="training-runner-row">
+                  <label for="training-prompt" class="sr-only">Training comparison prompt</label>
+                  <input type="text" id="training-prompt" class="input-field" placeholder="Comparison prompt…">
+                  <button type="button" class="btn btn-primary btn-xs" id="btn-train-compare">Compare both</button>
+                  <button type="button" class="btn btn-ghost btn-xs" id="btn-train-inkling">Inkling only</button>
+                </div>
+                <div class="muted-note mono hidden" id="training-job-status"></div>
+              </div>
+              <div class="divider"></div>
               <div class="trace-list" id="training-trace-list"></div>
               <div class="divider"></div>
               <div class="detail-scroll" id="training-trace-detail">
-                <p class="muted-note">Select a recorded training trace to inspect executed pathways and timing comparisons.</p>
+                <p class="muted-note">Select a recorded training trace or run a live comparison above.</p>
               </div>
             </div>
           </div>

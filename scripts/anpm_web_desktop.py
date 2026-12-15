@@ -7,7 +7,9 @@ archived studies to the modern web UI in web/.
 from __future__ import annotations
 
 from argparse import ArgumentParser
+import base64
 from collections import Counter
+import ctypes as C
 from datetime import datetime, timezone
 from functools import partial
 from http import HTTPStatus
@@ -17,12 +19,15 @@ import mimetypes
 import os
 from pathlib import Path
 import queue
+import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from uuid import uuid4
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPTS_DIR.parent
@@ -53,7 +58,18 @@ from moc_memory import calendar_records, export_records, paired_records
 from moc_memory_desktop import ARCHIVES, LIVE, procedure_storage
 from moc_pipeline_desktop import SCENE_LABELS, STUDY as PIPELINE_STUDY
 from moc_scene_memory import from_store_row
-from moc_training_desktop import ORDER_STUDY, SCOPE_STUDY, STUDY as TRAINING_STUDY, traces_in
+from moc_scene_desktop import read_receipt as read_scene_receipt, scene_details
+from moc_training_desktop import (
+    CURRICULA,
+    DEFAULT_PROMPT as TRAINING_DEFAULT_PROMPT,
+    LEAF_TOPIC,
+    ORDER_STUDY,
+    ORDER_TOPIC,
+    SCOPE_STUDY,
+    STUDY as TRAINING_STUDY,
+    traces_in,
+)
+from moc_research_desktop import RUN_ROOT as DESKTOP_RUN_ROOT
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 18770
@@ -225,6 +241,13 @@ class AppContext:
         self._subscribers_lock = threading.Lock()
         self._subscribers: set[queue.Queue] = set()
         self._last_activation: dict | None = None
+        self._jobs_lock = threading.Lock()
+        self._scene_jobs: dict[str, dict] = {}
+        self._training_jobs: dict[str, dict] = {}
+        cache_base = Path(os.getenv("XDG_CACHE_HOME", Path.home() / ".cache")) / "anpm"
+        self._attachments_dir = cache_base / "web-attachments"
+        self._scene_run_root = cache_base / "web-scenes"
+        self._training_run_root = DESKTOP_RUN_ROOT
         self._maintenance = None
         if enable_maintenance and hasattr(self.store, "_handle"):
             try:
@@ -317,6 +340,12 @@ class AppContext:
             "save": bool(payload.get("save", True)),
             "conversation": self.conversation,
         }
+        attachment_id = payload.get("attachment_id")
+        if attachment_id:
+            att_path = self.resolve_attachment(str(attachment_id))
+            if att_path is None:
+                raise ValueError("Attached PNG image was not found.")
+            kwargs["image"] = att_path
         semantic_mode = payload.get("semantic_mode")
         if semantic_mode in ("off", "shadow", "assist"):
             kwargs["semantic_mode"] = semantic_mode
@@ -324,14 +353,9 @@ class AppContext:
             kwargs["on_event"] = on_event
         if payload.get("default_zone"):
             kwargs["default_zone"] = str(payload["default_zone"])
-        try:
-            run = self.client(prompt, **kwargs)
-        except TypeError:
-            # Support simpler stub clients in tests that only accept (prompt,) or (prompt, on_event=...)
-            try:
-                run = self.client(prompt, on_event=on_event) if on_event else self.client(prompt)
-            except TypeError:
-                run = self.client(prompt)
+        # A transport or serialization error must never retry without the
+        # caller's offline, conversation, model and history options.
+        run = self.client(prompt, **kwargs)
         enriched = _enrich_run(run)
         enriched["conversation_turn"] = self.conversation.turn
         activation = _extract_activated_pathways(enriched)
@@ -496,6 +520,314 @@ class AppContext:
         result = maint.request(path)
         return {"ok": True, "status": result}
 
+    def save_attachment(self, payload: dict) -> dict:
+        raw_b64 = str(payload.get("data_base64") or "")
+        if "," in raw_b64 and raw_b64.startswith("data:"):
+            raw_b64 = raw_b64.split(",", 1)[1]
+        if not raw_b64:
+            raise ValueError("Missing base64 PNG image data.")
+        try:
+            blob = base64.b64decode(raw_b64, validate=True)
+        except Exception as exc:
+            raise ValueError(f"Invalid base64 image data: {exc}") from exc
+        if len(blob) > 10 * 1024 * 1024:
+            raise ValueError("Attached PNG exceeds 10 MB limit.")
+        if not blob.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise ValueError("Only valid PNG images can be attached.")
+        self._attachments_dir.mkdir(parents=True, exist_ok=True)
+        att_id = uuid4().hex
+        target = self._attachments_dir / f"{att_id}.png"
+        target.write_bytes(blob)
+        filename = Path(str(payload.get("filename") or "attachment.png")).name
+        return {
+            "id": att_id,
+            "filename": filename,
+            "size_bytes": len(blob),
+            "size_label": format_size(len(blob)),
+            "url": f"/api/attachments/{att_id}.png",
+        }
+
+    def resolve_attachment(self, att_id: str) -> Path | None:
+        clean = att_id.removesuffix(".png")
+        if not clean.isalnum() or len(clean) > 64:
+            return None
+        target = (self._attachments_dir / f"{clean}.png").resolve()
+        if target.is_relative_to(self._attachments_dir.resolve()) and target.is_file():
+            return target
+        return None
+
+    def is_scene_prompt(self, prompt: str) -> bool:
+        try:
+            import moc_native_engine as ffi
+            store_path = getattr(self.store, "path", self.store)
+            fn = ffi.lib().anpm_desktop_scene_requested
+            fn.argtypes = (C.c_char_p, C.c_char_p)
+            fn.restype = C.c_int
+            return fn(os.fsencode(store_path) if store_path else None, prompt.encode("utf-8")) == 1
+        except Exception:
+            return False
+
+    def start_scene_render(self, payload: dict) -> dict:
+        prompt = str(payload.get("prompt") or "").strip()
+        if not 0 < len(prompt) <= 4096:
+            raise ValueError("Enter a scene prompt of 1–4,096 characters.")
+        mode = str(payload.get("mode") or "hybrid")
+        if mode not in ("anpm-only", "hybrid", "inkling-only"):
+            raise ValueError(f"Unsupported scene mode: {mode}")
+        from moc_native_grounded import grounded_library_path
+        binary = grounded_library_path().with_name("anpm-scene")
+        if not binary.is_file():
+            raise ValueError(f"Native scene renderer not found at {binary}")
+        self._scene_run_root.mkdir(parents=True, exist_ok=True)
+        job_id = uuid4().hex[:12]
+        job_dir = Path(tempfile.mkdtemp(dir=self._scene_run_root, prefix=f"scene-{job_id}-"))
+        out_dir = job_dir / "assets"
+        args = [str(binary), "--mode", mode, "--prompt", prompt, "--out", str(out_dir), "--backend", "software"]
+        render_ctx = self.conversation.scene_context()
+        chat_id, previous = render_ctx
+        args.extend(["--conversation-id", chat_id])
+        if previous:
+            args.extend(["--parent-run", previous])
+        store_path = getattr(self.store, "path", None)
+        if store_path is not None and mode != "inkling-only":
+            args.extend(["--store", str(store_path)])
+        log_path = job_dir / "run.log"
+        log_fp = log_path.open("wb")
+        try:
+            proc = subprocess.Popen(
+                args,
+                cwd=REPO_ROOT,
+                stdin=subprocess.DEVNULL,
+                stdout=log_fp,
+                stderr=subprocess.STDOUT,
+                start_new_session=True,
+                env=dict(os.environ, ANPM_DESKTOP_NATIVE_QUEUE="1"),
+            )
+        finally:
+            log_fp.close()
+
+        job = {
+            "id": job_id,
+            "prompt": prompt,
+            "mode": mode,
+            "status": "running",
+            "out_dir": out_dir,
+            "log_path": log_path,
+            "render_context": render_ctx,
+            "proc": proc,
+            "started_at": time.time(),
+            "finished_at": None,
+            "returncode": None,
+            "image_url": None,
+            "graph_id": None,
+            "details": [],
+            "log_tail": "",
+        }
+        with self._jobs_lock:
+            self._scene_jobs[job_id] = job
+        return self.scene_job_status(job_id)
+
+    def scene_job_status(self, job_id: str) -> dict:
+        with self._jobs_lock:
+            job = self._scene_jobs.get(job_id)
+        if job is None:
+            raise KeyError(f"Scene job not found: {job_id}")
+        proc = job.get("proc")
+        if proc is not None and job["status"] == "running":
+            rc = proc.poll()
+            if rc is not None:
+                job["returncode"] = rc
+                job["finished_at"] = time.time()
+                job["proc"] = None
+                out_dir: Path = job["out_dir"]
+                generation, rendering, learning = [
+                    read_scene_receipt(out_dir, name) for name in ("inference.json", "renderer.json", "learning.json")
+                ]
+                job["details"] = [{"label": k, "value": str(v)} for k, v in scene_details(generation, rendering, learning)]
+                if rc == 0 and (out_dir / "scene.png").is_file():
+                    job["status"] = "completed"
+                    job["image_url"] = f"/api/scene/image/{job_id}/scene.png"
+                    graph_id = (generation.get("scene") or {}).get("graph_id") or learning.get("graph_id")
+                    job["graph_id"] = graph_id
+                    parent = out_dir if generation.get("scene_revision") else None
+                    self.conversation.remember_render(job["render_context"], parent)
+                    if graph_id:
+                        self.publish_event("activation", {
+                            "id": f"scene-{job_id}",
+                            "prompt": job["prompt"][:160],
+                            "route": "moc" if job["mode"] == "anpm-only" else job["mode"],
+                            "keys": [graph_id],
+                            "domains": ["scene_generation"],
+                            "operations": ["execute_scene_ir"],
+                            "timestamp": datetime.now(timezone.utc).isoformat(),
+                        })
+                else:
+                    job["status"] = "failed"
+        log_tail = ""
+        if job["log_path"].is_file():
+            try:
+                log_tail = job["log_path"].read_text(encoding="utf-8", errors="replace")[-3000:]
+            except OSError:
+                pass
+        return {
+            "id": job["id"],
+            "prompt": job["prompt"],
+            "mode": job["mode"],
+            "status": job["status"],
+            "returncode": job["returncode"],
+            "elapsed_s": round((job["finished_at"] or time.time()) - job["started_at"], 2),
+            "image_url": job["image_url"],
+            "graph_id": job["graph_id"],
+            "details": job["details"],
+            "log_tail": log_tail,
+        }
+
+    def resolve_scene_image(self, job_id: str, filename: str) -> Path | None:
+        with self._jobs_lock:
+            job = self._scene_jobs.get(job_id)
+        if not job:
+            return None
+        base = job["out_dir"].resolve()
+        target = (base / Path(filename).name).resolve()
+        if target.is_relative_to(base) and target.is_file():
+            return target
+        return None
+
+    def start_training_job(self, payload: dict) -> dict:
+        mode = str(payload.get("mode") or "compare")
+        if mode not in ("train", "compare", "inkling-only"):
+            raise ValueError(f"Unsupported training mode: {mode}")
+        topic = str(payload.get("topic") or ORDER_TOPIC)
+        order_mode = topic == ORDER_TOPIC
+        prompt = str(payload.get("prompt") or TRAINING_DEFAULT_PROMPT).strip()
+        if mode != "train" and not 0 < len(prompt) <= 4096:
+            raise ValueError("Enter a prompt of 1–4,096 characters.")
+        store_path = getattr(self.store, "path", None)
+        if mode != "inkling-only" and store_path is None:
+            raise ValueError("Pathway store path is unavailable.")
+
+        from moc_native_workers import workers_library_path
+        self._training_run_root.mkdir(parents=True, exist_ok=True)
+        job_id = uuid4().hex[:12]
+        prefix = "order-" if order_mode else "curriculum-"
+        out_dir = self._training_run_root / f"{prefix}{datetime.now().strftime('%Y%m%d-%H%M%S')}-{job_id[:6]}"
+        log_path = self._training_run_root / f"{out_dir.name}.log"
+        native_report_path = None
+
+        if mode == "train":
+            binary = workers_library_path().with_name("anpm-order-training" if order_mode else "anpm-train")
+            manifest = CURRICULA / ("money-order-teaching-v1.json" if order_mode else "money-v1.json")
+            args = [str(binary), "--store", str(store_path), "--curriculum", str(manifest)]
+            if order_mode:
+                args += ["--output", str(out_dir)]
+            else:
+                out_dir.mkdir(parents=True, exist_ok=True)
+                native_report_path = out_dir / "native-curriculum.pending"
+                args += ["--ram-guard"]
+        else:
+            binary = workers_library_path().with_name("anpm-order-training")
+            args = [
+                str(binary), "--mode", mode, "--panel", "order" if order_mode else "amount",
+                "--output", str(out_dir), "--prompt", prompt,
+            ]
+            if mode != "inkling-only":
+                args += ["--store", str(store_path)]
+
+        if not binary.is_file():
+            raise ValueError(f"Native training binary not found at {binary}")
+
+        log_fp = log_path.open("w", encoding="utf-8")
+        rep_fp = native_report_path.open("w", encoding="utf-8") if native_report_path else None
+        try:
+            proc = subprocess.Popen(
+                args,
+                cwd=REPO_ROOT,
+                stdin=subprocess.DEVNULL,
+                stdout=rep_fp or log_fp,
+                stderr=log_fp if rep_fp else subprocess.STDOUT,
+                start_new_session=True,
+            )
+        finally:
+            log_fp.close()
+            if rep_fp:
+                rep_fp.close()
+
+        job = {
+            "id": job_id,
+            "mode": mode,
+            "topic": topic,
+            "prompt": prompt,
+            "status": "running",
+            "out_dir": out_dir,
+            "log_path": log_path,
+            "native_report_path": native_report_path,
+            "proc": proc,
+            "started_at": time.time(),
+            "finished_at": None,
+            "returncode": None,
+            "message": "Training / recovering lessons…" if mode == "train" else "Running native comparison…",
+            "result": None,
+        }
+        with self._jobs_lock:
+            self._training_jobs[job_id] = job
+        return self.training_job_status(job_id)
+
+    def training_job_status(self, job_id: str) -> dict:
+        with self._jobs_lock:
+            job = self._training_jobs.get(job_id)
+        if job is None:
+            raise KeyError(f"Training job not found: {job_id}")
+        proc = job.get("proc")
+        if proc is not None and job["status"] == "running":
+            rc = proc.poll()
+            if rc is not None:
+                job["returncode"] = rc
+                job["finished_at"] = time.time()
+                job["proc"] = None
+                out_dir: Path = job["out_dir"]
+                if job["native_report_path"] and job["native_report_path"].is_file() and rc == 0:
+                    try:
+                        parsed = json.loads(job["native_report_path"].read_text(encoding="utf-8"))
+                        final_path = out_dir / "native-curriculum.json"
+                        job["native_report_path"].rename(final_path)
+                        job["result"] = parsed
+                    except Exception:
+                        pass
+                for cand in ("composition-trace.json", "training.json", "run.json", "native-curriculum.json"):
+                    p = out_dir / cand
+                    if p.is_file() and job["result"] is None:
+                        try:
+                            job["result"] = json.loads(p.read_text(encoding="utf-8"))
+                        except Exception:
+                            pass
+                if rc == 75:
+                    job["status"] = "completed"
+                    job["message"] = "Stopped at RAM reserve. Completed lessons are saved."
+                elif rc == 0:
+                    job["status"] = "completed"
+                    job["message"] = "Training complete." if job["mode"] == "train" else "Comparison complete (warm-up excluded)."
+                else:
+                    job["status"] = "failed"
+                    job["message"] = f"Process exited with code {rc}."
+        log_tail = ""
+        if job["log_path"].is_file():
+            try:
+                log_tail = job["log_path"].read_text(encoding="utf-8", errors="replace")[-3500:]
+            except OSError:
+                pass
+        return {
+            "id": job["id"],
+            "mode": job["mode"],
+            "topic": job["topic"],
+            "prompt": job["prompt"],
+            "status": job["status"],
+            "returncode": job["returncode"],
+            "elapsed_s": round((job["finished_at"] or time.time()) - job["started_at"], 2),
+            "message": job["message"],
+            "result": job["result"],
+            "log_tail": log_tail,
+        }
+
     def training_snapshot(self) -> dict:
         runs = []
         for study_name, label in (
@@ -517,9 +849,28 @@ class AppContext:
                     })
                 except Exception:
                     continue
+        if self._training_run_root.is_dir():
+            for run_dir in sorted(self._training_run_root.iterdir(), reverse=True)[:12]:
+                if not run_dir.is_dir():
+                    continue
+                for trace_path in traces_in(run_dir):
+                    try:
+                        raw = json.loads(trace_path.read_text(encoding="utf-8"))
+                        runs.insert(0, {
+                            "id": f"local/{run_dir.name}/{trace_path.name}",
+                            "study": f"Local · {run_dir.name}",
+                            "file": trace_path.name,
+                            "prompt": raw.get("prompt") or raw.get("question") or "",
+                            "summary": raw.get("summary") or "",
+                            "data": raw,
+                        })
+                    except Exception:
+                        continue
         snap = self.learning_snapshot()
         return {
             "runs": runs,
+            "topics": [ORDER_TOPIC, LEAF_TOPIC],
+            "default_prompt": TRAINING_DEFAULT_PROMPT,
             "sleep": snap["sleep"],
             "policy": snap["policy"],
             "queue": snap["queue"],
@@ -619,7 +970,7 @@ def make_handler(ctx: AppContext):
             length = int(self.headers.get("Content-Length") or 0)
             if length <= 0:
                 return {}
-            if length > 2_000_000:
+            if length > 16_000_000:
                 raise ValueError("Request body too large")
             raw = self.rfile.read(length)
             return json.loads(raw.decode("utf-8"))
@@ -663,6 +1014,30 @@ def make_handler(ctx: AppContext):
                     self._send_json(HTTPStatus.OK, ctx.learning_snapshot())
                 elif path == "/api/training":
                     self._send_json(HTTPStatus.OK, ctx.training_snapshot())
+                elif path.startswith("/api/training/status/"):
+                    job_id = urllib.parse.unquote(path.removeprefix("/api/training/status/")).strip("/")
+                    self._send_json(HTTPStatus.OK, ctx.training_job_status(job_id))
+                elif path.startswith("/api/scene/status/"):
+                    job_id = urllib.parse.unquote(path.removeprefix("/api/scene/status/")).strip("/")
+                    self._send_json(HTTPStatus.OK, ctx.scene_job_status(job_id))
+                elif path.startswith("/api/scene/image/"):
+                    rest = urllib.parse.unquote(path.removeprefix("/api/scene/image/")).strip("/")
+                    parts = rest.split("/", 1)
+                    if len(parts) != 2:
+                        self._send_json(HTTPStatus.NOT_FOUND, {"error": "Invalid scene image path"})
+                        return
+                    img = ctx.resolve_scene_image(parts[0], parts[1])
+                    if not img:
+                        self._send_json(HTTPStatus.NOT_FOUND, {"error": "Scene image not found"})
+                        return
+                    self._send_bytes(HTTPStatus.OK, img.read_bytes(), "image/png")
+                elif path.startswith("/api/attachments/"):
+                    att_id = urllib.parse.unquote(path.removeprefix("/api/attachments/")).strip("/")
+                    img = ctx.resolve_attachment(att_id)
+                    if not img:
+                        self._send_json(HTTPStatus.NOT_FOUND, {"error": "Attachment not found"})
+                        return
+                    self._send_bytes(HTTPStatus.OK, img.read_bytes(), "image/png")
                 elif path == "/api/studies":
                     refresh = qs.get("refresh", ["0"])[0] in ("1", "true", "yes")
                     self._send_json(HTTPStatus.OK, ctx.list_studies(refresh=refresh))
@@ -697,6 +1072,15 @@ def make_handler(ctx: AppContext):
                     self._send_json(HTTPStatus.OK, ctx.update_sleep_policy(body))
                 elif path == "/api/sleep/trigger":
                     self._send_json(HTTPStatus.OK, ctx.trigger_sleep())
+                elif path == "/api/upload-image":
+                    self._send_json(HTTPStatus.OK, ctx.save_attachment(body))
+                elif path == "/api/scene/check":
+                    prompt = str(body.get("prompt") or "")
+                    self._send_json(HTTPStatus.OK, {"scene_requested": ctx.is_scene_prompt(prompt)})
+                elif path == "/api/scene/render":
+                    self._send_json(HTTPStatus.OK, ctx.start_scene_render(body))
+                elif path == "/api/training/run":
+                    self._send_json(HTTPStatus.OK, ctx.start_training_job(body))
                 else:
                     self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown API endpoint: {path}"})
             except ValueError as exc:

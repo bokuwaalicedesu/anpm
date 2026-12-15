@@ -412,6 +412,16 @@ html, body {
   background: color-mix(in oklab, var(--surface) 82%, transparent);
   backdrop-filter: blur(10px);
   flex: none;
+  -webkit-app-region: drag;
+}
+
+.topbar button, .topbar input, .topbar select, .topbar .store-pill {
+  -webkit-app-region: no-drag;
+}
+
+/* Extra right padding when running inside Electron frameless window with native titleBarOverlay */
+body.electron-app .topbar {
+  padding-inline-end: 148px;
 }
 
 .topbar-left {
@@ -805,8 +815,67 @@ button:focus-visible, [tabindex="0"]:focus-visible {
   font-weight: 600;
 }
 
-.composer-submit-group { display: flex; align-items: center; gap: 10px; }
+.composer-submit-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .hint-text { font-size: 12px; color: var(--ink-muted); }
+
+.attachment-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  font-size: 12px;
+}
+
+.attachment-thumb {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.scene-preview-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 16px 14px;
+}
+
+.scene-preview-img {
+  max-width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: #060a0c;
+}
+
+.scene-preview-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.training-runner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  flex: none;
+}
+
+.training-runner-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.training-runner-row .input-field { flex: 1; min-width: 180px; }
 
 .result-card { flex: none; }
 .answer-box {

@@ -39,14 +39,27 @@ if command -v powershell.exe >/dev/null 2>&1; then
         wsl_local=$(wslpath -u "$win_local")
         mkdir -p "$wsl_local/ANPM"
         cp "$assets/anpm-icon.ico" "$wsl_local/ANPM/anpm-icon.ico"
+        electron_exe="${win_local}\\ANPM\\electron-app\\node_modules\\electron\\dist\\electron.exe"
+        electron_app="${win_local}\\ANPM\\electron-app"
+        win_ps1=$(wslpath -w "$root/scripts/launch-electron-desktop.ps1")
+        if [[ -f "$wsl_local/ANPM/electron-app/node_modules/electron/dist/electron.exe" ]]; then
+            target_path="$electron_exe"
+            target_args="\"${electron_app}\""
+            win_style=1
+        else
+            target_path="powershell.exe"
+            target_args="-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"${win_ps1}\""
+            win_style=7
+        fi
         powershell.exe -NoProfile -NonInteractive -Command "
             \$ws = New-Object -ComObject WScript.Shell;
             \$lnk = \$ws.CreateShortcut('${win_roaming}\\Microsoft\\Windows\\Start Menu\\Programs\\ANPM Research Console.lnk');
-            \$lnk.TargetPath = 'wsl.exe';
-            \$lnk.Arguments = '-e bash -lc \"/bin/bash /home/david/projects/anpm/scripts/launch-web-desktop.sh\"';
+            \$lnk.TargetPath = '${target_path}';
+            \$lnk.Arguments = '${target_args}';
+            \$lnk.WorkingDirectory = '${electron_app}';
             \$lnk.IconLocation = '${win_local}\\ANPM\\anpm-icon.ico,0';
-            \$lnk.Description = 'ANPM Research Console';
-            \$lnk.WindowStyle = 7;
+            \$lnk.Description = 'ANPM Research Console (Electron Desktop App)';
+            \$lnk.WindowStyle = ${win_style};
             \$lnk.Save();
         " </dev/null >/dev/null
     fi

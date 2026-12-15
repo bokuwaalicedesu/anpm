@@ -135,11 +135,65 @@ class WebDesktopTests(unittest.TestCase):
         self.assertIn("event: result", text)
         self.assertIn('"answer": "42"', text)
 
+    def test_client_type_error_never_retries_or_loses_offline_flag(self):
+        calls = []
+
+        def failing(prompt, **options):
+            calls.append((prompt, options.copy()))
+            raise TypeError("response could not be decoded")
+
+        self.ctx.client = failing
+        with self.assertRaisesRegex(TypeError, "response could not be decoded"):
+            self.ctx.ask({"prompt": "offline only", "offline": True, "save": False})
+        self.assertEqual(len(calls), 1)
+        self.assertTrue(calls[0][1]["offline"])
+        self.assertFalse(calls[0][1]["save"])
+
+    def test_native_offline_entry_has_no_teacher_calls(self):
+        # Use the unmocked request adapter from an empty, temporary native store.
+        ctx = web.AppContext(store=self.store, enable_maintenance=False, history=lambda: [])
+        self.addCleanup(ctx.close)
+        result = ctx.ask({"prompt": "Test an unseen topic in offline mode.",
+                          "semantic_mode": "assist", "offline": True, "save": False})
+        self.assertEqual(result["foreground_teacher_calls"], [])
+        self.assertEqual(result["semantic"]["mode"], "assist")
+
     def test_memory_pipeline_and_studies_endpoints(self):
         for ep in ("/api/memory", "/api/pipeline", "/api/studies"):
             code, _, raw = self._get(ep)
             self.assertEqual(code, 200, ep)
             self.assertIsInstance(json.loads(raw), dict)
+
+    def test_png_attachment_upload_and_scene_check(self):
+        import base64
+        # Minimal valid 1x1 PNG header + bytes
+        tiny_png = (
+            b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01"
+            b"\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc\xf8\xcf\xc0\x00\x00"
+            b"\x03\x01\x01\x00\x18\xdd\x8d\xb0\x00\x00\x00\x00IEND\xaeB`\x82"
+        )
+        code, _, raw = self._post("/api/upload-image", {
+            "filename": "probe.png",
+            "data_base64": "data:image/png;base64," + base64.b64encode(tiny_png).decode("ascii"),
+        })
+        self.assertEqual(code, 200)
+        att = json.loads(raw)
+        self.assertEqual(att["filename"], "probe.png")
+        c2, m2, img = self._get(att["url"])
+        self.assertEqual(c2, 200)
+        self.assertIn("image/png", m2)
+        self.assertEqual(img, tiny_png)
+
+        with self.assertRaises(urllib.error.HTTPError) as cm:
+            self._post("/api/upload-image", {
+                "filename": "bad.png",
+                "data_base64": base64.b64encode(b"not a png").decode("ascii"),
+            })
+        self.assertEqual(cm.exception.code, 400)
+
+        c3, _, raw3 = self._post("/api/scene/check", {"prompt": "What is 2 + 2?"})
+        self.assertEqual(c3, 200)
+        self.assertIn("scene_requested", json.loads(raw3))
 
 
 if __name__ == "__main__":
