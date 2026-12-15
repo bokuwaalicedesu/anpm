@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANPM · Research Console</title>
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("anpm-color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content =
+        saved === "light" || saved === "dark" ? saved : (saved === "system" ? "light dark" : "dark");
+    } catch {}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="/assets/anpm-icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/anpm-icon-32.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0b1113">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <div class="brand-header">
+        <div class="brand-mark-wrap">
+          <img src="/assets/anpm-icon.svg" alt="" width="34" height="34" class="brand-icon">
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">ANPM</span>
+          <span class="brand-sub">Research Console</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary sections">
+        <div class="nav-group-label">Runtime</div>
+        <button type="button" class="nav-item" data-page="inference" aria-current="page">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+          <span class="nav-label">Inference</span>
+          <span class="nav-badge" id="badge-history">—</span>
+        </button>
+        <button type="button" class="nav-item" data-page="memory">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.7 7.2 6.3 15.8M13.3 7.2l4.4 8.6M7.5 18h9"/></svg>
+          <span class="nav-label">Memory</span>
+          <span class="nav-badge" id="badge-memory">—</span>
+        </button>
+        <button type="button" class="nav-item" data-page="pipeline">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="6" height="6" rx="1.5"/><rect x="15" y="4" width="6" height="6" rx="1.5"/><rect x="9" y="14" width="6" height="6" rx="1.5"/><path d="M9 7h6M12 10v4"/></svg>
+          <span class="nav-label">Pipeline</span>
+        </button>
+
+        <div class="nav-group-label">Adaptation</div>
+        <button type="button" class="nav-item" data-page="learning">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span class="nav-label">Learning</span>
+          <span class="nav-badge" id="badge-queue">—</span>
+        </button>
+        <button type="button" class="nav-item" data-page="training">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v4M12 17v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M3 12h4M17 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          <span class="nav-label">Training &amp; Sleep</span>
+        </button>
+
+        <div class="nav-group-label">Evidence</div>
+        <button type="button" class="nav-item" data-page="benchmarks">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <span class="nav-label">Benchmarks</span>
+          <span class="nav-badge" id="badge-studies">—</span>
+        </button>
+        <button type="button" class="nav-item" data-page="experiments">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.73 3h10.54A2 2 0 0 0 19 18l-5-9V3"/></svg>
+          <span class="nav-label">Experiments</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-card" id="engine-status-card" title="Runtime connection status">
+          <div class="status-row">
+            <span class="status-dot" id="store-status-dot" aria-hidden="true"></span>
+            <span class="status-label" id="store-status-text">C++20 Store</span>
+            <span class="status-tag" id="store-status-tag">Checking…</span>
+          </div>
+          <div class="status-row">
+            <span class="status-dot" id="inkling-status-dot" aria-hidden="true"></span>
+            <span class="status-label">Inkling Teacher</span>
+            <span class="status-tag" id="inkling-status-tag">Checking…</span>
+          </div>
+        </div>
+
+        <div class="theme-switcher" role="group" aria-label="Color theme">
+          <button type="button" class="theme-btn" data-theme="dark" title="Dark research console">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+            <span>Dark</span>
+          </button>
+          <button type="button" class="theme-btn" data-theme="light" title="Light studio theme">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span>Light</span>
+          </button>
+          <button type="button" class="theme-btn" data-theme="system" title="Follow Windows system theme">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            <span>Auto</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Viewport -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="topbar-title">Inference</h1>
+          <span class="page-subtitle" id="topbar-subtitle">Live pathway composition &amp; native C++20 request telemetry</span>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-global-refresh" title="Refresh active view (R)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            <span>Refresh</span>
+          </button>
+          <span class="store-pill mono" id="topbar-store-pill" title="Active pathway directory">~/.local/state/anpm/pathways</span>
+        </div>
+      </header>
+
+      <main class="workspace" id="workspace">
+        <!-- ===================== 1. INFERENCE PAGE ===================== -->
+        <section class="page" id="page-inference" data-page-panel="inference">
+          <div class="inference-grid">
+            <div class="inference-main">
+              <!-- Composer Card -->
+              <div class="card composer-card">
+                <div class="composer-header">
+                  <div class="composer-title-row">
+                    <span class="section-eyebrow">Prompt Composer</span>
+                    <div class="composer-toggles">
+                      <label class="toggle-chip" title="V2 C++ semantic reader mode: off (original engine), shadow (compare plan in trace), assist (answer or clarify when semantic checks pass)">
+                        <span>V2 reader</span>
+                        <select id="opt-semantic-mode" class="inline-select" aria-label="V2 semantic reader mode">
+                          <option value="assist" selected>assist</option>
+                          <option value="shadow">shadow</option>
+                          <option value="off">off</option>
+                        </select>
+                      </label>
+                      <label class="toggle-chip" title="Use grounded typed contracts and verification">
+                        <input type="checkbox" id="opt-grounded" checked>
+                        <span>Grounded</span>
+                      </label>
+                      <label class="toggle-chip" title="Run strictly offline using admitted ANPM pathways only">
+                        <input type="checkbox" id="opt-offline">
+                        <span>Offline only</span>
+                      </label>
+                      <button type="button" class="btn btn-ghost btn-xs" id="btn-reset-conv" title="Clear conversation context">
+                        New thread <span class="mono" id="conv-turn-badge">T0</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <form id="ask-form" class="composer-form">
+                  <label for="prompt-input" class="sr-only">Enter a prompt for ANPM</label>
+                  <textarea id="prompt-input" rows="3" placeholder="Ask ANPM a question, test a learned pathway, or pick an example below… (Ctrl+Enter to run)"></textarea>
+                  <div class="composer-bar">
+                    <div class="example-chips" id="example-chips" aria-label="Example prompts"></div>
+                    <div class="composer-submit-group">
+                      <span class="hint-text" id="ask-status-hint">Ready</span>
+                      <button type="submit" class="btn btn-primary" id="btn-ask">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                        <span>Run prompt</span>
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Live Result & Telemetry Card -->
+              <div class="card result-card" id="result-card">
+                <div class="card-header">
+                  <div class="card-header-left">
+                    <h2 class="card-title">Response &amp; Route</h2>
+                    <div class="pill-row" id="result-pills"></div>
+                  </div>
+                  <div class="metric-inline mono" id="result-timing"></div>
+                </div>
+                <div class="answer-box" id="result-answer">
+                  <div class="empty-state">
+                    <img src="/assets/anpm-icon.svg" alt="" width="40" height="40" class="empty-icon">
+                    <p class="empty-title">Ready for live composition</p>
+                    <p class="empty-desc">Run a prompt above or select any recorded run on the right to inspect route stages, pathway graph, and admission decisions.</p>
+                  </div>
+                </div>
+                <div class="learning-banner hidden" id="result-learning-banner"></div>
+              </div>
+
+              <!-- Stage Timeline & Graph Inspector -->
+              <div class="card inspector-card">
+                <div class="card-header">
+                  <h2 class="card-title">Execution Trace</h2>
+                  <div class="subtabs" role="tablist" aria-label="Execution trace panels">
+                    <button type="button" role="tab" class="subtab" data-inf-tab="stages" aria-selected="true">Pipeline stages</button>
+                    <button type="button" role="tab" class="subtab" data-inf-tab="graph" aria-selected="false">Pathway graph</button>
+                    <button type="button" role="tab" class="subtab" data-inf-tab="raw" aria-selected="false">Raw JSON</button>
+                  </div>
+                </div>
+                <div class="subpanel" data-inf-panel="stages">
+                  <div class="stage-timeline" id="stage-timeline">
+                    <p class="muted-note">No stages recorded yet.</p>
+                  </div>
+                </div>
+                <div class="subpanel" data-inf-panel="graph" hidden>
+                  <div class="graph-canvas-wrap" id="inference-graph-wrap">
+                    <p class="muted-note">Select a run with a composed pathway graph to visualize its nodes and operands.</p>
+                  </div>
+                </div>
+                <div class="subpanel" data-inf-panel="raw" hidden>
+                  <pre class="code-block mono" id="inference-raw-json">{}</pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Recorded History -->
+            <aside class="card history-sidebar" aria-label="Recorded inference runs">
+              <div class="card-header">
+                <h2 class="card-title">Recent Runs</h2>
+                <span class="count-pill mono" id="history-count">0</span>
+              </div>
+              <div class="search-wrap">
+                <input type="search" id="history-search" class="input-field" placeholder="Filter prompts or routes…">
+              </div>
+              <div class="history-list" id="history-list"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===================== 2. MEMORY PAGE ===================== -->
+        <section class="page" id="page-memory" data-page-panel="memory" hidden>
+          <div class="kpi-strip" id="memory-kpis">
+            <div class="kpi-card">
+              <span class="kpi-label">Resident Pathways</span>
+              <strong class="kpi-value mono" id="kpi-mem-count">—</strong>
+              <span class="kpi-sub" id="kpi-mem-pending">—</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">RAM Footprint</span>
+              <strong class="kpi-value mono" id="kpi-mem-ram">—</strong>
+              <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="kpi-mem-bar"></div></div>
+              <span class="kpi-sub" id="kpi-mem-budget">—</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Checkpoint on Disk</span>
+              <strong class="kpi-value mono" id="kpi-mem-disk">—</strong>
+              <span class="kpi-sub" id="kpi-mem-scenes">—</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Compiled Graph</span>
+              <strong class="kpi-value mono" id="kpi-mem-graph">—</strong>
+              <span class="kpi-sub" id="kpi-mem-links">—</span>
+            </div>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="toolbar-group">
+              <label for="memory-source" class="field-label">Source</label>
+              <select id="memory-source" class="select-field"></select>
+            </div>
+            <div class="toolbar-group flex-1">
+              <label for="memory-search" class="sr-only">Search pathways</label>
+              <input type="search" id="memory-search" class="input-field" placeholder="Search pathways by title, domain, operation, or contract hash…">
+            </div>
+            <div class="segmented" role="group" aria-label="Memory view mode">
+              <button type="button" class="seg-btn active" data-mem-mode="split">Split view</button>
+              <button type="button" class="seg-btn" data-mem-mode="map">Constellation</button>
+              <button type="button" class="seg-btn" data-mem-mode="table">Table</button>
+            </div>
+          </div>
+
+          <div class="chip-strip" id="memory-domain-chips" aria-label="Filter by domain"></div>
+
+          <div class="memory-workspace" id="memory-workspace" data-mode="split">
+            <div class="memory-primary">
+              <div class="card memory-map-card" id="memory-map-card">
+                <div class="card-header">
+                  <div class="card-header-left">
+                    <h2 class="card-title">Neural Pathway Cortex</h2>
+                    <span class="pill pill-anpm mono" id="memory-synapse-count">0 synapses</span>
+                    <span class="pill pill-purple mono hidden" id="memory-live-signal"></span>
+                  </div>
+                  <div class="inline-actions">
+                    <div class="segmented segmented-xs" role="group" aria-label="Cortex projection dimension">
+                      <button type="button" class="seg-btn active" data-cortex-dim="3d" title="Interactive 3D orbital cortex">3D</button>
+                      <button type="button" class="seg-btn" data-cortex-dim="2d" title="Flat 2D cortical map">2D</button>
+                    </div>
+                    <label class="toggle-chip toggle-chip-xs" title="Show only verified synaptic links without ambient domain fibers">
+                      <input type="checkbox" id="opt-synapses-only">
+                      <span>Synapses only</span>
+                    </label>
+                    <button type="button" class="btn btn-ghost btn-xs" id="btn-mem-fire" title="Fire action potential along selected neuron's synapses">Fire</button>
+                    <button type="button" class="btn btn-ghost btn-xs" id="btn-mem-out" title="Zoom out">−</button>
+                    <button type="button" class="btn btn-ghost btn-xs" id="btn-mem-in" title="Zoom in">+</button>
+                    <button type="button" class="btn btn-ghost btn-xs" id="btn-mem-fit" title="Reset camera & fit">Fit</button>
+                    <button type="button" class="btn btn-ghost btn-xs" id="btn-mem-front" title="Open front-up full overlay">⤢ Front-up</button>
+                    <button type="button" class="btn btn-secondary btn-xs" id="btn-mem-popout" title="Open in a separate emergent window">↗ Pop out</button>
+                  </div>
+                </div>
+                <div class="canvas-stage" id="memory-canvas-stage">
+                  <canvas id="memory-canvas"></canvas>
+                  <div class="cortex-hud" aria-label="Biological legend">
+                    <span class="hud-item"><i class="hud-swatch hud-soma"></i>Soma</span>
+                    <span class="hud-item"><i class="hud-swatch hud-dendrite"></i>Dendrites</span>
+                    <span class="hud-item"><i class="hud-swatch hud-axon"></i>Axon</span>
+                    <span class="hud-item"><i class="hud-swatch hud-synapse"></i>Synapse cleft</span>
+                    <span class="hud-sep" aria-hidden="true">·</span>
+                    <span class="hud-item" id="cortex-controls-hint">Drag to orbit 3D · Scroll to zoom · Click neuron to fire</span>
+                  </div>
+                  <div class="canvas-empty hidden" id="memory-canvas-empty">
+                    <p class="muted-note" id="memory-canvas-empty-msg">Loading neural pathways…</p>
+                    <button type="button" class="btn btn-secondary btn-xs" id="btn-mem-retry">Retry</button>
+                  </div>
+                  <div class="canvas-tooltip hidden" id="memory-tooltip"></div>
+                </div>
+              </div>
+
+              <div class="card memory-list-card" id="memory-list-card">
+                <div class="card-header">
+                  <h2 class="card-title">Pathway Catalog</h2>
+                  <span class="count-pill mono" id="memory-filtered-count">0</span>
+                </div>
+                <div class="table-wrapper" tabindex="0" role="region" aria-label="Pathway catalog table">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Pathway</th>
+                        <th>Domain</th>
+                        <th>Type</th>
+                        <th>Contract ID</th>
+                      </tr>
+                    </thead>
+                    <tbody id="memory-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <aside class="card memory-detail-card" id="memory-detail-card" aria-label="Selected pathway inspector">
+              <div class="card-header">
+                <h2 class="card-title" id="mem-detail-title">Pathway Inspector</h2>
+                <span class="pill" id="mem-detail-kind">—</span>
+              </div>
+              <div class="detail-scroll" id="mem-detail-body">
+                <p class="muted-note">Select a pathway node or table row to inspect its packed opcodes, contract JSON, and evidence.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===================== 3. PIPELINE PAGE ===================== -->
+        <section class="page" id="page-pipeline" data-page-panel="pipeline" hidden>
+          <div class="toolbar-row">
+            <div class="chip-strip flex-1" id="pipeline-scene-tabs" role="tablist" aria-label="Pipeline scenes"></div>
+            <div class="toolbar-group">
+              <label for="pipeline-route" class="field-label">Route</label>
+              <select id="pipeline-route" class="select-field"></select>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-pipe-out" title="Zoom out">−</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-pipe-in" title="Zoom in">+</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="btn-pipe-fit">Fit</button>
+            </div>
+          </div>
+
+          <div class="pipeline-grid">
+            <div class="card pipeline-stage-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="pipeline-scene-title">Request Pipeline</h2>
+                  <p class="card-subtitle" id="pipeline-scene-subtitle"></p>
+                </div>
+                <div class="legend-row">
+                  <span class="legend-item"><i class="dot dot-anpm"></i>ANPM</span>
+                  <span class="legend-item"><i class="dot dot-engine"></i>Inkling</span>
+                  <span class="legend-item"><i class="dot dot-learn"></i>Learning</span>
+                  <span class="legend-item"><i class="dot dot-storage"></i>Storage</span>
+                </div>
+              </div>
+              <div class="svg-viewport" id="pipeline-svg-viewport"></div>
+            </div>
+
+            <aside class="card pipeline-detail-card" aria-label="Pipeline component details">
+              <div class="card-header">
+                <h2 class="card-title" id="pipe-node-title">Component Inspector</h2>
+                <span class="pill" id="pipe-node-kind">Overview</span>
+              </div>
+              <div class="detail-scroll" id="pipe-node-detail">
+                <p class="muted-note">Click any block in the pipeline diagram to inspect how requests, contracts, and teacher fallbacks flow through that stage.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===================== 4. LEARNING CYCLE PAGE ===================== -->
+        <section class="page" id="page-learning" data-page-panel="learning" hidden>
+          <div class="toolbar-row">
+            <div class="toolbar-group">
+              <span class="muted-note" id="learning-updated">Loading native snapshot…</span>
+            </div>
+            <div class="toolbar-group">
+              <label class="toggle-chip">
+                <input type="checkbox" id="learning-auto-refresh" checked>
+                <span>Auto-refresh (5s)</span>
+              </label>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-jump-sleep">Sleep settings →</button>
+            </div>
+          </div>
+
+          <div class="alert-banner hidden" id="learning-errors" role="alert"></div>
+
+          <div class="kpi-strip">
+            <div class="kpi-card">
+              <span class="kpi-label">Teaching queue · all</span>
+              <strong class="kpi-value mono" id="kpi-learn-queue">—</strong>
+              <span class="kpi-sub" id="kpi-learn-queue-sub">—</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Teacher work · V2</span>
+              <strong class="kpi-value mono" id="kpi-learn-work">—</strong>
+              <span class="kpi-sub" id="kpi-learn-work-sub">—</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Semantic model · LSM</span>
+              <strong class="kpi-value mono" id="kpi-learn-model">—</strong>
+              <span class="kpi-sub mono" id="kpi-learn-model-sub">—</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Consolidation</span>
+              <strong class="kpi-value mono" id="kpi-learn-sleep">—</strong>
+              <span class="kpi-sub" id="kpi-learn-sleep-sub">—</span>
+            </div>
+          </div>
+
+          <div class="split-2col">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-header-left">
+                  <h2 class="card-title">Recent lessons</h2>
+                  <span class="count-pill mono" id="learning-items-count">0</span>
+                </div>
+                <select id="learning-decision-filter" class="select-field select-compact" aria-label="Filter lessons by decision">
+                  <option value="ALL">All decisions</option>
+                </select>
+              </div>
+              <div class="policy-bar muted-note" id="learning-policy-note">—</div>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Recent V2 learning lessons">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>Subject or request</th>
+                      <th>Decision</th>
+                      <th>Elapsed</th>
+                    </tr>
+                  </thead>
+                  <tbody id="learning-items-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Inspector</h2>
+                <div class="subtabs" role="tablist" aria-label="Learning detail sections" id="learning-subtabs">
+                  <button type="button" role="tab" class="subtab" data-learn-tab="lesson" aria-selected="true">Lesson</button>
+                  <button type="button" role="tab" class="subtab" data-learn-tab="model" aria-selected="false">Model update</button>
+                  <button type="button" role="tab" class="subtab" data-learn-tab="sleep" aria-selected="false">Sleep</button>
+                  <button type="button" role="tab" class="subtab" data-learn-tab="queue" aria-selected="false">Queue (5W)</button>
+                </div>
+              </div>
+              <div class="detail-scroll" id="learning-detail-body">
+                <p class="muted-note">Select a reviewed lesson to inspect what the teacher proposed and which checks passed.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== 5. TRAINING & SLEEP PAGE ===================== -->
+        <section class="page" id="page-training" data-page-panel="training" hidden>
+          <div class="split-2col training-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Sleep Consolidation Policy</h2>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-trigger-sleep">
+                  Trigger consolidation
+                </button>
+              </div>
+              <form id="sleep-policy-form" class="form-grid">
+                <div class="form-field">
+                  <label for="sleep-mode" class="field-label">Mode</label>
+                  <select id="sleep-mode" class="select-field">
+                    <option value="manual">Manual</option>
+                    <option value="idle">Idle automatic</option>
+                    <option value="window">Scheduled window</option>
+                    <option value="off">Disabled</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="sleep-idle" class="field-label">Idle threshold (seconds)</label>
+                  <input type="number" id="sleep-idle" class="input-field mono" min="5" step="5" value="60">
+                </div>
+                <div class="form-field">
+                  <label for="sleep-min-changes" class="field-label">Minimum pathway changes</label>
+                  <input type="number" id="sleep-min-changes" class="input-field mono" min="1" step="1" value="8">
+                </div>
+                <div class="form-field">
+                  <label for="sleep-tz" class="field-label">Timezone</label>
+                  <input type="text" id="sleep-tz" class="input-field mono" value="Asia/Tokyo">
+                </div>
+                <div class="form-field">
+                  <label for="sleep-win-start" class="field-label">Window start (HH:MM)</label>
+                  <input type="text" id="sleep-win-start" class="input-field mono" placeholder="02:00">
+                </div>
+                <div class="form-field">
+                  <label for="sleep-win-end" class="field-label">Window end (HH:MM)</label>
+                  <input type="text" id="sleep-win-end" class="input-field mono" placeholder="06:00">
+                </div>
+                <div class="form-actions full-span">
+                  <span class="muted-note" id="sleep-feedback"></span>
+                  <button type="submit" class="btn btn-secondary">Save policy</button>
+                </div>
+              </form>
+              <div class="divider"></div>
+              <div class="card-body-pad">
+                <h3 class="mini-heading">Last Consolidation Result</h3>
+                <div id="sleep-last-result" class="kv-grid"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Recorded Continual Training Traces</h2>
+                <span class="count-pill mono" id="training-runs-count">0</span>
+              </div>
+              <div class="trace-list" id="training-trace-list"></div>
+              <div class="divider"></div>
+              <div class="detail-scroll" id="training-trace-detail">
+                <p class="muted-note">Select a recorded training trace to inspect executed pathways and timing comparisons.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== 6 & 7. STUDIES (BENCHMARKS & EXPERIMENTS) ===================== -->
+        <section class="page" id="page-studies" data-page-panel="studies" hidden>
+          <div class="studies-grid">
+            <aside class="card studies-sidebar" aria-label="Study catalog">
+              <div class="card-header">
+                <h2 class="card-title" id="studies-list-heading">Archive</h2>
+                <span class="count-pill mono" id="studies-count">0</span>
+              </div>
+              <div class="search-stack">
+                <input type="search" id="studies-search" class="input-field" placeholder="Search 157 studies…">
+                <select id="studies-iteration" class="select-field" aria-label="Filter by iteration"></select>
+              </div>
+              <div class="study-list" id="study-list"></div>
+            </aside>
+
+            <div class="card study-detail-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" id="study-title">Select a study</h2>
+                  <p class="card-subtitle" id="study-desc"></p>
+                </div>
+                <div class="subtabs" role="tablist" aria-label="Study sections" id="study-subtabs">
+                  <button type="button" role="tab" class="subtab" data-study-tab="measurements" aria-selected="true">Measurements</button>
+                  <button type="button" role="tab" class="subtab" data-study-tab="overview" aria-selected="false">Overview</button>
+                  <button type="button" role="tab" class="subtab" data-study-tab="cases" aria-selected="false">Cases</button>
+                  <button type="button" role="tab" class="subtab" data-study-tab="method" aria-selected="false">Method</button>
+                  <button type="button" role="tab" class="subtab" data-study-tab="sources" aria-selected="false">Sources</button>
+                </div>
+              </div>
+              <div class="detail-scroll" id="study-body">
+                <p class="muted-note">Choose a recorded study from the list to inspect its metrics, cases, methodology, and source artifacts.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Front-up Top-Layer Modal Dialog for 3D Neural Pathway Cortex -->
+  <dialog id="cortex-modal" class="cortex-modal" closedby="any" aria-labelledby="cortex-modal-title">
+    <div class="cortex-modal-chrome">
+      <div class="cortex-modal-head">
+        <div class="card-header-left">
+          <img src="/assets/anpm-icon.svg" alt="" width="22" height="22">
+          <h2 id="cortex-modal-title" class="card-title">ANPM · 3D Neural Pathway Cortex</h2>
+          <span class="muted-note">Front-up view · Esc or click outside to close</span>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-cortex-modal">Close ✕</button>
+      </div>
+      <div class="cortex-modal-body" id="cortex-modal-host"></div>
+    </div>
+  </dialog>
+
+  <!-- Toast notifications -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
