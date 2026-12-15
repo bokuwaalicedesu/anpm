@@ -1,0 +1,11 @@
+# Moving a learned store to a fresh directory
+
+`moc_portable_bundle.export_store(store_or_path, archive_path)` writes one versioned archive. `import_store(archive_path, destination_dir)` verifies and installs it. Both functions return the byte count, file count, enrolled lesson IDs, generation and SHA-256. Repeating a verified installation of the same bytes reports `already_installed`.
+
+Each bundle contains its committed catalog, the packed graph for each enrolled capability, the exact teacher request, observed proposal and result, and the relevant source-confirmation records. A filtered claim index includes precisely the enrolled source rows. Unrelated graphs, cached model weights, router journals, rejected lessons and process configuration stay in the original store. The original prompts and visible teacher answers travel as evidence. The exporter refuses transport credential fields in the selected metadata.
+
+Export takes the publishing lock and requires a completed transaction. Duplicate lesson IDs pointing to the same materialized program share the packed graph, while each observed teacher request retains its own witness. The containing ZIP uses uncompressed entries with a fixed shape and deterministic names. Each member carries a SHA-256 and size in the manifest. Limits are 4,096 members, 4 MiB per member and 64 MiB for the archive and its unpacked contents.
+
+Import checks the ZIP bounds, exact paths and checksums before installing anything. It stages files beside the destination, opens them as a fresh store, recompiles the proposals, runs the currently installed versioned target/control verifiers, checks the exact graph and source claims, and verifies that every supplied file corresponds to a committed lesson. The local registry supplies the verifiers. After validation it fsyncs the staged files and atomically publishes the directory. A failed import leaves the original destination intact. A retry after publication rechecks files and lesson semantics against the original archive.
+
+These checks establish local program validity and internal evidence consistency. Cryptographic attribution of a historical answer to a specific model operator requires a separately authenticated transport or attestation scheme. A local SHA-256 identifies bytes.

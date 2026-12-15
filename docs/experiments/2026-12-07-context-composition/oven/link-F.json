@@ -1,0 +1,134 @@
+{
+  "source": "F",
+  "expected": "200",
+  "teacher_request_id": "9ae3eeeab15849bdadc8b6468b576f17",
+  "trace": {
+    "pathways": [
+      {
+        "role": "oven pixels",
+        "contract": {
+          "domain": "oven",
+          "operation": "explain_dual_scale",
+          "format": "Oven report",
+          "policy": "grounded-typed-v1"
+        },
+        "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+      },
+      {
+        "role": "temperature conversion",
+        "contract": {
+          "domain": "temperature",
+          "operation": "worked_fahrenheit_conversion",
+          "format": "Reverse conversion",
+          "policy": "grounded-typed-v1"
+        },
+        "contract_id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+        "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+        "local_index": 0,
+        "op": "source_png",
+        "inputs": [],
+        "value": "docs/experiments/2026-12-07-context-composition/oven/assets/qualification-f.png"
+      },
+      {
+        "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+        "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+        "local_index": 1,
+        "op": "read_ocr",
+        "inputs": [
+          "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+        ],
+        "value": [
+          "CONVECTION OVEN",
+          "SET TEMPERATURE",
+          "392 °F"
+        ]
+      },
+      {
+        "id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/0",
+        "contract_id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9",
+        "local_index": 0,
+        "op": "source_fahrenheit",
+        "inputs": [],
+        "value": "392"
+      },
+      {
+        "id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/1",
+        "contract_id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9",
+        "local_index": 1,
+        "op": "minus_32",
+        "inputs": [
+          "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/0"
+        ],
+        "value": "360"
+      },
+      {
+        "id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/2",
+        "contract_id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9",
+        "local_index": 2,
+        "op": "scale_five_ninths",
+        "inputs": [
+          "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/1"
+        ],
+        "value": "200"
+      },
+      {
+        "id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/3",
+        "contract_id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9",
+        "local_index": 3,
+        "op": "worked_reverse_conversion",
+        "inputs": [
+          "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/0",
+          "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/2"
+        ],
+        "value": "(392 °F − 32) × 5/9 = 200 °C."
+      }
+    ],
+    "edges": [
+      {
+        "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+        "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+        "type": "operand"
+      },
+      {
+        "from": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/0",
+        "to": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/1",
+        "type": "operand"
+      },
+      {
+        "from": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/1",
+        "to": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/2",
+        "type": "operand"
+      },
+      {
+        "from": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/0",
+        "to": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/3",
+        "type": "operand"
+      },
+      {
+        "from": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/2",
+        "to": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/3",
+        "type": "operand"
+      },
+      {
+        "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+        "to": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/0",
+        "type": "Fahrenheit",
+        "role": "convert_oven_F_to_C",
+        "adapter": "single labelled setting from OCR lines"
+      }
+    ],
+    "bindings": {
+      "source_unit": "F",
+      "target_unit": "C",
+      "number": "392"
+    },
+    "candidate_only": true,
+    "result": "200"
+  },
+  "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph"
+}

@@ -1,0 +1,425 @@
+{
+  "panel_sha256": "a126fdaf2728e0803db97bba07fda35868a5dbf39f8fd69556dd326b7e4a7be9",
+  "store": "/home/david/.cache/anpm/study/2026-12-13-container-teaching/empty-profile/anpm/pathways",
+  "rows": [
+    {
+      "case": {
+        "id": "known-relation",
+        "prompt": "A box of biscuits contains 2,400 calories. Each biscuit contains 80 calories. I ate one fifth of the box. How many biscuits did I eat?",
+        "expected": "6 biscuits"
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "6 biscuits.",
+      "reason": null,
+      "ms": 31.6597500059288,
+      "variant": "part_quantity",
+      "stages": [
+        {
+          "name": "bind",
+          "label": "Bind whole measure, measure per unit and requested share",
+          "status": "ok",
+          "details": {
+            "inputs": {
+              "whole": "2400",
+              "per_unit": "80",
+              "share": "1/5"
+            },
+            "count_unit": "biscuit",
+            "measure": "calorie",
+            "entity": "box of biscuit",
+            "per_unit_measure_source": "explicit",
+            "source_spans": {
+              "whole": [
+                27,
+                32
+              ],
+              "per_unit": [
+                65,
+                67
+              ],
+              "share": [
+                84,
+                93
+              ]
+            },
+            "scope_relation": {
+              "container": "box",
+              "contents": "biscuit",
+              "count_unit": "biscuit",
+              "reference": "container"
+            }
+          },
+          "elapsed_us": 20596.546
+        },
+        {
+          "name": "scope",
+          "label": "Resolve the selected share to its measured whole",
+          "status": "ok",
+          "details": {
+            "contract_id": "9869f708b7efcabb2e6af95c4096596a2846e3838b068bd4651852e067629a06",
+            "container": "box",
+            "contents": "biscuit",
+            "count_unit": "biscuit",
+            "reference": "container",
+            "admitted": true
+          },
+          "elapsed_us": 43.558
+        },
+        {
+          "name": "admission",
+          "label": "Load verified unit-count calculation",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "basic_math",
+              "operation": "count_units_in_share",
+              "policy": "grounded-part-quantity-v1"
+            },
+            "receipt_contract_id": "afe4bf56ce178698b6ae5269ebb5aba2bcede6f31f924b53598eabbfb6d8793d"
+          },
+          "elapsed_us": 55.539
+        },
+        {
+          "name": "node_0",
+          "label": "whole",
+          "status": "ok",
+          "details": {
+            "node": 0,
+            "operation": "whole",
+            "operand_nodes": [],
+            "input_value": [],
+            "output_value": "2400"
+          },
+          "elapsed_us": 9.861
+        },
+        {
+          "name": "node_1",
+          "label": "per_unit",
+          "status": "ok",
+          "details": {
+            "node": 1,
+            "operation": "per_unit",
+            "operand_nodes": [],
+            "input_value": [],
+            "output_value": "80"
+          },
+          "elapsed_us": 0.859
+        },
+        {
+          "name": "node_2",
+          "label": "divide",
+          "status": "ok",
+          "details": {
+            "node": 2,
+            "operation": "divide",
+            "operand_nodes": [
+              0,
+              1
+            ],
+            "input_value": [
+              "2400",
+              "80"
+            ],
+            "output_value": "30"
+          },
+          "elapsed_us": 0.408
+        },
+        {
+          "name": "node_3",
+          "label": "share",
+          "status": "ok",
+          "details": {
+            "node": 3,
+            "operation": "share",
+            "operand_nodes": [],
+            "input_value": [],
+            "output_value": "1/5"
+          },
+          "elapsed_us": 0.313
+        },
+        {
+          "name": "node_4",
+          "label": "multiply",
+          "status": "ok",
+          "details": {
+            "node": 4,
+            "operation": "multiply",
+            "operand_nodes": [
+              2,
+              3
+            ],
+            "input_value": [
+              "30",
+              "1/5"
+            ],
+            "output_value": "6"
+          },
+          "elapsed_us": 0.21
+        },
+        {
+          "name": "finish",
+          "label": "Return count in the requested unit",
+          "status": "ok",
+          "details": {
+            "answer": "6 biscuits."
+          },
+          "elapsed_us": 0.357
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "93d878ee4a0d4a87bbfc1fbb527c5c64",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "A box of biscuits contains 2,400 calories. Each biscuit contains 80 calories. I ate one fifth of the box. How many biscuits did I eat?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 31632.441
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "id": "different-box",
+        "prompt": "A box of biscuits contains 2,400 calories. Each biscuit contains 80 calories. I ate one fifth of a different box. How many biscuits did I eat?",
+        "expected": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 20.072908024303615,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.279801,
+              "compute": 0.793672,
+              "current_lookup": 0.034525,
+              "create_artifact": 0.074374,
+              "inspect_image": 0.11595,
+              "calendar": 0.092558
+            },
+            "threshold": 0.55,
+            "abstained": false,
+            "evidence": {
+              "compute": [
+                "how many",
+                "many",
+                "^how many"
+              ]
+            },
+            "spans": [
+              {
+                "start": 0,
+                "end": 41,
+                "text": "A box of biscuits contains 2,400 calories",
+                "facets": [],
+                "scores": {
+                  "explain": 0.026991,
+                  "compute": 0.314942,
+                  "current_lookup": 0.019717,
+                  "create_artifact": 0.034552,
+                  "inspect_image": 0.038215,
+                  "calendar": 0.092558
+                }
+              },
+              {
+                "start": 43,
+                "end": 76,
+                "text": "Each biscuit contains 80 calories",
+                "facets": [],
+                "scores": {
+                  "explain": 0.033469,
+                  "compute": 0.340796,
+                  "current_lookup": 0.023446,
+                  "create_artifact": 0.044243,
+                  "inspect_image": 0.050339,
+                  "calendar": 0.035718
+                }
+              },
+              {
+                "start": 78,
+                "end": 112,
+                "text": "I ate one fifth of a different box",
+                "facets": [],
+                "scores": {
+                  "explain": 0.058063,
+                  "compute": 0.132349,
+                  "current_lookup": 0.034525,
+                  "create_artifact": 0.074374,
+                  "inspect_image": 0.061938,
+                  "calendar": 0.025327
+                }
+              },
+              {
+                "start": 114,
+                "end": 141,
+                "text": "How many biscuits did I eat",
+                "facets": [
+                  "compute"
+                ],
+                "scores": {
+                  "explain": 0.279801,
+                  "compute": 0.793672,
+                  "current_lookup": 0.018077,
+                  "create_artifact": 0.029968,
+                  "inspect_image": 0.11595,
+                  "calendar": 0.012314
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 9576.577
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "A box of biscuits contains 2,400 calories. Each biscuit contains 80 calories. I ate one fifth of a different box. How many biscuits did I eat?",
+            "normalized": "a box of biscuits contains 2 400 calories each biscuit contains 80 calories i ate one fifth of a different box how many biscuits did i eat",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 19.926
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.1729455111188167,
+                "other": 0.8270544888811834
+              },
+              "format": {
+                "iso": 0.6631858560093855,
+                "weekday_iso": 0.33681414399061443
+              },
+              "reference": {
+                "today": 0.15521683466936656,
+                "tomorrow": 0.34961273577295926,
+                "yesterday": 0.2915128457796661,
+                "explicit": 0.2036575837780081
+              }
+            },
+            "margins": {
+              "domain": 0.6541089777623667,
+              "reference": 0.058099889993293186,
+              "format": 0.3263717120187711
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 46,
+              "score_additions": 18,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 61.141
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 3.083
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 329.78
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 132.044
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "ef3e2bd2521fe660cade60385782463d5541c4751a1de75de4e79818e20ae4f7",
+            "work_id": "ef3e2bd2521fe660cade60385782463d5541c4751a1de75de4e79818e20ae4f7",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 9681.841
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "0bb2e31f07e04d919083d405c96136da",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "A box of biscuits contains 2,400 calories. Each biscuit contains 80 calories. I ate one fifth of a different box. How many biscuits did I eat?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 20047.13
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    }
+  ],
+  "socket_attempts": [],
+  "network_namespace": "net:[4026532228]"
+}

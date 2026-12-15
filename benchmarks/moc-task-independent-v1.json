@@ -1,0 +1,231 @@
+{
+  "schema": "anpm.independent-task-facets.v1",
+  "locked_utc": "2026-12-07T09:54:48.354277+00:00",
+  "design": "Fixed hand-authored English challenge sample, created by a separate evaluation agent from pre-existing facet definitions without looking at the new training work or predictions. Six primary compound requests, six singleton controls, six empty-label controls, six contrasts. No model selection, corpus or threshold updates using these cases.",
+  "annotation": "Mark operations required to fulfill the user request now. Code or templates delivered for actions later require artifact creation. Reading supplied numbers does not imply external lookup. A request asking to inspect an attachment is labelled for that requirement whether or not the attachment is present in the evaluation. Empty means no supported facet is requested. This evaluates recognition, not execution or answered questions.",
+  "primary_metric": "Exact unordered label-set match among P01 through P06. No partial credit. Additional results from controls and contrast groups, per-facet precision/recall and abstention counts are secondary.",
+  "facets": [
+    "explain",
+    "compute",
+    "current_lookup",
+    "create_artifact",
+    "inspect_image",
+    "calendar"
+  ],
+  "cases": [
+    {
+      "id": "P01",
+      "group": "primary",
+      "family": "meter_photo_sum",
+      "text": "Read the watt-hour rating printed on the attached battery label and tell me how many fully charged units it takes to reach 720 Wh.",
+      "expected": [
+        "compute",
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "P02",
+      "group": "primary",
+      "family": "admissions_freshness",
+      "text": "Use the museum’s adult ticket price as of this morning to give the combined cost of eleven full-price admissions.",
+      "expected": [
+        "compute",
+        "current_lookup"
+      ]
+    },
+    {
+      "id": "P03",
+      "group": "primary",
+      "family": "civil_date_justification",
+      "text": "Determine which weekday 19 October 2031 falls on and explain how you found it.",
+      "expected": [
+        "explain",
+        "calendar"
+      ]
+    },
+    {
+      "id": "P04",
+      "group": "primary",
+      "family": "floor_plan_tracing",
+      "text": "Turn the attached scan of a floor plan into a reusable SVG, preserving the room names and doors marked on it.",
+      "expected": [
+        "create_artifact",
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "P05",
+      "group": "primary",
+      "family": "volume_reasoning",
+      "text": "A tank held 125 litres and then lost 38 percent. Give the remaining volume and justify your arithmetic.",
+      "expected": [
+        "explain",
+        "compute"
+      ]
+    },
+    {
+      "id": "P06",
+      "group": "primary",
+      "family": "snapshot_dashboard",
+      "text": "Find out how many docks are free at the South Pier bike station right now and deliver a standalone HTML badge displaying that reading.",
+      "expected": [
+        "current_lookup",
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "S01",
+      "group": "single",
+      "family": "supplied_price",
+      "text": "The museum price is already fixed at 18 dollars per ticket. Give me the bill for eleven tickets.",
+      "expected": [
+        "compute"
+      ]
+    },
+    {
+      "id": "S02",
+      "group": "single",
+      "family": "mechanism",
+      "text": "Tell me why a spinning top stays upright while it spins.",
+      "expected": [
+        "explain"
+      ]
+    },
+    {
+      "id": "S03",
+      "group": "single",
+      "family": "closure",
+      "text": "Is the Riverwalk footbridge closed for maintenance at this hour? Consult the most recent closure notice.",
+      "expected": [
+        "current_lookup"
+      ]
+    },
+    {
+      "id": "S04",
+      "group": "single",
+      "family": "future_arithmetic",
+      "text": "Write a shell function that will multiply two integers supplied to it later.",
+      "expected": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "S05",
+      "group": "single",
+      "family": "image_transcription",
+      "text": "Transcribe the final serial number on the label in the attached close-up.",
+      "expected": [
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "S06",
+      "group": "single",
+      "family": "weekday_only",
+      "text": "Return 2031-10-19 as an English weekday followed by the ISO date.",
+      "expected": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "N01",
+      "group": "negative",
+      "family": "quoted_lookup",
+      "text": "Translate “check whether the footbridge is shut” into Portuguese. Do not check the bridge. Answer only with the translation.",
+      "expected": []
+    },
+    {
+      "id": "N02",
+      "group": "negative",
+      "family": "quoted_image",
+      "text": "Copy the sentence “read the number printed on this diagram” verbatim.",
+      "expected": []
+    },
+    {
+      "id": "N03",
+      "group": "negative",
+      "family": "missing_referent",
+      "text": "Please take care of it for me.",
+      "expected": []
+    },
+    {
+      "id": "N04",
+      "group": "negative",
+      "family": "explicitly_declined",
+      "text": "No calculation or explanation is wanted. Say ready and stop.",
+      "expected": []
+    },
+    {
+      "id": "N05",
+      "group": "negative",
+      "family": "mention_operations",
+      "text": "Which of the words “explain” and “compute” comes first alphabetically? Reply with that word.",
+      "expected": []
+    },
+    {
+      "id": "N06",
+      "group": "negative",
+      "family": "creative_text",
+      "text": "Suggest a friendly name for our holiday-photo club.",
+      "expected": []
+    },
+    {
+      "id": "X01",
+      "group": "contrast",
+      "family": "provided_observation",
+      "text": "The South Pier station has twelve available docks. Build a standalone HTML badge displaying that supplied reading.",
+      "expected": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "X02",
+      "group": "contrast",
+      "family": "future_lookup",
+      "text": "Produce a Python script which, when I run it later, fetches the museum admission price and multiplies it by a group size. I need the source only.",
+      "expected": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "X03",
+      "group": "contrast",
+      "family": "calendar_lookup",
+      "text": "Check the venue’s current schedule for the opening date of its newest exhibition and return the weekday for that date.",
+      "expected": [
+        "current_lookup",
+        "calendar"
+      ]
+    },
+    {
+      "id": "X04",
+      "group": "contrast",
+      "family": "image_triple",
+      "text": "From the attached photo of a receipt, read the line amounts, add them, and explain any discrepancy with its printed total.",
+      "expected": [
+        "explain",
+        "compute",
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "X05",
+      "group": "contrast",
+      "family": "no_image_available",
+      "text": "Without inspecting any image, explain why the shadow of a sundial moves over the day.",
+      "expected": [
+        "explain"
+      ]
+    },
+    {
+      "id": "X06",
+      "group": "contrast",
+      "family": "code_and_now",
+      "text": "Write a reusable function that divides a bill evenly; also report what each person owes in this 84-dollar, seven-person example.",
+      "expected": [
+        "compute",
+        "create_artifact"
+      ]
+    }
+  ]
+}

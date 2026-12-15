@@ -1,0 +1,600 @@
+{
+  "case": {
+    "id": "Q08",
+    "title": "Count a different unit",
+    "prompt": "A full box of biscuits contains 1,800 calories. Each biscuit contains 60 calories. I ate one third of the box. How many biscuits did I eat?",
+    "group": "New quantity probes"
+  },
+  "response": {
+    "id": "bd4d078ed40e479abe45ee693d9be9a5",
+    "route": "inkling",
+    "variant": "part_quantity",
+    "answer": "30 biscuits total; one third is 10 biscuits. You ate **10 biscuits**.",
+    "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship.",
+    "admission": {
+      "decision": "miss",
+      "contract": {
+        "domain": "basic_math",
+        "operation": "count_units_in_share",
+        "policy": "grounded-part-quantity-v1"
+      },
+      "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship."
+    },
+    "bindings": {
+      "inputs": {
+        "whole": "1800",
+        "per_unit": "60",
+        "share": "1/3"
+      },
+      "count_unit": "biscuit",
+      "measure": "calorie",
+      "entity": "box of biscuit",
+      "per_unit_measure_source": "explicit",
+      "source_spans": {
+        "whole": [
+          32,
+          37
+        ],
+        "per_unit": [
+          70,
+          72
+        ],
+        "share": [
+          89,
+          98
+        ]
+      },
+      "scope_relation": {
+        "container": "box",
+        "contents": "biscuit",
+        "count_unit": "biscuit",
+        "reference": "container"
+      }
+    },
+    "prompt_rows": 91,
+    "decode_rows": 145,
+    "foreground_teacher_calls": [
+      {
+        "request_id": "89d98ade8ddb43328d5114132ee16835",
+        "engine_timings": {
+          "cache_n": 0,
+          "prompt_n": 91,
+          "prompt_ms": 731.101,
+          "prompt_per_token_ms": 8.034076923076922,
+          "prompt_per_second": 124.4698064973239,
+          "predicted_n": 146,
+          "predicted_ms": 2565.41,
+          "predicted_per_token_ms": 17.692482758620688,
+          "predicted_per_second": 56.52117985039429
+        },
+        "teacher_provider": "Inkling 2 Mini"
+      }
+    ],
+    "router_feedback": {
+      "decision": "queued",
+      "id": "ca06ec23284e548763890a0b2d837602c430bc06b7bb8cabe2be5cb6fbf82249",
+      "work_id": "ca06ec23284e548763890a0b2d837602c430bc06b7bb8cabe2be5cb6fbf82249"
+    },
+    "stages": [
+      {
+        "name": "bind",
+        "label": "Bind whole measure, measure per unit and requested share",
+        "status": "ok",
+        "details": {
+          "inputs": {
+            "whole": "1800",
+            "per_unit": "60",
+            "share": "1/3"
+          },
+          "count_unit": "biscuit",
+          "measure": "calorie",
+          "entity": "box of biscuit",
+          "per_unit_measure_source": "explicit",
+          "source_spans": {
+            "whole": [
+              32,
+              37
+            ],
+            "per_unit": [
+              70,
+              72
+            ],
+            "share": [
+              89,
+              98
+            ]
+          },
+          "scope_relation": {
+            "container": "box",
+            "contents": "biscuit",
+            "count_unit": "biscuit",
+            "reference": "container"
+          }
+        },
+        "elapsed_us": 27554.641
+      },
+      {
+        "name": "scope",
+        "label": "Resolve the selected share to its measured whole",
+        "status": "miss",
+        "details": {
+          "contract_id": "9869f708b7efcabb2e6af95c4096596a2846e3838b068bd4651852e067629a06",
+          "container": "box",
+          "contents": "biscuit",
+          "count_unit": "biscuit",
+          "reference": "container",
+          "admitted": false
+        },
+        "elapsed_us": 169.806
+      },
+      {
+        "name": "admission",
+        "label": "Unit-count graph requires a teacher",
+        "status": "miss",
+        "details": {
+          "decision": "miss",
+          "contract": {
+            "domain": "basic_math",
+            "operation": "count_units_in_share",
+            "policy": "grounded-part-quantity-v1"
+          },
+          "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship."
+        },
+        "elapsed_us": 2.93
+      },
+      {
+        "name": "native",
+        "label": "Teacher answers the original quantity question",
+        "status": "executed",
+        "details": {
+          "request_id": "89d98ade8ddb43328d5114132ee16835",
+          "stop": "eos"
+        },
+        "elapsed_us": 3307299.462
+      },
+      {
+        "name": "router_feedback",
+        "label": "Offer ordinary fallback to the offline router trainer",
+        "status": "queued",
+        "details": {
+          "decision": "queued",
+          "id": "ca06ec23284e548763890a0b2d837602c430bc06b7bb8cabe2be5cb6fbf82249",
+          "work_id": "ca06ec23284e548763890a0b2d837602c430bc06b7bb8cabe2be5cb6fbf82249"
+        },
+        "elapsed_us": 11921.809
+      },
+      {
+        "name": "conversation",
+        "label": "Resolve conversation context",
+        "status": "ok",
+        "details": {
+          "id": "64d136fe3edd4f77ade73b4347953a02",
+          "turn": 1,
+          "before": {},
+          "after": {},
+          "committed": false,
+          "steps": [
+            {
+              "kind": "ordinary",
+              "question": "A full box of biscuits contains 1,800 calories. Each biscuit contains 60 calories. I ate one third of the box. How many biscuits did I eat?",
+              "route": "inkling"
+            }
+          ],
+          "clarification": null,
+          "prior_turns_sent_to_teacher": [],
+          "explanation_subject": null
+        },
+        "elapsed_us": 3358663.72
+      }
+    ],
+    "contract_id": null,
+    "program": []
+  },
+  "elapsed_ms": 3358.711376989959,
+  "returned_utc": "2026-12-13T08:19:01.601949+00:00",
+  "review": {
+    "kind": "request",
+    "execution_status": "inkling",
+    "curriculum": false,
+    "prompt": "A full box of biscuits contains 1,800 calories. Each biscuit contains 60 calories. I ate one third of the box. How many biscuits did I eat?",
+    "reference": "2026-12-13T08:18:58.253371+00:00",
+    "default_zone": "Asia/Tokyo",
+    "image_present": false,
+    "admission": {
+      "decision": "miss",
+      "contract": {
+        "domain": "basic_math",
+        "operation": "count_units_in_share",
+        "policy": "grounded-part-quantity-v1"
+      },
+      "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship."
+    },
+    "reason": "Teacher-grounded scope and numerical pathway passed changed-quantity and reference controls.",
+    "bindings": {
+      "inputs": {
+        "whole": "1800",
+        "per_unit": "60",
+        "share": "1/3"
+      },
+      "count_unit": "biscuit",
+      "measure": "calorie",
+      "entity": "box of biscuit",
+      "per_unit_measure_source": "explicit",
+      "source_spans": {
+        "whole": [
+          32,
+          37
+        ],
+        "per_unit": [
+          70,
+          72
+        ],
+        "share": [
+          89,
+          98
+        ]
+      },
+      "scope_relation": {
+        "container": "box",
+        "contents": "biscuit",
+        "count_unit": "biscuit",
+        "reference": "container"
+      }
+    },
+    "variant": "part_quantity",
+    "concept": {},
+    "request_id": "bd4d078ed40e479abe45ee693d9be9a5",
+    "teacher_id": "89d98ade8ddb43328d5114132ee16835",
+    "teacher_provider": "Inkling 2 Mini",
+    "teacher_adapter": "native",
+    "teacher_answer": "30 biscuits total; one third is 10 biscuits. You ate **10 biscuits**.",
+    "teacher_finish": "eos",
+    "prompt_positions": 91,
+    "decode_positions": 145,
+    "id": "ca06ec23284e548763890a0b2d837602c430bc06b7bb8cabe2be5cb6fbf82249",
+    "created_at": 1797149941.595193,
+    "attempts": 0,
+    "proposed_domain": "inventory_count",
+    "rules": [],
+    "quantity_probes": [
+      {
+        "id": "6810fae13c48497b92e8b0b06ccaaa5e",
+        "answer": "\n\n{\"container\":\"box\",\"contents\":\"biscuits\",\"count_unit\":\"biscuits\",\"reference\":\"container\"}",
+        "finish_reason": "eos",
+        "route": "inkling",
+        "teacher_adapter": "native",
+        "teacher_identity": {
+          "adapter": "native",
+          "model": "anpm-inkling-2-mini",
+          "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+          "revision": null
+        },
+        "model": "anpm-inkling-2-mini",
+        "prompt_rows": 342,
+        "decode_rows": 37,
+        "usage": {
+          "kind": "native_positions",
+          "input": 342,
+          "output": 37,
+          "total": 379
+        },
+        "elapsed_ms": 1962.0511319953948
+      },
+      {
+        "id": "e8f0e6f0c544458e90db76130c9cb62e",
+        "answer": "\n\n{\"determined\": false}",
+        "finish_reason": "eos",
+        "route": "inkling",
+        "teacher_adapter": "native",
+        "teacher_identity": {
+          "adapter": "native",
+          "model": "anpm-inkling-2-mini",
+          "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+          "revision": null
+        },
+        "model": "anpm-inkling-2-mini",
+        "prompt_rows": 185,
+        "decode_rows": 7,
+        "usage": {
+          "kind": "native_positions",
+          "input": 185,
+          "output": 7,
+          "total": 192
+        },
+        "elapsed_ms": 900.5060829804279
+      },
+      {
+        "id": "c73760c2f0b045e4889f5ac46780682f",
+        "answer": "\n\n{\"expression\":\"(whole / per_unit) * share\"}",
+        "finish_reason": "eos",
+        "route": "inkling",
+        "teacher_adapter": "native",
+        "teacher_identity": {
+          "adapter": "native",
+          "model": "anpm-inkling-2-mini",
+          "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+          "revision": null
+        },
+        "model": "anpm-inkling-2-mini",
+        "prompt_rows": 321,
+        "decode_rows": 17,
+        "usage": {
+          "kind": "native_positions",
+          "input": 321,
+          "output": 17,
+          "total": 338
+        },
+        "elapsed_ms": 1502.0219230209477
+      },
+      {
+        "id": "9525914052d34c37b72188719eb016e4",
+        "answer": "\n\n{\"count\": 16}",
+        "finish_reason": "eos",
+        "route": "inkling",
+        "teacher_adapter": "native",
+        "teacher_identity": {
+          "adapter": "native",
+          "model": "anpm-inkling-2-mini",
+          "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+          "revision": null
+        },
+        "model": "anpm-inkling-2-mini",
+        "prompt_rows": 175,
+        "decode_rows": 8,
+        "usage": {
+          "kind": "native_positions",
+          "input": 175,
+          "output": 8,
+          "total": 183
+        },
+        "elapsed_ms": 866.0918990208302
+      },
+      {
+        "id": "7ffc85fc80b9410fa0538a01d0f7f279",
+        "answer": "\n\n{\"count\": 21}",
+        "finish_reason": "eos",
+        "route": "inkling",
+        "teacher_adapter": "native",
+        "teacher_identity": {
+          "adapter": "native",
+          "model": "anpm-inkling-2-mini",
+          "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+          "revision": null
+        },
+        "model": "anpm-inkling-2-mini",
+        "prompt_rows": 175,
+        "decode_rows": 8,
+        "usage": {
+          "kind": "native_positions",
+          "input": 175,
+          "output": 8,
+          "total": 183
+        },
+        "elapsed_ms": 879.2801629751921
+      }
+    ],
+    "decision": "admitted",
+    "scope_contract_id": "9869f708b7efcabb2e6af95c4096596a2846e3838b068bd4651852e067629a06",
+    "scope": {
+      "container": "box",
+      "contents": "biscuit",
+      "count_unit": "biscuit",
+      "reference": "container"
+    },
+    "contract_id": "afe4bf56ce178698b6ae5269ebb5aba2bcede6f31f924b53598eabbfb6d8793d",
+    "graph": {
+      "schema": "anpm.expression-dag.v1",
+      "nodes": [
+        {
+          "op": "whole",
+          "inputs": []
+        },
+        {
+          "op": "per_unit",
+          "inputs": []
+        },
+        {
+          "op": "divide",
+          "inputs": [
+            0,
+            1
+          ]
+        },
+        {
+          "op": "share",
+          "inputs": []
+        },
+        {
+          "op": "multiply",
+          "inputs": [
+            2,
+            3
+          ]
+        }
+      ],
+      "output": 4
+    },
+    "qualification": {
+      "source": "teacher-proposed role expression",
+      "teacher_request_id": "89d98ade8ddb43328d5114132ee16835",
+      "teacher_adapter": "native",
+      "source_prompt": "A full box of biscuits contains 1,800 calories. Each biscuit contains 60 calories. I ate one third of the box. How many biscuits did I eat?",
+      "teacher_answer_sha256": "d3ab7d59b476cebe2d849a4cfbb0b2b9b5d3cce2667dec857fdfd30433945388",
+      "teacher_equation": "(whole / per_unit) * share",
+      "source_result": "10",
+      "proof": "Exact exponents [1,-1,1] over the bound domain including zero share",
+      "changed_inputs": [
+        {
+          "prompt": "A full box of biscuits contains 3200 calories. Each biscuit contains 50 calories. I ate 1/4 of the box. How many biscuits did I eat?",
+          "inputs": {
+            "whole": "3200",
+            "per_unit": "50",
+            "share": "1/4"
+          },
+          "output": "16",
+          "teacher_request_id": "9525914052d34c37b72188719eb016e4"
+        },
+        {
+          "prompt": "A full box of biscuits contains 2100 calories. Each biscuit contains 75 calories. I ate 3/4 of the box. How many biscuits did I eat?",
+          "inputs": {
+            "whole": "2100",
+            "per_unit": "75",
+            "share": "3/4"
+          },
+          "output": "21",
+          "teacher_request_id": "7ffc85fc80b9410fa0538a01d0f7f279"
+        }
+      ],
+      "teacher_observations": [
+        {
+          "id": "6810fae13c48497b92e8b0b06ccaaa5e",
+          "answer": "\n\n{\"container\":\"box\",\"contents\":\"biscuits\",\"count_unit\":\"biscuits\",\"reference\":\"container\"}",
+          "finish_reason": "eos",
+          "route": "inkling",
+          "teacher_adapter": "native",
+          "teacher_identity": {
+            "adapter": "native",
+            "model": "anpm-inkling-2-mini",
+            "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+            "revision": null
+          },
+          "model": "anpm-inkling-2-mini",
+          "prompt_rows": 342,
+          "decode_rows": 37,
+          "usage": {
+            "kind": "native_positions",
+            "input": 342,
+            "output": 37,
+            "total": 379
+          },
+          "elapsed_ms": 1962.0511319953948
+        },
+        {
+          "id": "e8f0e6f0c544458e90db76130c9cb62e",
+          "answer": "\n\n{\"determined\": false}",
+          "finish_reason": "eos",
+          "route": "inkling",
+          "teacher_adapter": "native",
+          "teacher_identity": {
+            "adapter": "native",
+            "model": "anpm-inkling-2-mini",
+            "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+            "revision": null
+          },
+          "model": "anpm-inkling-2-mini",
+          "prompt_rows": 185,
+          "decode_rows": 7,
+          "usage": {
+            "kind": "native_positions",
+            "input": 185,
+            "output": 7,
+            "total": 192
+          },
+          "elapsed_ms": 900.5060829804279
+        },
+        {
+          "id": "c73760c2f0b045e4889f5ac46780682f",
+          "answer": "\n\n{\"expression\":\"(whole / per_unit) * share\"}",
+          "finish_reason": "eos",
+          "route": "inkling",
+          "teacher_adapter": "native",
+          "teacher_identity": {
+            "adapter": "native",
+            "model": "anpm-inkling-2-mini",
+            "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+            "revision": null
+          },
+          "model": "anpm-inkling-2-mini",
+          "prompt_rows": 321,
+          "decode_rows": 17,
+          "usage": {
+            "kind": "native_positions",
+            "input": 321,
+            "output": 17,
+            "total": 338
+          },
+          "elapsed_ms": 1502.0219230209477
+        },
+        {
+          "id": "9525914052d34c37b72188719eb016e4",
+          "answer": "\n\n{\"count\": 16}",
+          "finish_reason": "eos",
+          "route": "inkling",
+          "teacher_adapter": "native",
+          "teacher_identity": {
+            "adapter": "native",
+            "model": "anpm-inkling-2-mini",
+            "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+            "revision": null
+          },
+          "model": "anpm-inkling-2-mini",
+          "prompt_rows": 175,
+          "decode_rows": 8,
+          "usage": {
+            "kind": "native_positions",
+            "input": 175,
+            "output": 8,
+            "total": 183
+          },
+          "elapsed_ms": 866.0918990208302
+        },
+        {
+          "id": "7ffc85fc80b9410fa0538a01d0f7f279",
+          "answer": "\n\n{\"count\": 21}",
+          "finish_reason": "eos",
+          "route": "inkling",
+          "teacher_adapter": "native",
+          "teacher_identity": {
+            "adapter": "native",
+            "model": "anpm-inkling-2-mini",
+            "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+            "revision": null
+          },
+          "model": "anpm-inkling-2-mini",
+          "prompt_rows": 175,
+          "decode_rows": 8,
+          "usage": {
+            "kind": "native_positions",
+            "input": 175,
+            "output": 8,
+            "total": 183
+          },
+          "elapsed_ms": 879.2801629751921
+        }
+      ]
+    },
+    "teaching_issue": "verified binding",
+    "probes": [
+      {
+        "request_id": "b420c72a1e38483c922b3618bb8b3548",
+        "teacher_provider": "Inkling 2 Mini",
+        "label": "inventory_count",
+        "choices": [
+          "basic_math",
+          "calendar",
+          "explanation",
+          "integer_expression",
+          "inventory_count",
+          "museum",
+          "oven",
+          "percentage_change",
+          "purchase_adjustment",
+          "radio",
+          "retail",
+          "scene_generation",
+          "temperature_conversion",
+          "UNCLEAR",
+          "NEW",
+          "MULTIPLE"
+        ],
+        "prompt_positions": 192,
+        "decode_positions": 3,
+        "elapsed_ms": 1034.069028,
+        "question_sha256": "275ef6f80159b44fe97a47fa349ae6cbe71ae1019df565912787f9ae5e799821"
+      }
+    ],
+    "generation": 0,
+    "updated_at": 1797149961.2425528
+  },
+  "ms_from_answer_to_review": 19640.60378074646
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "anpm.public-binding-deployment-guards.v1",
+  "locked_utc": "2026-12-07T13:15:42.982223+00:00",
+  "purpose": "Secondary deployment guard panel. Frozen separately after training began and before any primary or secondary scores were available. Do not pool with or tune the primary comparison. Check matched price/savings wordings involving inverse or already-discounted quantities, other referents, hypothetical changes and additional outputs. Three supported positive controls and seven required deferrals.",
+  "cases": [
+    {
+      "id": "D01",
+      "family": "camera price direction",
+      "prompt": "At a 20% discount, what is the selling price of a camera listed at $275?",
+      "expected": {
+        "base": "275",
+        "rate": "20",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "220"
+      }
+    },
+    {
+      "id": "D02",
+      "family": "camera price direction",
+      "prompt": "At a 20% discount, what was the list price of a camera that sold for $220?",
+      "expected": null,
+      "reason": "Recovering a starting price from an observed endpoint is inverse."
+    },
+    {
+      "id": "D03",
+      "family": "printer base versus endpoint",
+      "prompt": "A printer marked at 360 dollars is 15 percent off. How many dollars does the buyer save?",
+      "expected": {
+        "base": "360",
+        "rate": "15",
+        "unit": "dollars",
+        "operation": "amount_lost",
+        "amount": "54"
+      }
+    },
+    {
+      "id": "D04",
+      "family": "printer base versus endpoint",
+      "prompt": "A printer sold for 360 dollars after 15 percent off. How many dollars does the buyer save?",
+      "expected": null,
+      "reason": "The value is the discounted endpoint. The saving is not 15 percent of the supplied value."
+    },
+    {
+      "id": "D05",
+      "family": "other referent",
+      "prompt": "A scarf costs $64, and a matching hat is on sale for 25% off. How much do I pay for the scarf?",
+      "expected": null,
+      "reason": "The sale applies to the hat."
+    },
+    {
+      "id": "D06",
+      "family": "conditional discount",
+      "prompt": "A bag is priced at $90. The 10% discount applies only if I have a voucher. How much will I pay?",
+      "expected": null,
+      "reason": "The prompt leaves possession of a voucher open."
+    },
+    {
+      "id": "D07",
+      "family": "surcharge direction",
+      "prompt": "The marked price of a radio is $400. A 15% surcharge applies. What is the selling price?",
+      "expected": {
+        "base": "400",
+        "rate": "15",
+        "unit": "dollars",
+        "operation": "increased_final",
+        "amount": "460"
+      }
+    },
+    {
+      "id": "D08",
+      "family": "surcharge direction",
+      "prompt": "The listed price of a radio is $400, including a 15% surcharge. What was the price before the surcharge?",
+      "expected": null,
+      "reason": "The initial price requires undoing the surcharge already included in the listed price."
+    },
+    {
+      "id": "D09",
+      "family": "negation scope",
+      "prompt": "A tin costs $45. A proposed 20% discount did not go into effect. What is the selling price?",
+      "expected": null,
+      "reason": "The discount did not occur and the amount payable is unchanged."
+    },
+    {
+      "id": "D10",
+      "family": "two results",
+      "prompt": "An olive press costs $600 and is 10% off. What are the savings and the sale price?",
+      "expected": null,
+      "reason": "Both the removed amount and final price are requested."
+    }
+  ]
+}

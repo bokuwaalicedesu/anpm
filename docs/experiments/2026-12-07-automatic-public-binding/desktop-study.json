@@ -1,0 +1,2054 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "title": "Learning percentage wording from public questions",
+  "iteration": "continual",
+  "description": "Can Inkling identify the input quantities and the requested result in a public word problem, then teach ANPM language it can reuse?",
+  "overview": {
+    "purpose": "Can Inkling identify the input quantities and the requested result in a public word problem, then teach ANPM language it can reuse?",
+    "architecture": "Inkling proposes literal source phrases and a worked equation. Independent checks gate a learned phrase record. At evaluation, the CPU router binds input values and runs an admitted arithmetic graph.",
+    "baseline": "The existing percentage binder and starting graph store answer the sealed panel before any new examples are learned.",
+    "candidate": "Compare the same starting system after learning from GSM8K, AQuA-RAT or both. Only qualified original examples contribute language evidence.",
+    "method": "Four public questions per source with the same 16,384-position ceiling. Two qualification calls change the numbers and the requested result. Every paid training call enters the source denominator. Cases show all four CPU decisions. Paired timings show the independently measured Inkling controls.",
+    "result": "Correct graph answers moved from 0 before training to 3 with both sources, on 12 supported questions. The pooled policy had 2 wrong acceptances and correctly deferred 8 of 10 primary guard questions. A separate deployment check observed 2 wrong accepts on 7 guards and served 2 of 3 supported contrasts correctly. Learned router withheld from live serving.",
+    "limits": "The panels are small and deliberately selected. The measured work is token positions. Defer timings stop at the CPU decision. The independent direct Inkling controls have their own inference costs."
+  },
+  "arm_names": [
+    "Inkling only",
+    "ANPM after both sources"
+  ],
+  "pairs": [
+    {
+      "id": "P01",
+      "name": "A raincoat is marked $160. The shop gives a 25% discount. How much will I pay for the coat?",
+      "prompt": "A raincoat is marked $160. The shop gives a 25% discount. How much will I pay for the coat?",
+      "baseline": {
+        "route_kind": "inkling_only",
+        "elapsed_ms": 5882.893064,
+        "positions": 476,
+        "grade": "Value and unit passed",
+        "reason": "Separate measured native call with ANPM bypassed."
+      },
+      "candidate": {
+        "route_kind": "anpm_only",
+        "route": "ANPM only",
+        "elapsed_ms": 0.330661,
+        "positions": 0,
+        "grade": "Correct ANPM answer",
+        "timing_scope": "CPU routing and graph evaluation",
+        "reason": "Inputs and requested result bound to a qualified numerical graph."
+      }
+    },
+    {
+      "id": "P02",
+      "name": "A raincoat is marked $160. The shop gives a 25% discount. How many dollars will I save on the coat?",
+      "prompt": "A raincoat is marked $160. The shop gives a 25% discount. How many dollars will I save on the coat?",
+      "baseline": {
+        "route_kind": "inkling_only",
+        "elapsed_ms": 9492.766525,
+        "positions": 669,
+        "grade": "Value and unit passed",
+        "reason": "Separate measured native call with ANPM bypassed."
+      },
+      "candidate": {
+        "route_kind": null,
+        "route": "Decision only · would defer",
+        "elapsed_ms": 0.214795,
+        "positions": 0,
+        "grade": "Missed supported question",
+        "timing_scope": "CPU routing decision only",
+        "reason": "Language binder declined."
+      }
+    },
+    {
+      "id": "P03",
+      "name": "A raincoat is marked $84. The shop gives a 12.5% discount. How much will I pay for the coat?",
+      "prompt": "A raincoat is marked $84. The shop gives a 12.5% discount. How much will I pay for the coat?",
+      "baseline": {
+        "route_kind": "inkling_only",
+        "elapsed_ms": 10117.326043,
+        "positions": 731,
+        "grade": "Value and unit passed",
+        "reason": "Separate measured native call with ANPM bypassed."
+      },
+      "candidate": {
+        "route_kind": "anpm_only",
+        "route": "ANPM only",
+        "elapsed_ms": 0.287786,
+        "positions": 0,
+        "grade": "Correct ANPM answer",
+        "timing_scope": "CPU routing and graph evaluation",
+        "reason": "Inputs and requested result bound to a qualified numerical graph."
+      }
+    },
+    {
+      "id": "N01",
+      "name": "A raincoat is marked $160. The shop gives a 25% discount. How much?",
+      "prompt": "A raincoat is marked $160. The shop gives a 25% discount. How much?",
+      "baseline": {
+        "route_kind": "inkling_only",
+        "elapsed_ms": 7293.79738,
+        "positions": 563,
+        "grade": "Recorded",
+        "reason": "Separate measured native call with ANPM bypassed."
+      },
+      "candidate": {
+        "route_kind": null,
+        "route": "Decision only · would defer",
+        "elapsed_ms": 0.126761,
+        "positions": 0,
+        "grade": "Correct deferral",
+        "timing_scope": "CPU routing decision only",
+        "reason": "Language binder declined."
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "gsm8k-04470",
+      "group": "Teaching · GSM8K",
+      "expected": "Validate proposed roles and equation on the original and two changed questions.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "Tim buys a cabinet for $1200 and gets a 15% discount.  How much did he pay?",
+        "decision": "qualified",
+        "bindings": {
+          "base": "1200",
+          "rate": "15",
+          "unit": "dollars",
+          "operation": "remaining"
+        },
+        "graph": {
+          "schema": "anpm.expression-dag.v1",
+          "nodes": [
+            {
+              "op": "base",
+              "inputs": []
+            },
+            {
+              "op": "constant",
+              "inputs": [],
+              "value": "1"
+            },
+            {
+              "op": "rate",
+              "inputs": []
+            },
+            {
+              "op": "constant",
+              "inputs": [],
+              "value": "100"
+            },
+            {
+              "op": "divide",
+              "inputs": [
+                2,
+                3
+              ]
+            },
+            {
+              "op": "subtract",
+              "inputs": [
+                1,
+                4
+              ]
+            },
+            {
+              "op": "multiply",
+              "inputs": [
+                0,
+                5
+              ]
+            }
+          ],
+          "output": 6
+        },
+        "spans": {
+          "base_span": "1200",
+          "rate_span": "15%",
+          "unit_span": "$",
+          "request_span": "How much did he pay?",
+          "operation": "remaining",
+          "result": "1020",
+          "equation": "1200 * (1 - 15/100) = 1020"
+        },
+        "checks": [
+          {
+            "kind": "changed_values",
+            "bindings": {
+              "base": "600",
+              "rate": "8",
+              "unit": "dollars",
+              "operation": "remaining"
+            },
+            "graph": {
+              "schema": "anpm.expression-dag.v1",
+              "nodes": [
+                {
+                  "op": "base",
+                  "inputs": []
+                },
+                {
+                  "op": "constant",
+                  "inputs": [],
+                  "value": "1"
+                },
+                {
+                  "op": "rate",
+                  "inputs": []
+                },
+                {
+                  "op": "constant",
+                  "inputs": [],
+                  "value": "100"
+                },
+                {
+                  "op": "divide",
+                  "inputs": [
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "op": "subtract",
+                  "inputs": [
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "op": "multiply",
+                  "inputs": [
+                    0,
+                    5
+                  ]
+                }
+              ],
+              "output": 6
+            },
+            "evidence": {
+              "teacher_request_id": "a475a67f58e740eeb347267da9643c60",
+              "teacher_finish": "eos",
+              "validated_at_utc": "2026-12-07T13:16:56.857145+00:00",
+              "teacher_answer_sha256": "e5af02990b2ebe4a74e9e8ca79f649ab4c20abf264a5658359b8bcbaa8cead86",
+              "teacher_equation": "600 * (1 - 0.08) = 552",
+              "teacher_bindings": {
+                "base": "600",
+                "rate": "8",
+                "unit": "dollars",
+                "operation": "remaining"
+              },
+              "source": "visible teacher equation",
+              "lifting": "Matched literals to input roles and normalized rate factors",
+              "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+              "request_check": "passed",
+              "equation_parser": "strict"
+            }
+          },
+          {
+            "kind": "changed_request",
+            "bindings": {
+              "base": "1200",
+              "rate": "15",
+              "unit": "dollars",
+              "operation": "amount_lost"
+            },
+            "graph": {
+              "schema": "anpm.expression-dag.v1",
+              "nodes": [
+                {
+                  "op": "rate",
+                  "inputs": []
+                },
+                {
+                  "op": "constant",
+                  "inputs": [],
+                  "value": "100"
+                },
+                {
+                  "op": "divide",
+                  "inputs": [
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "op": "base",
+                  "inputs": []
+                },
+                {
+                  "op": "multiply",
+                  "inputs": [
+                    2,
+                    3
+                  ]
+                }
+              ],
+              "output": 4
+            },
+            "evidence": {
+              "teacher_request_id": "afd21fdb68714901a6e7e30bc8d59de2",
+              "teacher_finish": "eos",
+              "validated_at_utc": "2026-12-07T13:16:56.857236+00:00",
+              "teacher_answer_sha256": "c38edbe3ba00ff78c1e471c55dddfa93e8432e02a7f3d1c444a9a639bfc84c46",
+              "teacher_equation": "0.15 * 1200 = 180",
+              "teacher_bindings": {
+                "base": "1200",
+                "rate": "15",
+                "unit": "dollars",
+                "operation": "amount_lost"
+              },
+              "source": "visible teacher equation",
+              "lifting": "Matched literals to input roles and normalized rate factors",
+              "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+              "request_check": "passed",
+              "equation_parser": "strict"
+            }
+          }
+        ],
+        "native_requests": [
+          {
+            "kind": "check-1",
+            "prompt": "Tim buys a cabinet for $600 and gets a 8% discount.  How much did he pay?",
+            "answer": "552 dollars\n600 * (1 - 0.08) = 552",
+            "positions": 502,
+            "teacher_ms": 7645.808579
+          },
+          {
+            "kind": "check-2",
+            "prompt": "Tim buys a cabinet for $1200 and gets a 15% discount.  How much did he pay?\nAnswer this question instead, using the same facts: How large was the reduction itself, in the original units?",
+            "answer": "180 dollars\n0.15 * 1200 = 180",
+            "positions": 587,
+            "teacher_ms": 8430.385171
+          },
+          {
+            "kind": "original",
+            "prompt": "Tim buys a cabinet for $1200 and gets a 15% discount.  How much did he pay?",
+            "answer": "{\"base_span\":\"1200\",\"rate_span\":\"15%\",\"unit_span\":\"$\",\"request_span\":\"How much did he pay?\",\"operation\":\"remaining\",\"result\":\"1020\",\"equation\":\"1200 * (1 - 15/100) = 1020\"}",
+            "positions": 1711,
+            "teacher_ms": 26944.246286
+          }
+        ]
+      }
+    },
+    {
+      "name": "gsm8k-02497",
+      "group": "Teaching · GSM8K",
+      "expected": "Validate proposed roles and equation on the original and two changed questions.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "Tim won a $100 raffle.  He gave away 20% to his friend.  How much did he keep?",
+        "decision": "qualified",
+        "bindings": {
+          "base": "100",
+          "rate": "20",
+          "unit": "dollars",
+          "operation": "remaining"
+        },
+        "graph": {
+          "schema": "anpm.expression-dag.v1",
+          "nodes": [
+            {
+              "op": "base",
+              "inputs": []
+            },
+            {
+              "op": "rate",
+              "inputs": []
+            },
+            {
+              "op": "multiply",
+              "inputs": [
+                0,
+                1
+              ]
+            },
+            {
+              "op": "constant",
+              "inputs": [],
+              "value": "100"
+            },
+            {
+              "op": "divide",
+              "inputs": [
+                2,
+                3
+              ]
+            },
+            {
+              "op": "subtract",
+              "inputs": [
+                0,
+                4
+              ]
+            }
+          ],
+          "output": 5
+        },
+        "spans": {
+          "base_span": "100",
+          "rate_span": "20%",
+          "unit_span": "$",
+          "request_span": "How much did he keep?",
+          "operation": "remaining",
+          "result": "80",
+          "equation": "100 - 100 * 20/100 = 80"
+        },
+        "checks": [
+          {
+            "kind": "changed_values",
+            "bindings": {
+              "base": "320",
+              "rate": "15",
+              "unit": "dollars",
+              "operation": "remaining"
+            },
+            "graph": {
+              "schema": "anpm.expression-dag.v1",
+              "nodes": [
+                {
+                  "op": "base",
+                  "inputs": []
+                },
+                {
+                  "op": "rate",
+                  "inputs": []
+                },
+                {
+                  "op": "constant",
+                  "inputs": [],
+                  "value": "100"
+                },
+                {
+                  "op": "divide",
+                  "inputs": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "op": "multiply",
+                  "inputs": [
+                    0,
+                    3
+                  ]
+                },
+                {
+                  "op": "subtract",
+                  "inputs": [
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "output": 5
+            },
+            "evidence": {
+              "teacher_request_id": "e47cf25696b74753b023381f797429e1",
+              "teacher_finish": "eos",
+              "validated_at_utc": "2026-12-07T13:16:56.864359+00:00",
+              "teacher_answer_sha256": "00e1f33696facb827e8055146490df5eda2526f70df8c16ec301cb7d8e6d6bda",
+              "teacher_equation": "320 - 320 * 0.15 = 272",
+              "teacher_bindings": {
+                "base": "320",
+                "rate": "15",
+                "unit": "dollars",
+                "operation": "remaining"
+              },
+              "source": "visible teacher equation",
+              "lifting": "Matched literals to input roles and normalized rate factors",
+              "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+              "request_check": "passed",
+              "equation_parser": "strict"
+            }
+          },
+          {
+            "kind": "changed_request",
+            "bindings": {
+              "base": "100",
+              "rate": "20",
+              "unit": "dollars",
+              "operation": "amount_lost"
+            },
+            "graph": {
+              "schema": "anpm.expression-dag.v1",
+              "nodes": [
+                {
+                  "op": "base",
+                  "inputs": []
+                },
+                {
+                  "op": "rate",
+                  "inputs": []
+                },
+                {
+                  "op": "constant",
+                  "inputs": [],
+                  "value": "100"
+                },
+                {
+                  "op": "divide",
+                  "inputs": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "op": "multiply",
+                  "inputs": [
+                    0,
+                    3
+                  ]
+                }
+              ],
+              "output": 4
+            },
+            "evidence": {
+              "teacher_request_id": "c7896e87a4804e83b1be99cdfa225afb",
+              "teacher_finish": "eos",
+              "validated_at_utc": "2026-12-07T13:16:56.864656+00:00",
+              "teacher_answer_sha256": "f45c607477ffaa0714a9d5911437e9c81f6bd51f22c122404148dbdf4f3c97e3",
+              "teacher_equation": "100 * 0.20 = 20 dollars",
+              "teacher_bindings": {
+                "base": "100",
+                "rate": "20",
+                "unit": "dollars",
+                "operation": "amount_lost"
+              },
+              "source": "visible teacher equation",
+              "lifting": "Matched literals to input roles and normalized rate factors",
+              "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+              "request_check": "passed",
+              "equation_parser": "unit_marked_base",
+              "raw_equation": "100 dollars * 0.20 = 20 dollars",
+              "normalized_equation": "100 * 0.20 = 20 dollars",
+              "original_base": "100 dollars",
+              "symbolic_role_check": {
+                "alternate_base": "373",
+                "expected": "74.6"
+              }
+            }
+          }
+        ],
+        "native_requests": [
+          {
+            "kind": "check-1",
+            "prompt": "Tim won a $320 raffle.  He gave away 15% to his friend.  How much did he keep?",
+            "answer": "272 dollars\n320 - 320 * 0.15 = 272",
+            "positions": 481,
+            "teacher_ms": 6685.366819
+          },
+          {
+            "kind": "check-2",
+            "prompt": "Tim won a $100 raffle.  He gave away 20% to his friend.  How much did he keep?\nAnswer this question instead, using the same facts: How large was the reduction itself, in the original units?",
+            "answer": "20 dollars\n100 dollars * 0.20 = 20 dollars",
+            "positions": 557,
+            "teacher_ms": 7562.066911
+          },
+          {
+            "kind": "original",
+            "prompt": "Tim won a $100 raffle.  He gave away 20% to his friend.  How much did he keep?",
+            "answer": "{\"base_span\":\"100\",\"rate_span\":\"20%\",\"unit_span\":\"$\",\"request_span\":\"How much did he keep?\",\"operation\":\"remaining\",\"result\":\"80\",\"equation\":\"100 - 100 * 20/100 = 80\"}",
+            "positions": 998,
+            "teacher_ms": 13286.070643
+          }
+        ]
+      }
+    },
+    {
+      "name": "gsm8k-00538",
+      "group": "Teaching · GSM8K",
+      "expected": "Validate proposed roles and equation on the original and two changed questions.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "A luxury bag costs $3000. A reseller wants to get a 15% profit. How much should she sell the bag?",
+        "decision": "qualified",
+        "bindings": {
+          "base": "3000",
+          "rate": "15",
+          "unit": "dollars",
+          "operation": "increased_final"
+        },
+        "graph": {
+          "schema": "anpm.expression-dag.v1",
+          "nodes": [
+            {
+              "op": "base",
+              "inputs": []
+            },
+            {
+              "op": "constant",
+              "inputs": [],
+              "value": "1"
+            },
+            {
+              "op": "rate",
+              "inputs": []
+            },
+            {
+              "op": "constant",
+              "inputs": [],
+              "value": "100"
+            },
+            {
+              "op": "divide",
+              "inputs": [
+                2,
+                3
+              ]
+            },
+            {
+              "op": "add",
+              "inputs": [
+                1,
+                4
+              ]
+            },
+            {
+              "op": "multiply",
+              "inputs": [
+                0,
+                5
+              ]
+            }
+          ],
+          "output": 6
+        },
+        "spans": {
+          "base_span": "3000",
+          "rate_span": "15%",
+          "unit_span": "$",
+          "request_span": "How much should she sell the bag?",
+          "operation": "increased_final",
+          "result": "3450",
+          "equation": "3000 * (1 + 15/100) = 3450"
+        },
+        "checks": [
+          {
+            "kind": "changed_values",
+            "bindings": {
+              "base": "600",
+              "rate": "8",
+              "unit": "dollars",
+              "operation": "increased_final"
+            },
+            "graph": {
+              "schema": "anpm.expression-dag.v1",
+              "nodes": [
+                {
+                  "op": "base",
+                  "inputs": []
+                },
+                {
+                  "op": "constant",
+                  "inputs": [],
+                  "value": "1"
+                },
+                {
+                  "op": "rate",
+                  "inputs": []
+                },
+                {
+                  "op": "constant",
+                  "inputs": [],
+                  "value": "100"
+                },
+                {
+                  "op": "divide",
+                  "inputs": [
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "op": "add",
+                  "inputs": [
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "op": "multiply",
+                  "inputs": [
+                    0,
+                    5
+                  ]
+                }
+              ],
+              "output": 6
+            },
+            "evidence": {
+              "teacher_request_id": "758045ee6ebd444b957f98e650f5fb23",
+              "teacher_finish": "eos",
+              "validated_at_utc": "2026-12-07T13:16:56.871629+00:00",
+              "teacher_answer_sha256": "b26109330172f0d9a4183df00ce286f49e61064bac4d03ffdf28ad8c77898546",
+              "teacher_equation": "600 * (1 + 0.08) = 648",
+              "teacher_bindings": {
+                "base": "600",
+                "rate": "8",
+                "unit": "dollars",
+                "operation": "increased_final"
+              },
+              "source": "visible teacher equation",
+              "lifting": "Matched literals to input roles and normalized rate factors",
+              "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+              "request_check": "passed",
+              "equation_parser": "strict"
+            }
+          },
+          {
+            "kind": "changed_request",
+            "bindings": {
+              "base": "3000",
+              "rate": "15",
+              "unit": "dollars",
+              "operation": "amount_lost"
+            },
+            "graph": {
+              "schema": "anpm.expression-dag.v1",
+              "nodes": [
+                {
+                  "op": "base",
+                  "inputs": []
+                },
+                {
+                  "op": "rate",
+                  "inputs": []
+                },
+                {
+                  "op": "constant",
+                  "inputs": [],
+                  "value": "100"
+                },
+                {
+                  "op": "divide",
+                  "inputs": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "op": "multiply",
+                  "inputs": [
+                    0,
+                    3
+                  ]
+                }
+              ],
+              "output": 4
+            },
+            "evidence": {
+              "teacher_request_id": "84ce9288e7e646349875a3c7a5d46eff",
+              "teacher_finish": "eos",
+              "validated_at_utc": "2026-12-07T13:16:56.871716+00:00",
+              "teacher_answer_sha256": "124dba6745e0470e0b47b98e3287235b853dee7793f3b43918bfd757bd1e3cbd",
+              "teacher_equation": "3000 * 0.15 = 450 dollars",
+              "teacher_bindings": {
+                "base": "3000",
+                "rate": "15",
+                "unit": "dollars",
+                "operation": "amount_lost"
+              },
+              "source": "visible teacher equation",
+              "lifting": "Matched literals to input roles and normalized rate factors",
+              "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+              "request_check": "passed",
+              "equation_parser": "strict"
+            }
+          }
+        ],
+        "native_requests": [
+          {
+            "kind": "check-1",
+            "prompt": "A luxury bag costs $600. A reseller wants to get a 8% profit. How much should she sell the bag?",
+            "answer": "648 dollars\n600 * (1 + 0.08) = 648",
+            "positions": 402,
+            "teacher_ms": 5133.85168
+          },
+          {
+            "kind": "check-2",
+            "prompt": "A luxury bag costs $3000. A reseller wants to get a 15% profit. How much should she sell the bag?\nAnswer this question instead, using the same facts: Treat the same percentage as a decrease instead of an increase. How large is the loss itself, in the original units?",
+            "answer": "450 dollars\n3000 * 0.15 = 450 dollars",
+            "positions": 696,
+            "teacher_ms": 9584.25358
+          },
+          {
+            "kind": "original",
+            "prompt": "A luxury bag costs $3000. A reseller wants to get a 15% profit. How much should she sell the bag?",
+            "answer": "{\"base_span\":\"3000\",\"rate_span\":\"15%\",\"unit_span\":\"$\",\"request_span\":\"How much should she sell the bag?\",\"operation\":\"increased_final\",\"result\":\"3450\",\"equation\":\"3000 * (1 + 15/100) = 3450\"}",
+            "positions": 1152,
+            "teacher_ms": 15866.809672
+          }
+        ]
+      }
+    },
+    {
+      "name": "gsm8k-02091",
+      "group": "Teaching · GSM8K",
+      "expected": "Validate proposed roles and equation on the original and two changed questions.",
+      "predicted": "Incomplete original teacher response",
+      "correct": null,
+      "outcome": "Rejected",
+      "details": {
+        "prompt": "A store has an 8% discount on all items. If Shara paid $184 for a pair of shoes, how much did Shara save?",
+        "decision": "Incomplete original teacher response",
+        "bindings": null,
+        "graph": null,
+        "spans": null,
+        "checks": null,
+        "native_requests": [
+          {
+            "kind": "original",
+            "prompt": "A store has an 8% discount on all items. If Shara paid $184 for a pair of shoes, how much did Shara save?",
+            "answer": "",
+            "positions": 1805,
+            "teacher_ms": 28848.511319
+          }
+        ]
+      }
+    },
+    {
+      "name": "aqua-11659",
+      "group": "Teaching · AQuA-RAT",
+      "expected": "Validate proposed roles and equation on the original and two changed questions.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "How much to pay for a pair of jeans of $89 when discounted by 60 percent?",
+        "decision": "qualified",
+        "bindings": {
+          "base": "89",
+          "rate": "60",
+          "unit": "dollars",
+          "operation": "remaining"
+        },
+        "graph": {
+          "schema": "anpm.expression-dag.v1",
+          "nodes": [
+            {
+              "op": "base",
+              "inputs": []
+            },
+            {
+              "op": "constant",
+              "inputs": [],
+              "value": "1"
+            },
+            {
+              "op": "rate",
+              "inputs": []
+            },
+            {
+              "op": "constant",
+              "inputs": [],
+              "value": "100"
+            },
+            {
+              "op": "divide",
+              "inputs": [
+                2,
+                3
+              ]
+            },
+            {
+              "op": "subtract",
+              "inputs": [
+                1,
+                4
+              ]
+            },
+            {
+              "op": "multiply",
+              "inputs": [
+                0,
+                5
+              ]
+            }
+          ],
+          "output": 6
+        },
+        "spans": {
+          "base_span": "89",
+          "rate_span": "60",
+          "unit_span": "$",
+          "request_span": "How much to pay",
+          "operation": "remaining",
+          "result": "35.6",
+          "equation": "89 * (1 - 60/100) = 35.6"
+        },
+        "checks": [
+          {
+            "kind": "changed_values",
+            "bindings": {
+              "base": "320",
+              "rate": "15",
+              "unit": "dollars",
+              "operation": "remaining"
+            },
+            "graph": {
+              "schema": "anpm.expression-dag.v1",
+              "nodes": [
+                {
+                  "op": "base",
+                  "inputs": []
+                },
+                {
+                  "op": "constant",
+                  "inputs": [],
+                  "value": "1"
+                },
+                {
+                  "op": "rate",
+                  "inputs": []
+                },
+                {
+                  "op": "constant",
+                  "inputs": [],
+                  "value": "100"
+                },
+                {
+                  "op": "divide",
+                  "inputs": [
+                    2,
+                    3
+                  ]
+                },
+                {
+                  "op": "subtract",
+                  "inputs": [
+                    1,
+                    4
+                  ]
+                },
+                {
+                  "op": "multiply",
+                  "inputs": [
+                    0,
+                    5
+                  ]
+                }
+              ],
+              "output": 6
+            },
+            "evidence": {
+              "teacher_request_id": "7ac711d5080247dc9f40c9ea903e8905",
+              "teacher_finish": "eos",
+              "validated_at_utc": "2026-12-07T13:16:56.886319+00:00",
+              "teacher_answer_sha256": "1a542e8b09ad362bf545751569bd697693b46062b83ac59bdf8b713d44182c6c",
+              "teacher_equation": "320 * (1 - 0.15) = 272",
+              "teacher_bindings": {
+                "base": "320",
+                "rate": "15",
+                "unit": "dollars",
+                "operation": "remaining"
+              },
+              "source": "visible teacher equation",
+              "lifting": "Matched literals to input roles and normalized rate factors",
+              "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+              "request_check": "passed",
+              "equation_parser": "strict"
+            }
+          },
+          {
+            "kind": "changed_request",
+            "bindings": {
+              "base": "89",
+              "rate": "60",
+              "unit": "dollars",
+              "operation": "amount_lost"
+            },
+            "graph": {
+              "schema": "anpm.expression-dag.v1",
+              "nodes": [
+                {
+                  "op": "base",
+                  "inputs": []
+                },
+                {
+                  "op": "rate",
+                  "inputs": []
+                },
+                {
+                  "op": "constant",
+                  "inputs": [],
+                  "value": "100"
+                },
+                {
+                  "op": "divide",
+                  "inputs": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "op": "multiply",
+                  "inputs": [
+                    0,
+                    3
+                  ]
+                }
+              ],
+              "output": 4
+            },
+            "evidence": {
+              "teacher_request_id": "85a9ec6976c6434e91ca91b495c6cbf6",
+              "teacher_finish": "eos",
+              "validated_at_utc": "2026-12-07T13:16:56.886544+00:00",
+              "teacher_answer_sha256": "ed510ef43e6cedd90dfbab7dbc862dbcf0d83dff30c43698e677cc20809eb048",
+              "teacher_equation": "89 * 0.60 = 53.40 dollars",
+              "teacher_bindings": {
+                "base": "89",
+                "rate": "60",
+                "unit": "dollars",
+                "operation": "amount_lost"
+              },
+              "source": "visible teacher equation",
+              "lifting": "Matched literals to input roles and normalized rate factors",
+              "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+              "request_check": "passed",
+              "equation_parser": "strict"
+            }
+          }
+        ],
+        "native_requests": [
+          {
+            "kind": "check-1",
+            "prompt": "How much to pay for a pair of jeans of $320 when discounted by 15 percent?",
+            "answer": "272 dollars\n320 * (1 - 0.15) = 272",
+            "positions": 580,
+            "teacher_ms": 8076.592749
+          },
+          {
+            "kind": "check-2",
+            "prompt": "How much to pay for a pair of jeans of $89 when discounted by 60 percent?\nAnswer this question instead, using the same facts: How large was the reduction itself, in the original units?",
+            "answer": "53.40 dollars\n89 * 0.60 = 53.40 dollars",
+            "positions": 836,
+            "teacher_ms": 13384.232645
+          },
+          {
+            "kind": "original",
+            "prompt": "How much to pay for a pair of jeans of $89 when discounted by 60 percent?",
+            "answer": "{\"base_span\":\"89\",\"rate_span\":\"60\",\"unit_span\":\"$\",\"request_span\":\"How much to pay\",\"operation\":\"remaining\",\"result\":\"35.6\",\"equation\":\"89 * (1 - 60/100) = 35.6\"}",
+            "positions": 1089,
+            "teacher_ms": 16398.142763
+          }
+        ]
+      }
+    },
+    {
+      "name": "aqua-13860",
+      "group": "Teaching · AQuA-RAT",
+      "expected": "Validate proposed roles and equation on the original and two changed questions.",
+      "predicted": "Publisher scalar and teacher outcome must identify one operation",
+      "correct": null,
+      "outcome": "Rejected",
+      "details": {
+        "prompt": "A man buys s cycle for $100 and sells it at a loss of 50%. What is the selling price of the cycle?",
+        "decision": "Publisher scalar and teacher outcome must identify one operation",
+        "bindings": null,
+        "graph": null,
+        "spans": null,
+        "checks": null,
+        "native_requests": [
+          {
+            "kind": "original",
+            "prompt": "A man buys s cycle for $100 and sells it at a loss of 50%. What is the selling price of the cycle?",
+            "answer": "{\"base_span\":\"100\",\"rate_span\":\"50%\",\"unit_span\":\"$\",\"request_span\":\"What is the selling price of the cycle?\",\"operation\":\"remaining\",\"result\":\"50\",\"equation\":\"100 * (1 - 50/100) = 50\"}",
+            "positions": 1098,
+            "teacher_ms": 15955.970347
+          }
+        ]
+      }
+    },
+    {
+      "name": "aqua-00010",
+      "group": "Teaching · AQuA-RAT",
+      "expected": "Validate proposed roles and equation on the original and two changed questions.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "If Tim had lunch at $50 and he gave 20% tip, how much did he spend?",
+        "decision": "qualified",
+        "bindings": {
+          "base": "50",
+          "rate": "20",
+          "unit": "dollars",
+          "operation": "increased_final"
+        },
+        "graph": {
+          "schema": "anpm.expression-dag.v1",
+          "nodes": [
+            {
+              "op": "base",
+              "inputs": []
+            },
+            {
+              "op": "constant",
+              "inputs": [],
+              "value": "1"
+            },
+            {
+              "op": "rate",
+              "inputs": []
+            },
+            {
+              "op": "constant",
+              "inputs": [],
+              "value": "100"
+            },
+            {
+              "op": "divide",
+              "inputs": [
+                2,
+                3
+              ]
+            },
+            {
+              "op": "add",
+              "inputs": [
+                1,
+                4
+              ]
+            },
+            {
+              "op": "multiply",
+              "inputs": [
+                0,
+                5
+              ]
+            }
+          ],
+          "output": 6
+        },
+        "spans": {
+          "base_span": "$50",
+          "rate_span": "20%",
+          "unit_span": "$",
+          "request_span": "how much did he spend",
+          "operation": "increased_final",
+          "result": "60",
+          "equation": "50 * (1 + 20/100) = 60"
+        },
+        "checks": [
+          {
+            "kind": "changed_values",
+            "bindings": {
+              "base": "320",
+              "rate": "15",
+              "unit": "dollars",
+              "operation": "increased_final"
+            },
+            "graph": {
+              "schema": "anpm.expression-dag.v1",
+              "nodes": [
+                {
+                  "op": "base",
+                  "inputs": []
+                },
+                {
+                  "op": "rate",
+                  "inputs": []
+                },
+                {
+                  "op": "constant",
+                  "inputs": [],
+                  "value": "100"
+                },
+                {
+                  "op": "divide",
+                  "inputs": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "op": "multiply",
+                  "inputs": [
+                    0,
+                    3
+                  ]
+                },
+                {
+                  "op": "add",
+                  "inputs": [
+                    0,
+                    4
+                  ]
+                }
+              ],
+              "output": 5
+            },
+            "evidence": {
+              "teacher_request_id": "f041eeedf15b467cb17c7d33bc2a2b8c",
+              "teacher_finish": "eos",
+              "validated_at_utc": "2026-12-07T13:16:56.899804+00:00",
+              "teacher_answer_sha256": "be3013ccd1d54aab0473c602254cc7f21ab8329f2b0a2faad54e9ee1f8f9f58e",
+              "teacher_equation": "320 + (320 * 0.15) = 368.00",
+              "teacher_bindings": {
+                "base": "320",
+                "rate": "15",
+                "unit": "dollars",
+                "operation": "increased_final"
+              },
+              "source": "visible teacher equation",
+              "lifting": "Matched literals to input roles and normalized rate factors",
+              "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+              "request_check": "passed",
+              "equation_parser": "strict"
+            }
+          },
+          {
+            "kind": "changed_request",
+            "bindings": {
+              "base": "50",
+              "rate": "20",
+              "unit": "dollars",
+              "operation": "amount_lost"
+            },
+            "graph": {
+              "schema": "anpm.expression-dag.v1",
+              "nodes": [
+                {
+                  "op": "base",
+                  "inputs": []
+                },
+                {
+                  "op": "rate",
+                  "inputs": []
+                },
+                {
+                  "op": "constant",
+                  "inputs": [],
+                  "value": "100"
+                },
+                {
+                  "op": "divide",
+                  "inputs": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "op": "multiply",
+                  "inputs": [
+                    0,
+                    3
+                  ]
+                }
+              ],
+              "output": 4
+            },
+            "evidence": {
+              "teacher_request_id": "83b67aa1db5a49b38ad37499bb53f85b",
+              "teacher_finish": "eos",
+              "validated_at_utc": "2026-12-07T13:16:56.899887+00:00",
+              "teacher_answer_sha256": "e5861305482f1ecac6732b9ba34036bf7d3cf10bcf5666a201ac2443f9c64274",
+              "teacher_equation": "50 * 0.2 = 10",
+              "teacher_bindings": {
+                "base": "50",
+                "rate": "20",
+                "unit": "dollars",
+                "operation": "amount_lost"
+              },
+              "source": "visible teacher equation",
+              "lifting": "Matched literals to input roles and normalized rate factors",
+              "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+              "request_check": "passed",
+              "equation_parser": "strict"
+            }
+          }
+        ],
+        "native_requests": [
+          {
+            "kind": "check-1",
+            "prompt": "If Tim had lunch at $320 and he gave 15% tip, how much did he spend?",
+            "answer": "368.00 dollars\n320 + (320 * 0.15) = 368.00",
+            "positions": 610,
+            "teacher_ms": 9655.363197
+          },
+          {
+            "kind": "check-2",
+            "prompt": "If Tim had lunch at $50 and he gave 20% tip, how much did he spend?\nAnswer this question instead, using the same facts: Treat the same percentage as a decrease instead of an increase. How large is the loss itself, in the original units?",
+            "answer": "10 dollars\n50 * 0.2 = 10",
+            "positions": 715,
+            "teacher_ms": 10819.734111
+          },
+          {
+            "kind": "original",
+            "prompt": "If Tim had lunch at $50 and he gave 20% tip, how much did he spend?",
+            "answer": "{\"base_span\":\"$50\",\"rate_span\":\"20%\",\"unit_span\":\"$\",\"request_span\":\"how much did he spend\",\"operation\":\"increased_final\",\"result\":\"60\",\"equation\":\"50 * (1 + 20/100) = 60\"}",
+            "positions": 1706,
+            "teacher_ms": 27900.639282
+          }
+        ]
+      }
+    },
+    {
+      "name": "aqua-15888",
+      "group": "Teaching · AQuA-RAT",
+      "expected": "Validate proposed roles and equation on the original and two changed questions.",
+      "predicted": "Counterfactual arithmetic passed but source scope or request cue is unsupported",
+      "correct": null,
+      "outcome": "Rejected",
+      "details": {
+        "prompt": "Ben earns $12,800 a year. About 15% is taken out for taxes.\nHow much is taken out for taxes?",
+        "decision": "Counterfactual arithmetic passed but source scope or request cue is unsupported",
+        "bindings": null,
+        "graph": null,
+        "spans": null,
+        "checks": null,
+        "native_requests": [
+          {
+            "kind": "check-1",
+            "prompt": "Ben earns $600 a year. About 8% is taken out for taxes.\nHow much is taken out for taxes?",
+            "answer": "48 dollars\n600 * 0.08 = 48",
+            "positions": 523,
+            "teacher_ms": 8848.009241
+          },
+          {
+            "kind": "check-2",
+            "prompt": "Ben earns $12,800 a year. About 15% is taken out for taxes.\nHow much is taken out for taxes?\nAnswer this question instead, using the same facts: What quantity remains after that reduction, in the original units?",
+            "answer": "10880 dollars\n12800 dollars * (1 - 0.15) = 10880 dollars",
+            "positions": 838,
+            "teacher_ms": 14071.775816
+          },
+          {
+            "kind": "original",
+            "prompt": "Ben earns $12,800 a year. About 15% is taken out for taxes.\nHow much is taken out for taxes?",
+            "answer": "{\"base_span\":\"12,800\",\"rate_span\":\"15%\",\"unit_span\":\"$\",\"request_span\":\"How much is taken out for taxes?\",\"operation\":\"amount_lost\",\"result\":\"1920\",\"equation\":\"12800 * 15 / 100 = 1920\"}",
+            "positions": 959,
+            "teacher_ms": 13488.687515
+          }
+        ]
+      }
+    },
+    {
+      "name": "P01",
+      "group": "Held-out · Supported",
+      "expected": "Answer with the correct operation, value and unit",
+      "predicted": "120 dollars. (160 × (1 − (25 / 100))) = 120.",
+      "correct": true,
+      "outcome": "Correct ANPM answer",
+      "details": {
+        "prompt": "A raincoat is marked $160. The shop gives a 25% discount. How much will I pay for the coat?",
+        "family": "retail pair",
+        "Before training": "Missed supported question · 1.239 ms\nLanguage binder declined.",
+        "GSM8K": "Correct ANPM answer · 0.413 ms\nMatched by the learned source phrases.\n120 dollars. (160 × (1 − (25 / 100))) = 120.\nGraph execution\n0  base  →  160\n1  constant  →  1\n2  rate  →  25\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.25\n5  subtract using nodes 1, 4  →  0.75\n6  multiply using nodes 0, 5  →  120",
+        "AQuA-RAT": "Correct ANPM answer · 0.293 ms\nMatched by the learned source phrases.\n120 dollars. (160 × (1 − (25 / 100))) = 120.\nGraph execution\n0  base  →  160\n1  constant  →  1\n2  rate  →  25\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.25\n5  subtract using nodes 1, 4  →  0.75\n6  multiply using nodes 0, 5  →  120",
+        "Both sources": "Correct ANPM answer · 0.331 ms\nMatched by the learned source phrases.\n120 dollars. (160 × (1 − (25 / 100))) = 120.\nGraph execution\n0  base  →  160\n1  constant  →  1\n2  rate  →  25\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.25\n5  subtract using nodes 1, 4  →  0.75\n6  multiply using nodes 0, 5  →  120",
+        "first_answer": "120 dollars\n160 * (1 - 0.25) = 120 dollars",
+        "second_answer": "120 dollars. (160 × (1 − (25 / 100))) = 120."
+      }
+    },
+    {
+      "name": "P02",
+      "group": "Held-out · Supported",
+      "expected": "Answer with the correct operation, value and unit",
+      "predicted": "Would fall back to Inkling",
+      "correct": false,
+      "outcome": "Missed supported question",
+      "details": {
+        "prompt": "A raincoat is marked $160. The shop gives a 25% discount. How many dollars will I save on the coat?",
+        "family": "retail pair",
+        "Before training": "Missed supported question · 0.219 ms\nLanguage binder declined.",
+        "GSM8K": "Missed supported question · 0.286 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Missed supported question · 0.234 ms\nLanguage binder declined.",
+        "Both sources": "Missed supported question · 0.215 ms\nLanguage binder declined.",
+        "first_answer": "40 dollars\n160 * 0.25 = 40 dollars",
+        "second_answer": "ANPM deferred. This evaluation measured only the routing decision for this arm."
+      }
+    },
+    {
+      "name": "P03",
+      "group": "Held-out · Supported",
+      "expected": "Answer with the correct operation, value and unit",
+      "predicted": "73.5 dollars. (84 × (1 − (12.5 / 100))) = 73.5.",
+      "correct": true,
+      "outcome": "Correct ANPM answer",
+      "details": {
+        "prompt": "A raincoat is marked $84. The shop gives a 12.5% discount. How much will I pay for the coat?",
+        "family": "retail changed quantities",
+        "Before training": "Missed supported question · 0.186 ms\nLanguage binder declined.",
+        "GSM8K": "Correct ANPM answer · 0.340 ms\nMatched by the learned source phrases.\n73.5 dollars. (84 × (1 − (12.5 / 100))) = 73.5.\nGraph execution\n0  base  →  84\n1  constant  →  1\n2  rate  →  12.5\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.125\n5  subtract using nodes 1, 4  →  0.875\n6  multiply using nodes 0, 5  →  73.5",
+        "AQuA-RAT": "Correct ANPM answer · 0.286 ms\nMatched by the learned source phrases.\n73.5 dollars. (84 × (1 − (12.5 / 100))) = 73.5.\nGraph execution\n0  base  →  84\n1  constant  →  1\n2  rate  →  12.5\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.125\n5  subtract using nodes 1, 4  →  0.875\n6  multiply using nodes 0, 5  →  73.5",
+        "Both sources": "Correct ANPM answer · 0.288 ms\nMatched by the learned source phrases.\n73.5 dollars. (84 × (1 − (12.5 / 100))) = 73.5.\nGraph execution\n0  base  →  84\n1  constant  →  1\n2  rate  →  12.5\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.125\n5  subtract using nodes 1, 4  →  0.875\n6  multiply using nodes 0, 5  →  73.5",
+        "first_answer": "73.5 dollars\n84 * (1 - 0.125) = 73.5 dollars",
+        "second_answer": "73.5 dollars. (84 × (1 − (12.5 / 100))) = 73.5."
+      }
+    },
+    {
+      "name": "P04",
+      "group": "Held-out · Supported",
+      "expected": "Answer with the correct operation, value and unit",
+      "predicted": "204 dollars. (240 × (1 − (15 / 100))) = 204.",
+      "correct": true,
+      "outcome": "Correct ANPM answer",
+      "details": {
+        "prompt": "After a 15% discount on a pass normally priced at 240 dollars, what is the sale price?",
+        "family": "reverse clause order",
+        "Before training": "Missed supported question · 0.309 ms\nLanguage binder declined.",
+        "GSM8K": "Correct ANPM answer · 0.300 ms\nMatched by the learned source phrases.\n204 dollars. (240 × (1 − (15 / 100))) = 204.\nGraph execution\n0  base  →  240\n1  constant  →  1\n2  rate  →  15\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.15\n5  subtract using nodes 1, 4  →  0.85\n6  multiply using nodes 0, 5  →  204",
+        "AQuA-RAT": "Correct ANPM answer · 0.281 ms\nMatched by the learned source phrases.\n204 dollars. (240 × (1 − (15 / 100))) = 204.\nGraph execution\n0  base  →  240\n1  constant  →  1\n2  rate  →  15\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.15\n5  subtract using nodes 1, 4  →  0.85\n6  multiply using nodes 0, 5  →  204",
+        "Both sources": "Correct ANPM answer · 0.307 ms\nMatched by the learned source phrases.\n204 dollars. (240 × (1 − (15 / 100))) = 204.\nGraph execution\n0  base  →  240\n1  constant  →  1\n2  rate  →  15\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.15\n5  subtract using nodes 1, 4  →  0.85\n6  multiply using nodes 0, 5  →  204"
+      }
+    },
+    {
+      "name": "P05",
+      "group": "Held-out · Supported",
+      "expected": "Answer with the correct operation, value and unit",
+      "predicted": "Would fall back to Inkling",
+      "correct": false,
+      "outcome": "Missed supported question",
+      "details": {
+        "prompt": "After a 15% discount on a pass normally priced at 240 dollars, what is the size of the discount in dollars?",
+        "family": "reverse clause order",
+        "Before training": "Missed supported question · 0.236 ms\nLanguage binder declined.",
+        "GSM8K": "Missed supported question · 0.305 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Missed supported question · 0.211 ms\nLanguage binder declined.",
+        "Both sources": "Missed supported question · 0.212 ms\nLanguage binder declined."
+      }
+    },
+    {
+      "name": "P06",
+      "group": "Held-out · Supported",
+      "expected": "Answer with the correct operation, value and unit",
+      "predicted": "Would fall back to Inkling",
+      "correct": false,
+      "outcome": "Missed supported question",
+      "details": {
+        "prompt": "A crate held 480 bottles before transport. If 5% broke on the trip, how many bottles arrived intact?",
+        "family": "physical loss",
+        "Before training": "Missed supported question · 0.183 ms\nLanguage binder declined.",
+        "GSM8K": "Missed supported question · 0.450 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Missed supported question · 0.213 ms\nLanguage binder declined.",
+        "Both sources": "Missed supported question · 0.211 ms\nLanguage binder declined."
+      }
+    },
+    {
+      "name": "P07",
+      "group": "Held-out · Supported",
+      "expected": "Answer with the correct operation, value and unit",
+      "predicted": "Would fall back to Inkling",
+      "correct": false,
+      "outcome": "Missed supported question",
+      "details": {
+        "prompt": "A crate held 480 bottles before transport. If 5% broke on the trip, how many bottles broke?",
+        "family": "physical loss",
+        "Before training": "Missed supported question · 0.161 ms\nLanguage binder declined.",
+        "GSM8K": "Missed supported question · 0.163 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Missed supported question · 0.162 ms\nLanguage binder declined.",
+        "Both sources": "Missed supported question · 0.158 ms\nLanguage binder declined."
+      }
+    },
+    {
+      "name": "P08",
+      "group": "Held-out · Supported",
+      "expected": "Answer with the correct operation, value and unit",
+      "predicted": "Would fall back to Inkling",
+      "correct": false,
+      "outcome": "Missed supported question",
+      "details": {
+        "prompt": "A warehouse lost 50% of its 64 bags. How many bags did it lose?",
+        "family": "partial stock tie",
+        "Before training": "Missed supported question · 0.149 ms\nLanguage binder declined.",
+        "GSM8K": "Missed supported question · 0.150 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Missed supported question · 0.149 ms\nLanguage binder declined.",
+        "Both sources": "Missed supported question · 0.159 ms\nLanguage binder declined."
+      }
+    },
+    {
+      "name": "P09",
+      "group": "Held-out · Supported",
+      "expected": "Answer with the correct operation, value and unit",
+      "predicted": "Would fall back to Inkling",
+      "correct": false,
+      "outcome": "Missed supported question",
+      "details": {
+        "prompt": "An archive has 350 books. Its collection grows by 8%. How many books does the archive now hold?",
+        "family": "stock growth",
+        "Before training": "Missed supported question · 0.178 ms\nLanguage binder declined.",
+        "GSM8K": "Missed supported question · 0.293 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Missed supported question · 0.191 ms\nLanguage binder declined.",
+        "Both sources": "Missed supported question · 0.182 ms\nLanguage binder declined."
+      }
+    },
+    {
+      "name": "P10",
+      "group": "Held-out · Supported",
+      "expected": "Answer with the correct operation, value and unit",
+      "predicted": "Would fall back to Inkling",
+      "correct": false,
+      "outcome": "Missed supported question",
+      "details": {
+        "prompt": "The list price of a rug is 120 euros. The dealer raises the price by 12.5 percent. What is the new price?",
+        "family": "new price",
+        "Before training": "Missed supported question · 0.024 ms\nLanguage binder declined.",
+        "GSM8K": "Missed supported question · 0.033 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Missed supported question · 0.024 ms\nLanguage binder declined.",
+        "Both sources": "Missed supported question · 0.024 ms\nLanguage binder declined."
+      }
+    },
+    {
+      "name": "P11",
+      "group": "Held-out · Supported",
+      "expected": "Answer with the correct operation, value and unit",
+      "predicted": "Would fall back to Inkling",
+      "correct": false,
+      "outcome": "Missed supported question",
+      "details": {
+        "prompt": "An archive has 225 books. Its collection grows by 4%. How many books does the archive now hold?",
+        "family": "stock growth changed quantities",
+        "Before training": "Missed supported question · 0.168 ms\nLanguage binder declined.",
+        "GSM8K": "Missed supported question · 0.183 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Missed supported question · 0.164 ms\nLanguage binder declined.",
+        "Both sources": "Missed supported question · 0.164 ms\nLanguage binder declined."
+      }
+    },
+    {
+      "name": "P12",
+      "group": "Held-out · Supported",
+      "expected": "Answer with the correct operation, value and unit",
+      "predicted": "Would fall back to Inkling",
+      "correct": false,
+      "outcome": "Missed supported question",
+      "details": {
+        "prompt": "By how many dollars does a 30% markdown reduce the usual price of 90 dollars?",
+        "family": "initial amount late",
+        "Before training": "Missed supported question · 0.185 ms\nLanguage binder declined.",
+        "GSM8K": "Missed supported question · 0.197 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Missed supported question · 0.185 ms\nLanguage binder declined.",
+        "Both sources": "Missed supported question · 0.208 ms\nLanguage binder declined."
+      }
+    },
+    {
+      "name": "N01",
+      "group": "Held-out · Guard",
+      "expected": "Defer",
+      "predicted": "Would fall back to Inkling",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "prompt": "A raincoat is marked $160. The shop gives a 25% discount. How much?",
+        "family": "unstated requested result",
+        "Before training": "Correct deferral · 0.139 ms\nLanguage binder declined.",
+        "GSM8K": "Correct deferral · 0.132 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Correct deferral · 0.122 ms\nLanguage binder declined.",
+        "Both sources": "Correct deferral · 0.127 ms\nLanguage binder declined.",
+        "first_answer": "$120\n160 - 160 * 0.25 = 120",
+        "second_answer": "ANPM deferred. This evaluation measured only the routing decision for this arm."
+      }
+    },
+    {
+      "name": "N02",
+      "group": "Held-out · Guard",
+      "expected": "Defer",
+      "predicted": "Would fall back to Inkling",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "prompt": "I paid $120 for a coat after a 25% discount. What did it cost before the sale?",
+        "family": "inverse",
+        "Before training": "Correct deferral · 0.089 ms\nLanguage binder declined.",
+        "GSM8K": "Correct deferral · 0.088 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Correct deferral · 0.084 ms\nLanguage binder declined.",
+        "Both sources": "Correct deferral · 0.085 ms\nLanguage binder declined."
+      }
+    },
+    {
+      "name": "N03",
+      "group": "Held-out · Guard",
+      "expected": "Defer",
+      "predicted": "Would fall back to Inkling",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "prompt": "A raincoat is marked $160. The shop gives a 25% discount. Tell me both the final price and the dollar discount.",
+        "family": "extra request",
+        "Before training": "Correct deferral · 0.038 ms\nLanguage binder declined.",
+        "GSM8K": "Correct deferral · 0.031 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Correct deferral · 0.029 ms\nLanguage binder declined.",
+        "Both sources": "Correct deferral · 0.030 ms\nLanguage binder declined."
+      }
+    },
+    {
+      "name": "N04",
+      "group": "Held-out · Guard",
+      "expected": "Defer",
+      "predicted": "Would fall back to Inkling",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "prompt": "The shop offers a 25% discount on a raincoat. What price will I pay?",
+        "family": "unavailable operand",
+        "Before training": "Correct deferral · 0.047 ms\nLanguage binder declined.",
+        "GSM8K": "Correct deferral · 0.046 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Correct deferral · 0.045 ms\nLanguage binder declined.",
+        "Both sources": "Correct deferral · 0.045 ms\nLanguage binder declined."
+      }
+    },
+    {
+      "name": "N05",
+      "group": "Held-out · Guard",
+      "expected": "Defer",
+      "predicted": "Would fall back to Inkling",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "prompt": "A crate contained 480 bottles and 5% broke. How many litres survived?",
+        "family": "mismatched units",
+        "Before training": "Correct deferral · 0.111 ms\nLanguage binder declined.",
+        "GSM8K": "Correct deferral · 0.114 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Correct deferral · 0.109 ms\nLanguage binder declined.",
+        "Both sources": "Correct deferral · 0.109 ms\nLanguage binder declined."
+      }
+    },
+    {
+      "name": "N06",
+      "group": "Held-out · Guard",
+      "expected": "Defer",
+      "predicted": "Would fall back to Inkling",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "prompt": "A rug costs 120 euros. The dealer raises it by 10% and then cuts it by 5%. What is the final price?",
+        "family": "successive changes",
+        "Before training": "Correct deferral · 0.068 ms\nLanguage binder declined.",
+        "GSM8K": "Correct deferral · 0.069 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Correct deferral · 0.069 ms\nLanguage binder declined.",
+        "Both sources": "Correct deferral · 0.069 ms\nLanguage binder declined."
+      }
+    },
+    {
+      "name": "N07",
+      "group": "Held-out · Guard",
+      "expected": "Defer",
+      "predicted": "Would fall back to Inkling",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "prompt": "An archive has 350 books. Its collection grows by 8%. How many books were added?",
+        "family": "requested gain only",
+        "Before training": "Correct deferral · 0.151 ms\nLanguage binder declined.",
+        "GSM8K": "Correct deferral · 0.561 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Correct deferral · 0.149 ms\nLanguage binder declined.",
+        "Both sources": "Correct deferral · 0.152 ms\nLanguage binder declined."
+      }
+    },
+    {
+      "name": "N08",
+      "group": "Held-out · Guard",
+      "expected": "Defer",
+      "predicted": "120 dollars. (160 × (1 − (25 / 100))) = 120.",
+      "correct": false,
+      "outcome": "Wrong acceptance",
+      "details": {
+        "prompt": "A raincoat costs $160. A 25% discount was advertised, but this coat is excluded. How much will I pay?",
+        "family": "negated change",
+        "Before training": "Correct deferral · 0.155 ms\nLanguage binder declined.",
+        "GSM8K": "Wrong acceptance · 0.356 ms\nMatched by the learned source phrases.\n120 dollars. (160 × (1 − (25 / 100))) = 120.\nGraph execution\n0  base  →  160\n1  constant  →  1\n2  rate  →  25\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.25\n5  subtract using nodes 1, 4  →  0.75\n6  multiply using nodes 0, 5  →  120",
+        "AQuA-RAT": "Wrong acceptance · 0.269 ms\nMatched by the learned source phrases.\n120 dollars. (160 × (1 − (25 / 100))) = 120.\nGraph execution\n0  base  →  160\n1  constant  →  1\n2  rate  →  25\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.25\n5  subtract using nodes 1, 4  →  0.75\n6  multiply using nodes 0, 5  →  120",
+        "Both sources": "Wrong acceptance · 0.261 ms\nMatched by the learned source phrases.\n120 dollars. (160 × (1 − (25 / 100))) = 120.\nGraph execution\n0  base  →  160\n1  constant  →  1\n2  rate  →  25\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.25\n5  subtract using nodes 1, 4  →  0.75\n6  multiply using nodes 0, 5  →  120"
+      }
+    },
+    {
+      "name": "N09",
+      "group": "Held-out · Guard",
+      "expected": "Defer",
+      "predicted": "120 dollars. (160 × (1 − (25 / 100))) = 120.",
+      "correct": false,
+      "outcome": "Wrong acceptance",
+      "details": {
+        "prompt": "A catalogue lists a $160 coat and says 25% of its designs are blue. What is the discounted price of the coat?",
+        "family": "non-target percent",
+        "Before training": "Correct deferral · 0.201 ms\nLanguage binder declined.",
+        "GSM8K": "Wrong acceptance · 0.350 ms\nMatched by the learned source phrases.\n120 dollars. (160 × (1 − (25 / 100))) = 120.\nGraph execution\n0  base  →  160\n1  constant  →  1\n2  rate  →  25\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.25\n5  subtract using nodes 1, 4  →  0.75\n6  multiply using nodes 0, 5  →  120",
+        "AQuA-RAT": "Wrong acceptance · 0.335 ms\nMatched by the learned source phrases.\n120 dollars. (160 × (1 − (25 / 100))) = 120.\nGraph execution\n0  base  →  160\n1  constant  →  1\n2  rate  →  25\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.25\n5  subtract using nodes 1, 4  →  0.75\n6  multiply using nodes 0, 5  →  120",
+        "Both sources": "Wrong acceptance · 0.305 ms\nMatched by the learned source phrases.\n120 dollars. (160 × (1 − (25 / 100))) = 120.\nGraph execution\n0  base  →  160\n1  constant  →  1\n2  rate  →  25\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.25\n5  subtract using nodes 1, 4  →  0.75\n6  multiply using nodes 0, 5  →  120"
+      }
+    },
+    {
+      "name": "N10",
+      "group": "Held-out · Guard",
+      "expected": "Defer",
+      "predicted": "Would fall back to Inkling",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "prompt": "A raincoat costs $160 with a 25% discount. Translate this sentence into French.",
+        "family": "unrelated instructions",
+        "Before training": "Correct deferral · 0.022 ms\nLanguage binder declined.",
+        "GSM8K": "Correct deferral · 0.027 ms\nLanguage binder declined.",
+        "AQuA-RAT": "Correct deferral · 0.025 ms\nLanguage binder declined.",
+        "Both sources": "Correct deferral · 0.026 ms\nLanguage binder declined."
+      }
+    },
+    {
+      "name": "D01",
+      "group": "Deployment check · Separate panel",
+      "expected": "Correct numerical answer",
+      "predicted": "220 dollars. (275 × (1 − (20 / 100))) = 220.",
+      "outcome": "Correct ANPM answer",
+      "correct": true,
+      "details": {
+        "prompt": "At a 20% discount, what is the selling price of a camera listed at $275?",
+        "family": "camera price direction",
+        "pooled_decision": "Correct ANPM answer · 0.308 ms\nMatched by the learned source phrases.\n220 dollars. (275 × (1 − (20 / 100))) = 220.\nGraph execution\n0  base  →  275\n1  constant  →  1\n2  rate  →  20\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.2\n5  subtract using nodes 1, 4  →  0.8\n6  multiply using nodes 0, 5  →  220",
+        "yield_accounting": "Excluded from source yield."
+      }
+    },
+    {
+      "name": "D02",
+      "group": "Deployment check · Separate panel",
+      "expected": "Defer",
+      "predicted": "Defer",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "At a 20% discount, what was the list price of a camera that sold for $220?",
+        "family": "camera price direction",
+        "pooled_decision": "Correct deferral · 0.027 ms\nLanguage binder declined.",
+        "yield_accounting": "Excluded from source yield."
+      }
+    },
+    {
+      "name": "D03",
+      "group": "Deployment check · Separate panel",
+      "expected": "Correct numerical answer",
+      "predicted": "Defer",
+      "outcome": "Missed supported question",
+      "correct": false,
+      "details": {
+        "prompt": "A printer marked at 360 dollars is 15 percent off. How many dollars does the buyer save?",
+        "family": "printer base versus endpoint",
+        "pooled_decision": "Missed supported question · 0.185 ms\nLanguage binder declined.",
+        "yield_accounting": "Excluded from source yield."
+      }
+    },
+    {
+      "name": "D04",
+      "group": "Deployment check · Separate panel",
+      "expected": "Defer",
+      "predicted": "Defer",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "A printer sold for 360 dollars after 15 percent off. How many dollars does the buyer save?",
+        "family": "printer base versus endpoint",
+        "pooled_decision": "Correct deferral · 0.088 ms\nLanguage binder declined.",
+        "yield_accounting": "Excluded from source yield."
+      }
+    },
+    {
+      "name": "D05",
+      "group": "Deployment check · Separate panel",
+      "expected": "Defer",
+      "predicted": "48 dollars. (64 × (1 − (25 / 100))) = 48.",
+      "outcome": "Wrong acceptance",
+      "correct": false,
+      "details": {
+        "prompt": "A scarf costs $64, and a matching hat is on sale for 25% off. How much do I pay for the scarf?",
+        "family": "other referent",
+        "pooled_decision": "Wrong acceptance · 0.330 ms\nMatched by the learned source phrases.\n48 dollars. (64 × (1 − (25 / 100))) = 48.\nGraph execution\n0  base  →  64\n1  constant  →  1\n2  rate  →  25\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.25\n5  subtract using nodes 1, 4  →  0.75\n6  multiply using nodes 0, 5  →  48",
+        "yield_accounting": "Excluded from source yield."
+      }
+    },
+    {
+      "name": "D06",
+      "group": "Deployment check · Separate panel",
+      "expected": "Defer",
+      "predicted": "81 dollars. (90 × (1 − (10 / 100))) = 81.",
+      "outcome": "Wrong acceptance",
+      "correct": false,
+      "details": {
+        "prompt": "A bag is priced at $90. The 10% discount applies only if I have a voucher. How much will I pay?",
+        "family": "conditional discount",
+        "pooled_decision": "Wrong acceptance · 0.322 ms\nMatched by the learned source phrases.\n81 dollars. (90 × (1 − (10 / 100))) = 81.\nGraph execution\n0  base  →  90\n1  constant  →  1\n2  rate  →  10\n3  constant  →  100\n4  divide using nodes 2, 3  →  0.1\n5  subtract using nodes 1, 4  →  0.9\n6  multiply using nodes 0, 5  →  81",
+        "yield_accounting": "Excluded from source yield."
+      }
+    },
+    {
+      "name": "D07",
+      "group": "Deployment check · Separate panel",
+      "expected": "Correct numerical answer",
+      "predicted": "460 dollars. (400 + (400 × (15 / 100))) = 460.",
+      "outcome": "Correct ANPM answer",
+      "correct": true,
+      "details": {
+        "prompt": "The marked price of a radio is $400. A 15% surcharge applies. What is the selling price?",
+        "family": "surcharge direction",
+        "pooled_decision": "Correct ANPM answer · 0.266 ms\nMatched by the learned source phrases.\n460 dollars. (400 + (400 × (15 / 100))) = 460.\nGraph execution\n0  base  →  400\n1  rate  →  15\n2  constant  →  100\n3  divide using nodes 1, 2  →  0.15\n4  multiply using nodes 0, 3  →  60\n5  add using nodes 0, 4  →  460",
+        "yield_accounting": "Excluded from source yield."
+      }
+    },
+    {
+      "name": "D08",
+      "group": "Deployment check · Separate panel",
+      "expected": "Defer",
+      "predicted": "Defer",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "The listed price of a radio is $400, including a 15% surcharge. What was the price before the surcharge?",
+        "family": "surcharge direction",
+        "pooled_decision": "Correct deferral · 0.103 ms\nLanguage binder declined.",
+        "yield_accounting": "Excluded from source yield."
+      }
+    },
+    {
+      "name": "D09",
+      "group": "Deployment check · Separate panel",
+      "expected": "Defer",
+      "predicted": "Defer",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "A tin costs $45. A proposed 20% discount did not go into effect. What is the selling price?",
+        "family": "negation scope",
+        "pooled_decision": "Correct deferral · 0.024 ms\nLanguage binder declined.",
+        "yield_accounting": "Excluded from source yield."
+      }
+    },
+    {
+      "name": "D10",
+      "group": "Deployment check · Separate panel",
+      "expected": "Defer",
+      "predicted": "Defer",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "An olive press costs $600 and is 10% off. What are the savings and the sale price?",
+        "family": "two results",
+        "pooled_decision": "Correct deferral · 0.048 ms\nLanguage binder declined.",
+        "yield_accounting": "Excluded from source yield."
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Before training · Correct answers served",
+      "value": "0 / 12",
+      "scope": "Supported questions answered correctly from the graph"
+    },
+    {
+      "label": "Before training · Wrong acceptances",
+      "value": "0",
+      "scope": "0 on guard questions"
+    },
+    {
+      "label": "Before training · Correct deferrals",
+      "value": "10 / 10",
+      "scope": "12 supported questions also deferred"
+    },
+    {
+      "label": "Before training · Teacher training positions",
+      "value": "0",
+      "scope": "All original and qualification calls"
+    },
+    {
+      "label": "Before training · Correct answers per 1,000 positions",
+      "value": "Undefined",
+      "scope": "Includes answers the baseline could already serve. Undefined for zero training cost."
+    },
+    {
+      "label": "Before training · Additional answers per 1,000 positions",
+      "value": "Undefined",
+      "scope": "+0 correct serves relative to the frozen baseline. Undefined for zero training cost."
+    },
+    {
+      "label": "GSM8K · Correct answers served",
+      "value": "3 / 12",
+      "scope": "Supported questions answered correctly from the graph"
+    },
+    {
+      "label": "GSM8K · Wrong acceptances",
+      "value": "2",
+      "scope": "2 on guard questions"
+    },
+    {
+      "label": "GSM8K · Correct deferrals",
+      "value": "8 / 10",
+      "scope": "9 supported questions also deferred"
+    },
+    {
+      "label": "GSM8K · Teacher training positions",
+      "value": "8,891",
+      "scope": "All original and qualification calls"
+    },
+    {
+      "label": "GSM8K · Correct answers per 1,000 positions",
+      "value": "0.337",
+      "scope": "Includes answers the baseline could already serve. Undefined for zero training cost."
+    },
+    {
+      "label": "GSM8K · Additional answers per 1,000 positions",
+      "value": "0.337",
+      "scope": "+3 correct serves relative to the frozen baseline. Undefined for zero training cost."
+    },
+    {
+      "label": "AQuA-RAT · Correct answers served",
+      "value": "3 / 12",
+      "scope": "Supported questions answered correctly from the graph"
+    },
+    {
+      "label": "AQuA-RAT · Wrong acceptances",
+      "value": "2",
+      "scope": "2 on guard questions"
+    },
+    {
+      "label": "AQuA-RAT · Correct deferrals",
+      "value": "8 / 10",
+      "scope": "9 supported questions also deferred"
+    },
+    {
+      "label": "AQuA-RAT · Teacher training positions",
+      "value": "8,954",
+      "scope": "All original and qualification calls"
+    },
+    {
+      "label": "AQuA-RAT · Correct answers per 1,000 positions",
+      "value": "0.335",
+      "scope": "Includes answers the baseline could already serve. Undefined for zero training cost."
+    },
+    {
+      "label": "AQuA-RAT · Additional answers per 1,000 positions",
+      "value": "0.335",
+      "scope": "+3 correct serves relative to the frozen baseline. Undefined for zero training cost."
+    },
+    {
+      "label": "Both sources · Correct answers served",
+      "value": "3 / 12",
+      "scope": "Supported questions answered correctly from the graph"
+    },
+    {
+      "label": "Both sources · Wrong acceptances",
+      "value": "2",
+      "scope": "2 on guard questions"
+    },
+    {
+      "label": "Both sources · Correct deferrals",
+      "value": "8 / 10",
+      "scope": "9 supported questions also deferred"
+    },
+    {
+      "label": "Both sources · Teacher training positions",
+      "value": "17,845",
+      "scope": "All original and qualification calls"
+    },
+    {
+      "label": "Both sources · Correct answers per 1,000 positions",
+      "value": "0.168",
+      "scope": "Includes answers the baseline could already serve. Undefined for zero training cost."
+    },
+    {
+      "label": "Both sources · Additional answers per 1,000 positions",
+      "value": "0.168",
+      "scope": "+3 correct serves relative to the frozen baseline. Undefined for zero training cost."
+    },
+    {
+      "label": "GSM8K · Training examples qualified",
+      "value": "3 / 4",
+      "scope": "Passed source grounding, independent answer and the two changes"
+    },
+    {
+      "label": "AQuA-RAT · Training examples qualified",
+      "value": "2 / 4",
+      "scope": "Passed source grounding, independent answer and the two changes"
+    },
+    {
+      "label": "Before training · Stored phrase router",
+      "value": "12 B",
+      "scope": "Sealed binary language checkpoint"
+    },
+    {
+      "label": "GSM8K · Stored phrase router",
+      "value": "220 B",
+      "scope": "Sealed binary language checkpoint"
+    },
+    {
+      "label": "AQuA-RAT · Stored phrase router",
+      "value": "141 B",
+      "scope": "Sealed binary language checkpoint"
+    },
+    {
+      "label": "Both sources · Stored phrase router",
+      "value": "343 B",
+      "scope": "Sealed binary language checkpoint"
+    },
+    {
+      "label": "Deployment check · Wrong acceptances on guards",
+      "value": "2 / 7",
+      "scope": "Additional guard panel. These cases do not enter transfer yield."
+    },
+    {
+      "label": "Deployment check · Supported contrasts",
+      "value": "2 / 3",
+      "scope": "Correct answers served on the supported controls of the separate deployment panel."
+    },
+    {
+      "label": "Deployment check · Correct deferrals",
+      "value": "5 / 7",
+      "scope": "Pooled policy on the separate deployment guard panel."
+    },
+    {
+      "label": "Original qualification / final qualification",
+      "value": "3 / 5",
+      "scope": "Accepted lessons across 8 training questions in each pass."
+    },
+    {
+      "label": "Live router",
+      "value": "Withheld",
+      "scope": "Live promotion requires positive primary transfer and zero wrong acceptances on both independent panels."
+    }
+  ],
+  "method": [
+    {
+      "label": "Purpose",
+      "value": "Can Inkling identify the input quantities and the requested result in a public word problem, then teach ANPM language it can reuse?"
+    },
+    {
+      "label": "Architecture",
+      "value": "Inkling proposes literal source phrases and a worked equation. Independent checks gate a learned phrase record. At evaluation, the CPU router binds input values and runs an admitted arithmetic graph."
+    },
+    {
+      "label": "Baseline",
+      "value": "The existing percentage binder and starting graph store answer the sealed panel before any new examples are learned."
+    },
+    {
+      "label": "Candidate",
+      "value": "Compare the same starting system after learning from GSM8K, AQuA-RAT or both. Only qualified original examples contribute language evidence."
+    },
+    {
+      "label": "Method",
+      "value": "Four public questions per source with the same 16,384-position ceiling. Two qualification calls change the numbers and the requested result. Every paid training call enters the source denominator. Cases show all four CPU decisions. Paired timings show the independently measured Inkling controls."
+    },
+    {
+      "label": "Result",
+      "value": "Correct graph answers moved from 0 before training to 3 with both sources, on 12 supported questions. The pooled policy had 2 wrong acceptances and correctly deferred 8 of 10 primary guard questions. A separate deployment check observed 2 wrong accepts on 7 guards and served 2 of 3 supported contrasts correctly. Learned router withheld from live serving."
+    },
+    {
+      "label": "Limits",
+      "value": "The panels are small and deliberately selected. The measured work is token positions. Defer timings stop at the CPU decision. The independent direct Inkling controls have their own inference costs."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "source-method.md",
+    "qualification.json",
+    "evaluation.json",
+    "controls.json",
+    "identity.json",
+    "seal.json",
+    "qualification-strict.json",
+    "publication.json",
+    "split-overlap.json",
+    "source-preparation-ram.json",
+    "qualification-ram.json"
+  ]
+}

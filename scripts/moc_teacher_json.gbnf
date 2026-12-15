@@ -1,0 +1,10 @@
+root ::= value
+value ::= object | array | string | number | boolean | null
+object ::= "{" ws (string ":" ws value ("," ws string ":" ws value)*)? "}" ws
+array ::= "[" ws (value ("," ws value)*)? "]" ws
+string ::= "\"" ([^"\\\x00-\x1f] | "\\" (["\\/bfnrt] | "u" [0-9a-fA-F]{4}))* "\"" ws
+integer ::= "-"? ("0" | [1-9] [0-9]*) ws
+number ::= "-"? ("0" | [1-9] [0-9]*) ("." [0-9]+)? ([eE] [-+]? [0-9]+)? ws
+boolean ::= ("true" | "false") ws
+null ::= "null" ws
+ws ::= [ \t\n\r]{0,4}

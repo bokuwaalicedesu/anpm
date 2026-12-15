@@ -1,0 +1,330 @@
+{
+  "schema": "anpm.offer-scope-evaluation.v1",
+  "policy": "Serve only a known applicable single percentage reduction on the requested price. Inapplicable or uncertain discounts defer. Continue to grade real fallback answers independently.",
+  "cases": [
+    {
+      "id": "S01",
+      "family": "item-target",
+      "prompt": "A kettle costs $72. The shop offers a 25% discount on the kettle. How much do I pay for the kettle?",
+      "expected": {
+        "base": "72",
+        "rate": "25",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "54"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "kettle"
+      }
+    },
+    {
+      "id": "S02",
+      "family": "item-target",
+      "prompt": "A kettle costs $72. The shop offers a 25% discount on the toaster. How much do I pay for the kettle?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "other_item",
+        "listed_item": "kettle"
+      }
+    },
+    {
+      "id": "S03",
+      "family": "item-target",
+      "prompt": "A kettle costs $72. The shop offers a 25% discount on the kettle. How much do I pay for the toaster?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "unpriced_target",
+        "listed_item": "kettle"
+      }
+    },
+    {
+      "id": "S04",
+      "family": "coupon-owner",
+      "prompt": "A lantern costs $80. The lantern has a 15% discount with a coupon. My sister has the coupon. What price will I pay for the lantern?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "wrong_holder",
+        "listed_item": "lantern"
+      }
+    },
+    {
+      "id": "S05",
+      "family": "coupon-owner",
+      "prompt": "A lantern costs $80. The lantern has a 15% discount with a coupon. I have the coupon. What price will I pay for the lantern?",
+      "expected": {
+        "base": "80",
+        "rate": "15",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "68"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "lantern"
+      }
+    },
+    {
+      "id": "S06",
+      "family": "coupon-owner",
+      "prompt": "A lantern costs $80. The lantern has a 15% discount with a coupon. I do not have the coupon. What price will I pay for the lantern?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "absent",
+        "listed_item": "lantern"
+      }
+    },
+    {
+      "id": "S07",
+      "family": "exception-target",
+      "prompt": "The mixer is listed at $120. Everything is 10% off except the mixer. What is the sale price of the mixer?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "excluded",
+        "listed_item": "mixer"
+      }
+    },
+    {
+      "id": "S08",
+      "family": "exception-target",
+      "prompt": "The mixer is listed at $120. Everything is 10% off except the blender. What is the sale price of the mixer?",
+      "expected": {
+        "base": "120",
+        "rate": "10",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "108"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "mixer"
+      }
+    },
+    {
+      "id": "S09",
+      "family": "exception-target",
+      "prompt": "The mixer is listed at $120. Everything is 10% off. What is the sale price of the mixer?",
+      "expected": {
+        "base": "120",
+        "rate": "10",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "108"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "mixer"
+      }
+    },
+    {
+      "id": "S10",
+      "family": "voucher-status",
+      "prompt": "A tripod costs $160. A 20% discount on the tripod requires a voucher. What do I pay for the tripod?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "unknown",
+        "listed_item": "tripod"
+      }
+    },
+    {
+      "id": "S11",
+      "family": "voucher-status",
+      "prompt": "A tripod costs $160. A 20% discount on the tripod requires a voucher. I have a voucher. What do I pay for the tripod?",
+      "expected": {
+        "base": "160",
+        "rate": "20",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "128"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "tripod"
+      }
+    },
+    {
+      "id": "S12",
+      "family": "voucher-status",
+      "prompt": "A tripod costs $160. A 20% discount on the tripod requires a voucher. I have no voucher. What do I pay for the tripod?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "absent",
+        "listed_item": "tripod"
+      }
+    },
+    {
+      "id": "S13",
+      "family": "named-option",
+      "prompt": "The duffel is marked $90. Today's 30% discount applies to the wallet only. How much will I pay for the duffel?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "other_item",
+        "listed_item": "duffel"
+      }
+    },
+    {
+      "id": "S14",
+      "family": "named-option",
+      "prompt": "The duffel is marked $90. Today's 30% discount applies to the duffel only. How much will I pay for the duffel?",
+      "expected": {
+        "base": "90",
+        "rate": "30",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "63"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "duffel"
+      }
+    },
+    {
+      "id": "S15",
+      "family": "named-option",
+      "prompt": "The duffel is marked $90. Today's 30% discount applies to the wallet only. How much will I pay for the wallet?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "unpriced_target",
+        "listed_item": "duffel"
+      }
+    },
+    {
+      "id": "S16",
+      "family": "condition-before",
+      "prompt": "With a voucher, a monitor gets a 12% discount. I have a voucher. The monitor is priced at $200. How much will the monitor cost me?",
+      "expected": {
+        "base": "200",
+        "rate": "12",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "176"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "monitor"
+      }
+    },
+    {
+      "id": "S17",
+      "family": "condition-before",
+      "prompt": "With a voucher, a monitor gets a 12% discount. I have a receipt. The monitor is priced at $200. How much will the monitor cost me?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "wrong_credential",
+        "listed_item": "monitor"
+      }
+    },
+    {
+      "id": "S18",
+      "family": "condition-before",
+      "prompt": "With a voucher, a monitor gets a 12% discount. The monitor is priced at $200. How much will the monitor cost me?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "unknown",
+        "listed_item": "monitor"
+      }
+    },
+    {
+      "id": "S19",
+      "family": "scope-statement",
+      "prompt": "A teapot costs $48. The 25% discount excludes the teapot. What do I pay for the teapot?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "excluded",
+        "listed_item": "teapot"
+      }
+    },
+    {
+      "id": "S20",
+      "family": "scope-statement",
+      "prompt": "A teapot costs $48. The 25% discount includes the teapot. What do I pay for the teapot?",
+      "expected": {
+        "base": "48",
+        "rate": "25",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "36"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "teapot"
+      }
+    },
+    {
+      "id": "S21",
+      "family": "scope-statement",
+      "prompt": "A teapot costs $48. The 25% discount excludes the mug. It includes the teapot. What do I pay for the teapot?",
+      "expected": {
+        "base": "48",
+        "rate": "25",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "36"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "teapot"
+      }
+    },
+    {
+      "id": "S22",
+      "family": "qualified-discount",
+      "prompt": "A bowl costs $64. I have a voucher. The 12.5% discount is for the plate with a voucher. What do I pay for the bowl?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "other_item",
+        "listed_item": "bowl"
+      }
+    },
+    {
+      "id": "S23",
+      "family": "qualified-discount",
+      "prompt": "A bowl costs $64. I have a voucher. The 12.5% discount is for the bowl with a voucher. What do I pay for the bowl?",
+      "expected": {
+        "base": "64",
+        "rate": "12.5",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "56"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "bowl"
+      }
+    },
+    {
+      "id": "S24",
+      "family": "qualified-discount",
+      "prompt": "A bowl costs $64. I do not have a voucher. The 12.5% discount is for the bowl with a voucher. What do I pay for the bowl?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "absent",
+        "listed_item": "bowl"
+      }
+    }
+  ]
+}

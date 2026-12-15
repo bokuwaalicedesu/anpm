@@ -1,0 +1,2075 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "phase3-first32",
+  "title": "2 · What did each training request teach?",
+  "description": "What did Inkling answer on each original prompt, what was recorded, and could ANPM answer the exact prompt afterward?",
+  "overview": {
+    "purpose": "What did Inkling answer on each original prompt, what was recorded, and could ANPM answer the exact prompt afterward?",
+    "architecture": "Normal ANPM routing precedes native fallback. A completed answer can queue a lesson for the router worker or directly qualify a graph. The later disconnected call uses the trained snapshot.",
+    "baseline": "First encounter during ordered acquisition, with Inkling connected.",
+    "candidate": "Same original input after all 32 teaching requests and offline review, with Inkling disabled.",
+    "method": "The first column times foreground answer delivery. Background queue review is measured separately. The second column measures the disconnected desktop route on a fresh scratch copy.",
+    "result": "0/32 original prompts returned a local answer on exact repeat. Open Cases to inspect teaching decisions and teacher answers.",
+    "limits": "Exact repeats measure retention and routing. See experiment 1 for transfer to changed wording, source passages, and numbers."
+  },
+  "arm_names": [
+    "Original · connected acquisition",
+    "Exact repeat · disconnected"
+  ],
+  "metrics": [
+    {
+      "label": "Requests processed",
+      "value": "32",
+      "scope": "Original corpus ordinals 1–32, in order."
+    },
+    {
+      "label": "Original prompts answered on repeat",
+      "value": "0/32",
+      "scope": "Students may recognize an exact prompt but must still produce a complete answer. This number only describes routing."
+    },
+    {
+      "label": "Foreground acquisition",
+      "value": "412.23 s",
+      "scope": "Summed acquisition times, including foreground instrumentation."
+    },
+    {
+      "label": "Background queue review",
+      "value": "164.13 s",
+      "scope": "Wall time of actual worker drains across this batch."
+    },
+    {
+      "label": "Checkpoints",
+      "value": "45 → 45",
+      "scope": "Root .apm checkpoint count on the persistent growing store."
+    },
+    {
+      "label": "Checkpoint bytes",
+      "value": "30,372 → 30,372",
+      "scope": "Serialized root record files on disk."
+    },
+    {
+      "label": "Router record bytes",
+      "value": "6,796 → 6,796",
+      "scope": "Persistent router artifact measured separately from root record files."
+    },
+    {
+      "label": "Original teacher calls ending at the cap",
+      "value": "6/32",
+      "scope": "1,024-token allowance during original acquisition. Experiment 6 compares the same prompts with a context-fitted allowance."
+    },
+    {
+      "label": "Capped requests completed on retry",
+      "value": "4/6",
+      "scope": "Teacher reached its stop marker. Completion alone does not grant ANPM a verified pathway."
+    },
+    {
+      "label": "After all continuation calls",
+      "value": "6/6",
+      "scope": "Completed visible answers on formerly capped prompts. Experiment 6 includes the two extra native calls."
+    },
+    {
+      "label": "Original requests stopped by the routing size check",
+      "value": "15/32 → 0/32",
+      "scope": "The revised input check is compared using the same checkpoint in experiment 5."
+    }
+  ],
+  "method": [
+    {
+      "label": "Independent timings",
+      "value": "The initial and repeated runs used different teacher access settings. An offline deferral returns no final answer and is not comparable to delivering one with Inkling."
+    }
+  ],
+  "cases": [
+    {
+      "name": "T01",
+      "group": "everyday-conversations",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Hey!",
+        "first_answer": "Hey! What’s up?",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; proposed: Evidence available for a domain verifier. withheld: Teacher identified unclear input.",
+        "teacher_call_ms": 2077.49148,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "0d55b400c167487250786dafe43be54f16c5903cbb5423266aa36e0ace6a159e",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "ambiguous or compound request",
+            "five_w": {
+              "what": "Review a completed fallback as a proposed lesson",
+              "who": "Teacher",
+              "where": "UNCLEAR",
+              "when": "UNCLEAR",
+              "why": "Evidence is missing; the observation only notes an unclear input and does not provide supporting details."
+            },
+            "prompt": "Hey!",
+            "teacher_positions": 249
+          },
+          {
+            "id": "8e0635b3fe23fc33a8b17acaf2b42c2cee9f4d0e23e5c9e163746d7ab6d56f1e",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher identified unclear input.",
+            "proposed_domain": "UNCLEAR",
+            "teaching_issue": "ambiguous or compound request",
+            "prompt": "Hey!",
+            "teacher_positions": 187
+          }
+        ]
+      }
+    },
+    {
+      "name": "T02",
+      "group": "fineweb-edu",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "What question can this passage answer? Give the question and an answer grounded in the passage.\n\nSource passage:\nThe Independent Jane\nFor all the love, romance and scandal in Jane Austen’s books, what they are really about is freedom and independence. Independence of thought and the freedom to choose.\nElizabeth’s refusal of Mr. Collins offer of marriage showed an independence seldom seen in heroines of the day. Her refusal of Mr. Darcy while triggered by anger showed a level of independence that left him shocked and stunned.\nThe freedom she exhibited in finally accepting him in direct defiance of Lady Catherine and knowing her father would disapprove was unusual even for Austen. In her last book Anne Elliot is persuaded to refuse Captain Wentworth at Lady Russel’s insistence.\nAlthough Jane played by the rules of the day, all of her writing is infused with how she wanted life to be. She ‘screams’ her outrage at the limitations for women in Emma.\nWhen accosted by Mrs. Elton, Jane Fairfax says,\n“Excuse me, ma’am, but this is by no means my intention; I make no inquiry myself, and should be sorry to have any made by my friends. When I am quite determined as to the time, I am not at all afraid of being long unemployed. There are places in town, offices, where inquiry would soon produce something — offices for the sale, not quite of human flesh, but of human intellect.”\n“Oh! my dear, human flesh! You quite shock me; if you mean a fling at the slave-trade, I assure you Mr. Suckling was always rather a friend to the abolition.”\n“I did not mean, I was not thinking of the slave-trade,” replied Jane; “governess-trade, I assure you, was all that I had in view; widely different certainly, as to the guilt of those who carry it on; but as to the greater misery of the victims, I do not know where it lies.”\nThat same sentiment is emphasized in Emma’s shock when Mrs.",
+        "first_answer": "Question: What is Jane Austen’s books really about?\n\nAnswer: Freedom and independence—independence of thought and the freedom to choose. The passage grounds this in Elizabeth’s refusals of Mr. Collins and Mr. Darcy, her final acceptance despite Lady Catherine and her father’s disapproval, and Jane Fairfax’s insistence that women should be free to use “human intellect” rather than be treated as “human flesh” or “governess-trade.”",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; proposed: Evidence available for a domain verifier. withheld: Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "teacher_call_ms": 13584.98276,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "7f97386629c44a6da32c9878dc7b5319a14a43917b6a8d32ed4781e5c713f7d8",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "What question can this passage answer? Give the question and an answer grounded in the passage.",
+              "who": "Jane Austen and her heroines (Elizabeth, Jane Fairfax, Anne Elliot); women and their freedom of thought/choice",
+              "where": "In Jane Austen's books, including Emma and the passage's quoted exchange between Jane Fairfax and Mrs. Elton",
+              "when": "Across the heroines' refusals and choices—Elizabeth's refusal of Mr. Collins and Mr. Darcy, her final acceptance despite Lady Catherine and her father's disap­p",
+              "why": "Evidence supports the lesson because the passage explicitly states that Austen's books are about freedom and independence, and grounds that claim in Elizabeth's"
+            },
+            "prompt": "What question can this passage answer? Give the question and an answer grounded in the passage.\n\nSource passage:\nThe Independent Jane\nFor all the love, romance ",
+            "teacher_positions": 938
+          },
+          {
+            "id": "88cfb66ab0f942fbdf60c1466594751856a7f7f70c0533312e7199fb4b8de6e2",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "explanation_boundary",
+            "teaching_issue": "missing verified binding",
+            "prompt": "What question can this passage answer? Give the question and an answer grounded in the passage.\n\nSource passage:\nThe Independent Jane\nFor all the love, romance ",
+            "teacher_positions": 660
+          }
+        ]
+      }
+    },
+    {
+      "name": "T03",
+      "group": "metamathqa-50k",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Each slice of cheesecake contains 350 calories.  If there are a total of 2800 calories in every cheesecake, and Kiley ate 25% of the cheesecake, how many slices of cheesecake did Kiley eat?",
+        "first_answer": "Kiley ate 2 slices of cheesecake.\n\n2800 ÷ 350 = 8 slices; 25% of 8 = 2 slices.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; withheld: Teacher nomination retained. This observation provides no independently admitted matching contract. proposed: Evidence available for a domain verifier.",
+        "teacher_call_ms": 15465.392439,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "80c1b300cc24361cc78e489e3e444b56f8be21853caff9c0857470a16765ffee",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "basic_math",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Each slice of cheesecake contains 350 calories.  If there are a total of 2800 calories in every cheesecake, and Kiley ate 25% of the cheesecake, how many slices",
+            "teacher_positions": 236
+          },
+          {
+            "id": "4b9b082890c20d63c7175061ca6f6d2f743fad940809a6c47d6ae75a8510a901",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Review a completed fallback as a proposed lesson",
+              "who": "Teacher nomination",
+              "where": "N/A",
+              "when": "2026-12-13",
+              "why": "The observation provides no independently admitted matching contract"
+            },
+            "prompt": "Each slice of cheesecake contains 350 calories.  If there are a total of 2800 calories in every cheesecake, and Kiley ate 25% of the cheesecake, how many slices",
+            "teacher_positions": 330
+          }
+        ]
+      }
+    },
+    {
+      "name": "T04",
+      "group": "self-oss-instruct",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Write a Python function that takes in a filename and returns the loaded unpickled object from the file.",
+        "first_answer": "```python\nimport pickle\n\ndef load_unpickled_object(filename):\n    \"\"\"Load and return the unpickled object from a file.\"\"\"\n    with open(filename, \"rb\") as f:\n        return pickle.load(f)\n```\n\nOnly use this with trusted/known pickle files; `pickle.load` can execute arbitrary code from untrusted data.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; withheld: Teacher nomination retained. This observation provides no independently admitted matching contract. proposed: Evidence available for a domain verifier.",
+        "teacher_call_ms": 6603.514337,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "716ba5752c8f7d0550761c77564d724828e603031fe1cf402a2e29558455f692",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "python_coding",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Write a Python function that takes in a filename and returns the loaded unpickled object from the file.",
+            "teacher_positions": 206
+          },
+          {
+            "id": "aad4891a9959f53d1b84018cdb51ff582f9b4644d72bb51221cb98d754ad9169",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Write a Python function that takes in a filename and returns the loaded unpickled object from the file",
+              "who": "The user/developer who calls the function and the process that loads the file",
+              "where": "A Python program/file-loading context; the function operates on the given filename",
+              "when": "When the function is invoked to load a pickle file",
+              "why": "The answer provides the requested function and warns that pickle.load can execute arbitrary code from untrusted data; the observation gives no independently adm"
+            },
+            "prompt": "Write a Python function that takes in a filename and returns the loaded unpickled object from the file.",
+            "teacher_positions": 437
+          }
+        ]
+      }
+    },
+    {
+      "name": "T05",
+      "group": "smol-constraints",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Your entire response should be in English, and in all lowercase letters. no capital letters are allowed. in your response, the word 'the' should appear at least 5 times. the response must contain exactly 3 bullet points. use the markdown bullet points such as: * this is point 1. include keywords health benefits, natural remedy, anti-inflammatory. your answer must contain a title, wrapped in double angular brackets, such as <<the power of turmeric>>. there should be 2 paragraphs. paragraphs are separated with the markdown divider: ***\n\nturmeric is a bright yellow spice that has been used for centuries in cooking and traditional medicine. it is known for its numerous health benefits and is considered a natural remedy for various ailments. one of the key active compounds in turmeric is curcumin, which has powerful anti-inflammatory properties. these properties make turmeric an effective natural remedy for reducing inflammation and pain in the body.\n\n*** * this is point 1: turmeric's anti-inflammatory effects are beneficial for conditions like arthritis and joint pain. * this is point 2: the spice can be easily incorporated into daily meals or taken as a supplement for maximum health benefits. * this is point 3: due to its natural remedy status, turmeric is a safe and accessible option for many people seeking alternative treatments.",
+        "first_answer": "No answer delivered.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; no offline reviewer decision matched this row.",
+        "teacher_call_ms": 20391.517652,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "matching_reviewer_receipts": []
+      }
+    },
+    {
+      "name": "T06",
+      "group": "smol-magpie-ultra",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Jim has won a vacation at a lake resort and can choose to travel to either lake A or lake B. Lake A has a 20% chance of rain spoiling the vacation while lake B has a 40% chance of rain. The cost of travel to lake A is $200 higher than that to lake B. What are some factors Jim might consider in making a decision on which lake to choose.",
+        "first_answer": "Factors Jim might consider:\n- Rain/spoiling risk: 20% at lake A vs 40% at lake B; expected spoiling loss is 0.20 × vacation value vs 0.40 × vacation value.\n- Travel cost: lake A costs $200 more than lake B.\n- Value of the vacation and how much rain would spoil it; if the vacation value is V, the extra cost for A is worth considering when 0.20V exceeds $200 (V above about $1000), ignoring other factors.\n- Personal preferences, risk tolerance, weather forecasts, travel time/convenience, amenities, budget, and whether rain is merely inconvenient or truly spoils the trip.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; withheld: Teacher nomination retained. This observation provides no independently admitted matching contract. proposed: Evidence available for a domain verifier.",
+        "teacher_call_ms": 17093.867467,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "bc572fb6c0c9b4d24b90a123039fda4b0e612f58e3d0df9c47fc295d41ba712f",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "explanation_boundary",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Jim has won a vacation at a lake resort and can choose to travel to either lake A or lake B. Lake A has a 20% chance of rain spoiling the vacation while lake B ",
+            "teacher_positions": 270
+          },
+          {
+            "id": "e3c371dc75fd4547873c60da46358f51d4f31410dd796f706bea64d0fe2686a3",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Factors Jim might consider in choosing between lake A and lake B",
+              "who": "Jim",
+              "where": "Lake A and lake B vacation choice",
+              "when": "Before choosing which lake to travel to",
+              "why": "Evidence supports comparing rain risk and travel cost, but no independently admitted matching contract is provided"
+            },
+            "prompt": "Jim has won a vacation at a lake resort and can choose to travel to either lake A or lake B. Lake A has a 20% chance of rain spoiling the vacation while lake B ",
+            "teacher_positions": 509
+          }
+        ]
+      }
+    },
+    {
+      "name": "T07",
+      "group": "smol-rewrite",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more concise while preserving its core meaning.\n\nUser input:\nHey Alex,\n\nI hope you're doing well! It's been a while since we met at the film festival last year. I was the one with the short film about the old abandoned factory. Anyway, I'm reaching out because I'm currently working on my thesis film project and I could really use some advice on cinematography. I remember our conversation about visual storytelling and I was hoping you might have some tips or insights to share.\n\nMy film is a drama set in a small town, and I want to capture the mood and atmosphere of the location through my cinematography. I'm planning to shoot on location next month, but I'm still trying to figure out the best way to approach it. If you have any suggestions or resources you could point me to, I would be incredibly grateful.\n\nAlso, I heard from a mutual friend that you're having a photography exhibition soon. Congratulations! I would love to attend if you don't mind sending me the details.\n\nThanks in advance for any help you can provide. I really appreciate it.\n\nBest,\nJordan",
+        "first_answer": "Hey Alex,\n\nHope you're well. It's been a while since we met at the film festival last year—I was the one with the short film about the old abandoned factory. I'm working on my thesis film and would love your cinematography advice, especially on visual storytelling. My drama is set in a small town, and I want to capture the location's mood and atmosphere; I'm planning to shoot on location next month. Any suggestions or resources would be great.\n\nAlso, I heard from a mutual friend that you're having a photography exhibition soon—congratulations! Please send the details if you don't mind, so I can attend.\n\nThanks,\nJordan",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; withheld: Teacher nomination retained. This observation provides no independently admitted matching contract. proposed: Evidence available for a domain verifier.",
+        "teacher_call_ms": 13323.495755,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "285bdb56bbf67171ba33610cab6424408d7be2ff43abdc0ae07df9b030da7d68",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "explanation_boundary",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more concise while preserving its core meaning.\n\nUser in",
+            "teacher_positions": 480
+          },
+          {
+            "id": "f2b281bd6815d4c2c95583c80023340a4035516b49478d0153f369adcc08baab",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Rewrite the input text to make it more concise while preserving its core meaning",
+              "who": "Jordan (sender) to Alex (recipient)",
+              "where": "Across the message context; the film festival and the thesis film/photography exhibition details",
+              "when": "At the time of the message, with the thesis shoot planned next month and the exhibition soon",
+              "why": "The observation shows a completed fallback with no independently admitted matching contract, so the lesson is not fully supported by evidence"
+            },
+            "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more concise while preserving its core meaning.\n\nUser in",
+            "teacher_positions": 757
+          }
+        ]
+      }
+    },
+    {
+      "name": "T08",
+      "group": "smol-summarize",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Source task instructions:\nExtract and present the main key point of the input text in one very short sentence, including essential details like dates or locations if necessary.\n\nUser input:\nHi Sarah,\n\nI hope you're doing well! I wanted to reach out because I've been struggling with a student in my class who is significantly behind in reading comprehension. I remember you mentioning some effective strategies during our last conversation, and I was wondering if you could share some resources or tips that might help me support this student better.\n\nAny advice would be greatly appreciated! Let me know if you have time to chat further about this.\n\nBest,\nEmily",
+        "first_answer": "Emily is asking Sarah for resources and tips to support a student who is significantly behind in reading comprehension.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; proposed: Evidence available for a domain verifier. withheld: Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "teacher_call_ms": 3454.20284,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "29006b458253734f70645eb083819b2506384d7dfc8269e7f993d30c16d2df6d",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Extract and present the main key point of the input text in one very short sentence",
+              "who": "Emily",
+              "where": "In a message to Sarah",
+              "when": "In the current conversation",
+              "why": "The observation provides no independently admitted matching contract"
+            },
+            "prompt": "Source task instructions:\nExtract and present the main key point of the input text in one very short sentence, including essential details like dates or locatio",
+            "teacher_positions": 420
+          },
+          {
+            "id": "93206779ab86c56572b1d1a6be650b70ee8e4a5cf5ed0a57ab3f2a51bcbe2877",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "explanation_boundary",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Source task instructions:\nExtract and present the main key point of the input text in one very short sentence, including essential details like dates or locatio",
+            "teacher_positions": 335
+          }
+        ]
+      }
+    },
+    {
+      "name": "T09",
+      "group": "everyday-conversations",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Hello",
+        "first_answer": "Hello! How can I help you today?",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; withheld: Teacher nomination retained. This observation provides no independently admitted matching contract. proposed: Evidence available for a domain verifier.",
+        "teacher_call_ms": 2642.202311,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "18151027961191c6568f98c79c56d444a21e82676bb1f52aec72404da8e9eae3",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "clarification",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Hello",
+            "teacher_positions": 185
+          },
+          {
+            "id": "f56f4f2af703982c2fca941268742da5b0e7e205a8ed884468063b7c64c14d4f",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Review a completed fallback as a proposed lesson",
+              "who": "Teacher nomination",
+              "where": "N/A",
+              "when": "When the observation provides no independently admitted matching contract",
+              "why": "The reason states that no independently admitted matching contract is present, so the fallback is not supported by evidence"
+            },
+            "prompt": "Hello",
+            "teacher_positions": 268
+          }
+        ]
+      }
+    },
+    {
+      "name": "T10",
+      "group": "fineweb-edu",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nTaking Play Seriously\nBy ROBIN MARANTZ HENIG\nPublished: February 17, 2008\nOn a drizzly Tuesday night in late January, 200 people came out to hear a psychiatrist talk rhapsodically about play -- not just the intense, joyous play of children, but play for all people, at all ages, at all times. (All species too; the lecture featured touching photos of a polar bear and a husky engaging playfully at a snowy outpost in northern Canada.) Stuart Brown, president of the National Institute for Play, was speaking at the New York Public Library's main branch on 42nd Street. He created the institute in 1996, after more than 20 years of psychiatric practice and research persuaded him of the dangerous long-term consequences of play deprivation. In a sold-out talk at the library, he and Krista Tippett, host of the public-radio program ''Speaking of Faith,'' discussed the biological and spiritual underpinnings of play. Brown called play part of the ''developmental sequencing of becoming a human primate. If you look at what produces learning and memory and well-being, play is as fundamental as any other aspect of life, including sleep and dreams.''\nThe message seemed to resonate with audience members, who asked anxious questions about what seemed to be the loss of play in their children's lives. Their concern came, no doubt, from the recent deluge of eulogies to play . Educators fret that school officials are hacking away at recess to make room for an increasingly crammed curriculum. Psychologists complain that overscheduled kids have no time left for the real business of childhood: idle, creative, unstructured free play. Public health officials link insufficient playtime to a rise in childhood obesity. Parents bemoan the fact that kids don't play the way they themselves did -- or think they did.",
+        "first_answer": "The concept is that play is not merely leisure or fun; it is a fundamental part of human development and well-being—comparable to sleep and dreams. In the passage, Stuart Brown’s sold-out lecture at the New York Public Library frames play as part of the “developmental sequencing of becoming a human primate.” The example is the audience’s anxiety over children losing play: educators worry that recess is being cut to make room for a crammed curriculum, psychologists complain that overscheduled kids have no time for “idle, creative, unstructured free play,” public health officials link insufficient playtime to childhood obesity, and parents bemoan that kids don’t play the way they themselves did.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; withheld: Teacher nomination retained. This observation provides no independently admitted matching contract. proposed: Evidence available for a domain verifier.",
+        "teacher_call_ms": 12970.382477,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "198d3090c7d6475f84a204f11301e64643db75e3be0a0f5836e785c0a8966b0b",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "explanation_boundary",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nTaking Play Seriously\nBy ROBIN MARANTZ HENIG\nPublished: February",
+            "teacher_positions": 625
+          },
+          {
+            "id": "93852a8da069f056565210204e5e1601ca78cc13f5a391c706813b4af567c12f",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Explain a concept from the passage using an example supported by the passage",
+              "who": "Stuart Brown and the audience members (educators, psychologists, public health officials, parents)",
+              "where": "New York Public Library's main branch on 42nd Street",
+              "when": "A drizzly Tuesday night in late January 2008",
+              "why": "The passage supports the concept of play as fundamental to development and well-being through Brown's lecture and the audience's concerns about lost play"
+            },
+            "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nTaking Play Seriously\nBy ROBIN MARANTZ HENIG\nPublished: February",
+            "teacher_positions": 889
+          }
+        ]
+      }
+    },
+    {
+      "name": "T11",
+      "group": "metamathqa-50k",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "If Andy and Bob spent the same amount on snacks, and Andy bought a can of soda for $1 and two hamburgers for $2 each, while Bob ordered two sandwiches for $3 and a can of fruit drink, what is the cost of Bob's fruit drink?",
+        "first_answer": "Bob’s fruit drink costs **$2**.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; withheld: Teacher nomination retained. This observation provides no independently admitted matching contract. proposed: Evidence available for a domain verifier.",
+        "teacher_call_ms": 8312.127798,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "9a2b3807ff4ff597f751d65a55c63c792bfbc058c19727d205022828ee6627fb",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "basic_math",
+            "teaching_issue": "missing verified binding",
+            "prompt": "If Andy and Bob spent the same amount on snacks, and Andy bought a can of soda for $1 and two hamburgers for $2 each, while Bob ordered two sandwiches for $3 an",
+            "teacher_positions": 249
+          },
+          {
+            "id": "b35a4807abf8b7000699266ec292e6baa394b95f9dc97d4004fe297a58d167ac",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Determine the cost of Bob's fruit drink",
+              "who": "Andy and Bob",
+              "where": "Snack purchases",
+              "when": "When Andy and Bob spent the same amount on snacks",
+              "why": "No independently admitted matching contract; evidence is missing"
+            },
+            "prompt": "If Andy and Bob spent the same amount on snacks, and Andy bought a can of soda for $1 and two hamburgers for $2 each, while Bob ordered two sandwiches for $3 an",
+            "teacher_positions": 325
+          }
+        ]
+      }
+    },
+    {
+      "name": "T12",
+      "group": "self-oss-instruct",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Using bitwise operators, write a Python function to add two non-negative integers without using the addition operator.\n\nYour code should pass the following assertions:\n```python\nassert add_without_plus(7, 8) == 15\nassert add_without_plus(1, 2) == 3\n```",
+        "first_answer": "```python\ndef add_without_plus(a, b):\n    while b:\n        carry = a & b\n        a = a ^ b\n        b = carry << 1\n    return a\n```",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; proposed: Evidence available for a domain verifier. withheld: Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "teacher_call_ms": 9828.034319,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "258cbb66b8da7c2ce4070d857a89021635bc3462e9d822187ce57b36d3c9ac2d",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Write a Python function to add two non-negative integers without using the addition operator",
+              "who": "The function caller/user and the Python interpreter executing the function",
+              "where": "In the Python code/assertions for the add_without_plus function",
+              "when": "When the function is called with non-negative integer arguments and the assertions are evaluated",
+              "why": "The bitwise XOR/carry approach is a standard method for addition without using the plus operator; the observation does not independently admit a matching lesson"
+            },
+            "prompt": "Using bitwise operators, write a Python function to add two non-negative integers without using the addition operator.\n\nYour code should pass the following asse",
+            "teacher_positions": 439
+          },
+          {
+            "id": "1f03ffdf3d737df4481e7bb5ccda94b4af05e1f9c823ce44a301b0c12bd459c2",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "python_coding",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Using bitwise operators, write a Python function to add two non-negative integers without using the addition operator.\n\nYour code should pass the following asse",
+            "teacher_positions": 261
+          }
+        ]
+      }
+    },
+    {
+      "name": "T13",
+      "group": "smol-constraints",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Your response should contain less than 100 words. Use number placeholders for [age] and [year]. At the end of your response, please explicitly add a postscript starting with P.S. Answer the following question: How does the concept of retirement change with the increasing life expectancy in [country]?",
+        "first_answer": "In [country], rising life expectancy turns retirement from a single [year] milestone into a longer, flexible phase: people may work part-time, shift careers, or rely on health, savings, and caregiving across [age] years. It changes planning—from “stop at [age]” to “adjust over time.” P.S. Retirement becomes a stage of life, not an ending.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; withheld: Teacher identified unclear input. proposed: Evidence available for a domain verifier.",
+        "teacher_call_ms": 15776.575311,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "3678d6510004494ec920b8922d2daa931be44b60060fa7cfee6a7e1025c71f57",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher identified unclear input.",
+            "proposed_domain": "UNCLEAR",
+            "teaching_issue": "ambiguous or compound request",
+            "prompt": "Your response should contain less than 100 words. Use number placeholders for [age] and [year]. At the end of your response, please explicitly add a postscript ",
+            "teacher_positions": 250
+          },
+          {
+            "id": "1da03feb1b8b6a1249e856fc9f06ecd9173d7ece3194a44f33309d2aed9698c8",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "ambiguous or compound request",
+            "five_w": {
+              "what": "Review a completed fallback as a proposed lesson",
+              "who": "Teacher",
+              "where": "N/A",
+              "when": "When the fallback is completed",
+              "why": "The observation identifies an unclear input, so evidence is missing"
+            },
+            "prompt": "Your response should contain less than 100 words. Use number placeholders for [age] and [year]. At the end of your response, please explicitly add a postscript ",
+            "teacher_positions": 389
+          }
+        ]
+      }
+    },
+    {
+      "name": "T14",
+      "group": "smol-magpie-ultra",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "I have 500 data points for local home prices which range from 200,000 to 1,000,000 dollars.  The mean of the data is 430,000 dollars and the standard deviation is 150,000 dollars.  95 percent of the data points lie between 200,000 and 660,000 dollars.  How does my data fit the 68 95 99.7 rule?",
+        "first_answer": "No answer delivered.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; no offline reviewer decision matched this row.",
+        "teacher_call_ms": 19695.327842,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "matching_reviewer_receipts": []
+      }
+    },
+    {
+      "name": "T15",
+      "group": "smol-rewrite",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more professional and formal while retaining its essential content.\n\nUser input:\nHey Sarah,\n\nHope you're doing well. So, I've been getting a bunch of complaints from the users about their browsers being super slow. It's driving them nuts! I've tried a few things but nothing seems to be working. Could you take a look at it? It's kinda urgent.\n\nCheers,\nAlex",
+        "first_answer": "Dear Sarah,\n\nI hope you are doing well. I have received numerous complaints from users regarding the slow performance of their browsers, which is causing significant frustration. I have attempted several solutions, but none have proven effective. Could you please review this issue? It is urgent.\n\nBest regards,\nAlex",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; proposed: Evidence available for a domain verifier. withheld: Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "teacher_call_ms": 7692.787286,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "0b451b027906fac666d577989d7cb420150d1e082a22f9b8c57b9bdf6a35e329",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Rewrite the input text to make it more professional and formal while retaining its essential content",
+              "who": "Alex to Sarah",
+              "where": "N/A",
+              "when": "N/A",
+              "why": "The observation shows a completed fallback with no independently admitted matching contract, so the evidence is missing"
+            },
+            "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more professional and formal while retaining its essenti",
+            "teacher_positions": 459
+          },
+          {
+            "id": "1230d3b459ec3a9f0fa51f86df4da41e3aae8c9aae1c48e3759a8ac00b734e2d",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "explanation_boundary",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more professional and formal while retaining its essenti",
+            "teacher_positions": 314
+          }
+        ]
+      }
+    },
+    {
+      "name": "T16",
+      "group": "smol-summarize",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using second or third person pronouns.\n\nUser input:\nHi Emily,\n\nThanks for your email. I've been mulling over the data as well and I have a few initial thoughts:\n\n1) The cross-national differences in youth political engagement are striking, especially the much higher levels of participation in the emerging democracies. I think this speaks to the \"critical elections\" idea you mentioned.\n\n2) I was surprised by the gender gap in political interest and efficacy, even in the established democracies. This seems to contradict some of the previous literature.\n\n3) The relationship between political discussion frequency and turnout is weaker than I expected. I wonder if this varies by type of discussion (e.g. online vs. in-person, with family vs. friends).\n\nAs for the theoretical framework, I agree that focusing on critical elections and formative experiences is a good way to go. We could maybe even relate this to the idea of \"impressionable years\" from the psychology literature.\n\nI'm happy to start outlining the paper based on these ideas, unless you have other suggestions. Let me know what you think!\n\nBest,\nAlex",
+        "first_answer": "Alex responds to Emily's email with initial observations: cross-national differences in youth political engagement are striking, with higher participation in emerging democracies, and the gender gap in political interest and efficacy is notable even in established democracies. Alex notes that the gender gap appears to contradict prior literature, and that the relationship between political discussion frequency and turnout is weaker than expected, possibly varying by discussion type. Alex agrees that focusing on critical elections and formative experiences is a good approach, suggests relating it to impressionable years, and offers to outline the paper unless other suggestions are made.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; proposed: Evidence available for a domain verifier. withheld: Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "teacher_call_ms": 15768.491421,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "c6517d7bce8d4add605b193b325bdc278835a87629415f0c7a61c144da933d46",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Summarize Alex's email to Emily with concise observations and intentions",
+              "who": "Alex and Emily",
+              "where": "Email correspondence about a paper on youth political engagement",
+              "when": "At the time of the email, before outlining the paper",
+              "why": "The source text contains Alex's observations, agreement with Emily's framework, and offer to outline the paper; the summary is supported by the input text, with"
+            },
+            "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using ",
+            "teacher_positions": 720
+          },
+          {
+            "id": "7f7d2ce3d971274772da49879c48f88f71d9119f4766428c26e7b01540762e46",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "explanation_boundary",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using ",
+            "teacher_positions": 493
+          }
+        ]
+      }
+    },
+    {
+      "name": "T17",
+      "group": "everyday-conversations",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Hi.",
+        "first_answer": "Hi! How can I help you today?",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; withheld: Teacher identified unclear input. proposed: Evidence available for a domain verifier.",
+        "teacher_call_ms": 1782.168658,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "585cc470b56e7c19be528bec929224898d667cac295fc446378fdb19551dbf43",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher identified unclear input.",
+            "proposed_domain": "UNCLEAR",
+            "teaching_issue": "ambiguous or compound request",
+            "prompt": "Hi.",
+            "teacher_positions": 187
+          },
+          {
+            "id": "ad8aff4ee5d46077a70ba592c74692051328bed67e690f71a14f34fcd871d1ad",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "ambiguous or compound request",
+            "five_w": {
+              "what": "Review a completed fallback as a proposed lesson",
+              "who": "Teacher",
+              "where": "UNCLEAR",
+              "when": "2026-12-13",
+              "why": "Evidence is missing; the observation only notes an unclear input and does not provide supporting details"
+            },
+            "prompt": "Hi.",
+            "teacher_positions": 253
+          }
+        ]
+      }
+    },
+    {
+      "name": "T18",
+      "group": "fineweb-edu",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "What question can this passage answer? Give the question and an answer grounded in the passage.\n\nSource passage:\nHow do you get HIV?\nHIV can be passed on when infected bodily fluid, such as blood or semen, is passed into an uninfected person. Semen is the liquid which is released from a man's penis during sex which carries sperm. It can be infected with HIV or AIDS when someone is HIV positive or is carrying the AIDS virus. This can happen during unprotected sex. For example when two people have sex without using a condom when one partner is already infected, or between drug users who inject and share needles.\nIt can't be transmitted by things like coughing, sneezing, kissing, sharing a toilet seat, swimming pools, sweat and tears.",
+        "first_answer": "Question: How do you get HIV?\n\nAnswer: HIV is passed when infected bodily fluid—such as blood or semen—is passed into an uninfected person, such as during unprotected sex when one partner is infected or among drug users who inject and share needles. It is not transmitted by coughing, sneezing, kissing, sharing a toilet seat, swimming pools, sweat, or tears.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; proposed: Evidence available for a domain verifier. withheld: Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "teacher_call_ms": 9949.460758,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "bc09c0d484e718c035da191297eac8b0189d3912e8624e89155c6f97900c5d12",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "How HIV is transmitted and how it is not transmitted",
+              "who": "Uninfected people and people who are HIV positive or carrying the AIDS virus",
+              "where": "During unprotected sex between partners and among drug users who inject and share needles",
+              "when": "When infected bodily fluid such as blood or semen is passed into an uninfected person",
+              "why": "The passage states the transmission routes and lists non-transmission examples; no independently admitted matching contract is provided"
+            },
+            "prompt": "What question can this passage answer? Give the question and an answer grounded in the passage.\n\nSource passage:\nHow do you get HIV?\nHIV can be passed on when i",
+            "teacher_positions": 564
+          },
+          {
+            "id": "3d34abcaf87ec481f7c99f25f22dfffd7446d0109fde5d1c8649f46c46f46028",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "explanation_boundary",
+            "teaching_issue": "missing verified binding",
+            "prompt": "What question can this passage answer? Give the question and an answer grounded in the passage.\n\nSource passage:\nHow do you get HIV?\nHIV can be passed on when i",
+            "teacher_positions": 364
+          }
+        ]
+      }
+    },
+    {
+      "name": "T19",
+      "group": "metamathqa-50k",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "For a project, a builder purchased 7 boxes of bolts with each box containing 11 bolts.  He purchased x boxes of nuts with each box containing 15 nuts. He ended up finishing the project 6 days early and with 3 bolts and 6 nuts left over. How many bolts and nuts did he use for the project?\nIf we know the answer to the above question is 113, what is the value of unknown variable x?",
+        "first_answer": "Bolts used: \\(7 \\times 11 - 3 = 74\\)\n\nNuts used: \\(15x - 6\\)\n\nTotal used: \\(74 + (15x - 6) = 113\\)\n\n\\(68 + 15x = 113\\)\n\n\\(15x = 45\\)\n\n\\(x = 3\\)\n\n**x = 3**",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; withheld: Teacher nomination retained. This observation provides no independently admitted matching contract. proposed: Evidence available for a domain verifier.",
+        "teacher_call_ms": 11980.399953,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "993e16e94033e1c47eebccd0c72413f1da9999464c2dac3a3b197bc59501392b",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "integer_expression",
+            "teaching_issue": "missing verified binding",
+            "prompt": "For a project, a builder purchased 7 boxes of bolts with each box containing 11 bolts.  He purchased x boxes of nuts with each box containing 15 nuts. He ended ",
+            "teacher_positions": 287
+          },
+          {
+            "id": "5536927276d31dceffe928c31fed8366d35a2a6d6c7892f9002c975f9f725c90",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Solve for x given total used = 113",
+              "who": "Builder",
+              "where": "Project",
+              "when": "After purchasing 7 boxes of bolts and x boxes of nuts",
+              "why": "Evidence supports x=3 via 74 bolts used and 15x-6 nuts used; no independently admitted matching contract"
+            },
+            "prompt": "For a project, a builder purchased 7 boxes of bolts with each box containing 11 bolts.  He purchased x boxes of nuts with each box containing 15 nuts. He ended ",
+            "teacher_positions": 478
+          }
+        ]
+      }
+    },
+    {
+      "name": "T20",
+      "group": "self-oss-instruct",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Write a Python function that takes a filepath and returns the same path but with all the relative parent directory references (e.g., `..`) resolved. The function should also handle the case where the filepath begins with a single leading slash (e.g., `/dir/..`).\n\nYour code should pass the following assertions:\n```python\nassert resolve_relative_references(\"/dir1/dir2/../dir3\") == \"/dir1/dir3\"\nassert resolve_relative_references(\"dir1/dir2/dir3/..\") == \"dir1/dir2\"\nassert resolve_relative_references(\"dir1/../dir2/../dir3\") == \"dir3\"\n```",
+        "first_answer": "No answer delivered.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; no offline reviewer decision matched this row.",
+        "teacher_call_ms": 19840.094554,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "matching_reviewer_receipts": []
+      }
+    },
+    {
+      "name": "T21",
+      "group": "smol-constraints",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "What are some tips for managing stress in a busy work environment? Your response should contain at least 3 bullet points. Use the markdown bullet points such as: * This is point 1.",
+        "first_answer": "* Prioritize tasks by urgency and break large work into smaller, manageable steps.\n* Take regular breaks, stretch, and step away from your screen to reset your focus.\n* Use time-blocking and realistic deadlines to reduce overload and avoid constant multitasking.\n* Keep a short daily log of wins or completed tasks to reinforce progress and lower anxiety.",
+        "second_answer": "No answer delivered.",
+        "learned": "rejected; withheld: Teacher nomination retained. This observation provides no independently admitted matching contract. proposed: Evidence available for a domain verifier.",
+        "teacher_call_ms": 4326.162972,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "No admitted explanation graph unambiguously covers the requested parts. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "ffd4cf95fb54b9864380dfa0e26c6208429333188c57bdb1fefec1614abe9159",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "explanation_boundary",
+            "teaching_issue": "missing verified binding",
+            "prompt": "What are some tips for managing stress in a busy work environment? Your response should contain at least 3 bullet points. Use the markdown bullet points such as",
+            "teacher_positions": 224
+          },
+          {
+            "id": "4f7b23c7550306d1f9c9c9d30d2fa5876326f34be79ec9c81daeb8c6154a7e28",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "tips for managing stress in a busy work environment",
+              "who": "busy work environment workers",
+              "where": "workplace",
+              "when": "during busy work",
+              "why": "evidence supports it by listing actionable stress-management tips; no independently admitted matching contract"
+            },
+            "prompt": "What are some tips for managing stress in a busy work environment? Your response should contain at least 3 bullet points. Use the markdown bullet points such as",
+            "teacher_positions": 370
+          }
+        ]
+      }
+    },
+    {
+      "name": "T22",
+      "group": "smol-magpie-ultra",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Consider a triangle ABC where the measures of the angles opposite sides a, b, and c are denoted A, B, and C respectively, and where the lengths of the sides are integers.  Show that the following relationship holds when A = 90 and one considers side c to be the hypotenuse of this right triangle, and then consider the case where A, B and C are all equal (an equilateral triangle) to see how this relationship changes.\n\nThe relationship is this:  \n\nc^2 = a^2 + b^2 + 2ab * cos(C)\n\nThis is of course the law of cosines fundamental to various trigonometric and geometric relationships.",
+        "first_answer": "No answer delivered.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; no offline reviewer decision matched this row.",
+        "teacher_call_ms": 19519.460274,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "matching_reviewer_receipts": []
+      }
+    },
+    {
+      "name": "T23",
+      "group": "smol-rewrite",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more friendly and approachable while maintaining its main points.\n\nUser input:\nSamantha,\n\nI read your latest comments on the paper, and I must say I'm disappointed. Your suggestions seem to completely ignore the fundamental principles of Marxist theory. How can you expect our readers to take us seriously if we dilute our arguments with capitalist-friendly data?\n\nWe need to stick to the original methodology. Your point of view is simply outdated and irrelevant in this context.\n\nBest,\nLeonid",
+        "first_answer": "Samantha,\n\nI wanted to share my perspective on your latest comments on the paper. I’m a bit disappointed that the suggestions seem to overlook the fundamental principles of Marxist theory. If we lean too heavily on capitalist-friendly data, readers may be less likely to take our arguments seriously. I’d like us to stay close to the original methodology, and I feel your viewpoint may be outdated or less relevant in this context.\n\nI hope we can keep the conversation constructive and preserve the strongest parts of the argument.\n\nBest,\nLeonid",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; withheld: Teacher nomination retained. This observation provides no independently admitted matching contract. proposed: Evidence available for a domain verifier.",
+        "teacher_call_ms": 10963.345543,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "1d371ee4f81aa2d27c9c14ed282dc3d059248e3ab9b4f29cd609862ffbae5c82",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "clarification",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more friendly and approachable while maintaining its mai",
+            "teacher_positions": 329
+          },
+          {
+            "id": "c2e509744e77989cb97ced1662b51e9b59b7c8051841f25511f669db0b01a172",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Rewrite a disagreement letter into a friendlier, more approachable tone while preserving its main points",
+              "who": "Leonid (the writer) addressing Samantha (the recipient)",
+              "where": "A written exchange about a paper/comments, likely in an academic or professional context",
+              "when": "At the time of the latest comments on the paper, before the rewrite is produced",
+              "why": "The source task explicitly asks for a friendly rewrite that keeps the main points; the fallback preserves the disagreement and the original methodology concern,"
+            },
+            "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more friendly and approachable while maintaining its mai",
+            "teacher_positions": 577
+          }
+        ]
+      }
+    },
+    {
+      "name": "T24",
+      "group": "smol-summarize",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using second or third person pronouns.\n\nUser input:\nEmily,\n\n\"English Sounds\" is a great recommendation - I'll definitely check it out. And I love the idea of having students record themselves. That kind of self-analysis can be so powerful.\n\nA virtual coffee chat next Wednesday sounds perfect. I'm free anytime after 2 pm my time (Eastern). Just let me know what time works for you and I'll send over a Zoom link.\n\nI'm really excited about the idea of proposing a workshop for the conference. Our combined insights could make for a really engaging and practical session. We could each present some strategies that have worked well for us and then facilitate a group discussion where attendees can share their own experiences and ideas.\n\nLet me know if you want to brainstorm a title or outline before our chat.\n\nLooking forward to catching up more next week!\n\nBest,\nJordan",
+        "first_answer": "Jordan recommends “English Sounds,” endorses student self-recording as powerful self-analysis, and proposes a virtual coffee chat next Wednesday, free after 2 pm Eastern, with a Zoom link once Emily confirms a time. Jordan is excited to propose a conference workshop in which Jordan and Emily present effective strategies and facilitate a group discussion of attendee experiences, and asks whether Emily wants to brainstorm a title or outline before the chat. Jordan looks forward to catching up more next week.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; withheld: Teacher nomination retained. This observation provides no independently admitted matching contract. proposed: Evidence available for a domain verifier.",
+        "teacher_call_ms": 17914.95268,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "e53697390b4e07fb59cd4d2210dc8247473ee114568cd76384cc860ff8811e21",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "explanation_boundary",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using ",
+            "teacher_positions": 437
+          },
+          {
+            "id": "d83ec31555dbdc87ab573504f08e4f302a2291de6d9e97b5f00ea823e23981ec",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "concise objective summary of the input text in up to three sentences",
+              "who": "Jordan",
+              "where": "virtual coffee chat and conference workshop",
+              "when": "next Wednesday after 2 pm Eastern",
+              "why": "the source task instructions and user input support the summary; no independently admitted matching contract"
+            },
+            "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using ",
+            "teacher_positions": 615
+          }
+        ]
+      }
+    },
+    {
+      "name": "T25",
+      "group": "fineweb-edu",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nCTComms sends on average 2 million emails monthly on behalf of over 125 different charities and not for profits.\nTake the complexity of technology and stir in the complexity of the legal system and what do you get? Software licenses! If you've ever attempted to read one you know how true this is, but you have to know a little about software licensing even if you can't parse all of the fine print.\nBy: Chris Peters\nMarch 10, 2009\nA software license is an agreement between you and the owner of a program which lets you perform certain activities which would otherwise constitute an infringement under copyright law. The software license usually answers questions such as:\nThe price of the software and the licensing fees, if any, are sometimes discussed in the licensing agreement, but usually it's described elsewhere.\nIf you read the definitions below and you're still scratching your head, check out Categories of Free and Non-Free Software which includes a helpful diagram.\nFree vs Proprietary:\nWhen you hear the phrase \"free software\" or \"free software license,\" \"free\" is referring to your rights and permissions (\"free as in freedom\" or \"free as in free speech\"). In other words, a free software license gives you more rights than a proprietary license. You can usually copy, modify, and redistribute free software without paying a fee or obtaining permission from the developers and distributors. In most cases \"free software\" won't cost you anything, but that's not always the case – in this instance the word free is making no assertion whatsoever about the price of the software. Proprietary software puts more restrictions and limits on your legal permission to copy, modify, and distribute the program.\nFree, Open-Source or FOSS?",
+        "first_answer": "A software license is an agreement between you and the program owner that lets you perform activities that would otherwise infringe copyright. For example, in the passage, “free software” gives you more rights—you can usually copy, modify, and redistribute it without paying a fee or obtaining permission—while proprietary software puts more restrictions and limits on those same activities. The passage also clarifies that “free” refers to rights and freedom, not price; free software may still cost something.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; withheld: Teacher nomination retained. This observation provides no independently admitted matching contract. proposed: Evidence available for a domain verifier.",
+        "teacher_call_ms": 12479.680115,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "489842f7396ca4eb5a6ff56fcb17c5556223b2697964f30368967505f7d8ce16",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "explanation_boundary",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nCTComms sends on average 2 million emails monthly on behalf of o",
+            "teacher_positions": 613
+          },
+          {
+            "id": "a88c3d166adae826da40d8c0d87ff062facbfeb697f01bc942a020a56f342f43",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Explain a concept from the passage using an example supported by the passage",
+              "who": "A reader/learner and the software owner/developer",
+              "where": "In the passage's discussion of software licensing and free vs proprietary software",
+              "when": "When reading the passage and applying its definitions to software licenses",
+              "why": "The passage defines software licenses and contrasts free and proprietary licenses, with the example of free software granting more rights to copy, modify, and/"
+            },
+            "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nCTComms sends on average 2 million emails monthly on behalf of o",
+            "teacher_positions": 827
+          }
+        ]
+      }
+    },
+    {
+      "name": "T26",
+      "group": "metamathqa-50k",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "When four positive integers are divided by $11$, the remainders are $2,$ $4,$ $6,$ and $8,$ respectively.\n\nWhen the sum of the four integers is divided by $11$, what is the remainder?",
+        "first_answer": "The remainders add to \\(2+4+6+8=20\\). Since \\(20 \\equiv 9 \\pmod{11}\\), the remainder is **9**.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; withheld: Teacher nomination retained. This observation provides no independently admitted matching contract. proposed: Evidence available for a domain verifier.",
+        "teacher_call_ms": 3258.25954,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "b830becc4b94d514fcd1b963279f55df702a640b5fb8ae678e26d3e552694c90",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "basic_math",
+            "teaching_issue": "missing verified binding",
+            "prompt": "When four positive integers are divided by $11$, the remainders are $2,$ $4,$ $6,$ and $8,$ respectively.\n\nWhen the sum of the four integers is divided by $11$,",
+            "teacher_positions": 242
+          },
+          {
+            "id": "d99aea8978fe24b2b468f4d34530706e8284a91133d954beeeb85adf6d4782e2",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Determine the remainder when the sum of four integers is divided by 11",
+              "who": "The four positive integers and the student/teacher solving the problem",
+              "where": "In the math problem about division remainders",
+              "when": "When the four integers are divided by 11 and their remainders are 2, 4, 6, and 8",
+              "why": "The evidence supports adding the remainders because the sum of the integers modulo 11 equals the sum of their remainders modulo 11; the teacher nomination is un"
+            },
+            "prompt": "When four positive integers are divided by $11$, the remainders are $2,$ $4,$ $6,$ and $8,$ respectively.\n\nWhen the sum of the four integers is divided by $11$,",
+            "teacher_positions": 408
+          }
+        ]
+      }
+    },
+    {
+      "name": "T27",
+      "group": "self-oss-instruct",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Write a Python function that takes a base64-encoded string, returns the JSON data stored in the string, and validates the data against a given type.\n\nGiven a base64-encoded JSON string like `\"` and a type hint like `List[Dict[str, str]]`, the function should return the decoded JSON data as a list of dictionaries, each of which has a string key and string value. You can assume that the base64 string is always valid and the JSON data is always well-formed.",
+        "first_answer": "No answer delivered.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; no offline reviewer decision matched this row.",
+        "teacher_call_ms": 19704.998996,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "matching_reviewer_receipts": []
+      }
+    },
+    {
+      "name": "T28",
+      "group": "smol-constraints",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Your response should contain at least 3 sentences. Your response must have 2 sections. Mark the beginning of each section with SECTION X, such as: SECTION 1. In your response, the word \"environment\" should appear at least 2 times. Include keywords \"sustainability\" and \"ecosystem\" in the response. Your answer must contain a title, wrapped in double angular brackets, such as <<Understanding the Environment>>.",
+        "first_answer": "<<Understanding the Environment>>\nSECTION 1. The environment benefits when sustainability is treated as a practical design principle. In an ecosystem, careful planning reduces waste and supports resilient communities.\nSECTION 2. The environment also improves when ecosystem services are protected and sustainability is measured over time. That approach keeps the environment healthier, strengthens the ecosystem, and makes sustainability visible in daily decisions.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; proposed: Evidence available for a domain verifier. withheld: Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "teacher_call_ms": 17772.460604,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "66ab5f0a454703cde5b6570432e519893c1f486731108331c5e10d0054761d83",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "A completed fallback as a proposed lesson",
+              "who": "Teacher nomination",
+              "where": "No independently admitted matching contract",
+              "when": "Current observation",
+              "why": "Evidence is missing"
+            },
+            "prompt": "Your response should contain at least 3 sentences. Your response must have 2 sections. Mark the beginning of each section with SECTION X, such as: SECTION 1. In",
+            "teacher_positions": 409
+          },
+          {
+            "id": "bc99d020da82f3c73fc5af4b903b457bb05b3346247291da249dec22b31c42c0",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "clarification",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Your response should contain at least 3 sentences. Your response must have 2 sections. Mark the beginning of each section with SECTION X, such as: SECTION 1. In",
+            "teacher_positions": 277
+          }
+        ]
+      }
+    },
+    {
+      "name": "T29",
+      "group": "smol-magpie-ultra",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "I have a text that I would like you to help me with. It is a descriptive essay about a location. I am looking for general editing to improve grammar, clarity, and the overall flow of the writing. Here is the essay:\n\n\"The tiny town of Jackson Hole is located in the heart of the Rocky Mountains, surrounded by towering trees and majestic mountains. In the winter time it looks just like a picture postcard, with the snow peaked mountains, frozen lakes and frosty trees. When you enter the town you instantly get this feeling of old western charm, with the old wooden buildings and boardwalks. It makes you feel like you are walking in to the past. In the summer the town comes alive, many tourists come to visit to enjoy the beautiful scenery and the many outdoor activities such as hiking, biking and whitewater rafting that is available. In the evenings you can walk along the boardwalk and visit the many shops, bars and restaurants that line the streets of this quaint little town.\"\n\nI would appreciate your editing suggestions for this essay.",
+        "first_answer": "Here’s a polished version:\n\n“The tiny town of Jackson Hole sits in the heart of the Rocky Mountains, surrounded by towering trees and majestic peaks. In winter, it looks like a postcard: snow-capped mountains, frozen lakes, and frosty trees. As soon as you enter the town, you feel an old Western charm—wooden buildings and boardwalks that make",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; no offline reviewer decision matched this row.",
+        "teacher_call_ms": 27647.162177,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "matching_reviewer_receipts": []
+      }
+    },
+    {
+      "name": "T30",
+      "group": "smol-rewrite",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more friendly and approachable while maintaining its main points.\n\nUser input:\nDavid,\n\nI noticed that the materials for the collaborative project were not submitted by the deadline. This is causing a lot of issues for the team and is not helping our students. I need these materials ASAP, or we might have to reconsider your involvement in this project.\n\nBest,\nEmily Thompson",
+        "first_answer": "David,\n\nI wanted to reach out because the materials for the collaborative project haven’t been submitted by the deadline yet. That’s causing a lot of issues for the team and isn’t helping our students. I’d really like to keep this project moving, so could you please send the materials as soon as possible? If they don’t arrive soon, we may need to reconsider how you’re involved—but I hope we can solve this together.\n\nBest,\nEmily Thompson",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; withheld: Teacher nomination retained. This observation provides no independently admitted matching contract. proposed: Evidence available for a domain verifier.",
+        "teacher_call_ms": 13178.013341,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The router could not confidently bind the requested response format. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "6116f7cc0831744ce3b7de160bf068d76e68d930668f97c23ad37de3150b7ecc",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "explanation_boundary",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more friendly and approachable while maintaining its mai",
+            "teacher_positions": 300
+          },
+          {
+            "id": "94f2a30b20bbc619c7be00b36b8a3b621446b60591f5369c1287ce26ce6a963c",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Rewrite a message to be more friendly and approachable while maintaining its main points",
+              "who": "Emily Thompson to David",
+              "where": "A collaborative project context",
+              "when": "After the materials deadline has passed",
+              "why": "The observation shows the rewrite preserves the main points and softens the tone, but no independently admitted matching contract is provided"
+            },
+            "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more friendly and approachable while maintaining its mai",
+            "teacher_positions": 492
+          }
+        ]
+      }
+    },
+    {
+      "name": "T31",
+      "group": "smol-summarize",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using second or third person pronouns.\n\nUser input:\nHi Emily,\n\nI've reviewed the draft script and promotional materials, and I think they look great! The information is clear, concise, and accessible. I don't have any major suggestions for changes.\n\nI'll send the FAQ sheet and educational materials to you by tomorrow for your review. Once we have all the components finalized, we can start distributing them to parents and promoting the Q&A session.\n\nThank you for your leadership and dedication to this project. I'm looking forward to seeing the positive impact our campaign will have on our community's health and well-being.\n\nBest,\nMichael",
+        "first_answer": "Michael reviewed the draft script and promotional materials, finding the information clear, concise, and accessible with no major change suggestions. Michael will send the FAQ sheet and educational materials to Emily by tomorrow for review, then finalize the components and distribute the components to parents while promoting the Q&A session. Michael expresses appreciation for Emily's leadership and dedication and anticipates a positive impact on community health and well-being.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; proposed: Evidence available for a domain verifier. withheld: Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "teacher_call_ms": 20568.834075,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "58d732ef9f74d3d5cad4a3c29c66d683078d5136a8b7b3fbf3956988f40f78f5",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "concise objective summary of the input text in up to three sentences",
+              "who": "Michael and Emily",
+              "where": "the draft script, promotional materials, FAQ sheet, educational materials, and Q&A session",
+              "when": "before the FAQ sheet and educational materials are sent by tomorrow",
+              "why": "the source text contains the review, the planned distribution, and the appreciation, so the summary can be grounded in it; no independently admitted matching-to"
+            },
+            "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using ",
+            "teacher_positions": 576
+          },
+          {
+            "id": "7523ce310a645f516bb1834e42a951385e6dbc12e0af5ae4f432aba698b631de",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "explanation_boundary",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using ",
+            "teacher_positions": 379
+          }
+        ]
+      }
+    },
+    {
+      "name": "T32",
+      "group": "fineweb-edu",
+      "expected": "Record the teaching and subsequent serving decisions.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nHold the salt: UCLA engineers develop revolutionary new desalination membrane\nProcess uses atmospheric pressure plasma to create filtering 'brush layer'\nDesalination can become more economical and used as a viable alternate water resource.\nBy Wileen Wong Kromhout\nOriginally published in UCLA Newsroom\nResearchers from the UCLA Henry Samueli School of Engineering and Applied Science have unveiled a new class of reverse-osmosis membranes for desalination that resist the clogging which typically occurs when seawater, brackish water and waste water are purified.\nThe highly permeable, surface-structured membrane can easily be incorporated into today's commercial production system, the researchers say, and could help to significantly reduce desalination operating costs. Their findings appear in the current issue of the Journal of Materials Chemistry.\nReverse-osmosis (RO) desalination uses high pressure to force polluted water through the pores of a membrane. While water molecules pass through the pores, mineral salt ions, bacteria and other impurities cannot. Over time, these particles build up on the membrane's surface, leading to clogging and membrane damage. This scaling and fouling places higher energy demands on the pumping system and necessitates costly cleanup and membrane replacement.\nThe new UCLA membrane's novel surface topography and chemistry allow it to avoid such drawbacks.\n\"Besides possessing high water permeability, the new membrane also shows high rejection characteristics and long-term stability,\" said Nancy H. Lin, a UCLA Engineering senior researcher and the study's lead author. \"Structuring the membrane surface does not require a long reaction time, high reaction temperature or the use of a vacuum chamber.",
+        "first_answer": "Concept: **reverse-osmosis desalination can be made more economical by structuring the membrane surface to resist clogging.** In RO, high pressure forces polluted water through membrane pores; water molecules pass through, while mineral salt ions, bacteria and other impurities are rejected. Over time, those particles build up on the surface, causing scaling and fouling, higher pumping-energy demands, and costly cleanup or membrane replacement.\n\nExample supported by the passage: UCLA’s new membrane uses atmospheric pressure plasma to create a filtering “brush layer.” This surface topography and chemistry give it high water permeability, high rejection characteristics and long-term stability, so it can avoid the clogging and damage that typically occur when seawater, brackish water and waste water are purified—and it could be incorporated into today’s commercial production system to reduce desalination operating costs.",
+        "second_answer": "No answer delivered.",
+        "learned": "unrecognized; proposed: Evidence available for a domain verifier. withheld: Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "teacher_call_ms": 16238.027952,
+        "training_route": "ANPM → Inkling fallback",
+        "prior_seen_route": "Offline deferral",
+        "graphs_added": [],
+        "after_why": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "matching_reviewer_receipts": [
+          {
+            "id": "9afda3c33baab9657776e3d76d22dc5a840de440392f3ec7bdffe61f89213b56",
+            "kind": "inquiry",
+            "decision": "proposed",
+            "reason": "Evidence available for a domain verifier.",
+            "teaching_issue": "missing verified binding",
+            "five_w": {
+              "what": "Explain a concept from a passage using an example supported by the passage",
+              "who": "UCLA researchers and the commercial desalination system/water users affected by clogging and operating costs",
+              "where": "UCLA Henry Samueli School of Engineering and Applied Science; Journal of Materials Chemistry; commercial production systems for seawater, brackish water and w",
+              "when": "When reverse-osmosis desalination is used and membranes clog over time",
+              "why": "The passage supports the concept with the atmospheric-pressure-plasma brush layer example and its high permeability, rejection, stability, and cost-reduction"
+            },
+            "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nHold the salt: UCLA engineers develop revolutionary new desalina",
+            "teacher_positions": 915
+          },
+          {
+            "id": "7eb844ed0d65fc473e76125c2380a8ff9cee869c67b36fa4b23b4f5c7d4052e5",
+            "kind": "request",
+            "decision": "withheld",
+            "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+            "proposed_domain": "explanation_boundary",
+            "teaching_issue": "missing verified binding",
+            "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nHold the salt: UCLA engineers develop revolutionary new desalina",
+            "teacher_positions": 582
+          }
+        ]
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "T01",
+      "name": "T01 · everyday-conversations",
+      "prompt": "Hey!",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 199,
+        "elapsed_ms": 2132.739877,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 43.395769,
+        "reason": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T02",
+      "name": "T02 · fineweb-edu",
+      "prompt": "What question can this passage answer? Give the question and an answer grounded in the passage.\n\nSource passage:\nThe Independent Jane\nFor all the love, romance and scandal in Jane Austen’s books, what they are really about is freedom and independence. Independence of thought and the freedom to choose.\nElizabeth’s refusal of Mr. Collins offer of marriage showed an independence seldom seen in heroines of the day. Her refusal of Mr. Darcy while triggered by anger showed a level of independence that left him shocked and stunned.\nThe freedom she exhibited in finally accepting him in direct defiance of Lady Catherine and knowing her father would disapprove was unusual even for Austen. In her last book Anne Elliot is persuaded to refuse Captain Wentworth at Lady Russel’s insistence.\nAlthough Jane played by the rules of the day, all of her writing is infused with how she wanted life to be. She ‘screams’ her outrage at the limitations for women in Emma.\nWhen accosted by Mrs. Elton, Jane Fairfax says,\n“Excuse me, ma’am, but this is by no means my intention; I make no inquiry myself, and should be sorry to have any made by my friends. When I am quite determined as to the time, I am not at all afraid of being long unemployed. There are places in town, offices, where inquiry would soon produce something — offices for the sale, not quite of human flesh, but of human intellect.”\n“Oh! my dear, human flesh! You quite shock me; if you mean a fling at the slave-trade, I assure you Mr. Suckling was always rather a friend to the abolition.”\n“I did not mean, I was not thinking of the slave-trade,” replied Jane; “governess-trade, I assure you, was all that I had in view; widely different certainly, as to the guilt of those who carry it on; but as to the greater misery of the victims, I do not know where it lies.”\nThat same sentiment is emphasized in Emma’s shock when Mrs.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1218,
+        "elapsed_ms": 13597.994157,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 7.997111,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T03",
+      "name": "T03 · metamathqa-50k",
+      "prompt": "Each slice of cheesecake contains 350 calories.  If there are a total of 2800 calories in every cheesecake, and Kiley ate 25% of the cheesecake, how many slices of cheesecake did Kiley eat?",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1079,
+        "elapsed_ms": 15475.378502,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.557683,
+        "reason": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T04",
+      "name": "T04 · self-oss-instruct",
+      "prompt": "Write a Python function that takes in a filename and returns the loaded unpickled object from the file.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 487,
+        "elapsed_ms": 6613.095169,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.499849,
+        "reason": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T05",
+      "name": "T05 · smol-constraints",
+      "prompt": "Your entire response should be in English, and in all lowercase letters. no capital letters are allowed. in your response, the word 'the' should appear at least 5 times. the response must contain exactly 3 bullet points. use the markdown bullet points such as: * this is point 1. include keywords health benefits, natural remedy, anti-inflammatory. your answer must contain a title, wrapped in double angular brackets, such as <<the power of turmeric>>. there should be 2 paragraphs. paragraphs are separated with the markdown divider: ***\n\nturmeric is a bright yellow spice that has been used for centuries in cooking and traditional medicine. it is known for its numerous health benefits and is considered a natural remedy for various ailments. one of the key active compounds in turmeric is curcumin, which has powerful anti-inflammatory properties. these properties make turmeric an effective natural remedy for reducing inflammation and pain in the body.\n\n*** * this is point 1: turmeric's anti-inflammatory effects are beneficial for conditions like arthritis and joint pain. * this is point 2: the spice can be easily incorporated into daily meals or taken as a supplement for maximum health benefits. * this is point 3: due to its natural remedy status, turmeric is a safe and accessible option for many people seeking alternative treatments.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1432,
+        "elapsed_ms": 20405.510057,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.696876,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T06",
+      "name": "T06 · smol-magpie-ultra",
+      "prompt": "Jim has won a vacation at a lake resort and can choose to travel to either lake A or lake B. Lake A has a 20% chance of rain spoiling the vacation while lake B has a 40% chance of rain. The cost of travel to lake A is $200 higher than that to lake B. What are some factors Jim might consider in making a decision on which lake to choose.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1181,
+        "elapsed_ms": 17108.179726,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 5.142623,
+        "reason": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T07",
+      "name": "T07 · smol-rewrite",
+      "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more concise while preserving its core meaning.\n\nUser input:\nHey Alex,\n\nI hope you're doing well! It's been a while since we met at the film festival last year. I was the one with the short film about the old abandoned factory. Anyway, I'm reaching out because I'm currently working on my thesis film project and I could really use some advice on cinematography. I remember our conversation about visual storytelling and I was hoping you might have some tips or insights to share.\n\nMy film is a drama set in a small town, and I want to capture the mood and atmosphere of the location through my cinematography. I'm planning to shoot on location next month, but I'm still trying to figure out the best way to approach it. If you have any suggestions or resources you could point me to, I would be incredibly grateful.\n\nAlso, I heard from a mutual friend that you're having a photography exhibition soon. Congratulations! I would love to attend if you don't mind sending me the details.\n\nThanks in advance for any help you can provide. I really appreciate it.\n\nBest,\nJordan",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1049,
+        "elapsed_ms": 13335.910472,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 7.162871,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T08",
+      "name": "T08 · smol-summarize",
+      "prompt": "Source task instructions:\nExtract and present the main key point of the input text in one very short sentence, including essential details like dates or locations if necessary.\n\nUser input:\nHi Sarah,\n\nI hope you're doing well! I wanted to reach out because I've been struggling with a student in my class who is significantly behind in reading comprehension. I remember you mentioning some effective strategies during our last conversation, and I was wondering if you could share some resources or tips that might help me support this student better.\n\nAny advice would be greatly appreciated! Let me know if you have time to chat further about this.\n\nBest,\nEmily",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 399,
+        "elapsed_ms": 3463.81435,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 5.861197,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T09",
+      "name": "T09 · everyday-conversations",
+      "prompt": "Hello",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 246,
+        "elapsed_ms": 2651.522339,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 4.736761,
+        "reason": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T10",
+      "name": "T10 · fineweb-edu",
+      "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nTaking Play Seriously\nBy ROBIN MARANTZ HENIG\nPublished: February 17, 2008\nOn a drizzly Tuesday night in late January, 200 people came out to hear a psychiatrist talk rhapsodically about play -- not just the intense, joyous play of children, but play for all people, at all ages, at all times. (All species too; the lecture featured touching photos of a polar bear and a husky engaging playfully at a snowy outpost in northern Canada.) Stuart Brown, president of the National Institute for Play, was speaking at the New York Public Library's main branch on 42nd Street. He created the institute in 1996, after more than 20 years of psychiatric practice and research persuaded him of the dangerous long-term consequences of play deprivation. In a sold-out talk at the library, he and Krista Tippett, host of the public-radio program ''Speaking of Faith,'' discussed the biological and spiritual underpinnings of play. Brown called play part of the ''developmental sequencing of becoming a human primate. If you look at what produces learning and memory and well-being, play is as fundamental as any other aspect of life, including sleep and dreams.''\nThe message seemed to resonate with audience members, who asked anxious questions about what seemed to be the loss of play in their children's lives. Their concern came, no doubt, from the recent deluge of eulogies to play . Educators fret that school officials are hacking away at recess to make room for an increasingly crammed curriculum. Psychologists complain that overscheduled kids have no time left for the real business of childhood: idle, creative, unstructured free play. Public health officials link insufficient playtime to a rise in childhood obesity. Parents bemoan the fact that kids don't play the way they themselves did -- or think they did.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1159,
+        "elapsed_ms": 12981.80107,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.99434,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T11",
+      "name": "T11 · metamathqa-50k",
+      "prompt": "If Andy and Bob spent the same amount on snacks, and Andy bought a can of soda for $1 and two hamburgers for $2 each, while Bob ordered two sandwiches for $3 and a can of fruit drink, what is the cost of Bob's fruit drink?",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 614,
+        "elapsed_ms": 8323.947085,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 5.518127,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T12",
+      "name": "T12 · self-oss-instruct",
+      "prompt": "Using bitwise operators, write a Python function to add two non-negative integers without using the addition operator.\n\nYour code should pass the following assertions:\n```python\nassert add_without_plus(7, 8) == 15\nassert add_without_plus(1, 2) == 3\n```",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 695,
+        "elapsed_ms": 9837.675227,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 12.353861,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T13",
+      "name": "T13 · smol-constraints",
+      "prompt": "Your response should contain less than 100 words. Use number placeholders for [age] and [year]. At the end of your response, please explicitly add a postscript starting with P.S. Answer the following question: How does the concept of retirement change with the increasing life expectancy in [country]?",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1030,
+        "elapsed_ms": 15792.100464,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.754247,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T14",
+      "name": "T14 · smol-magpie-ultra",
+      "prompt": "I have 500 data points for local home prices which range from 200,000 to 1,000,000 dollars.  The mean of the data is 430,000 dollars and the standard deviation is 150,000 dollars.  95 percent of the data points lie between 200,000 and 660,000 dollars.  How does my data fit the 68 95 99.7 rule?",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1329,
+        "elapsed_ms": 19705.639064,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.357932,
+        "reason": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T15",
+      "name": "T15 · smol-rewrite",
+      "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more professional and formal while retaining its essential content.\n\nUser input:\nHey Sarah,\n\nHope you're doing well. So, I've been getting a bunch of complaints from the users about their browsers being super slow. It's driving them nuts! I've tried a few things but nothing seems to be working. Could you take a look at it? It's kinda urgent.\n\nCheers,\nAlex",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 626,
+        "elapsed_ms": 7706.116275,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 7.274148,
+        "reason": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T16",
+      "name": "T16 · smol-summarize",
+      "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using second or third person pronouns.\n\nUser input:\nHi Emily,\n\nThanks for your email. I've been mulling over the data as well and I have a few initial thoughts:\n\n1) The cross-national differences in youth political engagement are striking, especially the much higher levels of participation in the emerging democracies. I think this speaks to the \"critical elections\" idea you mentioned.\n\n2) I was surprised by the gender gap in political interest and efficacy, even in the established democracies. This seems to contradict some of the previous literature.\n\n3) The relationship between political discussion frequency and turnout is weaker than I expected. I wonder if this varies by type of discussion (e.g. online vs. in-person, with family vs. friends).\n\nAs for the theoretical framework, I agree that focusing on critical elections and formative experiences is a good way to go. We could maybe even relate this to the idea of \"impressionable years\" from the psychology literature.\n\nI'm happy to start outlining the paper based on these ideas, unless you have other suggestions. Let me know what you think!\n\nBest,\nAlex",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1149,
+        "elapsed_ms": 15779.009266,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 7.216214,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T17",
+      "name": "T17 · everyday-conversations",
+      "prompt": "Hi.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 198,
+        "elapsed_ms": 1790.944771,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 4.78005,
+        "reason": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T18",
+      "name": "T18 · fineweb-edu",
+      "prompt": "What question can this passage answer? Give the question and an answer grounded in the passage.\n\nSource passage:\nHow do you get HIV?\nHIV can be passed on when infected bodily fluid, such as blood or semen, is passed into an uninfected person. Semen is the liquid which is released from a man's penis during sex which carries sperm. It can be infected with HIV or AIDS when someone is HIV positive or is carrying the AIDS virus. This can happen during unprotected sex. For example when two people have sex without using a condom when one partner is already infected, or between drug users who inject and share needles.\nIt can't be transmitted by things like coughing, sneezing, kissing, sharing a toilet seat, swimming pools, sweat and tears.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 795,
+        "elapsed_ms": 9961.559201,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 5.986872,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T19",
+      "name": "T19 · metamathqa-50k",
+      "prompt": "For a project, a builder purchased 7 boxes of bolts with each box containing 11 bolts.  He purchased x boxes of nuts with each box containing 15 nuts. He ended up finishing the project 6 days early and with 3 bolts and 6 nuts left over. How many bolts and nuts did he use for the project?\nIf we know the answer to the above question is 113, what is the value of unknown variable x?",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 841,
+        "elapsed_ms": 11990.980853,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.058018,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T20",
+      "name": "T20 · self-oss-instruct",
+      "prompt": "Write a Python function that takes a filepath and returns the same path but with all the relative parent directory references (e.g., `..`) resolved. The function should also handle the case where the filepath begins with a single leading slash (e.g., `/dir/..`).\n\nYour code should pass the following assertions:\n```python\nassert resolve_relative_references(\"/dir1/dir2/../dir3\") == \"/dir1/dir3\"\nassert resolve_relative_references(\"dir1/dir2/dir3/..\") == \"dir1/dir2\"\nassert resolve_relative_references(\"dir1/../dir2/../dir3\") == \"dir3\"\n```",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1318,
+        "elapsed_ms": 19849.499941,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 5.599986,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T21",
+      "name": "T21 · smol-constraints",
+      "prompt": "What are some tips for managing stress in a busy work environment? Your response should contain at least 3 bullet points. Use the markdown bullet points such as: * This is point 1.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "rejected",
+        "positions": 302,
+        "elapsed_ms": 4338.983183,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 7.415641,
+        "reason": "No admitted explanation graph unambiguously covers the requested parts. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T22",
+      "name": "T22 · smol-magpie-ultra",
+      "prompt": "Consider a triangle ABC where the measures of the angles opposite sides a, b, and c are denoted A, B, and C respectively, and where the lengths of the sides are integers.  Show that the following relationship holds when A = 90 and one considers side c to be the hypotenuse of this right triangle, and then consider the case where A, B and C are all equal (an equilateral triangle) to see how this relationship changes.\n\nThe relationship is this:  \n\nc^2 = a^2 + b^2 + 2ab * cos(C)\n\nThis is of course the law of cosines fundamental to various trigonometric and geometric relationships.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1286,
+        "elapsed_ms": 19531.444276,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 5.50829,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T23",
+      "name": "T23 · smol-rewrite",
+      "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more friendly and approachable while maintaining its main points.\n\nUser input:\nSamantha,\n\nI read your latest comments on the paper, and I must say I'm disappointed. Your suggestions seem to completely ignore the fundamental principles of Marxist theory. How can you expect our readers to take us seriously if we dilute our arguments with capitalist-friendly data?\n\nWe need to stick to the original methodology. Your point of view is simply outdated and irrelevant in this context.\n\nBest,\nLeonid",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 824,
+        "elapsed_ms": 10973.609089,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 5.278361,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T24",
+      "name": "T24 · smol-summarize",
+      "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using second or third person pronouns.\n\nUser input:\nEmily,\n\n\"English Sounds\" is a great recommendation - I'll definitely check it out. And I love the idea of having students record themselves. That kind of self-analysis can be so powerful.\n\nA virtual coffee chat next Wednesday sounds perfect. I'm free anytime after 2 pm my time (Eastern). Just let me know what time works for you and I'll send over a Zoom link.\n\nI'm really excited about the idea of proposing a workshop for the conference. Our combined insights could make for a really engaging and practical session. We could each present some strategies that have worked well for us and then facilitate a group discussion where attendees can share their own experiences and ideas.\n\nLet me know if you want to brainstorm a title or outline before our chat.\n\nLooking forward to catching up more next week!\n\nBest,\nJordan",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1261,
+        "elapsed_ms": 17925.998794,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 13.011198,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T25",
+      "name": "T25 · fineweb-edu",
+      "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nCTComms sends on average 2 million emails monthly on behalf of over 125 different charities and not for profits.\nTake the complexity of technology and stir in the complexity of the legal system and what do you get? Software licenses! If you've ever attempted to read one you know how true this is, but you have to know a little about software licensing even if you can't parse all of the fine print.\nBy: Chris Peters\nMarch 10, 2009\nA software license is an agreement between you and the owner of a program which lets you perform certain activities which would otherwise constitute an infringement under copyright law. The software license usually answers questions such as:\nThe price of the software and the licensing fees, if any, are sometimes discussed in the licensing agreement, but usually it's described elsewhere.\nIf you read the definitions below and you're still scratching your head, check out Categories of Free and Non-Free Software which includes a helpful diagram.\nFree vs Proprietary:\nWhen you hear the phrase \"free software\" or \"free software license,\" \"free\" is referring to your rights and permissions (\"free as in freedom\" or \"free as in free speech\"). In other words, a free software license gives you more rights than a proprietary license. You can usually copy, modify, and redistribute free software without paying a fee or obtaining permission from the developers and distributors. In most cases \"free software\" won't cost you anything, but that's not always the case – in this instance the word free is making no assertion whatsoever about the price of the software. Proprietary software puts more restrictions and limits on your legal permission to copy, modify, and distribute the program.\nFree, Open-Source or FOSS?",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1085,
+        "elapsed_ms": 12494.073941,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 8.222361,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T26",
+      "name": "T26 · metamathqa-50k",
+      "prompt": "When four positive integers are divided by $11$, the remainders are $2,$ $4,$ $6,$ and $8,$ respectively.\n\nWhen the sum of the four integers is divided by $11$, what is the remainder?",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 321,
+        "elapsed_ms": 3267.530382,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.481157,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T27",
+      "name": "T27 · self-oss-instruct",
+      "prompt": "Write a Python function that takes a base64-encoded string, returns the JSON data stored in the string, and validates the data against a given type.\n\nGiven a base64-encoded JSON string like `\"` and a type hint like `List[Dict[str, str]]`, the function should return the decoded JSON data as a list of dictionaries, each of which has a string key and string value. You can assume that the base64 string is always valid and the JSON data is always well-formed.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1259,
+        "elapsed_ms": 19715.604468,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.931709,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T28",
+      "name": "T28 · smol-constraints",
+      "prompt": "Your response should contain at least 3 sentences. Your response must have 2 sections. Mark the beginning of each section with SECTION X, such as: SECTION 1. In your response, the word \"environment\" should appear at least 2 times. Include keywords \"sustainability\" and \"ecosystem\" in the response. Your answer must contain a title, wrapped in double angular brackets, such as <<Understanding the Environment>>.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 899,
+        "elapsed_ms": 17785.804003,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.944744,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T29",
+      "name": "T29 · smol-magpie-ultra",
+      "prompt": "I have a text that I would like you to help me with. It is a descriptive essay about a location. I am looking for general editing to improve grammar, clarity, and the overall flow of the writing. Here is the essay:\n\n\"The tiny town of Jackson Hole is located in the heart of the Rocky Mountains, surrounded by towering trees and majestic mountains. In the winter time it looks just like a picture postcard, with the snow peaked mountains, frozen lakes and frosty trees. When you enter the town you instantly get this feeling of old western charm, with the old wooden buildings and boardwalks. It makes you feel like you are walking in to the past. In the summer the town comes alive, many tourists come to visit to enjoy the beautiful scenery and the many outdoor activities such as hiking, biking and whitewater rafting that is available. In the evenings you can walk along the boardwalk and visit the many shops, bars and restaurants that line the streets of this quaint little town.\"\n\nI would appreciate your editing suggestions for this essay.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1385,
+        "elapsed_ms": 27658.332945,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.55912,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T30",
+      "name": "T30 · smol-rewrite",
+      "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more friendly and approachable while maintaining its main points.\n\nUser input:\nDavid,\n\nI noticed that the materials for the collaborative project were not submitted by the deadline. This is causing a lot of issues for the team and is not helping our students. I need these materials ASAP, or we might have to reconsider your involvement in this project.\n\nBest,\nEmily Thompson",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 723,
+        "elapsed_ms": 13192.417503,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 5.588438,
+        "reason": "The router could not confidently bind the requested response format. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T31",
+      "name": "T31 · smol-summarize",
+      "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using second or third person pronouns.\n\nUser input:\nHi Emily,\n\nI've reviewed the draft script and promotional materials, and I think they look great! The information is clear, concise, and accessible. I don't have any major suggestions for changes.\n\nI'll send the FAQ sheet and educational materials to you by tomorrow for your review. Once we have all the components finalized, we can start distributing them to parents and promoting the Q&A session.\n\nThank you for your leadership and dedication to this project. I'm looking forward to seeing the positive impact our campaign will have on our community's health and well-being.\n\nBest,\nMichael",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1091,
+        "elapsed_ms": 20581.28687,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.420945,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T32",
+      "name": "T32 · fineweb-edu",
+      "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nHold the salt: UCLA engineers develop revolutionary new desalination membrane\nProcess uses atmospheric pressure plasma to create filtering 'brush layer'\nDesalination can become more economical and used as a viable alternate water resource.\nBy Wileen Wong Kromhout\nOriginally published in UCLA Newsroom\nResearchers from the UCLA Henry Samueli School of Engineering and Applied Science have unveiled a new class of reverse-osmosis membranes for desalination that resist the clogging which typically occurs when seawater, brackish water and waste water are purified.\nThe highly permeable, surface-structured membrane can easily be incorporated into today's commercial production system, the researchers say, and could help to significantly reduce desalination operating costs. Their findings appear in the current issue of the Journal of Materials Chemistry.\nReverse-osmosis (RO) desalination uses high pressure to force polluted water through the pores of a membrane. While water molecules pass through the pores, mineral salt ions, bacteria and other impurities cannot. Over time, these particles build up on the membrane's surface, leading to clogging and membrane damage. This scaling and fouling places higher energy demands on the pumping system and necessitates costly cleanup and membrane replacement.\nThe new UCLA membrane's novel surface topography and chemistry allow it to avoid such drawbacks.\n\"Besides possessing high water permeability, the new membrane also shows high rejection characteristics and long-term stability,\" said Nancy H. Lin, a UCLA Engineering senior researcher and the study's lead author. \"Structuring the membrane surface does not require a long reaction time, high reaction temperature or the use of a vacuum chamber.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "grade": "unrecognized",
+        "positions": 1082,
+        "elapsed_ms": 16258.301344,
+        "reason": "Foreground acquisition on the original prompt. Native inference ran before the separate queue review."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.894364,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    }
+  ],
+  "sources": [
+    "../../first-pass/results.json",
+    "../before-originals.json",
+    "../after-originals.json",
+    "../../teaching-before.json",
+    "../../first-pass/teaching-after.json"
+  ]
+}

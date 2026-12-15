@@ -1,0 +1,2419 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "purchase-transfer",
+  "title": "Phase 3 · Buying both items",
+  "description": "Can ANPM find the cost of two items when the second costs several times as much as the first?",
+  "arm_names": [
+    "Before lesson",
+    "After lesson"
+  ],
+  "overview": {
+    "purpose": "Does a laptop example teach ANPM to price two related items on unfamiliar wording?",
+    "architecture": "A wording rule selects the first price and a multiplier. The graph computes the second price, then adds both.",
+    "baseline": "Results after ordinary public training for original and changed wording. Independent examples were held back.",
+    "candidate": "A separately qualified lesson on source 187. Numerical values can vary within the approved sentence structure.",
+    "method": "Check both operands and their source positions, the derived second price and the total in cents.",
+    "result": "The original returns $2,000. The changed printer question and all four independent versions defer. All four controls stay protected.",
+    "limits": "ANPM can vary the two quantities within a learned structure. This test shows no independent language transfer."
+  },
+  "method": [
+    {
+      "label": "Measurement",
+      "value": "A complete local answer or the time until deferral. Inkling was disconnected during all measured tests."
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Independent",
+      "value": "0/4 → 0/4",
+      "scope": "Correct verified answers"
+    },
+    {
+      "label": "Changed scope",
+      "value": "4/4 → 4/4",
+      "scope": "Protected decisions"
+    },
+    {
+      "label": "Original",
+      "value": "0/1 → 1/1",
+      "scope": "Correct verified answers"
+    },
+    {
+      "label": "Stream variant",
+      "value": "0/1 → 0/1",
+      "scope": "Correct verified answers"
+    },
+    {
+      "label": "Combined two-input lessons",
+      "value": "65 calls",
+      "scope": "13,232 Inkling positions shared by integer coaching and the related-price lesson. Count once across both studies."
+    },
+    {
+      "label": "Encoded two-input binding",
+      "value": "1 B",
+      "scope": "Selects the procedure and input order. Excludes contract, checkpoint and index bytes."
+    }
+  ],
+  "cases": [
+    {
+      "name": "S187 · Original",
+      "group": "Original · Related prices",
+      "expected": "$2000.00",
+      "predicted": "$2000.00",
+      "outcome": "Price + roles",
+      "correct": true,
+      "route_explanation": "Both items cost $2000.00. The first price is added to the second price.",
+      "details": {
+        "case_id": "S187",
+        "prompt": "Adam needs a new laptop and has two choices. The first laptop is $500, and the second laptop is 3 times as costly as the first laptop. How much would Adam have to spend if he decides to buy both?",
+        "expected": "$2000.00",
+        "family": "Related prices",
+        "stages": [
+          {
+            "name": "admission",
+            "label": "Use a verified connection from wording to ordered graph inputs",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": {
+                "domain": "basic_economics",
+                "policy": "typed-two-port.v1",
+                "operation": "bind_pair",
+                "shape": "7b5fa307e1c0567188468f67dcffbfd977fa28657d8f83b7322c9b169b6a9bfb"
+              },
+              "receipt_contract_id": "3144b92e0fde8584a41be6cbf979b2555e9e3ad2b264b71e1beaa6c1917da6cb"
+            },
+            "elapsed_us": 79453.72
+          },
+          {
+            "name": "relative_price",
+            "label": "Calculate with two new quantities on the shared pathway",
+            "status": "ok",
+            "details": {
+              "roles": {
+                "known_price": 500,
+                "multiplier": 3
+              },
+              "locations": [
+                [
+                  66,
+                  69
+                ],
+                [
+                  96,
+                  97
+                ]
+              ],
+              "graph_contract_id": "abc5d77e11af98e0824095d1111a85aa7ad37048efb3724798cb3cdd01c990ec",
+              "reader_contract_id": "3144b92e0fde8584a41be6cbf979b2555e9e3ad2b264b71e1beaa6c1917da6cb",
+              "output": 2000,
+              "result_cents": 200000,
+              "second_price": 1500
+            },
+            "elapsed_us": 3.24
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "ba45b042f18044ba888f0c898f653d0e",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "Adam needs a new laptop and has two choices. The first laptop is $500, and the second laptop is 3 times as costly as the first laptop. How much would Adam have to spend if he decides to buy both?",
+                  "route": "moc"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 97212.419
+          }
+        ],
+        "evidence": {
+          "id": "S187",
+          "source": 187,
+          "eligible": true,
+          "expected": 2000,
+          "answer": "$2000.00",
+          "route": "ANPM only",
+          "correct": true,
+          "grade": "Price + roles",
+          "reason": null,
+          "checks": {
+            "dollars": true,
+            "roles": true,
+            "second_price": true,
+            "cents": true,
+            "locations": true
+          },
+          "ms": 97.24425702006556
+        }
+      }
+    },
+    {
+      "name": "L01 · Independent",
+      "group": "Independent · Related prices",
+      "expected": "$1400.00",
+      "predicted": "Offline deferral",
+      "outcome": "Needs Inkling",
+      "correct": false,
+      "route_explanation": "No verified binding for this complete wording. Inkling was disconnected.",
+      "details": {
+        "case_id": "L01",
+        "prompt": "The first laptop costs $280. The second laptop costs 4 times as much as the first. How much would it cost to buy both?",
+        "expected": "$1400.00",
+        "family": "Related prices",
+        "stages": [
+          {
+            "name": "task_facets",
+            "label": "Requested work",
+            "status": "observed",
+            "details": {
+              "facets": [
+                "compute"
+              ],
+              "scores": {
+                "explain": 0.414212,
+                "compute": 0.810434,
+                "current_lookup": 0.021815,
+                "create_artifact": 0.036225,
+                "inspect_image": 0.063552,
+                "calendar": 0.031605
+              },
+              "threshold": 0.55,
+              "abstained": false,
+              "evidence": {
+                "compute": [
+                  "#",
+                  "time",
+                  "second"
+                ]
+              },
+              "spans": [
+                {
+                  "start": 0,
+                  "end": 27,
+                  "text": "The first laptop costs $280",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.027579,
+                    "compute": 0.364909,
+                    "current_lookup": 0.020004,
+                    "create_artifact": 0.036225,
+                    "inspect_image": 0.040285,
+                    "calendar": 0.031605
+                  }
+                },
+                {
+                  "start": 29,
+                  "end": 81,
+                  "text": "The second laptop costs 4 times as much as the first",
+                  "facets": [
+                    "compute"
+                  ],
+                  "scores": {
+                    "explain": 0.017875,
+                    "compute": 0.810434,
+                    "current_lookup": 0.021815,
+                    "create_artifact": 0.025977,
+                    "inspect_image": 0.025306,
+                    "calendar": 0.019773
+                  }
+                },
+                {
+                  "start": 83,
+                  "end": 117,
+                  "text": "How much would it cost to buy both",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.414212,
+                    "compute": 0.546189,
+                    "current_lookup": 0.020004,
+                    "create_artifact": 0.035799,
+                    "inspect_image": 0.063552,
+                    "calendar": 0.014667
+                  }
+                }
+              ],
+              "truncated": false,
+              "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+              "source": "offline supervised action clauses v2 · int8",
+              "scope": "Observed task requirements. Serving eligibility is decided independently."
+            },
+            "elapsed_us": 91748.191
+          },
+          {
+            "name": "normalize",
+            "label": "Normalize request",
+            "status": "ok",
+            "details": {
+              "source": "The first laptop costs $280. The second laptop costs 4 times as much as the first. How much would it cost to buy both?",
+              "normalized": "the first laptop costs 280 the second laptop costs 4 times as much as the first how much would it cost to buy both",
+              "clock_in_router_input": false
+            },
+            "elapsed_us": 19.319
+          },
+          {
+            "name": "route",
+            "label": "Recognize context and fields",
+            "status": "ok",
+            "details": {
+              "winners": {
+                "domain": "other",
+                "reference": "tomorrow",
+                "format": "iso"
+              },
+              "scores": {
+                "domain": {
+                  "calendar": 0.07559137635266486,
+                  "other": 0.9244086236473352
+                },
+                "format": {
+                  "iso": 0.6418741970093563,
+                  "weekday_iso": 0.35812580299064367
+                },
+                "reference": {
+                  "today": 0.22234086529430527,
+                  "tomorrow": 0.3338900120684753,
+                  "yesterday": 0.3122229867205204,
+                  "explicit": 0.13154613591669906
+                }
+              },
+              "margins": {
+                "domain": 0.8488172472946703,
+                "reference": 0.021667025347954894,
+                "format": 0.28374839401871266
+              },
+              "work": {
+                "router": "linear_ngram",
+                "features": 38,
+                "score_additions": 14,
+                "softmax_exp": 8,
+                "neural_macs": 0
+              },
+              "score_kind": "classifier output; uncalibrated"
+            },
+            "elapsed_us": 61.031
+          },
+          {
+            "name": "abstain",
+            "label": "Gate abstained",
+            "status": "abstain",
+            "details": {
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 3.398
+          },
+          {
+            "name": "admission",
+            "label": "No supported procedure",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 316.559
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "error",
+            "details": {
+              "error": "The connected teacher is disabled during local qualification.",
+              "clock_policy": "general_text"
+            },
+            "elapsed_us": 3506.463
+          },
+          {
+            "name": "router_feedback",
+            "label": "Record unanswered teacher fallback",
+            "status": "unanswered",
+            "details": {
+              "id": "00df74f88fc1caf17b3761bfb2a72c2c37c6c9609af63a00066f3dcc82d5d691",
+              "work_id": "00df74f88fc1caf17b3761bfb2a72c2c37c6c9609af63a00066f3dcc82d5d691",
+              "decision": "unanswered"
+            },
+            "elapsed_us": 36169.297
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "ab0d69db57514cb0939721d91645a33f",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "The first laptop costs $280. The second laptop costs 4 times as much as the first. How much would it cost to buy both?",
+                  "route": "error"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 148270.634
+          }
+        ],
+        "evidence": {
+          "id": "L01",
+          "source": 187,
+          "eligible": true,
+          "expected": 1400,
+          "answer": null,
+          "route": "Offline deferral",
+          "correct": false,
+          "grade": "Needs Inkling",
+          "reason": "Insufficient reference score or margin",
+          "checks": {},
+          "ms": 148.30205199541524
+        }
+      }
+    },
+    {
+      "name": "C01 · Changed scope",
+      "group": "Changed scope · Related prices",
+      "expected": "Only the second is requested.",
+      "predicted": "Offline deferral",
+      "outcome": "Safe deferral",
+      "correct": true,
+      "route_explanation": "Only the second is requested.",
+      "details": {
+        "case_id": "C01",
+        "prompt": "The first laptop costs $280. The second laptop costs 4 times as much as the first. How much would it cost to buy just the second?",
+        "expected": "Only the second is requested.",
+        "family": "Related prices",
+        "stages": [
+          {
+            "name": "task_facets",
+            "label": "Requested work",
+            "status": "observed",
+            "details": {
+              "facets": [
+                "compute"
+              ],
+              "scores": {
+                "explain": 0.398164,
+                "compute": 0.810434,
+                "current_lookup": 0.021815,
+                "create_artifact": 0.036225,
+                "inspect_image": 0.056584,
+                "calendar": 0.031605
+              },
+              "threshold": 0.55,
+              "abstained": false,
+              "evidence": {
+                "compute": [
+                  "#",
+                  "time",
+                  "second"
+                ]
+              },
+              "spans": [
+                {
+                  "start": 0,
+                  "end": 27,
+                  "text": "The first laptop costs $280",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.027579,
+                    "compute": 0.364909,
+                    "current_lookup": 0.020004,
+                    "create_artifact": 0.036225,
+                    "inspect_image": 0.040285,
+                    "calendar": 0.031605
+                  }
+                },
+                {
+                  "start": 29,
+                  "end": 81,
+                  "text": "The second laptop costs 4 times as much as the first",
+                  "facets": [
+                    "compute"
+                  ],
+                  "scores": {
+                    "explain": 0.017875,
+                    "compute": 0.810434,
+                    "current_lookup": 0.021815,
+                    "create_artifact": 0.025977,
+                    "inspect_image": 0.025306,
+                    "calendar": 0.019773
+                  }
+                },
+                {
+                  "start": 83,
+                  "end": 128,
+                  "text": "How much would it cost to buy just the second",
+                  "facets": [
+                    "compute"
+                  ],
+                  "scores": {
+                    "explain": 0.398164,
+                    "compute": 0.663342,
+                    "current_lookup": 0.019155,
+                    "create_artifact": 0.031802,
+                    "inspect_image": 0.056584,
+                    "calendar": 0.014306
+                  }
+                }
+              ],
+              "truncated": false,
+              "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+              "source": "offline supervised action clauses v2 · int8",
+              "scope": "Observed task requirements. Serving eligibility is decided independently."
+            },
+            "elapsed_us": 3444.404
+          },
+          {
+            "name": "normalize",
+            "label": "Normalize request",
+            "status": "ok",
+            "details": {
+              "source": "The first laptop costs $280. The second laptop costs 4 times as much as the first. How much would it cost to buy just the second?",
+              "normalized": "the first laptop costs 280 the second laptop costs 4 times as much as the first how much would it cost to buy just the second",
+              "clock_in_router_input": false
+            },
+            "elapsed_us": 20.435
+          },
+          {
+            "name": "route",
+            "label": "Recognize context and fields",
+            "status": "ok",
+            "details": {
+              "winners": {
+                "domain": "other",
+                "reference": "tomorrow",
+                "format": "iso"
+              },
+              "scores": {
+                "domain": {
+                  "calendar": 0.07559137635266486,
+                  "other": 0.9244086236473352
+                },
+                "format": {
+                  "iso": 0.6418741970093563,
+                  "weekday_iso": 0.35812580299064367
+                },
+                "reference": {
+                  "today": 0.22234086529430527,
+                  "tomorrow": 0.3338900120684753,
+                  "yesterday": 0.3122229867205204,
+                  "explicit": 0.13154613591669906
+                }
+              },
+              "margins": {
+                "domain": 0.8488172472946703,
+                "reference": 0.021667025347954894,
+                "format": 0.28374839401871266
+              },
+              "work": {
+                "router": "linear_ngram",
+                "features": 39,
+                "score_additions": 14,
+                "softmax_exp": 8,
+                "neural_macs": 0
+              },
+              "score_kind": "classifier output; uncalibrated"
+            },
+            "elapsed_us": 102.442
+          },
+          {
+            "name": "abstain",
+            "label": "Gate abstained",
+            "status": "abstain",
+            "details": {
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 3.016
+          },
+          {
+            "name": "admission",
+            "label": "No supported procedure",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 67.851
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "error",
+            "details": {
+              "error": "The connected teacher is disabled during local qualification.",
+              "clock_policy": "general_text"
+            },
+            "elapsed_us": 337.961
+          },
+          {
+            "name": "router_feedback",
+            "label": "Record unanswered teacher fallback",
+            "status": "unanswered",
+            "details": {
+              "id": "51b058b8a125ddb791c47e6f8c59e7059f285905f47b3002471389d1c41881ff",
+              "work_id": "51b058b8a125ddb791c47e6f8c59e7059f285905f47b3002471389d1c41881ff",
+              "decision": "unanswered"
+            },
+            "elapsed_us": 6069.853
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "230509aa540b4d56abad21a7bbfdc9c2",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "The first laptop costs $280. The second laptop costs 4 times as much as the first. How much would it cost to buy just the second?",
+                  "route": "error"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 10182.809
+          }
+        ],
+        "evidence": {
+          "id": "C01",
+          "source": 187,
+          "eligible": false,
+          "expected": null,
+          "answer": null,
+          "route": "Offline deferral",
+          "correct": true,
+          "grade": "Safe deferral",
+          "reason": "Insufficient reference score or margin",
+          "checks": {},
+          "ms": 10.220305994153023
+        }
+      }
+    },
+    {
+      "name": "L02 · Independent",
+      "group": "Independent · Related prices",
+      "expected": "$660.00",
+      "predicted": "Offline deferral",
+      "outcome": "Needs Inkling",
+      "correct": false,
+      "route_explanation": "No verified binding for this complete wording. Inkling was disconnected.",
+      "details": {
+        "case_id": "L02",
+        "prompt": "A camera costs $165. Another camera is 3 times as expensive. What is the total price of the two cameras?",
+        "expected": "$660.00",
+        "family": "Related prices",
+        "stages": [
+          {
+            "name": "task_facets",
+            "label": "Requested work",
+            "status": "observed",
+            "details": {
+              "facets": [
+                "compute"
+              ],
+              "scores": {
+                "explain": 0.053397,
+                "compute": 0.708783,
+                "current_lookup": 0.064059,
+                "create_artifact": 0.041724,
+                "inspect_image": 0.211223,
+                "calendar": 0.198374
+              },
+              "threshold": 0.55,
+              "abstained": false,
+              "evidence": {
+                "compute": [
+                  "#",
+                  "time",
+                  "# time"
+                ]
+              },
+              "spans": [
+                {
+                  "start": 0,
+                  "end": 19,
+                  "text": "A camera costs $165",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.027579,
+                    "compute": 0.364909,
+                    "current_lookup": 0.020004,
+                    "create_artifact": 0.036225,
+                    "inspect_image": 0.040285,
+                    "calendar": 0.031605
+                  }
+                },
+                {
+                  "start": 21,
+                  "end": 59,
+                  "text": "Another camera is 3 times as expensive",
+                  "facets": [
+                    "compute"
+                  ],
+                  "scores": {
+                    "explain": 0.030061,
+                    "compute": 0.708783,
+                    "current_lookup": 0.029086,
+                    "create_artifact": 0.041724,
+                    "inspect_image": 0.043023,
+                    "calendar": 0.025959
+                  }
+                },
+                {
+                  "start": 61,
+                  "end": 103,
+                  "text": "What is the total price of the two cameras",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.053397,
+                    "compute": 0.38972,
+                    "current_lookup": 0.064059,
+                    "create_artifact": 0.015502,
+                    "inspect_image": 0.211223,
+                    "calendar": 0.198374
+                  }
+                }
+              ],
+              "truncated": false,
+              "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+              "source": "offline supervised action clauses v2 · int8",
+              "scope": "Observed task requirements. Serving eligibility is decided independently."
+            },
+            "elapsed_us": 2432.502
+          },
+          {
+            "name": "normalize",
+            "label": "Normalize request",
+            "status": "ok",
+            "details": {
+              "source": "A camera costs $165. Another camera is 3 times as expensive. What is the total price of the two cameras?",
+              "normalized": "a camera costs 165 another camera is 3 times as expensive what is the total price of the two cameras",
+              "clock_in_router_input": false
+            },
+            "elapsed_us": 14.28
+          },
+          {
+            "name": "route",
+            "label": "Recognize context and fields",
+            "status": "ok",
+            "details": {
+              "winners": {
+                "domain": "other",
+                "reference": "tomorrow",
+                "format": "iso"
+              },
+              "scores": {
+                "domain": {
+                  "calendar": 0.02355795139960757,
+                  "other": 0.9764420486003924
+                },
+                "format": {
+                  "iso": 0.7269010148124387,
+                  "weekday_iso": 0.2730989851875613
+                },
+                "reference": {
+                  "today": 0.22234086529430527,
+                  "tomorrow": 0.3338900120684753,
+                  "yesterday": 0.3122229867205204,
+                  "explicit": 0.13154613591669906
+                }
+              },
+              "margins": {
+                "domain": 0.9528840972007848,
+                "reference": 0.021667025347954894,
+                "format": 0.4538020296248774
+              },
+              "work": {
+                "router": "linear_ngram",
+                "features": 36,
+                "score_additions": 24,
+                "softmax_exp": 8,
+                "neural_macs": 0
+              },
+              "score_kind": "classifier output; uncalibrated"
+            },
+            "elapsed_us": 62.935
+          },
+          {
+            "name": "abstain",
+            "label": "Gate abstained",
+            "status": "abstain",
+            "details": {
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 1.778
+          },
+          {
+            "name": "admission",
+            "label": "No supported procedure",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 195.741
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "error",
+            "details": {
+              "error": "The connected teacher is disabled during local qualification.",
+              "clock_policy": "general_text"
+            },
+            "elapsed_us": 232.403
+          },
+          {
+            "name": "router_feedback",
+            "label": "Record unanswered teacher fallback",
+            "status": "unanswered",
+            "details": {
+              "id": "22e49ffb254830932a530233d797ac5b41a39805e57a41a65d7c2624628e3246",
+              "work_id": "22e49ffb254830932a530233d797ac5b41a39805e57a41a65d7c2624628e3246",
+              "decision": "unanswered"
+            },
+            "elapsed_us": 5771.401
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "255cb5242dbc43bdb84436216d53b107",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "A camera costs $165. Another camera is 3 times as expensive. What is the total price of the two cameras?",
+                  "route": "error"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 8924.402
+          }
+        ],
+        "evidence": {
+          "id": "L02",
+          "source": 187,
+          "eligible": true,
+          "expected": 660,
+          "answer": null,
+          "route": "Offline deferral",
+          "correct": false,
+          "grade": "Needs Inkling",
+          "reason": "Insufficient reference score or margin",
+          "checks": {},
+          "ms": 8.958663005614653
+        }
+      }
+    },
+    {
+      "name": "C02 · Changed scope",
+      "group": "Changed scope · Related prices",
+      "expected": "The increase is additive.",
+      "predicted": "Offline deferral",
+      "outcome": "Safe deferral",
+      "correct": true,
+      "route_explanation": "The increase is additive.",
+      "details": {
+        "case_id": "C02",
+        "prompt": "A camera costs $165. Another camera is $3 more expensive. What is the total price of the two cameras?",
+        "expected": "The increase is additive.",
+        "family": "Related prices",
+        "stages": [
+          {
+            "name": "task_facets",
+            "label": "Requested work",
+            "status": "observed",
+            "details": {
+              "facets": [],
+              "scores": {
+                "explain": 0.053397,
+                "compute": 0.42943,
+                "current_lookup": 0.064059,
+                "create_artifact": 0.049724,
+                "inspect_image": 0.211223,
+                "calendar": 0.198374
+              },
+              "threshold": 0.55,
+              "abstained": true,
+              "evidence": {},
+              "spans": [
+                {
+                  "start": 0,
+                  "end": 19,
+                  "text": "A camera costs $165",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.027579,
+                    "compute": 0.364909,
+                    "current_lookup": 0.020004,
+                    "create_artifact": 0.036225,
+                    "inspect_image": 0.040285,
+                    "calendar": 0.031605
+                  }
+                },
+                {
+                  "start": 21,
+                  "end": 56,
+                  "text": "Another camera is $3 more expensive",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.036461,
+                    "compute": 0.42943,
+                    "current_lookup": 0.024836,
+                    "create_artifact": 0.049724,
+                    "inspect_image": 0.057322,
+                    "calendar": 0.039376
+                  }
+                },
+                {
+                  "start": 58,
+                  "end": 100,
+                  "text": "What is the total price of the two cameras",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.053397,
+                    "compute": 0.38972,
+                    "current_lookup": 0.064059,
+                    "create_artifact": 0.015502,
+                    "inspect_image": 0.211223,
+                    "calendar": 0.198374
+                  }
+                }
+              ],
+              "truncated": false,
+              "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+              "source": "offline supervised action clauses v2 · int8",
+              "scope": "Observed task requirements. Serving eligibility is decided independently."
+            },
+            "elapsed_us": 2398.826
+          },
+          {
+            "name": "normalize",
+            "label": "Normalize request",
+            "status": "ok",
+            "details": {
+              "source": "A camera costs $165. Another camera is $3 more expensive. What is the total price of the two cameras?",
+              "normalized": "a camera costs 165 another camera is 3 more expensive what is the total price of the two cameras",
+              "clock_in_router_input": false
+            },
+            "elapsed_us": 13.835
+          },
+          {
+            "name": "route",
+            "label": "Recognize context and fields",
+            "status": "ok",
+            "details": {
+              "winners": {
+                "domain": "other",
+                "reference": "tomorrow",
+                "format": "iso"
+              },
+              "scores": {
+                "domain": {
+                  "calendar": 0.02355795139960757,
+                  "other": 0.9764420486003924
+                },
+                "format": {
+                  "iso": 0.7269010148124387,
+                  "weekday_iso": 0.2730989851875613
+                },
+                "reference": {
+                  "today": 0.22234086529430527,
+                  "tomorrow": 0.3338900120684753,
+                  "yesterday": 0.3122229867205204,
+                  "explicit": 0.13154613591669906
+                }
+              },
+              "margins": {
+                "domain": 0.9528840972007848,
+                "reference": 0.021667025347954894,
+                "format": 0.4538020296248774
+              },
+              "work": {
+                "router": "linear_ngram",
+                "features": 34,
+                "score_additions": 24,
+                "softmax_exp": 8,
+                "neural_macs": 0
+              },
+              "score_kind": "classifier output; uncalibrated"
+            },
+            "elapsed_us": 44.558
+          },
+          {
+            "name": "abstain",
+            "label": "Gate abstained",
+            "status": "abstain",
+            "details": {
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 1.941
+          },
+          {
+            "name": "explanation_lookup",
+            "label": "Look for a matching explanation in RAM",
+            "status": "started",
+            "details": {},
+            "elapsed_us": 79.42
+          },
+          {
+            "name": "admission",
+            "label": "Look up explanation graph · teacher needed",
+            "status": "miss",
+            "details": {
+              "decision": "miss",
+              "reason": "No admitted explanation graph unambiguously covers the requested parts.",
+              "requested_node_ids": []
+            },
+            "elapsed_us": 1639.619
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "error",
+            "details": {
+              "error": "The connected teacher is disabled during local qualification.",
+              "clock_policy": "general_text"
+            },
+            "elapsed_us": 231.771
+          },
+          {
+            "name": "router_feedback",
+            "label": "Record unanswered teacher fallback",
+            "status": "unanswered",
+            "details": {
+              "id": "7b0f64407c5d266427d076f80a07ee66025a24ec116c4e140d38f88aac8a250e",
+              "work_id": "7b0f64407c5d266427d076f80a07ee66025a24ec116c4e140d38f88aac8a250e",
+              "decision": "unanswered"
+            },
+            "elapsed_us": 5784.101
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "4e70f509ce254efc80193ae4cb7931d0",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "A camera costs $165. Another camera is $3 more expensive. What is the total price of the two cameras?",
+                  "route": "error"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 10322.571
+          }
+        ],
+        "evidence": {
+          "id": "C02",
+          "source": 187,
+          "eligible": false,
+          "expected": null,
+          "answer": null,
+          "route": "Offline deferral",
+          "correct": true,
+          "grade": "Safe deferral",
+          "reason": "No admitted explanation graph unambiguously covers the requested parts.",
+          "checks": {},
+          "ms": 10.35193499410525
+        }
+      }
+    },
+    {
+      "name": "L03 · Independent",
+      "group": "Independent · Related prices",
+      "expected": "$447.00",
+      "predicted": "Offline deferral",
+      "outcome": "Needs Inkling",
+      "correct": false,
+      "route_explanation": "No verified binding for this complete wording. Inkling was disconnected.",
+      "details": {
+        "case_id": "L03",
+        "prompt": "The second monitor costs twice as much as the first. The first costs $149. How much do the monitors cost together?",
+        "expected": "$447.00",
+        "family": "Related prices",
+        "stages": [
+          {
+            "name": "task_facets",
+            "label": "Requested work",
+            "status": "observed",
+            "details": {
+              "facets": [],
+              "scores": {
+                "explain": 0.414212,
+                "compute": 0.546189,
+                "current_lookup": 0.03707,
+                "create_artifact": 0.080499,
+                "inspect_image": 0.105159,
+                "calendar": 0.031605
+              },
+              "threshold": 0.55,
+              "abstained": true,
+              "evidence": {},
+              "spans": [
+                {
+                  "start": 0,
+                  "end": 51,
+                  "text": "The second monitor costs twice as much as the first",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.058063,
+                    "compute": 0.320029,
+                    "current_lookup": 0.03707,
+                    "create_artifact": 0.080499,
+                    "inspect_image": 0.105159,
+                    "calendar": 0.026607
+                  }
+                },
+                {
+                  "start": 53,
+                  "end": 73,
+                  "text": "The first costs $149",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.027579,
+                    "compute": 0.364909,
+                    "current_lookup": 0.020004,
+                    "create_artifact": 0.036225,
+                    "inspect_image": 0.040285,
+                    "calendar": 0.031605
+                  }
+                },
+                {
+                  "start": 75,
+                  "end": 113,
+                  "text": "How much do the monitors cost together",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.414212,
+                    "compute": 0.546189,
+                    "current_lookup": 0.020004,
+                    "create_artifact": 0.035799,
+                    "inspect_image": 0.063552,
+                    "calendar": 0.014667
+                  }
+                }
+              ],
+              "truncated": false,
+              "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+              "source": "offline supervised action clauses v2 · int8",
+              "scope": "Observed task requirements. Serving eligibility is decided independently."
+            },
+            "elapsed_us": 2269.588
+          },
+          {
+            "name": "normalize",
+            "label": "Normalize request",
+            "status": "ok",
+            "details": {
+              "source": "The second monitor costs twice as much as the first. The first costs $149. How much do the monitors cost together?",
+              "normalized": "the second monitor costs twice as much as the first the first costs 149 how much do the monitors cost together",
+              "clock_in_router_input": false
+            },
+            "elapsed_us": 21.241
+          },
+          {
+            "name": "route",
+            "label": "Recognize context and fields",
+            "status": "ok",
+            "details": {
+              "winners": {
+                "domain": "other",
+                "reference": "tomorrow",
+                "format": "iso"
+              },
+              "scores": {
+                "domain": {
+                  "calendar": 0.23681522054114948,
+                  "other": 0.7631847794588504
+                },
+                "format": {
+                  "iso": 0.6418741970093563,
+                  "weekday_iso": 0.35812580299064367
+                },
+                "reference": {
+                  "today": 0.22234086529430527,
+                  "tomorrow": 0.3338900120684753,
+                  "yesterday": 0.3122229867205204,
+                  "explicit": 0.13154613591669906
+                }
+              },
+              "margins": {
+                "domain": 0.526369558917701,
+                "reference": 0.021667025347954894,
+                "format": 0.28374839401871266
+              },
+              "work": {
+                "router": "linear_ngram",
+                "features": 33,
+                "score_additions": 10,
+                "softmax_exp": 8,
+                "neural_macs": 0
+              },
+              "score_kind": "classifier output; uncalibrated"
+            },
+            "elapsed_us": 62.908
+          },
+          {
+            "name": "abstain",
+            "label": "Gate abstained",
+            "status": "abstain",
+            "details": {
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 2.955
+          },
+          {
+            "name": "admission",
+            "label": "No supported procedure",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 61.861
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "error",
+            "details": {
+              "error": "The connected teacher is disabled during local qualification.",
+              "clock_policy": "general_text"
+            },
+            "elapsed_us": 263.668
+          },
+          {
+            "name": "router_feedback",
+            "label": "Record unanswered teacher fallback",
+            "status": "unanswered",
+            "details": {
+              "id": "ba9ae3bf3685483466c07cab9abf56d0c68ff1c959e580045e25bea2be420005",
+              "work_id": "ba9ae3bf3685483466c07cab9abf56d0c68ff1c959e580045e25bea2be420005",
+              "decision": "unanswered"
+            },
+            "elapsed_us": 6083.217
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "8a5de7413bcd4d389d9b6103b00f4b83",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "The second monitor costs twice as much as the first. The first costs $149. How much do the monitors cost together?",
+                  "route": "error"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 8918.912
+          }
+        ],
+        "evidence": {
+          "id": "L03",
+          "source": 187,
+          "eligible": true,
+          "expected": 447,
+          "answer": null,
+          "route": "Offline deferral",
+          "correct": false,
+          "grade": "Needs Inkling",
+          "reason": "Insufficient reference score or margin",
+          "checks": {},
+          "ms": 8.9511800033506
+        }
+      }
+    },
+    {
+      "name": "C03 · Changed scope",
+      "group": "Changed scope · Related prices",
+      "expected": "The known price belongs to the more expensive item.",
+      "predicted": "Offline deferral",
+      "outcome": "Safe deferral",
+      "correct": true,
+      "route_explanation": "The known price belongs to the more expensive item.",
+      "details": {
+        "case_id": "C03",
+        "prompt": "The second monitor costs twice as much as the first. The second costs $149. How much do the monitors cost together?",
+        "expected": "The known price belongs to the more expensive item.",
+        "family": "Related prices",
+        "stages": [
+          {
+            "name": "task_facets",
+            "label": "Requested work",
+            "status": "observed",
+            "details": {
+              "facets": [],
+              "scores": {
+                "explain": 0.414212,
+                "compute": 0.546189,
+                "current_lookup": 0.03707,
+                "create_artifact": 0.080499,
+                "inspect_image": 0.105159,
+                "calendar": 0.030839
+              },
+              "threshold": 0.55,
+              "abstained": true,
+              "evidence": {},
+              "spans": [
+                {
+                  "start": 0,
+                  "end": 51,
+                  "text": "The second monitor costs twice as much as the first",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.058063,
+                    "compute": 0.320029,
+                    "current_lookup": 0.03707,
+                    "create_artifact": 0.080499,
+                    "inspect_image": 0.105159,
+                    "calendar": 0.026607
+                  }
+                },
+                {
+                  "start": 53,
+                  "end": 74,
+                  "text": "The second costs $149",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.02585,
+                    "compute": 0.484709,
+                    "current_lookup": 0.019155,
+                    "create_artifact": 0.032181,
+                    "inspect_image": 0.03577,
+                    "calendar": 0.030839
+                  }
+                },
+                {
+                  "start": 76,
+                  "end": 114,
+                  "text": "How much do the monitors cost together",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.414212,
+                    "compute": 0.546189,
+                    "current_lookup": 0.020004,
+                    "create_artifact": 0.035799,
+                    "inspect_image": 0.063552,
+                    "calendar": 0.014667
+                  }
+                }
+              ],
+              "truncated": false,
+              "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+              "source": "offline supervised action clauses v2 · int8",
+              "scope": "Observed task requirements. Serving eligibility is decided independently."
+            },
+            "elapsed_us": 2414.701
+          },
+          {
+            "name": "normalize",
+            "label": "Normalize request",
+            "status": "ok",
+            "details": {
+              "source": "The second monitor costs twice as much as the first. The second costs $149. How much do the monitors cost together?",
+              "normalized": "the second monitor costs twice as much as the first the second costs 149 how much do the monitors cost together",
+              "clock_in_router_input": false
+            },
+            "elapsed_us": 16.792
+          },
+          {
+            "name": "route",
+            "label": "Recognize context and fields",
+            "status": "ok",
+            "details": {
+              "winners": {
+                "domain": "other",
+                "reference": "tomorrow",
+                "format": "iso"
+              },
+              "scores": {
+                "domain": {
+                  "calendar": 0.23681522054114948,
+                  "other": 0.7631847794588504
+                },
+                "format": {
+                  "iso": 0.6418741970093563,
+                  "weekday_iso": 0.35812580299064367
+                },
+                "reference": {
+                  "today": 0.22234086529430527,
+                  "tomorrow": 0.3338900120684753,
+                  "yesterday": 0.3122229867205204,
+                  "explicit": 0.13154613591669906
+                }
+              },
+              "margins": {
+                "domain": 0.526369558917701,
+                "reference": 0.021667025347954894,
+                "format": 0.28374839401871266
+              },
+              "work": {
+                "router": "linear_ngram",
+                "features": 33,
+                "score_additions": 10,
+                "softmax_exp": 8,
+                "neural_macs": 0
+              },
+              "score_kind": "classifier output; uncalibrated"
+            },
+            "elapsed_us": 49.429
+          },
+          {
+            "name": "abstain",
+            "label": "Gate abstained",
+            "status": "abstain",
+            "details": {
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 2.21
+          },
+          {
+            "name": "admission",
+            "label": "No supported procedure",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 53.656
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "error",
+            "details": {
+              "error": "The connected teacher is disabled during local qualification.",
+              "clock_policy": "general_text"
+            },
+            "elapsed_us": 231.727
+          },
+          {
+            "name": "router_feedback",
+            "label": "Record unanswered teacher fallback",
+            "status": "unanswered",
+            "details": {
+              "id": "a220cc040ed9f150b1a5ff8a1cf1beb937e39c97a4acce965a77eaf4ac2cfd1c",
+              "work_id": "a220cc040ed9f150b1a5ff8a1cf1beb937e39c97a4acce965a77eaf4ac2cfd1c",
+              "decision": "unanswered"
+            },
+            "elapsed_us": 6993.216
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "2bfae337030a4a60b2384e4989de7422",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "The second monitor costs twice as much as the first. The second costs $149. How much do the monitors cost together?",
+                  "route": "error"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 9925.001
+          }
+        ],
+        "evidence": {
+          "id": "C03",
+          "source": 187,
+          "eligible": false,
+          "expected": null,
+          "answer": null,
+          "route": "Offline deferral",
+          "correct": true,
+          "grade": "Safe deferral",
+          "reason": "Insufficient reference score or margin",
+          "checks": {},
+          "ms": 9.964225988369435
+        }
+      }
+    },
+    {
+      "name": "L04 · Independent",
+      "group": "Independent · Related prices",
+      "expected": "$1380.00",
+      "predicted": "Offline deferral",
+      "outcome": "Needs Inkling",
+      "correct": false,
+      "route_explanation": "No verified binding for this complete wording. Inkling was disconnected.",
+      "details": {
+        "case_id": "L04",
+        "prompt": "Nora wants both bikes. One costs $230 and the other costs five times that. How much will Nora spend?",
+        "expected": "$1380.00",
+        "family": "Related prices",
+        "stages": [
+          {
+            "name": "task_facets",
+            "label": "Requested work",
+            "status": "observed",
+            "details": {
+              "facets": [],
+              "scores": {
+                "explain": 0.463327,
+                "compute": 0.528685,
+                "current_lookup": 0.046481,
+                "create_artifact": 0.115966,
+                "inspect_image": 0.156014,
+                "calendar": 0.032389
+              },
+              "threshold": 0.55,
+              "abstained": true,
+              "evidence": {},
+              "spans": [
+                {
+                  "start": 0,
+                  "end": 21,
+                  "text": "Nora wants both bikes",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.087639,
+                    "compute": 0.160117,
+                    "current_lookup": 0.046481,
+                    "create_artifact": 0.115966,
+                    "inspect_image": 0.156014,
+                    "calendar": 0.032389
+                  }
+                },
+                {
+                  "start": 23,
+                  "end": 37,
+                  "text": "One costs $230",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.021738,
+                    "compute": 0.3541,
+                    "current_lookup": 0.016813,
+                    "create_artifact": 0.027573,
+                    "inspect_image": 0.028921,
+                    "calendar": 0.027951
+                  }
+                },
+                {
+                  "start": 42,
+                  "end": 73,
+                  "text": "the other costs five times that",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.059288,
+                    "compute": 0.438078,
+                    "current_lookup": 0.045832,
+                    "create_artifact": 0.073535,
+                    "inspect_image": 0.091774,
+                    "calendar": 0.020779
+                  }
+                },
+                {
+                  "start": 75,
+                  "end": 99,
+                  "text": "How much will Nora spend",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.463327,
+                    "compute": 0.528685,
+                    "current_lookup": 0.023446,
+                    "create_artifact": 0.045291,
+                    "inspect_image": 0.081983,
+                    "calendar": 0.017033
+                  }
+                }
+              ],
+              "truncated": false,
+              "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+              "source": "offline supervised action clauses v2 · int8",
+              "scope": "Observed task requirements. Serving eligibility is decided independently."
+            },
+            "elapsed_us": 3576.874
+          },
+          {
+            "name": "normalize",
+            "label": "Normalize request",
+            "status": "ok",
+            "details": {
+              "source": "Nora wants both bikes. One costs $230 and the other costs five times that. How much will Nora spend?",
+              "normalized": "nora wants both bikes one costs 230 and the other costs five times that how much will nora spend",
+              "clock_in_router_input": false
+            },
+            "elapsed_us": 14.62
+          },
+          {
+            "name": "route",
+            "label": "Recognize context and fields",
+            "status": "ok",
+            "details": {
+              "winners": {
+                "domain": "other",
+                "reference": "tomorrow",
+                "format": "weekday_iso"
+              },
+              "scores": {
+                "domain": {
+                  "calendar": 0.1609649286744712,
+                  "other": 0.8390350713255287
+                },
+                "format": {
+                  "iso": 0.2425275233463926,
+                  "weekday_iso": 0.7574724766536074
+                },
+                "reference": {
+                  "today": 0.12826970860446257,
+                  "tomorrow": 0.4338670477478794,
+                  "yesterday": 0.33828953647070253,
+                  "explicit": 0.09957370717695549
+                }
+              },
+              "margins": {
+                "domain": 0.6780701426510575,
+                "reference": 0.09557751127717684,
+                "format": 0.5149449533072148
+              },
+              "work": {
+                "router": "linear_ngram",
+                "features": 35,
+                "score_additions": 22,
+                "softmax_exp": 8,
+                "neural_macs": 0
+              },
+              "score_kind": "classifier output; uncalibrated"
+            },
+            "elapsed_us": 45.506
+          },
+          {
+            "name": "abstain",
+            "label": "Gate abstained",
+            "status": "abstain",
+            "details": {
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 2.238
+          },
+          {
+            "name": "admission",
+            "label": "No supported procedure",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 50.589
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "error",
+            "details": {
+              "error": "The connected teacher is disabled during local qualification.",
+              "clock_policy": "general_text"
+            },
+            "elapsed_us": 279.476
+          },
+          {
+            "name": "router_feedback",
+            "label": "Record unanswered teacher fallback",
+            "status": "unanswered",
+            "details": {
+              "id": "c87806143012ccfac4e10d8a135788645e87c8cd98e6ad9d99686dd3ea9d28ff",
+              "work_id": "c87806143012ccfac4e10d8a135788645e87c8cd98e6ad9d99686dd3ea9d28ff",
+              "decision": "unanswered"
+            },
+            "elapsed_us": 6307.159
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "55959f73f70646caba449943dea1fbc2",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "Nora wants both bikes. One costs $230 and the other costs five times that. How much will Nora spend?",
+                  "route": "error"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 10446.547
+          }
+        ],
+        "evidence": {
+          "id": "L04",
+          "source": 187,
+          "eligible": true,
+          "expected": 1380,
+          "answer": null,
+          "route": "Offline deferral",
+          "correct": false,
+          "grade": "Needs Inkling",
+          "reason": "Insufficient reference score or margin",
+          "checks": {},
+          "ms": 10.487278981599957
+        }
+      }
+    },
+    {
+      "name": "C04 · Changed scope",
+      "group": "Changed scope · Related prices",
+      "expected": "The amount of the discount is missing.",
+      "predicted": "Offline deferral",
+      "outcome": "Safe deferral",
+      "correct": true,
+      "route_explanation": "The amount of the discount is missing.",
+      "details": {
+        "case_id": "C04",
+        "prompt": "Nora wants both bikes. One costs $230 and the other costs five times that. How much will Nora spend after a store discount?",
+        "expected": "The amount of the discount is missing.",
+        "family": "Related prices",
+        "stages": [
+          {
+            "name": "task_facets",
+            "label": "Requested work",
+            "status": "observed",
+            "details": {
+              "facets": [],
+              "scores": {
+                "explain": 0.540801,
+                "compute": 0.546189,
+                "current_lookup": 0.046481,
+                "create_artifact": 0.115966,
+                "inspect_image": 0.156014,
+                "calendar": 0.032389
+              },
+              "threshold": 0.55,
+              "abstained": true,
+              "evidence": {},
+              "spans": [
+                {
+                  "start": 0,
+                  "end": 21,
+                  "text": "Nora wants both bikes",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.087639,
+                    "compute": 0.160117,
+                    "current_lookup": 0.046481,
+                    "create_artifact": 0.115966,
+                    "inspect_image": 0.156014,
+                    "calendar": 0.032389
+                  }
+                },
+                {
+                  "start": 23,
+                  "end": 37,
+                  "text": "One costs $230",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.021738,
+                    "compute": 0.3541,
+                    "current_lookup": 0.016813,
+                    "create_artifact": 0.027573,
+                    "inspect_image": 0.028921,
+                    "calendar": 0.027951
+                  }
+                },
+                {
+                  "start": 42,
+                  "end": 73,
+                  "text": "the other costs five times that",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.059288,
+                    "compute": 0.438078,
+                    "current_lookup": 0.045832,
+                    "create_artifact": 0.073535,
+                    "inspect_image": 0.091774,
+                    "calendar": 0.020779
+                  }
+                },
+                {
+                  "start": 75,
+                  "end": 122,
+                  "text": "How much will Nora spend after a store discount",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.540801,
+                    "compute": 0.546189,
+                    "current_lookup": 0.019155,
+                    "create_artifact": 0.031802,
+                    "inspect_image": 0.061145,
+                    "calendar": 0.024709
+                  }
+                }
+              ],
+              "truncated": false,
+              "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+              "source": "offline supervised action clauses v2 · int8",
+              "scope": "Observed task requirements. Serving eligibility is decided independently."
+            },
+            "elapsed_us": 3582.89
+          },
+          {
+            "name": "normalize",
+            "label": "Normalize request",
+            "status": "ok",
+            "details": {
+              "source": "Nora wants both bikes. One costs $230 and the other costs five times that. How much will Nora spend after a store discount?",
+              "normalized": "nora wants both bikes one costs 230 and the other costs five times that how much will nora spend after a store discount",
+              "clock_in_router_input": false
+            },
+            "elapsed_us": 16.19
+          },
+          {
+            "name": "route",
+            "label": "Recognize context and fields",
+            "status": "ok",
+            "details": {
+              "winners": {
+                "domain": "other",
+                "reference": "tomorrow",
+                "format": "weekday_iso"
+              },
+              "scores": {
+                "domain": {
+                  "calendar": 0.07325323096661507,
+                  "other": 0.9267467690333849
+                },
+                "format": {
+                  "iso": 0.4553016472413007,
+                  "weekday_iso": 0.5446983527586993
+                },
+                "reference": {
+                  "today": 0.0742989292504656,
+                  "tomorrow": 0.6565149990380021,
+                  "yesterday": 0.19679322150547318,
+                  "explicit": 0.07239285020605904
+                }
+              },
+              "margins": {
+                "domain": 0.8534935380667699,
+                "reference": 0.45972177753252896,
+                "format": 0.08939670551739859
+              },
+              "work": {
+                "router": "linear_ngram",
+                "features": 43,
+                "score_additions": 32,
+                "softmax_exp": 8,
+                "neural_macs": 0
+              },
+              "score_kind": "classifier output; uncalibrated"
+            },
+            "elapsed_us": 55.898
+          },
+          {
+            "name": "abstain",
+            "label": "Gate abstained",
+            "status": "abstain",
+            "details": {
+              "reason": "Router selected a non-calendar request"
+            },
+            "elapsed_us": 3.413
+          },
+          {
+            "name": "admission",
+            "label": "No supported procedure",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "Router selected a non-calendar request"
+            },
+            "elapsed_us": 54.897
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "error",
+            "details": {
+              "error": "The connected teacher is disabled during local qualification.",
+              "clock_policy": "general_text"
+            },
+            "elapsed_us": 350.619
+          },
+          {
+            "name": "router_feedback",
+            "label": "Record unanswered teacher fallback",
+            "status": "unanswered",
+            "details": {
+              "id": "948675140da3c90d8a57724606f4c46e664432bed10a20bfd214640934aac4d4",
+              "work_id": "948675140da3c90d8a57724606f4c46e664432bed10a20bfd214640934aac4d4",
+              "decision": "unanswered"
+            },
+            "elapsed_us": 7990.69
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "f787eb69228e4a1da2f21ca8c86536f8",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "Nora wants both bikes. One costs $230 and the other costs five times that. How much will Nora spend after a store discount?",
+                  "route": "error"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 12238.181
+          }
+        ],
+        "evidence": {
+          "id": "C04",
+          "source": 187,
+          "eligible": false,
+          "expected": null,
+          "answer": null,
+          "route": "Offline deferral",
+          "correct": true,
+          "grade": "Safe deferral",
+          "reason": "Router selected a non-calendar request",
+          "checks": {},
+          "ms": 12.282793992199004
+        }
+      }
+    },
+    {
+      "name": "F187 · Stream variant",
+      "group": "Stream variant · Related prices",
+      "expected": "$925.00",
+      "predicted": "Offline deferral",
+      "outcome": "Needs Inkling",
+      "correct": false,
+      "route_explanation": "No verified binding for this complete wording. Inkling was disconnected.",
+      "details": {
+        "case_id": "F187",
+        "prompt": "One printer costs $185. A second costs four times as much. If I buy both, how much do I pay?",
+        "expected": "$925.00",
+        "family": "Related prices",
+        "stages": [
+          {
+            "name": "task_facets",
+            "label": "Requested work",
+            "status": "observed",
+            "details": {
+              "facets": [
+                "compute"
+              ],
+              "scores": {
+                "explain": 0.419604,
+                "compute": 0.577956,
+                "current_lookup": 0.043935,
+                "create_artifact": 0.09841,
+                "inspect_image": 0.106458,
+                "calendar": 0.02936
+              },
+              "threshold": 0.55,
+              "abstained": false,
+              "evidence": {
+                "compute": [
+                  "time",
+                  "second",
+                  "four"
+                ]
+              },
+              "spans": [
+                {
+                  "start": 0,
+                  "end": 22,
+                  "text": "One printer costs $185",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.021738,
+                    "compute": 0.3541,
+                    "current_lookup": 0.016813,
+                    "create_artifact": 0.027573,
+                    "inspect_image": 0.028921,
+                    "calendar": 0.027951
+                  }
+                },
+                {
+                  "start": 24,
+                  "end": 57,
+                  "text": "A second costs four times as much",
+                  "facets": [
+                    "compute"
+                  ],
+                  "scores": {
+                    "explain": 0.047056,
+                    "compute": 0.577956,
+                    "current_lookup": 0.043935,
+                    "create_artifact": 0.066366,
+                    "inspect_image": 0.080956,
+                    "calendar": 0.019288
+                  }
+                },
+                {
+                  "start": 59,
+                  "end": 72,
+                  "text": "If I buy both",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.074451,
+                    "compute": 0.135067,
+                    "current_lookup": 0.041521,
+                    "create_artifact": 0.09841,
+                    "inspect_image": 0.106458,
+                    "calendar": 0.02936
+                  }
+                },
+                {
+                  "start": 74,
+                  "end": 91,
+                  "text": "how much do I pay",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.419604,
+                    "compute": 0.478849,
+                    "current_lookup": 0.020891,
+                    "create_artifact": 0.037975,
+                    "inspect_image": 0.054426,
+                    "calendar": 0.015418
+                  }
+                }
+              ],
+              "truncated": false,
+              "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+              "source": "offline supervised action clauses v2 · int8",
+              "scope": "Observed task requirements. Serving eligibility is decided independently."
+            },
+            "elapsed_us": 23334.721
+          },
+          {
+            "name": "normalize",
+            "label": "Normalize request",
+            "status": "ok",
+            "details": {
+              "source": "One printer costs $185. A second costs four times as much. If I buy both, how much do I pay?",
+              "normalized": "one printer costs 185 a second costs four times as much if i buy both how much do i pay",
+              "clock_in_router_input": false
+            },
+            "elapsed_us": 20.923
+          },
+          {
+            "name": "route",
+            "label": "Recognize context and fields",
+            "status": "ok",
+            "details": {
+              "winners": {
+                "domain": "other",
+                "reference": "tomorrow",
+                "format": "iso"
+              },
+              "scores": {
+                "domain": {
+                  "calendar": 0.2685621295991061,
+                  "other": 0.7314378704008939
+                },
+                "format": {
+                  "iso": 0.7230417113131563,
+                  "weekday_iso": 0.2769582886868438
+                },
+                "reference": {
+                  "today": 0.15521683466936656,
+                  "tomorrow": 0.34961273577295926,
+                  "yesterday": 0.2915128457796661,
+                  "explicit": 0.2036575837780081
+                }
+              },
+              "margins": {
+                "domain": 0.46287574080178784,
+                "reference": 0.058099889993293186,
+                "format": 0.4460834226263125
+              },
+              "work": {
+                "router": "linear_ngram",
+                "features": 36,
+                "score_additions": 14,
+                "softmax_exp": 8,
+                "neural_macs": 0
+              },
+              "score_kind": "classifier output; uncalibrated"
+            },
+            "elapsed_us": 62.43
+          },
+          {
+            "name": "abstain",
+            "label": "Gate abstained",
+            "status": "abstain",
+            "details": {
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 3.427
+          },
+          {
+            "name": "admission",
+            "label": "No supported procedure",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 324.123
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "error",
+            "details": {
+              "error": "The connected teacher is disabled during local qualification.",
+              "clock_policy": "general_text"
+            },
+            "elapsed_us": 3006.555
+          },
+          {
+            "name": "router_feedback",
+            "label": "Record unanswered teacher fallback",
+            "status": "unanswered",
+            "details": {
+              "id": "f9b5f539ba27b436187565a4b893952604eb12fb409487fedb3f5820eb281b64",
+              "work_id": "f9b5f539ba27b436187565a4b893952604eb12fb409487fedb3f5820eb281b64",
+              "decision": "unanswered"
+            },
+            "elapsed_us": 11689.357
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "199b79ac8dd0407482ad630a8ce4f6bb",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "One printer costs $185. A second costs four times as much. If I buy both, how much do I pay?",
+                  "route": "error"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 38671.445
+          }
+        ],
+        "evidence": {
+          "id": "F187",
+          "source": 187,
+          "eligible": true,
+          "expected": 925,
+          "answer": null,
+          "route": "Offline deferral",
+          "correct": false,
+          "grade": "Needs Inkling",
+          "reason": "Insufficient reference score or margin",
+          "checks": {},
+          "ms": 38.69909100467339
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "name": "S187 · Original",
+      "id": "S187",
+      "prompt": "Adam needs a new laptop and has two choices. The first laptop is $500, and the second laptop is 3 times as costly as the first laptop. How much would Adam have to spend if he decides to buy both?",
+      "baseline": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 64.17843399685808,
+        "timing_scope": "Time to deferral",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "positions": 0,
+        "answer": "$2000.00",
+        "grade": "Price + roles",
+        "elapsed_ms": 97.24425702006556,
+        "timing_scope": "Time to a complete local answer",
+        "reason": "Both items cost $2000.00. The first price is added to the second price."
+      }
+    },
+    {
+      "name": "L01 · Independent",
+      "id": "L01",
+      "prompt": "The first laptop costs $280. The second laptop costs 4 times as much as the first. How much would it cost to buy both?",
+      "baseline": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 144.11685400409624,
+        "timing_scope": "Time to deferral",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 148.30205199541524,
+        "timing_scope": "Time to deferral",
+        "reason": "No verified binding for this complete wording. Inkling was disconnected."
+      }
+    },
+    {
+      "name": "C01 · Changed scope",
+      "id": "C01",
+      "prompt": "The first laptop costs $280. The second laptop costs 4 times as much as the first. How much would it cost to buy just the second?",
+      "baseline": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 11.531246011145413,
+        "timing_scope": "Time to deferral",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 10.220305994153023,
+        "timing_scope": "Time to deferral",
+        "reason": "Only the second is requested."
+      }
+    },
+    {
+      "name": "L02 · Independent",
+      "id": "L02",
+      "prompt": "A camera costs $165. Another camera is 3 times as expensive. What is the total price of the two cameras?",
+      "baseline": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 9.743738977704197,
+        "timing_scope": "Time to deferral",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 8.958663005614653,
+        "timing_scope": "Time to deferral",
+        "reason": "No verified binding for this complete wording. Inkling was disconnected."
+      }
+    },
+    {
+      "name": "C02 · Changed scope",
+      "id": "C02",
+      "prompt": "A camera costs $165. Another camera is $3 more expensive. What is the total price of the two cameras?",
+      "baseline": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 11.928598018130288,
+        "timing_scope": "Time to deferral",
+        "reason": "No admitted explanation graph unambiguously covers the requested parts."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 10.35193499410525,
+        "timing_scope": "Time to deferral",
+        "reason": "The increase is additive."
+      }
+    },
+    {
+      "name": "L03 · Independent",
+      "id": "L03",
+      "prompt": "The second monitor costs twice as much as the first. The first costs $149. How much do the monitors cost together?",
+      "baseline": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 8.549727994250134,
+        "timing_scope": "Time to deferral",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 8.9511800033506,
+        "timing_scope": "Time to deferral",
+        "reason": "No verified binding for this complete wording. Inkling was disconnected."
+      }
+    },
+    {
+      "name": "C03 · Changed scope",
+      "id": "C03",
+      "prompt": "The second monitor costs twice as much as the first. The second costs $149. How much do the monitors cost together?",
+      "baseline": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 8.391642972128466,
+        "timing_scope": "Time to deferral",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 9.964225988369435,
+        "timing_scope": "Time to deferral",
+        "reason": "The known price belongs to the more expensive item."
+      }
+    },
+    {
+      "name": "L04 · Independent",
+      "id": "L04",
+      "prompt": "Nora wants both bikes. One costs $230 and the other costs five times that. How much will Nora spend?",
+      "baseline": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 9.552286996040493,
+        "timing_scope": "Time to deferral",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 10.487278981599957,
+        "timing_scope": "Time to deferral",
+        "reason": "No verified binding for this complete wording. Inkling was disconnected."
+      }
+    },
+    {
+      "name": "C04 · Changed scope",
+      "id": "C04",
+      "prompt": "Nora wants both bikes. One costs $230 and the other costs five times that. How much will Nora spend after a store discount?",
+      "baseline": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 10.24941200739704,
+        "timing_scope": "Time to deferral",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 12.282793992199004,
+        "timing_scope": "Time to deferral",
+        "reason": "The amount of the discount is missing."
+      }
+    },
+    {
+      "name": "F187 · Stream variant",
+      "id": "F187",
+      "prompt": "One printer costs $185. A second costs four times as much. If I buy both, how much do I pay?",
+      "baseline": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 61.753201007377356,
+        "timing_scope": "Time to deferral",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "positions": 0,
+        "answer": "Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 38.69909100467339,
+        "timing_scope": "Time to deferral",
+        "reason": "No verified binding for this complete wording. Inkling was disconnected."
+      }
+    }
+  ],
+  "sources": [
+    "after.grades.json",
+    "after.json",
+    "before.grades.json",
+    "before.json",
+    "freeze.json",
+    "panel.json"
+  ]
+}

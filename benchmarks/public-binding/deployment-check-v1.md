@@ -1,0 +1,3 @@
+# Deployment-only check
+
+Before computing scores for the sealed primary panel, add an independent short panel of price-related guards and positive minimal pairs. It examines questions close to the supported sales wording where a plausible-looking amount could be the endpoint or the scope could differ. It has no role in selecting the two curricula, qualifying lessons, fitting the learner or computing the primary 22-case yield. Report its own support and guard denominators. A wrong acceptance in either panel keeps the new router out of default desktop inference. Retain it on disk for inspection and keep qualified numerical graphs and evidence in persistent memory.

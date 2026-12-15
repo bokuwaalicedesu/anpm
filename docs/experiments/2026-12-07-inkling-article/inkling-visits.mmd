@@ -1,0 +1,13 @@
+flowchart LR
+    P["Prompt or<br/>next token"] --> E["Early blocks<br/>0–5"]
+    E --> A["Core pass 1<br/>blocks 6–17"]
+    E --> B["Core pass 2<br/>same weights"]
+    E --> C["Core pass 3<br/>same weights"]
+    A -. previous-pass messages .-> B
+    B -. previous-pass messages .-> C
+    C --> Z["Final blocks<br/>18–23"]
+    Z --> L["Next-token scores"]
+    classDef core fill:#edf1ff,stroke:#526aa2,color:#243960
+    classDef other fill:#fafbf9,stroke:#687b75,color:#17332d
+    class A,B,C core
+    class P,E,Z,L other

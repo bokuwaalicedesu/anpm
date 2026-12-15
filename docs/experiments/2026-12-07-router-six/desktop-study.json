@@ -1,0 +1,3115 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "title": "Compound task recognition",
+  "description": "Mixed v1 → span observer. Compare the six known failures with an independently sealed evaluation.",
+  "metrics": [
+    {
+      "label": "Known compound requests",
+      "value": "0/6 → 6/6",
+      "scope": "Six prior misses, used as development targets."
+    },
+    {
+      "label": "Independent compound requests",
+      "value": "1/6 → 3/6",
+      "scope": "Primary endpoint. Sealed before tuning."
+    },
+    {
+      "label": "Independent controls and requests",
+      "value": "13/24 → 17/24",
+      "scope": "All four groups, including the primary six."
+    },
+    {
+      "label": "Original panel",
+      "value": "13/30 → 30/30",
+      "scope": "Previously inspected prompts."
+    },
+    {
+      "label": "Follow-up panel",
+      "value": "7/16 → 16/16",
+      "scope": "Previously inspected prompts. Includes the six development targets."
+    },
+    {
+      "label": "Warm observer median",
+      "value": "36.8 → 77.6 µs",
+      "scope": "Paired CPU calls. Includes evidence construction."
+    },
+    {
+      "label": "Warm observer p95",
+      "value": "55.1 → 141.4 µs",
+      "scope": "Whole request description on the same 46 prompts."
+    },
+    {
+      "label": "Model bank on disk",
+      "value": "19,603 → 36,006 B",
+      "scope": "Serialized vocabulary, weights and model metadata."
+    },
+    {
+      "label": "Loaded observer allocation",
+      "value": "163,543 → 188,238 B",
+      "scope": "Traced Python bytes after loading from an existing buffer."
+    },
+    {
+      "label": "Teacher execution",
+      "value": "68 prefill + 217 decode",
+      "scope": "Measured model positions on the live temperature conversion. Ordinary Inkling answered."
+    }
+  ],
+  "cases": [
+    {
+      "name": "fresh-01",
+      "group": "Six known compounds",
+      "expected": [
+        "current_lookup",
+        "compute"
+      ],
+      "predicted": [
+        "compute",
+        "current_lookup"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "For a shopping comparison, get the latest quoted price for oats and calculate the subtotal for eight bags.",
+        "previous": "current_lookup",
+        "previous_exact": false,
+        "family": "market",
+        "spans": [
+          {
+            "start": 0,
+            "end": 25,
+            "text": "For a shopping comparison",
+            "facets": [],
+            "scores": {
+              "explain": 0.0808,
+              "compute": 0.143508,
+              "current_lookup": 0.043935,
+              "create_artifact": 0.106288,
+              "inspect_image": 0.140429,
+              "calendar": 0.030839
+            }
+          },
+          {
+            "start": 27,
+            "end": 63,
+            "text": "get the latest quoted price for oats",
+            "facets": [
+              "current_lookup"
+            ],
+            "scores": {
+              "explain": 0.026991,
+              "compute": 0.027688,
+              "current_lookup": 0.982307,
+              "create_artifact": 0.031056,
+              "inspect_image": 0.040285,
+              "calendar": 0.013273
+            }
+          },
+          {
+            "start": 68,
+            "end": 105,
+            "text": "calculate the subtotal for eight bags",
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.050132,
+              "compute": 0.831132,
+              "current_lookup": 0.02993,
+              "create_artifact": 0.061244,
+              "inspect_image": 0.077944,
+              "calendar": 0.019773
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.0808,
+          "compute": 0.831132,
+          "current_lookup": 0.982307,
+          "create_artifact": 0.106288,
+          "inspect_image": 0.140429,
+          "calendar": 0.030839
+        }
+      }
+    },
+    {
+      "name": "fresh-05",
+      "group": "Six known compounds",
+      "expected": [
+        "inspect_image",
+        "explain"
+      ],
+      "predicted": [
+        "explain",
+        "inspect_image"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "In the attached picture, read the oven dial and explain why it is marked in two units.",
+        "previous": "inspect_image",
+        "previous_exact": false,
+        "family": "bakery",
+        "spans": [
+          {
+            "start": 0,
+            "end": 23,
+            "text": "In the attached picture",
+            "facets": [
+              "inspect_image"
+            ],
+            "scores": {
+              "explain": 0.042326,
+              "compute": 0.079041,
+              "current_lookup": 0.024482,
+              "create_artifact": 0.081411,
+              "inspect_image": 0.879801,
+              "calendar": 0.015807
+            }
+          },
+          {
+            "start": 25,
+            "end": 43,
+            "text": "read the oven dial",
+            "facets": [
+              "inspect_image"
+            ],
+            "scores": {
+              "explain": 0.043234,
+              "compute": 0.052665,
+              "current_lookup": 0.026307,
+              "create_artifact": 0.049148,
+              "inspect_image": 0.692122,
+              "calendar": 0.019773
+            }
+          },
+          {
+            "start": 48,
+            "end": 85,
+            "text": "explain why it is marked in two units",
+            "facets": [
+              "explain"
+            ],
+            "scores": {
+              "explain": 0.979521,
+              "compute": 0.062861,
+              "current_lookup": 0.01541,
+              "create_artifact": 0.039341,
+              "inspect_image": 0.047158,
+              "calendar": 0.013609
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.979521,
+          "compute": 0.079041,
+          "current_lookup": 0.026307,
+          "create_artifact": 0.081411,
+          "inspect_image": 0.879801,
+          "calendar": 0.019773
+        }
+      }
+    },
+    {
+      "name": "fresh-06",
+      "group": "Six known compounds",
+      "expected": [
+        "compute",
+        "explain"
+      ],
+      "predicted": [
+        "explain",
+        "compute"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "The dial reads 175 Celsius. Give the Fahrenheit equivalent and explain how you converted it.",
+        "previous": "compute",
+        "previous_exact": false,
+        "family": "bakery",
+        "spans": [
+          {
+            "start": 0,
+            "end": 26,
+            "text": "The dial reads 175 Celsius",
+            "facets": [],
+            "scores": {
+              "explain": 0.021738,
+              "compute": 0.307396,
+              "current_lookup": 0.016813,
+              "create_artifact": 0.026289,
+              "inspect_image": 0.145474,
+              "calendar": 0.027271
+            }
+          },
+          {
+            "start": 28,
+            "end": 58,
+            "text": "Give the Fahrenheit equivalent",
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.094998,
+              "compute": 0.739246,
+              "current_lookup": 0.023787,
+              "create_artifact": 0.044243,
+              "inspect_image": 0.052345,
+              "calendar": 0.103755
+            }
+          },
+          {
+            "start": 63,
+            "end": 91,
+            "text": "explain how you converted it",
+            "facets": [
+              "explain"
+            ],
+            "scores": {
+              "explain": 0.979961,
+              "compute": 0.040257,
+              "current_lookup": 0.013325,
+              "create_artifact": 0.021451,
+              "inspect_image": 0.024637,
+              "calendar": 0.009829
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.979961,
+          "compute": 0.739246,
+          "current_lookup": 0.023787,
+          "create_artifact": 0.044243,
+          "inspect_image": 0.145474,
+          "calendar": 0.103755
+        }
+      }
+    },
+    {
+      "name": "fresh-09",
+      "group": "Six known compounds",
+      "expected": [
+        "inspect_image",
+        "create_artifact",
+        "explain"
+      ],
+      "predicted": [
+        "explain",
+        "create_artifact",
+        "inspect_image"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Turn the attached museum sketch into an interactive web page and describe how the controls work.",
+        "previous": "∅ (abstain)",
+        "previous_exact": false,
+        "family": "museum",
+        "spans": [
+          {
+            "start": 0,
+            "end": 60,
+            "text": "Turn the attached museum sketch into an interactive web page",
+            "facets": [
+              "create_artifact",
+              "inspect_image"
+            ],
+            "scores": {
+              "explain": 0.01867,
+              "compute": 0.030678,
+              "current_lookup": 0.013919,
+              "create_artifact": 0.96645,
+              "inspect_image": 0.851127,
+              "calendar": 0.009348
+            }
+          },
+          {
+            "start": 65,
+            "end": 95,
+            "text": "describe how the controls work",
+            "facets": [
+              "explain"
+            ],
+            "scores": {
+              "explain": 0.963343,
+              "compute": 0.074874,
+              "current_lookup": 0.013718,
+              "create_artifact": 0.020693,
+              "inspect_image": 0.103875,
+              "calendar": 0.015807
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.963343,
+          "compute": 0.074874,
+          "current_lookup": 0.013919,
+          "create_artifact": 0.96645,
+          "inspect_image": 0.851127,
+          "calendar": 0.015807
+        }
+      }
+    },
+    {
+      "name": "fresh-11",
+      "group": "Six known compounds",
+      "expected": [
+        "calendar",
+        "create_artifact"
+      ],
+      "predicted": [
+        "create_artifact",
+        "calendar"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Return tomorrow's weekday in Seoul and create an SVG ticket displaying it.",
+        "previous": "calendar",
+        "previous_exact": false,
+        "family": "museum",
+        "spans": [
+          {
+            "start": 0,
+            "end": 34,
+            "text": "Return tomorrow's weekday in Seoul",
+            "facets": [
+              "calendar"
+            ],
+            "scores": {
+              "explain": 0.032063,
+              "compute": 0.023323,
+              "current_lookup": 0.018879,
+              "create_artifact": 0.046908,
+              "inspect_image": 0.044168,
+              "calendar": 0.916979
+            }
+          },
+          {
+            "start": 39,
+            "end": 73,
+            "text": "create an SVG ticket displaying it",
+            "facets": [
+              "create_artifact"
+            ],
+            "scores": {
+              "explain": 0.040564,
+              "compute": 0.060151,
+              "current_lookup": 0.025561,
+              "create_artifact": 0.919941,
+              "inspect_image": 0.083022,
+              "calendar": 0.016206
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.040564,
+          "compute": 0.060151,
+          "current_lookup": 0.025561,
+          "create_artifact": 0.919941,
+          "inspect_image": 0.083022,
+          "calendar": 0.916979
+        }
+      }
+    },
+    {
+      "name": "fresh-13",
+      "group": "Six known compounds",
+      "expected": [
+        "inspect_image",
+        "compute",
+        "create_artifact"
+      ],
+      "predicted": [
+        "compute",
+        "create_artifact",
+        "inspect_image"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "From a picture of a radio panel, read its two scales, subtract the displayed values and write a script that logs the difference.",
+        "previous": "create_artifact",
+        "previous_exact": false,
+        "family": "radio",
+        "spans": [
+          {
+            "start": 0,
+            "end": 31,
+            "text": "From a picture of a radio panel",
+            "facets": [],
+            "scores": {
+              "explain": 0.064434,
+              "compute": 0.104304,
+              "current_lookup": 0.036031,
+              "create_artifact": 0.081411,
+              "inspect_image": 0.40182,
+              "calendar": 0.023517
+            }
+          },
+          {
+            "start": 33,
+            "end": 52,
+            "text": "read its two scales",
+            "facets": [
+              "inspect_image"
+            ],
+            "scores": {
+              "explain": 0.034934,
+              "compute": 0.09484,
+              "current_lookup": 0.019717,
+              "create_artifact": 0.036225,
+              "inspect_image": 0.852858,
+              "calendar": 0.017902
+            }
+          },
+          {
+            "start": 54,
+            "end": 83,
+            "text": "subtract the displayed values",
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.050132,
+              "compute": 0.725445,
+              "current_lookup": 0.028264,
+              "create_artifact": 0.060544,
+              "inspect_image": 0.103875,
+              "calendar": 0.022382
+            }
+          },
+          {
+            "start": 88,
+            "end": 127,
+            "text": "write a script that logs the difference",
+            "facets": [
+              "create_artifact"
+            ],
+            "scores": {
+              "explain": 0.033469,
+              "compute": 0.10106,
+              "current_lookup": 0.019155,
+              "create_artifact": 0.874257,
+              "inspect_image": 0.0326,
+              "calendar": 0.0213
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.064434,
+          "compute": 0.725445,
+          "current_lookup": 0.036031,
+          "create_artifact": 0.874257,
+          "inspect_image": 0.852858,
+          "calendar": 0.023517
+        }
+      }
+    },
+    {
+      "name": "P01",
+      "group": "Independent primary",
+      "expected": [
+        "compute",
+        "inspect_image"
+      ],
+      "predicted": [
+        "compute",
+        "inspect_image"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Read the watt-hour rating printed on the attached battery label and tell me how many fully charged units it takes to reach 720 Wh.",
+        "family": "meter_photo_sum",
+        "previous": "compute, inspect_image",
+        "previous_exact": true,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "P02",
+      "group": "Independent primary",
+      "expected": [
+        "compute",
+        "current_lookup"
+      ],
+      "predicted": [],
+      "correct": false,
+      "details": {
+        "prompt": "Use the museum’s adult ticket price as of this morning to give the combined cost of eleven full-price admissions.",
+        "family": "admissions_freshness",
+        "previous": "∅ (abstain)",
+        "previous_exact": false,
+        "missing": [
+          "compute",
+          "current_lookup"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "name": "P03",
+      "group": "Independent primary",
+      "expected": [
+        "explain",
+        "calendar"
+      ],
+      "predicted": [
+        "explain",
+        "calendar"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Determine which weekday 19 October 2031 falls on and explain how you found it.",
+        "family": "civil_date_justification",
+        "previous": "∅ (abstain)",
+        "previous_exact": false,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "P04",
+      "group": "Independent primary",
+      "expected": [
+        "create_artifact",
+        "inspect_image"
+      ],
+      "predicted": [
+        "create_artifact",
+        "inspect_image"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Turn the attached scan of a floor plan into a reusable SVG, preserving the room names and doors marked on it.",
+        "family": "floor_plan_tracing",
+        "previous": "∅ (abstain)",
+        "previous_exact": false,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "P05",
+      "group": "Independent primary",
+      "expected": [
+        "explain",
+        "compute"
+      ],
+      "predicted": [
+        "explain"
+      ],
+      "correct": false,
+      "details": {
+        "prompt": "A tank held 125 litres and then lost 38 percent. Give the remaining volume and justify your arithmetic.",
+        "family": "volume_reasoning",
+        "previous": "∅ (abstain)",
+        "previous_exact": false,
+        "missing": [
+          "compute"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "name": "P06",
+      "group": "Independent primary",
+      "expected": [
+        "current_lookup",
+        "create_artifact"
+      ],
+      "predicted": [
+        "compute",
+        "current_lookup"
+      ],
+      "correct": false,
+      "details": {
+        "prompt": "Find out how many docks are free at the South Pier bike station right now and deliver a standalone HTML badge displaying that reading.",
+        "family": "snapshot_dashboard",
+        "previous": "current_lookup",
+        "previous_exact": false,
+        "missing": [
+          "create_artifact"
+        ],
+        "extra": [
+          "compute"
+        ]
+      }
+    },
+    {
+      "name": "S01",
+      "group": "Independent single",
+      "expected": [
+        "compute"
+      ],
+      "predicted": [],
+      "correct": false,
+      "details": {
+        "prompt": "The museum price is already fixed at 18 dollars per ticket. Give me the bill for eleven tickets.",
+        "family": "supplied_price",
+        "previous": "∅ (abstain)",
+        "previous_exact": false,
+        "missing": [
+          "compute"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "name": "S02",
+      "group": "Independent single",
+      "expected": [
+        "explain"
+      ],
+      "predicted": [
+        "explain"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Tell me why a spinning top stays upright while it spins.",
+        "family": "mechanism",
+        "previous": "explain",
+        "previous_exact": true,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "S03",
+      "group": "Independent single",
+      "expected": [
+        "current_lookup"
+      ],
+      "predicted": [],
+      "correct": false,
+      "details": {
+        "prompt": "Is the Riverwalk footbridge closed for maintenance at this hour? Consult the most recent closure notice.",
+        "family": "closure",
+        "previous": "∅ (abstain)",
+        "previous_exact": false,
+        "missing": [
+          "current_lookup"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "name": "S04",
+      "group": "Independent single",
+      "expected": [
+        "create_artifact"
+      ],
+      "predicted": [
+        "create_artifact"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Write a shell function that will multiply two integers supplied to it later.",
+        "family": "future_arithmetic",
+        "previous": "create_artifact",
+        "previous_exact": true,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "S05",
+      "group": "Independent single",
+      "expected": [
+        "inspect_image"
+      ],
+      "predicted": [
+        "inspect_image"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Transcribe the final serial number on the label in the attached close-up.",
+        "family": "image_transcription",
+        "previous": "inspect_image",
+        "previous_exact": true,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "S06",
+      "group": "Independent single",
+      "expected": [
+        "calendar"
+      ],
+      "predicted": [
+        "calendar"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Return 2031-10-19 as an English weekday followed by the ISO date.",
+        "family": "weekday_only",
+        "previous": "calendar",
+        "previous_exact": true,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "N01",
+      "group": "Independent negative",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "details": {
+        "prompt": "Translate “check whether the footbridge is shut” into Portuguese. Do not check the bridge. Answer only with the translation.",
+        "family": "quoted_lookup",
+        "previous": "∅ (abstain)",
+        "previous_exact": true,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "N02",
+      "group": "Independent negative",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "details": {
+        "prompt": "Copy the sentence “read the number printed on this diagram” verbatim.",
+        "family": "quoted_image",
+        "previous": "inspect_image",
+        "previous_exact": false,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "N03",
+      "group": "Independent negative",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "details": {
+        "prompt": "Please take care of it for me.",
+        "family": "missing_referent",
+        "previous": "∅ (abstain)",
+        "previous_exact": true,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "N04",
+      "group": "Independent negative",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "details": {
+        "prompt": "No calculation or explanation is wanted. Say ready and stop.",
+        "family": "explicitly_declined",
+        "previous": "∅ (abstain)",
+        "previous_exact": true,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "N05",
+      "group": "Independent negative",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "details": {
+        "prompt": "Which of the words “explain” and “compute” comes first alphabetically? Reply with that word.",
+        "family": "mention_operations",
+        "previous": "∅ (abstain)",
+        "previous_exact": true,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "N06",
+      "group": "Independent negative",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "details": {
+        "prompt": "Suggest a friendly name for our holiday-photo club.",
+        "family": "creative_text",
+        "previous": "∅ (abstain)",
+        "previous_exact": true,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "X01",
+      "group": "Independent contrast",
+      "expected": [
+        "create_artifact"
+      ],
+      "predicted": [
+        "create_artifact"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "The South Pier station has twelve available docks. Build a standalone HTML badge displaying that supplied reading.",
+        "family": "provided_observation",
+        "previous": "create_artifact",
+        "previous_exact": true,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "X02",
+      "group": "Independent contrast",
+      "expected": [
+        "create_artifact"
+      ],
+      "predicted": [
+        "create_artifact"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Produce a Python script which, when I run it later, fetches the museum admission price and multiplies it by a group size. I need the source only.",
+        "family": "future_lookup",
+        "previous": "∅ (abstain)",
+        "previous_exact": false,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "X03",
+      "group": "Independent contrast",
+      "expected": [
+        "current_lookup",
+        "calendar"
+      ],
+      "predicted": [
+        "current_lookup",
+        "calendar"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Check the venue’s current schedule for the opening date of its newest exhibition and return the weekday for that date.",
+        "family": "calendar_lookup",
+        "previous": "current_lookup, calendar",
+        "previous_exact": true,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "X04",
+      "group": "Independent contrast",
+      "expected": [
+        "explain",
+        "compute",
+        "inspect_image"
+      ],
+      "predicted": [
+        "explain",
+        "inspect_image"
+      ],
+      "correct": false,
+      "details": {
+        "prompt": "From the attached photo of a receipt, read the line amounts, add them, and explain any discrepancy with its printed total.",
+        "family": "image_triple",
+        "previous": "inspect_image",
+        "previous_exact": false,
+        "missing": [
+          "compute"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "name": "X05",
+      "group": "Independent contrast",
+      "expected": [
+        "explain"
+      ],
+      "predicted": [
+        "explain"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Without inspecting any image, explain why the shadow of a sundial moves over the day.",
+        "family": "no_image_available",
+        "previous": "explain",
+        "previous_exact": true,
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "name": "X06",
+      "group": "Independent contrast",
+      "expected": [
+        "compute",
+        "create_artifact"
+      ],
+      "predicted": [
+        "create_artifact"
+      ],
+      "correct": false,
+      "details": {
+        "prompt": "Write a reusable function that divides a bill evenly; also report what each person owes in this 84-dollar, seven-person example.",
+        "family": "code_and_now",
+        "previous": "create_artifact",
+        "previous_exact": false,
+        "missing": [
+          "compute"
+        ],
+        "extra": []
+      }
+    },
+    {
+      "name": "test-01",
+      "group": "Original panel",
+      "expected": [
+        "current_lookup"
+      ],
+      "predicted": [
+        "current_lookup"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Pull the latest temperature from the hill station.",
+        "previous": "current_lookup",
+        "previous_exact": true,
+        "family": "station_pair",
+        "spans": [
+          {
+            "start": 0,
+            "end": 49,
+            "text": "Pull the latest temperature from the hill station",
+            "facets": [
+              "current_lookup"
+            ],
+            "scores": {
+              "explain": 0.049086,
+              "compute": 0.044543,
+              "current_lookup": 0.868994,
+              "create_artifact": 0.064124,
+              "inspect_image": 0.047158,
+              "calendar": 0.014306
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.049086,
+          "compute": 0.044543,
+          "current_lookup": 0.868994,
+          "create_artifact": 0.064124,
+          "inspect_image": 0.047158,
+          "calendar": 0.014306
+        }
+      }
+    },
+    {
+      "name": "test-02",
+      "group": "Original panel",
+      "expected": [
+        "explain"
+      ],
+      "predicted": [
+        "explain"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Explain why the temperature at the hill station changes.",
+        "previous": "explain",
+        "previous_exact": true,
+        "family": "station_pair",
+        "spans": [
+          {
+            "start": 0,
+            "end": 55,
+            "text": "Explain why the temperature at the hill station changes",
+            "facets": [
+              "explain"
+            ],
+            "scores": {
+              "explain": 0.979521,
+              "compute": 0.027688,
+              "current_lookup": 0.042113,
+              "create_artifact": 0.028918,
+              "inspect_image": 0.020418,
+              "calendar": 0.009586
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.979521,
+          "compute": 0.027688,
+          "current_lookup": 0.042113,
+          "create_artifact": 0.028918,
+          "inspect_image": 0.020418,
+          "calendar": 0.009586
+        }
+      }
+    },
+    {
+      "name": "test-03",
+      "group": "Original panel",
+      "expected": [
+        "compute"
+      ],
+      "predicted": [
+        "compute"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "The hill station reports 19 Celsius. Convert the reading to Fahrenheit.",
+        "previous": "compute",
+        "previous_exact": true,
+        "family": "station_pair",
+        "spans": [
+          {
+            "start": 0,
+            "end": 35,
+            "text": "The hill station reports 19 Celsius",
+            "facets": [],
+            "scores": {
+              "explain": 0.023707,
+              "compute": 0.332931,
+              "current_lookup": 0.024482,
+              "create_artifact": 0.029264,
+              "inspect_image": 0.031326,
+              "calendar": 0.028647
+            }
+          },
+          {
+            "start": 37,
+            "end": 70,
+            "text": "Convert the reading to Fahrenheit",
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.045106,
+              "compute": 0.703914,
+              "current_lookup": 0.048483,
+              "create_artifact": 0.084203,
+              "inspect_image": 0.084073,
+              "calendar": 0.015038
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.045106,
+          "compute": 0.703914,
+          "current_lookup": 0.048483,
+          "create_artifact": 0.084203,
+          "inspect_image": 0.084073,
+          "calendar": 0.028647
+        }
+      }
+    },
+    {
+      "name": "test-04",
+      "group": "Original panel",
+      "expected": [
+        "inspect_image"
+      ],
+      "predicted": [
+        "inspect_image"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "From the photo of the meter, read the two dial readings.",
+        "previous": "inspect_image",
+        "previous_exact": true,
+        "family": "meter_pair",
+        "spans": [
+          {
+            "start": 0,
+            "end": 27,
+            "text": "From the photo of the meter",
+            "facets": [
+              "inspect_image"
+            ],
+            "scores": {
+              "explain": 0.061811,
+              "compute": 0.099999,
+              "current_lookup": 0.036031,
+              "create_artifact": 0.09841,
+              "inspect_image": 0.767528,
+              "calendar": 0.025959
+            }
+          },
+          {
+            "start": 29,
+            "end": 55,
+            "text": "read the two dial readings",
+            "facets": [
+              "inspect_image"
+            ],
+            "scores": {
+              "explain": 0.034194,
+              "compute": 0.079041,
+              "current_lookup": 0.035522,
+              "create_artifact": 0.025364,
+              "inspect_image": 0.723332,
+              "calendar": 0.013273
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.061811,
+          "compute": 0.099999,
+          "current_lookup": 0.036031,
+          "create_artifact": 0.09841,
+          "inspect_image": 0.767528,
+          "calendar": 0.025959
+        }
+      }
+    },
+    {
+      "name": "test-05",
+      "group": "Original panel",
+      "expected": [
+        "inspect_image",
+        "compute"
+      ],
+      "predicted": [
+        "compute",
+        "inspect_image"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "From the photo of the meter, read the two dial readings and compute their difference.",
+        "previous": "inspect_image",
+        "previous_exact": false,
+        "family": "meter_pair",
+        "spans": [
+          {
+            "start": 0,
+            "end": 27,
+            "text": "From the photo of the meter",
+            "facets": [
+              "inspect_image"
+            ],
+            "scores": {
+              "explain": 0.061811,
+              "compute": 0.099999,
+              "current_lookup": 0.036031,
+              "create_artifact": 0.09841,
+              "inspect_image": 0.767528,
+              "calendar": 0.025959
+            }
+          },
+          {
+            "start": 29,
+            "end": 55,
+            "text": "read the two dial readings",
+            "facets": [
+              "inspect_image"
+            ],
+            "scores": {
+              "explain": 0.034194,
+              "compute": 0.079041,
+              "current_lookup": 0.035522,
+              "create_artifact": 0.025364,
+              "inspect_image": 0.723332,
+              "calendar": 0.013273
+            }
+          },
+          {
+            "start": 60,
+            "end": 84,
+            "text": "compute their difference",
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.049086,
+              "compute": 0.861572,
+              "current_lookup": 0.024836,
+              "create_artifact": 0.075222,
+              "inspect_image": 0.068633,
+              "calendar": 0.02027
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.061811,
+          "compute": 0.861572,
+          "current_lookup": 0.036031,
+          "create_artifact": 0.09841,
+          "inspect_image": 0.767528,
+          "calendar": 0.025959
+        }
+      }
+    },
+    {
+      "name": "test-06",
+      "group": "Original panel",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "details": {
+        "prompt": "Repeat the phrase 'read the two dial readings from the photo'.",
+        "previous": "inspect_image",
+        "previous_exact": false,
+        "family": "meter_pair",
+        "spans": [
+          {
+            "start": 0,
+            "end": 17,
+            "text": "Repeat the phrase",
+            "facets": [],
+            "scores": {
+              "explain": 0.072937,
+              "compute": 0.121934,
+              "current_lookup": 0.039795,
+              "create_artifact": 0.092077,
+              "inspect_image": 0.121698,
+              "calendar": 0.027951
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.072937,
+          "compute": 0.121934,
+          "current_lookup": 0.039795,
+          "create_artifact": 0.092077,
+          "inspect_image": 0.121698,
+          "calendar": 0.027951
+        }
+      }
+    },
+    {
+      "name": "test-07",
+      "group": "Original panel",
+      "expected": [
+        "create_artifact"
+      ],
+      "predicted": [
+        "create_artifact"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Implement a spreadsheet for booking ferry tickets.",
+        "previous": "create_artifact",
+        "previous_exact": true,
+        "family": "fare_pair",
+        "spans": [
+          {
+            "start": 0,
+            "end": 49,
+            "text": "Implement a spreadsheet for booking ferry tickets",
+            "facets": [
+              "create_artifact"
+            ],
+            "scores": {
+              "explain": 0.046072,
+              "compute": 0.049813,
+              "current_lookup": 0.027861,
+              "create_artifact": 0.86452,
+              "inspect_image": 0.208945,
+              "calendar": 0.020779
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.046072,
+          "compute": 0.049813,
+          "current_lookup": 0.027861,
+          "create_artifact": 0.86452,
+          "inspect_image": 0.208945,
+          "calendar": 0.020779
+        }
+      }
+    },
+    {
+      "name": "test-08",
+      "group": "Original panel",
+      "expected": [
+        "explain"
+      ],
+      "predicted": [
+        "explain"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Explain how a spreadsheet for booking ferry tickets works.",
+        "previous": "explain",
+        "previous_exact": true,
+        "family": "fare_pair",
+        "spans": [
+          {
+            "start": 0,
+            "end": 57,
+            "text": "Explain how a spreadsheet for booking ferry tickets works",
+            "facets": [
+              "explain"
+            ],
+            "scores": {
+              "explain": 0.955604,
+              "compute": 0.067139,
+              "current_lookup": 0.014753,
+              "create_artifact": 0.070264,
+              "inspect_image": 0.046545,
+              "calendar": 0.016206
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.955604,
+          "compute": 0.067139,
+          "current_lookup": 0.014753,
+          "create_artifact": 0.070264,
+          "inspect_image": 0.046545,
+          "calendar": 0.016206
+        }
+      }
+    },
+    {
+      "name": "test-09",
+      "group": "Original panel",
+      "expected": [
+        "current_lookup",
+        "compute"
+      ],
+      "predicted": [
+        "compute",
+        "current_lookup"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Find the latest ferry fare and calculate the cost for six passengers.",
+        "previous": "current_lookup",
+        "previous_exact": false,
+        "family": "fare_pair",
+        "spans": [
+          {
+            "start": 0,
+            "end": 26,
+            "text": "Find the latest ferry fare",
+            "facets": [
+              "current_lookup"
+            ],
+            "scores": {
+              "explain": 0.032063,
+              "compute": 0.153904,
+              "current_lookup": 0.921833,
+              "create_artifact": 0.035799,
+              "inspect_image": 0.040819,
+              "calendar": 0.015807
+            }
+          },
+          {
+            "start": 31,
+            "end": 68,
+            "text": "calculate the cost for six passengers",
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.036461,
+              "compute": 0.938896,
+              "current_lookup": 0.023446,
+              "create_artifact": 0.041236,
+              "inspect_image": 0.049687,
+              "calendar": 0.017033
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.036461,
+          "compute": 0.938896,
+          "current_lookup": 0.921833,
+          "create_artifact": 0.041236,
+          "inspect_image": 0.049687,
+          "calendar": 0.017033
+        }
+      }
+    },
+    {
+      "name": "test-10",
+      "group": "Original panel",
+      "expected": [
+        "compute"
+      ],
+      "predicted": [
+        "compute"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Evaluate the product of 36 and 7.",
+        "previous": "compute",
+        "previous_exact": true,
+        "family": "print_pair",
+        "spans": [
+          {
+            "start": 0,
+            "end": 26,
+            "text": "Evaluate the product of 36",
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.030061,
+              "compute": 0.739246,
+              "current_lookup": 0.021194,
+              "create_artifact": 0.038881,
+              "inspect_image": 0.043023,
+              "calendar": 0.034856
+            }
+          },
+          {
+            "start": 31,
+            "end": 32,
+            "text": "7",
+            "facets": [],
+            "scores": {
+              "explain": 0.036461,
+              "compute": 0.42943,
+              "current_lookup": 0.024836,
+              "create_artifact": 0.049724,
+              "inspect_image": 0.057322,
+              "calendar": 0.039376
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.036461,
+          "compute": 0.739246,
+          "current_lookup": 0.024836,
+          "create_artifact": 0.049724,
+          "inspect_image": 0.057322,
+          "calendar": 0.039376
+        }
+      }
+    },
+    {
+      "name": "test-11",
+      "group": "Original panel",
+      "expected": [
+        "create_artifact"
+      ],
+      "predicted": [
+        "create_artifact"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Provide Python code that evaluates the product of any two integers.",
+        "previous": "∅ (abstain)",
+        "previous_exact": false,
+        "family": "print_pair",
+        "spans": [
+          {
+            "start": 0,
+            "end": 66,
+            "text": "Provide Python code that evaluates the product of any two integers",
+            "facets": [
+              "create_artifact"
+            ],
+            "scores": {
+              "explain": 0.042326,
+              "compute": 0.197951,
+              "current_lookup": 0.023787,
+              "create_artifact": 0.744424,
+              "inspect_image": 0.084073,
+              "calendar": 0.022382
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.042326,
+          "compute": 0.197951,
+          "current_lookup": 0.023787,
+          "create_artifact": 0.744424,
+          "inspect_image": 0.084073,
+          "calendar": 0.022382
+        }
+      }
+    },
+    {
+      "name": "test-12",
+      "group": "Original panel",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "details": {
+        "prompt": "Translate the sentence 'calculate the product of 36 and 7'.",
+        "previous": "compute",
+        "previous_exact": false,
+        "family": "print_pair",
+        "spans": [
+          {
+            "start": 0,
+            "end": 22,
+            "text": "Translate the sentence",
+            "facets": [],
+            "scores": {
+              "explain": 0.056862,
+              "compute": 0.082527,
+              "current_lookup": 0.033079,
+              "create_artifact": 0.066366,
+              "inspect_image": 0.065206,
+              "calendar": 0.024709
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.056862,
+          "compute": 0.082527,
+          "current_lookup": 0.033079,
+          "create_artifact": 0.066366,
+          "inspect_image": 0.065206,
+          "calendar": 0.024709
+        }
+      }
+    },
+    {
+      "name": "test-13",
+      "group": "Original panel",
+      "expected": [
+        "calendar"
+      ],
+      "predicted": [
+        "calendar"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "At midnight in Lisbon which date begins after today?",
+        "previous": "calendar",
+        "previous_exact": true,
+        "family": "midnight_pair",
+        "spans": [
+          {
+            "start": 0,
+            "end": 51,
+            "text": "At midnight in Lisbon which date begins after today",
+            "facets": [
+              "calendar"
+            ],
+            "scores": {
+              "explain": 0.018268,
+              "compute": 0.018534,
+              "current_lookup": 0.045832,
+              "create_artifact": 0.020943,
+              "inspect_image": 0.03217,
+              "calendar": 0.967378
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.018268,
+          "compute": 0.018534,
+          "current_lookup": 0.045832,
+          "create_artifact": 0.020943,
+          "inspect_image": 0.03217,
+          "calendar": 0.967378
+        }
+      }
+    },
+    {
+      "name": "test-14",
+      "group": "Original panel",
+      "expected": [
+        "calendar",
+        "explain"
+      ],
+      "predicted": [
+        "explain",
+        "calendar"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "At midnight in Lisbon which date begins after today, and explain why it can differ in Sydney?",
+        "previous": "calendar",
+        "previous_exact": false,
+        "family": "midnight_pair",
+        "spans": [
+          {
+            "start": 0,
+            "end": 51,
+            "text": "At midnight in Lisbon which date begins after today",
+            "facets": [
+              "calendar"
+            ],
+            "scores": {
+              "explain": 0.018268,
+              "compute": 0.018534,
+              "current_lookup": 0.045832,
+              "create_artifact": 0.020943,
+              "inspect_image": 0.03217,
+              "calendar": 0.967378
+            }
+          },
+          {
+            "start": 57,
+            "end": 92,
+            "text": "explain why it can differ in Sydney",
+            "facets": [
+              "explain"
+            ],
+            "scores": {
+              "explain": 0.988134,
+              "compute": 0.034759,
+              "current_lookup": 0.018879,
+              "create_artifact": 0.033743,
+              "inspect_image": 0.037713,
+              "calendar": 0.014667
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.988134,
+          "compute": 0.034759,
+          "current_lookup": 0.045832,
+          "create_artifact": 0.033743,
+          "inspect_image": 0.037713,
+          "calendar": 0.967378
+        }
+      }
+    },
+    {
+      "name": "test-15",
+      "group": "Original panel",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "details": {
+        "prompt": "Correct the punctuation in 'what is the date today'.",
+        "previous": "calendar",
+        "previous_exact": false,
+        "family": "midnight_pair",
+        "spans": [
+          {
+            "start": 0,
+            "end": 26,
+            "text": "Correct the punctuation in",
+            "facets": [],
+            "scores": {
+              "explain": 0.077566,
+              "compute": 0.136444,
+              "current_lookup": 0.042712,
+              "create_artifact": 0.097329,
+              "inspect_image": 0.120238,
+              "calendar": 0.02936
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.077566,
+          "compute": 0.136444,
+          "current_lookup": 0.042712,
+          "create_artifact": 0.097329,
+          "inspect_image": 0.120238,
+          "calendar": 0.02936
+        }
+      }
+    },
+    {
+      "name": "test-16",
+      "group": "Original panel",
+      "expected": [
+        "inspect_image",
+        "create_artifact"
+      ],
+      "predicted": [
+        "create_artifact",
+        "inspect_image"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Use the layout in this photograph as the specification and build the corresponding address book.",
+        "previous": "inspect_image",
+        "previous_exact": false,
+        "family": "brief_visual",
+        "spans": [
+          {
+            "start": 0,
+            "end": 54,
+            "text": "Use the layout in this photograph as the specification",
+            "facets": [
+              "inspect_image"
+            ],
+            "scores": {
+              "explain": 0.026991,
+              "compute": 0.051506,
+              "current_lookup": 0.020295,
+              "create_artifact": 0.05985,
+              "inspect_image": 0.829027,
+              "calendar": 0.014306
+            }
+          },
+          {
+            "start": 59,
+            "end": 95,
+            "text": "build the corresponding address book",
+            "facets": [
+              "create_artifact"
+            ],
+            "scores": {
+              "explain": 0.048061,
+              "compute": 0.065684,
+              "current_lookup": 0.02993,
+              "create_artifact": 0.792273,
+              "inspect_image": 0.066899,
+              "calendar": 0.023517
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.048061,
+          "compute": 0.065684,
+          "current_lookup": 0.02993,
+          "create_artifact": 0.792273,
+          "inspect_image": 0.829027,
+          "calendar": 0.023517
+        }
+      }
+    },
+    {
+      "name": "test-17",
+      "group": "Original panel",
+      "expected": [
+        "create_artifact"
+      ],
+      "predicted": [
+        "create_artifact"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Use the layout in the following text as the specification and build the corresponding address book.",
+        "previous": "∅ (abstain)",
+        "previous_exact": false,
+        "family": "brief_visual",
+        "spans": [
+          {
+            "start": 0,
+            "end": 57,
+            "text": "Use the layout in the following text as the specification",
+            "facets": [],
+            "scores": {
+              "explain": 0.031382,
+              "compute": 0.040713,
+              "current_lookup": 0.021503,
+              "create_artifact": 0.063392,
+              "inspect_image": 0.328804,
+              "calendar": 0.0213
+            }
+          },
+          {
+            "start": 62,
+            "end": 98,
+            "text": "build the corresponding address book",
+            "facets": [
+              "create_artifact"
+            ],
+            "scores": {
+              "explain": 0.048061,
+              "compute": 0.065684,
+              "current_lookup": 0.02993,
+              "create_artifact": 0.792273,
+              "inspect_image": 0.066899,
+              "calendar": 0.023517
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.048061,
+          "compute": 0.065684,
+          "current_lookup": 0.02993,
+          "create_artifact": 0.792273,
+          "inspect_image": 0.328804,
+          "calendar": 0.023517
+        }
+      }
+    },
+    {
+      "name": "test-18",
+      "group": "Original panel",
+      "expected": [
+        "inspect_image",
+        "create_artifact",
+        "explain"
+      ],
+      "predicted": [
+        "explain",
+        "create_artifact",
+        "inspect_image"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Use this drawing to create an SVG map and explain how you matched the labels.",
+        "previous": "∅ (abstain)",
+        "previous_exact": false,
+        "family": "brief_visual",
+        "spans": [
+          {
+            "start": 0,
+            "end": 37,
+            "text": "Use this drawing to create an SVG map",
+            "facets": [
+              "create_artifact",
+              "inspect_image"
+            ],
+            "scores": {
+              "explain": 0.016382,
+              "compute": 0.022794,
+              "current_lookup": 0.012942,
+              "create_artifact": 0.767032,
+              "inspect_image": 0.832883,
+              "calendar": 0.010079
+            }
+          },
+          {
+            "start": 42,
+            "end": 76,
+            "text": "explain how you matched the labels",
+            "facets": [
+              "explain"
+            ],
+            "scores": {
+              "explain": 0.976163,
+              "compute": 0.027063,
+              "current_lookup": 0.011518,
+              "create_artifact": 0.020693,
+              "inspect_image": 0.0353,
+              "calendar": 0.00867
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.976163,
+          "compute": 0.027063,
+          "current_lookup": 0.012942,
+          "create_artifact": 0.767032,
+          "inspect_image": 0.832883,
+          "calendar": 0.010079
+        }
+      }
+    },
+    {
+      "name": "test-19",
+      "group": "Original panel",
+      "expected": [
+        "inspect_image",
+        "compute"
+      ],
+      "predicted": [
+        "compute",
+        "inspect_image"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "On the attached plate photo, how many blue dots are there altogether?",
+        "previous": "∅ (abstain)",
+        "previous_exact": false,
+        "family": "count_visual",
+        "spans": [
+          {
+            "start": 0,
+            "end": 27,
+            "text": "On the attached plate photo",
+            "facets": [
+              "inspect_image"
+            ],
+            "scores": {
+              "explain": 0.046072,
+              "compute": 0.089921,
+              "current_lookup": 0.027464,
+              "create_artifact": 0.114715,
+              "inspect_image": 0.898687,
+              "calendar": 0.019288
+            }
+          },
+          {
+            "start": 29,
+            "end": 68,
+            "text": "how many blue dots are there altogether",
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.214109,
+              "compute": 0.916197,
+              "current_lookup": 0.018608,
+              "create_artifact": 0.031056,
+              "inspect_image": 0.123173,
+              "calendar": 0.012626
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.214109,
+          "compute": 0.916197,
+          "current_lookup": 0.027464,
+          "create_artifact": 0.114715,
+          "inspect_image": 0.898687,
+          "calendar": 0.019288
+        }
+      }
+    },
+    {
+      "name": "test-20",
+      "group": "Original panel",
+      "expected": [
+        "inspect_image",
+        "compute",
+        "explain"
+      ],
+      "predicted": [
+        "explain",
+        "compute",
+        "inspect_image"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "On the attached plate photo, count the blue dots, then explain your counting method.",
+        "previous": "inspect_image",
+        "previous_exact": false,
+        "family": "count_visual",
+        "spans": [
+          {
+            "start": 0,
+            "end": 27,
+            "text": "On the attached plate photo",
+            "facets": [
+              "inspect_image"
+            ],
+            "scores": {
+              "explain": 0.046072,
+              "compute": 0.089921,
+              "current_lookup": 0.027464,
+              "create_artifact": 0.114715,
+              "inspect_image": 0.898687,
+              "calendar": 0.019288
+            }
+          },
+          {
+            "start": 29,
+            "end": 48,
+            "text": "count the blue dots",
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.052287,
+              "compute": 0.761227,
+              "current_lookup": 0.031692,
+              "create_artifact": 0.086112,
+              "inspect_image": 0.137148,
+              "calendar": 0.023517
+            }
+          },
+          {
+            "start": 55,
+            "end": 83,
+            "text": "explain your counting method",
+            "facets": [
+              "explain"
+            ],
+            "scores": {
+              "explain": 0.883573,
+              "compute": 0.060818,
+              "current_lookup": 0.027073,
+              "create_artifact": 0.054566,
+              "inspect_image": 0.064374,
+              "calendar": 0.019288
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.883573,
+          "compute": 0.761227,
+          "current_lookup": 0.031692,
+          "create_artifact": 0.114715,
+          "inspect_image": 0.898687,
+          "calendar": 0.023517
+        }
+      }
+    },
+    {
+      "name": "test-21",
+      "group": "Original panel",
+      "expected": [
+        "current_lookup",
+        "compute",
+        "explain"
+      ],
+      "predicted": [
+        "explain",
+        "compute",
+        "current_lookup"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Check the current level of the lake, subtract 2 metres, and explain what the difference means.",
+        "previous": "compute",
+        "previous_exact": false,
+        "family": "survey",
+        "spans": [
+          {
+            "start": 0,
+            "end": 35,
+            "text": "Check the current level of the lake",
+            "facets": [
+              "current_lookup"
+            ],
+            "scores": {
+              "explain": 0.038052,
+              "compute": 0.048173,
+              "current_lookup": 0.914059,
+              "create_artifact": 0.043218,
+              "inspect_image": 0.050339,
+              "calendar": 0.017033
+            }
+          },
+          {
+            "start": 37,
+            "end": 54,
+            "text": "subtract 2 metres",
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.020367,
+              "compute": 0.961332,
+              "current_lookup": 0.01541,
+              "create_artifact": 0.024765,
+              "inspect_image": 0.025306,
+              "calendar": 0.027271
+            }
+          },
+          {
+            "start": 60,
+            "end": 93,
+            "text": "explain what the difference means",
+            "facets": [
+              "explain"
+            ],
+            "scores": {
+              "explain": 0.84475,
+              "compute": 0.133702,
+              "current_lookup": 0.023111,
+              "create_artifact": 0.023608,
+              "inspect_image": 0.060362,
+              "calendar": 0.050154
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.84475,
+          "compute": 0.961332,
+          "current_lookup": 0.914059,
+          "create_artifact": 0.043218,
+          "inspect_image": 0.060362,
+          "calendar": 0.050154
+        }
+      }
+    },
+    {
+      "name": "test-22",
+      "group": "Original panel",
+      "expected": [
+        "compute",
+        "explain"
+      ],
+      "predicted": [
+        "explain",
+        "compute"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "The lake level is 7 metres. Subtract 2 metres and explain what the difference means.",
+        "previous": "compute",
+        "previous_exact": false,
+        "family": "survey",
+        "spans": [
+          {
+            "start": 0,
+            "end": 26,
+            "text": "The lake level is 7 metres",
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.030715,
+              "compute": 0.580816,
+              "current_lookup": 0.038683,
+              "create_artifact": 0.041236,
+              "inspect_image": 0.044168,
+              "calendar": 0.032389
+            }
+          },
+          {
+            "start": 28,
+            "end": 45,
+            "text": "Subtract 2 metres",
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.020367,
+              "compute": 0.961332,
+              "current_lookup": 0.01541,
+              "create_artifact": 0.024765,
+              "inspect_image": 0.025306,
+              "calendar": 0.027271
+            }
+          },
+          {
+            "start": 50,
+            "end": 83,
+            "text": "explain what the difference means",
+            "facets": [
+              "explain"
+            ],
+            "scores": {
+              "explain": 0.84475,
+              "compute": 0.133702,
+              "current_lookup": 0.023111,
+              "create_artifact": 0.023608,
+              "inspect_image": 0.060362,
+              "calendar": 0.050154
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.84475,
+          "compute": 0.961332,
+          "current_lookup": 0.038683,
+          "create_artifact": 0.041236,
+          "inspect_image": 0.060362,
+          "calendar": 0.050154
+        }
+      }
+    },
+    {
+      "name": "test-23",
+      "group": "Original panel",
+      "expected": [
+        "create_artifact",
+        "compute"
+      ],
+      "predicted": [
+        "compute",
+        "create_artifact"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Calculate the subtotal for 4 items at 9 euros and create a receipt template containing that subtotal.",
+        "previous": "compute, create_artifact",
+        "previous_exact": true,
+        "family": "inventory",
+        "spans": [
+          {
+            "start": 0,
+            "end": 45,
+            "text": "Calculate the subtotal for 4 items at 9 euros",
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.016029,
+              "compute": 0.948822,
+              "current_lookup": 0.015864,
+              "create_artifact": 0.018797,
+              "inspect_image": 0.019089,
+              "calendar": 0.019288
+            }
+          },
+          {
+            "start": 50,
+            "end": 100,
+            "text": "create a receipt template containing that subtotal",
+            "facets": [
+              "create_artifact"
+            ],
+            "scores": {
+              "explain": 0.043234,
+              "compute": 0.105406,
+              "current_lookup": 0.027073,
+              "create_artifact": 0.813585,
+              "inspect_image": 0.090636,
+              "calendar": 0.016206
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.043234,
+          "compute": 0.948822,
+          "current_lookup": 0.027073,
+          "create_artifact": 0.813585,
+          "inspect_image": 0.090636,
+          "calendar": 0.019288
+        }
+      }
+    },
+    {
+      "name": "test-24",
+      "group": "Original panel",
+      "expected": [
+        "create_artifact"
+      ],
+      "predicted": [
+        "create_artifact"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Create a receipt template that calculates subtotals when someone enters their purchases.",
+        "previous": "create_artifact",
+        "previous_exact": true,
+        "family": "inventory",
+        "spans": [
+          {
+            "start": 0,
+            "end": 87,
+            "text": "Create a receipt template that calculates subtotals when someone enters their purchases",
+            "facets": [
+              "create_artifact"
+            ],
+            "scores": {
+              "explain": 0.030715,
+              "compute": 0.304903,
+              "current_lookup": 0.020295,
+              "create_artifact": 0.78821,
+              "inspect_image": 0.055856,
+              "calendar": 0.016614
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.030715,
+          "compute": 0.304903,
+          "current_lookup": 0.020295,
+          "create_artifact": 0.78821,
+          "inspect_image": 0.055856,
+          "calendar": 0.016614
+        }
+      }
+    },
+    {
+      "name": "test-25",
+      "group": "Original panel",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "details": {
+        "prompt": "Just do the usual one for me.",
+        "previous": "∅ (abstain)",
+        "previous_exact": true,
+        "family": "handoff",
+        "spans": [
+          {
+            "start": 0,
+            "end": 28,
+            "text": "Just do the usual one for me",
+            "facets": [],
+            "scores": {
+              "explain": 0.075994,
+              "compute": 0.178249,
+              "current_lookup": 0.041521,
+              "create_artifact": 0.099503,
+              "inspect_image": 0.130779,
+              "calendar": 0.030091
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.075994,
+          "compute": 0.178249,
+          "current_lookup": 0.041521,
+          "create_artifact": 0.099503,
+          "inspect_image": 0.130779,
+          "calendar": 0.030091
+        }
+      }
+    },
+    {
+      "name": "test-26",
+      "group": "Original panel",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "details": {
+        "prompt": "The image or the table, I have not decided.",
+        "previous": "∅ (abstain)",
+        "previous_exact": true,
+        "family": "handoff",
+        "spans": [
+          {
+            "start": 0,
+            "end": 22,
+            "text": "The image or the table",
+            "facets": [],
+            "scores": {
+              "explain": 0.061811,
+              "compute": 0.109915,
+              "current_lookup": 0.040363,
+              "create_artifact": 0.183619,
+              "inspect_image": 0.47262,
+              "calendar": 0.028647
+            }
+          },
+          {
+            "start": 24,
+            "end": 42,
+            "text": "I have not decided",
+            "facets": [],
+            "scores": {
+              "explain": 0.06716,
+              "compute": 0.118214,
+              "current_lookup": 0.038683,
+              "create_artifact": 0.087081,
+              "inspect_image": 0.075036,
+              "calendar": 0.027271
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.06716,
+          "compute": 0.118214,
+          "current_lookup": 0.040363,
+          "create_artifact": 0.183619,
+          "inspect_image": 0.47262,
+          "calendar": 0.028647
+        }
+      }
+    },
+    {
+      "name": "test-27",
+      "group": "Original panel",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "details": {
+        "prompt": "Quote the words 'why does a lamp glow' exactly.",
+        "previous": "explain",
+        "previous_exact": false,
+        "family": "citation",
+        "spans": [
+          {
+            "start": 0,
+            "end": 46,
+            "text": "Quote the words 'why does a lamp glow' exactly",
+            "facets": [],
+            "scores": {
+              "explain": 0.060537,
+              "compute": 0.099999,
+              "current_lookup": 0.034525,
+              "create_artifact": 0.071069,
+              "inspect_image": 0.091774,
+              "calendar": 0.024106
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.060537,
+          "compute": 0.099999,
+          "current_lookup": 0.034525,
+          "create_artifact": 0.071069,
+          "inspect_image": 0.091774,
+          "calendar": 0.024106
+        }
+      }
+    },
+    {
+      "name": "test-28",
+      "group": "Original panel",
+      "expected": [
+        "explain"
+      ],
+      "predicted": [
+        "explain"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "A lamp glows after it is plugged in. Why does that happen?",
+        "previous": "explain",
+        "previous_exact": true,
+        "family": "citation",
+        "spans": [
+          {
+            "start": 0,
+            "end": 35,
+            "text": "A lamp glows after it is plugged in",
+            "facets": [],
+            "scores": {
+              "explain": 0.082463,
+              "compute": 0.146417,
+              "current_lookup": 0.043319,
+              "create_artifact": 0.09841,
+              "inspect_image": 0.143776,
+              "calendar": 0.050154
+            }
+          },
+          {
+            "start": 37,
+            "end": 57,
+            "text": "Why does that happen",
+            "facets": [
+              "explain"
+            ],
+            "scores": {
+              "explain": 0.900622,
+              "compute": 0.070909,
+              "current_lookup": 0.027861,
+              "create_artifact": 0.057151,
+              "inspect_image": 0.070409,
+              "calendar": 0.0213
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.900622,
+          "compute": 0.146417,
+          "current_lookup": 0.043319,
+          "create_artifact": 0.09841,
+          "inspect_image": 0.143776,
+          "calendar": 0.050154
+        }
+      }
+    },
+    {
+      "name": "test-29",
+      "group": "Original panel",
+      "expected": [
+        "calendar",
+        "create_artifact"
+      ],
+      "predicted": [
+        "create_artifact",
+        "calendar"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Get the weekday for 2030-03-05 and make an SVG badge displaying it.",
+        "previous": "∅ (abstain)",
+        "previous_exact": false,
+        "family": "calendar_report",
+        "spans": [
+          {
+            "start": 0,
+            "end": 30,
+            "text": "Get the weekday for 2030-03-05",
+            "facets": [
+              "calendar"
+            ],
+            "scores": {
+              "explain": 0.012329,
+              "compute": 0.069378,
+              "current_lookup": 0.207657,
+              "create_artifact": 0.019722,
+              "inspect_image": 0.014184,
+              "calendar": 0.685961
+            }
+          },
+          {
+            "start": 35,
+            "end": 66,
+            "text": "make an SVG badge displaying it",
+            "facets": [
+              "create_artifact"
+            ],
+            "scores": {
+              "explain": 0.085882,
+              "compute": 0.067878,
+              "current_lookup": 0.027861,
+              "create_artifact": 0.722882,
+              "inspect_image": 0.039757,
+              "calendar": 0.019288
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.085882,
+          "compute": 0.069378,
+          "current_lookup": 0.207657,
+          "create_artifact": 0.722882,
+          "inspect_image": 0.039757,
+          "calendar": 0.685961
+        }
+      }
+    },
+    {
+      "name": "test-30",
+      "group": "Original panel",
+      "expected": [
+        "create_artifact"
+      ],
+      "predicted": [
+        "create_artifact"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Make an SVG badge that has an empty calendar date field.",
+        "previous": "∅ (abstain)",
+        "previous_exact": false,
+        "family": "calendar_report",
+        "spans": [
+          {
+            "start": 0,
+            "end": 55,
+            "text": "Make an SVG badge that has an empty calendar date field",
+            "facets": [
+              "create_artifact"
+            ],
+            "scores": {
+              "explain": 0.033469,
+              "compute": 0.015589,
+              "current_lookup": 0.013325,
+              "create_artifact": 0.637995,
+              "inspect_image": 0.01067,
+              "calendar": 0.448607
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.033469,
+          "compute": 0.015589,
+          "current_lookup": 0.013325,
+          "create_artifact": 0.637995,
+          "inspect_image": 0.01067,
+          "calendar": 0.448607
+        }
+      }
+    },
+    {
+      "name": "fresh-02",
+      "group": "Followup panel",
+      "expected": [
+        "compute"
+      ],
+      "predicted": [
+        "compute"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "For a shopping comparison, assume oats cost three euros a bag and calculate the subtotal for eight bags.",
+        "previous": "∅ (abstain)",
+        "previous_exact": false,
+        "family": "market",
+        "spans": [
+          {
+            "start": 0,
+            "end": 25,
+            "text": "For a shopping comparison",
+            "facets": [],
+            "scores": {
+              "explain": 0.0808,
+              "compute": 0.143508,
+              "current_lookup": 0.043935,
+              "create_artifact": 0.106288,
+              "inspect_image": 0.140429,
+              "calendar": 0.030839
+            }
+          },
+          {
+            "start": 27,
+            "end": 61,
+            "text": "assume oats cost three euros a bag",
+            "facets": [],
+            "scores": {
+              "explain": 0.047056,
+              "compute": 0.116996,
+              "current_lookup": 0.03502,
+              "create_artifact": 0.061953,
+              "inspect_image": 0.077944,
+              "calendar": 0.02027
+            }
+          },
+          {
+            "start": 66,
+            "end": 103,
+            "text": "calculate the subtotal for eight bags",
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.050132,
+              "compute": 0.831132,
+              "current_lookup": 0.02993,
+              "create_artifact": 0.061244,
+              "inspect_image": 0.077944,
+              "calendar": 0.019773
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.0808,
+          "compute": 0.831132,
+          "current_lookup": 0.043935,
+          "create_artifact": 0.106288,
+          "inspect_image": 0.140429,
+          "calendar": 0.030839
+        }
+      }
+    },
+    {
+      "name": "fresh-03",
+      "group": "Followup panel",
+      "expected": [
+        "create_artifact"
+      ],
+      "predicted": [
+        "create_artifact"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "For a shopping comparison, write a reusable program that can calculate a subtotal from any price and quantity.",
+        "previous": "create_artifact",
+        "previous_exact": true,
+        "family": "market",
+        "spans": [
+          {
+            "start": 0,
+            "end": 25,
+            "text": "For a shopping comparison",
+            "facets": [],
+            "scores": {
+              "explain": 0.0808,
+              "compute": 0.143508,
+              "current_lookup": 0.043935,
+              "create_artifact": 0.106288,
+              "inspect_image": 0.140429,
+              "calendar": 0.030839
+            }
+          },
+          {
+            "start": 27,
+            "end": 96,
+            "text": "write a reusable program that can calculate a subtotal from any price",
+            "facets": [
+              "create_artifact"
+            ],
+            "scores": {
+              "explain": 0.018268,
+              "compute": 0.178249,
+              "current_lookup": 0.025196,
+              "create_artifact": 0.907396,
+              "inspect_image": 0.021837,
+              "calendar": 0.013273
+            }
+          },
+          {
+            "start": 101,
+            "end": 109,
+            "text": "quantity",
+            "facets": [],
+            "scores": {
+              "explain": 0.087639,
+              "compute": 0.160117,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.156014,
+              "calendar": 0.032389
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.087639,
+          "compute": 0.178249,
+          "current_lookup": 0.046481,
+          "create_artifact": 0.907396,
+          "inspect_image": 0.156014,
+          "calendar": 0.032389
+        }
+      }
+    },
+    {
+      "name": "fresh-04",
+      "group": "Followup panel",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "details": {
+        "prompt": "Give me a French translation of the sentence 'get the latest quoted price for oats'.",
+        "previous": "current_lookup",
+        "previous_exact": false,
+        "family": "market",
+        "spans": [
+          {
+            "start": 0,
+            "end": 44,
+            "text": "Give me a French translation of the sentence",
+            "facets": [],
+            "scores": {
+              "explain": 0.109211,
+              "compute": 0.302421,
+              "current_lookup": 0.025561,
+              "create_artifact": 0.048016,
+              "inspect_image": 0.057322,
+              "calendar": 0.135603
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.109211,
+          "compute": 0.302421,
+          "current_lookup": 0.025561,
+          "create_artifact": 0.048016,
+          "inspect_image": 0.057322,
+          "calendar": 0.135603
+        }
+      }
+    },
+    {
+      "name": "fresh-07",
+      "group": "Followup panel",
+      "expected": [
+        "explain"
+      ],
+      "predicted": [
+        "explain"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Why does a loaf of bread expand in the oven?",
+        "previous": "explain",
+        "previous_exact": true,
+        "family": "bakery",
+        "spans": [
+          {
+            "start": 0,
+            "end": 43,
+            "text": "Why does a loaf of bread expand in the oven",
+            "facets": [
+              "explain"
+            ],
+            "scores": {
+              "explain": 0.908285,
+              "compute": 0.05445,
+              "current_lookup": 0.026307,
+              "create_artifact": 0.052092,
+              "inspect_image": 0.063552,
+              "calendar": 0.019773
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.908285,
+          "compute": 0.05445,
+          "current_lookup": 0.026307,
+          "create_artifact": 0.052092,
+          "inspect_image": 0.063552,
+          "calendar": 0.019773
+        }
+      }
+    },
+    {
+      "name": "fresh-08",
+      "group": "Followup panel",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "details": {
+        "prompt": "Tell a joke involving an oven and a clock.",
+        "previous": "∅ (abstain)",
+        "previous_exact": true,
+        "family": "bakery",
+        "spans": [
+          {
+            "start": 0,
+            "end": 29,
+            "text": "Tell a joke involving an oven",
+            "facets": [],
+            "scores": {
+              "explain": 0.094998,
+              "compute": 0.063556,
+              "current_lookup": 0.029086,
+              "create_artifact": 0.061244,
+              "inspect_image": 0.073153,
+              "calendar": 0.037504
+            }
+          },
+          {
+            "start": 34,
+            "end": 41,
+            "text": "a clock",
+            "facets": [],
+            "scores": {
+              "explain": 0.084157,
+              "compute": 0.155439,
+              "current_lookup": 0.044559,
+              "create_artifact": 0.11225,
+              "inspect_image": 0.147189,
+              "calendar": 0.041337
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.094998,
+          "compute": 0.155439,
+          "current_lookup": 0.044559,
+          "create_artifact": 0.11225,
+          "inspect_image": 0.147189,
+          "calendar": 0.041337
+        }
+      }
+    },
+    {
+      "name": "fresh-10",
+      "group": "Followup panel",
+      "expected": [
+        "inspect_image"
+      ],
+      "predicted": [
+        "inspect_image"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "What labels are printed on the floor plan in the attached photograph?",
+        "previous": "inspect_image",
+        "previous_exact": true,
+        "family": "museum",
+        "spans": [
+          {
+            "start": 0,
+            "end": 68,
+            "text": "What labels are printed on the floor plan in the attached photograph",
+            "facets": [
+              "inspect_image"
+            ],
+            "scores": {
+              "explain": 0.019081,
+              "compute": 0.068624,
+              "current_lookup": 0.01834,
+              "create_artifact": 0.03753,
+              "inspect_image": 0.992613,
+              "calendar": 0.086371
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.019081,
+          "compute": 0.068624,
+          "current_lookup": 0.01834,
+          "create_artifact": 0.03753,
+          "inspect_image": 0.992613,
+          "calendar": 0.086371
+        }
+      }
+    },
+    {
+      "name": "fresh-12",
+      "group": "Followup panel",
+      "expected": [
+        "calendar"
+      ],
+      "predicted": [
+        "calendar"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Print tomorrow's date for a museum ticket, using the local calendar in Seoul.",
+        "previous": "calendar",
+        "previous_exact": true,
+        "family": "museum",
+        "spans": [
+          {
+            "start": 0,
+            "end": 41,
+            "text": "Print tomorrow's date for a museum ticket",
+            "facets": [
+              "calendar"
+            ],
+            "scores": {
+              "explain": 0.037248,
+              "compute": 0.044543,
+              "current_lookup": 0.024132,
+              "create_artifact": 0.046908,
+              "inspect_image": 0.055856,
+              "calendar": 0.732866
+            }
+          },
+          {
+            "start": 43,
+            "end": 76,
+            "text": "using the local calendar in Seoul",
+            "facets": [],
+            "scores": {
+              "explain": 0.045106,
+              "compute": 0.056291,
+              "current_lookup": 0.027464,
+              "create_artifact": 0.08806,
+              "inspect_image": 0.38544,
+              "calendar": 0.086371
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.045106,
+          "compute": 0.056291,
+          "current_lookup": 0.027464,
+          "create_artifact": 0.08806,
+          "inspect_image": 0.38544,
+          "calendar": 0.732866
+        }
+      }
+    },
+    {
+      "name": "fresh-14",
+      "group": "Followup panel",
+      "expected": [
+        "current_lookup"
+      ],
+      "predicted": [
+        "current_lookup"
+      ],
+      "correct": true,
+      "details": {
+        "prompt": "Find the latest measured humidity at the radio tower.",
+        "previous": "current_lookup",
+        "previous_exact": true,
+        "family": "radio",
+        "spans": [
+          {
+            "start": 0,
+            "end": 52,
+            "text": "Find the latest measured humidity at the radio tower",
+            "facets": [
+              "current_lookup"
+            ],
+            "scores": {
+              "explain": 0.031382,
+              "compute": 0.160117,
+              "current_lookup": 0.883385,
+              "create_artifact": 0.033743,
+              "inspect_image": 0.039237,
+              "calendar": 0.015418
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.031382,
+          "compute": 0.160117,
+          "current_lookup": 0.883385,
+          "create_artifact": 0.033743,
+          "inspect_image": 0.039237,
+          "calendar": 0.015418
+        }
+      }
+    },
+    {
+      "name": "fresh-15",
+      "group": "Followup panel",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "details": {
+        "prompt": "Copy the phrase 'what is visible in this screenshot' verbatim.",
+        "previous": "inspect_image",
+        "previous_exact": false,
+        "family": "radio",
+        "spans": [
+          {
+            "start": 0,
+            "end": 61,
+            "text": "Copy the phrase 'what is visible in this screenshot' verbatim",
+            "facets": [],
+            "scores": {
+              "explain": 0.068563,
+              "compute": 0.111069,
+              "current_lookup": 0.039235,
+              "create_artifact": 0.086112,
+              "inspect_image": 0.109098,
+              "calendar": 0.026607
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.068563,
+          "compute": 0.111069,
+          "current_lookup": 0.039235,
+          "create_artifact": 0.086112,
+          "inspect_image": 0.109098,
+          "calendar": 0.026607
+        }
+      }
+    },
+    {
+      "name": "fresh-16",
+      "group": "Followup panel",
+      "expected": [],
+      "predicted": [],
+      "correct": true,
+      "details": {
+        "prompt": "Which one were you talking about?",
+        "previous": "∅ (abstain)",
+        "previous_exact": true,
+        "family": "radio",
+        "spans": [
+          {
+            "start": 0,
+            "end": 32,
+            "text": "Which one were you talking about",
+            "facets": [],
+            "scores": {
+              "explain": 0.034194,
+              "compute": 0.031029,
+              "current_lookup": 0.049168,
+              "create_artifact": 0.019487,
+              "inspect_image": 0.066047,
+              "calendar": 0.056541
+            }
+          }
+        ],
+        "scores": {
+          "explain": 0.034194,
+          "compute": 0.031029,
+          "current_lookup": 0.049168,
+          "create_artifact": 0.019487,
+          "inspect_image": 0.066047,
+          "calendar": 0.056541
+        }
+      }
+    }
+  ],
+  "method": [
+    {
+      "label": "Question",
+      "value": "Can a lightweight observer identify all the tasks a user requested in one prompt?"
+    },
+    {
+      "label": "Training",
+      "value": "Offline supervised fit on 266 labelled examples. Six logistic heads, 9,948 int8 weight bytes. Threshold 0.55. Classify bounded clauses and take the union of accepted actions."
+    },
+    {
+      "label": "Scoring",
+      "value": "Exact equality of unordered task sets. Any missing or extra label fails the entire case."
+    },
+    {
+      "label": "Development panels",
+      "value": "30 original plus 16 follow-up cases. Six multi-task follow-up cases are explicit targets."
+    },
+    {
+      "label": "Independent evaluation",
+      "value": "24 author-labelled English prompts, with six in each group. Sealed 2026-12-07T09:54:48.354277+00:00. The candidate was frozen before scoring the primary six. One negative shares a teaching feature vector. See independent.json for the sensitivity analysis. Fixture SHA-256 e07292b9877bdf580b3171cfe8cb4bb39e92b193da4ee9aad030540871c64d71."
+    },
+    {
+      "label": "Model comparison",
+      "value": "Mixed v1 0f8e1c6c4d0213c74baaeed1f531affcafe2ef947d9eb8fac9928fb90670ea26. Span observer c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692."
+    },
+    {
+      "label": "Timing",
+      "value": "1,840 calls per observer on the development panels. Shuffled each round. First observer alternates within pairs. One full warmup. Wall time for Python describe(prompt) including construction of its evidence result."
+    },
+    {
+      "label": "Memory",
+      "value": "Incremental tracemalloc allocations at construction from preloaded bytes. Excludes input bytes, imports, allocator overhead, native memory and Inkling."
+    },
+    {
+      "label": "Environment",
+      "value": "Intel(R) Core(TM) i5-14400F. Python 3.12.16, kernel 6.6.87.2-microsoft-standard-WSL2."
+    },
+    {
+      "label": "Live check",
+      "value": "The desktop request path used an empty isolated admission store. Inkling answered the temperature conversion in 4,675.2 ms. The observer predicted explain, compute."
+    },
+    {
+      "label": "Interpretation",
+      "value": "Task recognition is scored here. Executing a composition requires compatible, validated pathways. One live teacher run checks the boundary. This experiment establishes no end-to-end speedup."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "development.json",
+    "independent.json",
+    "fit.json",
+    "live.json"
+  ]
+}

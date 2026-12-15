@@ -1,0 +1,40 @@
+
+
+I can help, but I need the exact inputs and the exact rounding rule before I can give a single numeric answer.
+
+If you want a Python CLI, here is a simple version:
+
+```python
+from decimal import Decimal, ROUND_HALF_UP
+
+def cents_to_dollars(cents):
+    return Decimal(cents) / Decimal("100")
+
+def round_cents(amount):
+    return amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+def main():
+    unit_price_cents = int(input("Unit price in cents: "))
+    quantity = int(input("Quantity: "))
+
+    pre_tax = Decimal(unit_price_cents) * quantity / Decimal("100")
+    tax = pre_tax * Decimal("0.125")
+    total = pre_tax + tax
+
+    print(f"Pre-tax total: ${round_cents(pre_tax)}")
+    print(f"Tax (12.5%): ${round_cents(tax)}")
+    print(f"Total: ${round_cents(total)}")
+
+if __name__ == "__main__":
+    main()
+```
+
+For the numeric part, the formula is:
+
+`total = pre_tax + pre_tax * 0.125`
+
+`tax = pre_tax * 0.125`
+
+`pre_tax = unit_price_cents * quantity / 100`
+
+If you give me the unit price in cents and the quantity, I can compute the exact total and tax with half-up cent rounding.

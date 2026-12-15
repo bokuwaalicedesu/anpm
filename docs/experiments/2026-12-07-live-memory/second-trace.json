@@ -1,0 +1,463 @@
+{
+  "schema": "anpm.memory-request.v1",
+  "route_label": "ANPM only",
+  "request_wall_ms": 0.597616657614708,
+  "timing_scope": "ask_moc with observation, before trace export and display pacing",
+  "trace": {
+    "id": "b512703b7cf147b3a2fdc1d0c26a2ccc",
+    "created_at": "2026-12-07T20:24:00.595+09:00",
+    "prompt": "A container started with 60 kg and grew by 17.5 percent. Give the new weight.",
+    "instant": "2026-12-07T11:24:00.595506+00:00",
+    "clock_source": "live",
+    "default_zone": "Asia/Tokyo",
+    "variant": "teacher_first",
+    "artifact_sha256": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+    "graph": {
+      "primitives": {},
+      "training_programs": [],
+      "training_junctions": []
+    },
+    "training_junctions": [],
+    "new_junctions": [],
+    "route": "moc",
+    "accepted": true,
+    "answer": "70.5 kg. (60 + (60 × (17.5 / 100))) = 70.5.",
+    "reason": null,
+    "bindings": {
+      "base": "60",
+      "rate": "17.5",
+      "unit": "kg",
+      "operation": "increased_final"
+    },
+    "router_work": {},
+    "program": [
+      "base",
+      "rate",
+      "constant",
+      "divide",
+      "multiply",
+      "add"
+    ],
+    "candidate_program": [],
+    "prompt_rows": 0,
+    "decode_rows": 0,
+    "stages": [
+      {
+        "name": "task_facets",
+        "label": "Requested work",
+        "status": "observed",
+        "details": {
+          "facets": [],
+          "scores": {
+            "explain": 0.109211,
+            "compute": 0.516973,
+            "current_lookup": 0.024836,
+            "create_artifact": 0.049724,
+            "inspect_image": 0.058823,
+            "calendar": 0.135603
+          },
+          "threshold": 0.55,
+          "abstained": true,
+          "evidence": {},
+          "spans": [
+            {
+              "start": 0,
+              "end": 30,
+              "text": "A container started with 60 kg",
+              "facets": [],
+              "scores": {
+                "explain": 0.036461,
+                "compute": 0.42943,
+                "current_lookup": 0.024836,
+                "create_artifact": 0.049724,
+                "inspect_image": 0.057322,
+                "calendar": 0.039376
+              }
+            },
+            {
+              "start": 35,
+              "end": 55,
+              "text": "grew by 17.5 percent",
+              "facets": [],
+              "scores": {
+                "explain": 0.036461,
+                "compute": 0.42943,
+                "current_lookup": 0.024836,
+                "create_artifact": 0.049724,
+                "inspect_image": 0.057322,
+                "calendar": 0.039376
+              }
+            },
+            {
+              "start": 57,
+              "end": 76,
+              "text": "Give the new weight",
+              "facets": [],
+              "scores": {
+                "explain": 0.109211,
+                "compute": 0.516973,
+                "current_lookup": 0.024836,
+                "create_artifact": 0.048016,
+                "inspect_image": 0.058823,
+                "calendar": 0.135603
+              }
+            }
+          ],
+          "truncated": false,
+          "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+          "source": "offline supervised action clauses v2 · int8",
+          "scope": "Observed task requirements. Serving eligibility is decided independently."
+        },
+        "elapsed_us": 301.578
+      },
+      {
+        "name": "bind",
+        "label": "Bind a percentage change",
+        "status": "ok",
+        "details": {
+          "base": "60",
+          "rate": "17.5",
+          "unit": "kg",
+          "operation": "increased_final",
+          "authority": "complete request grammar",
+          "skill": "percentage_change",
+          "origin": "argument_binding"
+        },
+        "elapsed_us": 100.165
+      },
+      {
+        "name": "admission",
+        "label": "Previously validated procedure",
+        "status": "ok",
+        "details": {
+          "decision": "hit",
+          "contract": {
+            "domain": "percentage_change",
+            "policy": "percentage-equation-v1",
+            "bank": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+            "operation": "increased_final",
+            "format": "worked_value",
+            "arguments": [
+              "base quantity",
+              "percent rate",
+              "unit"
+            ],
+            "graph_schema": "anpm.expression-dag.v1"
+          },
+          "lifting": "Matched literals to input roles and normalized rate factors",
+          "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+          "request_check": "passed",
+          "source": "visible teacher equation",
+          "teacher_answer_sha256": "30b79020ee26515dd13cd34e1bc1d181874832279b06c88aa1edbc1ae54b40a4",
+          "teacher_bindings": {
+            "base": "200",
+            "operation": "increased_final",
+            "rate": "10",
+            "unit": "litres"
+          },
+          "teacher_equation": "200 + 200 * 0.10 = 220 litres",
+          "teacher_finish": "eos",
+          "teacher_request_id": "f405aeaeca714878add5decf0e9084a4",
+          "validated_at_utc": "2026-12-07T11:23:58.531181+00:00"
+        },
+        "elapsed_us": 69.839
+      },
+      {
+        "name": "plan",
+        "label": "Load numerical graph",
+        "status": "ok",
+        "details": {
+          "program": [
+            "base",
+            "rate",
+            "constant",
+            "divide",
+            "multiply",
+            "add"
+          ],
+          "candidate_only": false,
+          "origin": "teacher_equation",
+          "operand_edges": [
+            [],
+            [],
+            [],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        "elapsed_us": 2.366
+      },
+      {
+        "name": "node_0_base",
+        "label": "Node 0 Base",
+        "status": "ok",
+        "details": {
+          "node": 0,
+          "operation": "base",
+          "operand_nodes": [],
+          "input_value": [],
+          "output_value": "60",
+          "source": "compiled Inkling equation",
+          "candidate_only": false
+        },
+        "elapsed_us": 30.488
+      },
+      {
+        "name": "node_1_rate",
+        "label": "Node 1 Rate",
+        "status": "ok",
+        "details": {
+          "node": 1,
+          "operation": "rate",
+          "operand_nodes": [],
+          "input_value": [],
+          "output_value": "17.5",
+          "source": "compiled Inkling equation",
+          "candidate_only": false
+        },
+        "elapsed_us": 11.475
+      },
+      {
+        "name": "node_2_constant",
+        "label": "Node 2 Constant",
+        "status": "ok",
+        "details": {
+          "node": 2,
+          "operation": "constant",
+          "operand_nodes": [],
+          "input_value": [],
+          "output_value": "100",
+          "source": "compiled Inkling equation",
+          "candidate_only": false
+        },
+        "elapsed_us": 6.725
+      },
+      {
+        "name": "node_3_divide",
+        "label": "Node 3 Divide",
+        "status": "ok",
+        "details": {
+          "node": 3,
+          "operation": "divide",
+          "operand_nodes": [
+            1,
+            2
+          ],
+          "input_value": [
+            "17.5",
+            "100"
+          ],
+          "output_value": "0.175",
+          "source": "compiled Inkling equation",
+          "candidate_only": false
+        },
+        "elapsed_us": 10.908
+      },
+      {
+        "name": "node_4_multiply",
+        "label": "Node 4 Multiply",
+        "status": "ok",
+        "details": {
+          "node": 4,
+          "operation": "multiply",
+          "operand_nodes": [
+            0,
+            3
+          ],
+          "input_value": [
+            "60",
+            "0.175"
+          ],
+          "output_value": "10.5",
+          "source": "compiled Inkling equation",
+          "candidate_only": false
+        },
+        "elapsed_us": 7.441
+      },
+      {
+        "name": "node_5_add",
+        "label": "Node 5 Add",
+        "status": "ok",
+        "details": {
+          "node": 5,
+          "operation": "add",
+          "operand_nodes": [
+            0,
+            4
+          ],
+          "input_value": [
+            "60",
+            "10.5"
+          ],
+          "output_value": "70.5",
+          "source": "compiled Inkling equation",
+          "candidate_only": false
+        },
+        "elapsed_us": 6.076
+      },
+      {
+        "name": "finish",
+        "label": "Answer from admitted procedure",
+        "status": "ok",
+        "details": {
+          "answer": "70.5 kg. (60 + (60 × (17.5 / 100))) = 70.5."
+        },
+        "elapsed_us": 3.722
+      },
+      {
+        "name": "native",
+        "label": "Inkling inference",
+        "status": "skipped",
+        "details": {
+          "execution": "Admitted procedure served this request."
+        },
+        "elapsed_us": 0.36
+      }
+    ],
+    "task_facets": {
+      "facets": [],
+      "scores": {
+        "explain": 0.109211,
+        "compute": 0.516973,
+        "current_lookup": 0.024836,
+        "create_artifact": 0.049724,
+        "inspect_image": 0.058823,
+        "calendar": 0.135603
+      },
+      "threshold": 0.55,
+      "abstained": true,
+      "evidence": {},
+      "spans": [
+        {
+          "start": 0,
+          "end": 30,
+          "text": "A container started with 60 kg",
+          "facets": [],
+          "scores": {
+            "explain": 0.036461,
+            "compute": 0.42943,
+            "current_lookup": 0.024836,
+            "create_artifact": 0.049724,
+            "inspect_image": 0.057322,
+            "calendar": 0.039376
+          }
+        },
+        {
+          "start": 35,
+          "end": 55,
+          "text": "grew by 17.5 percent",
+          "facets": [],
+          "scores": {
+            "explain": 0.036461,
+            "compute": 0.42943,
+            "current_lookup": 0.024836,
+            "create_artifact": 0.049724,
+            "inspect_image": 0.057322,
+            "calendar": 0.039376
+          }
+        },
+        {
+          "start": 57,
+          "end": 76,
+          "text": "Give the new weight",
+          "facets": [],
+          "scores": {
+            "explain": 0.109211,
+            "compute": 0.516973,
+            "current_lookup": 0.024836,
+            "create_artifact": 0.048016,
+            "inspect_image": 0.058823,
+            "calendar": 0.135603
+          }
+        }
+      ],
+      "truncated": false,
+      "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+      "source": "offline supervised action clauses v2 · int8",
+      "scope": "Observed task requirements. Serving eligibility is decided independently."
+    },
+    "skill": "percentage_change",
+    "admission": {
+      "decision": "hit",
+      "contract": {
+        "domain": "percentage_change",
+        "policy": "percentage-equation-v1",
+        "bank": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+        "operation": "increased_final",
+        "format": "worked_value",
+        "arguments": [
+          "base quantity",
+          "percent rate",
+          "unit"
+        ],
+        "graph_schema": "anpm.expression-dag.v1"
+      },
+      "lifting": "Matched literals to input roles and normalized rate factors",
+      "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+      "request_check": "passed",
+      "source": "visible teacher equation",
+      "teacher_answer_sha256": "30b79020ee26515dd13cd34e1bc1d181874832279b06c88aa1edbc1ae54b40a4",
+      "teacher_bindings": {
+        "base": "200",
+        "operation": "increased_final",
+        "rate": "10",
+        "unit": "litres"
+      },
+      "teacher_equation": "200 + 200 * 0.10 = 220 litres",
+      "teacher_finish": "eos",
+      "teacher_request_id": "f405aeaeca714878add5decf0e9084a4",
+      "validated_at_utc": "2026-12-07T11:23:58.531181+00:00"
+    },
+    "compiled_graph": {
+      "schema": "anpm.expression-dag.v1",
+      "output": 5,
+      "nodes": [
+        {
+          "op": "base",
+          "inputs": []
+        },
+        {
+          "op": "rate",
+          "inputs": []
+        },
+        {
+          "op": "constant",
+          "inputs": [],
+          "value": "100"
+        },
+        {
+          "op": "divide",
+          "inputs": [
+            1,
+            2
+          ]
+        },
+        {
+          "op": "multiply",
+          "inputs": [
+            0,
+            3
+          ]
+        },
+        {
+          "op": "add",
+          "inputs": [
+            0,
+            4
+          ]
+        }
+      ]
+    },
+    "elapsed_ms": 0.577914
+  }
+}

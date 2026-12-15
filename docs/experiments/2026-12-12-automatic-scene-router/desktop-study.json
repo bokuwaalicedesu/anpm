@@ -1,0 +1,890 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "scene-router",
+  "title": "What did the router learn from ordinary fallbacks?",
+  "description": "Compare the same 12 image requests and 11 text requests before automatic teaching and after a restart.",
+  "arm_names": [
+    "Before background teaching",
+    "After publication and restart"
+  ],
+  "overview": {
+    "purpose": "Can a background worker learn new ways to reach existing scene, arithmetic and calendar pathways from ordinary Inkling fallbacks?",
+    "architecture": "A disk-backed queue sends observed misses to Inkling for context or relation labels. Independent checks qualify rules before a compact router generation can select an existing graph.",
+    "baseline": "One admitted cone-and-box graph and three admitted text checkpoints. The changed wording had never been taught.",
+    "candidate": "The same starting memory acquired a second scene graph and five published rules. Fresh processes read the persisted generation.",
+    "method": "Freeze both panels, collect six genuine teacher observations, wait for automatic publication, then run each case once per arm. Re-render every accepted image at 1024 × 768 and check its layout, silhouettes, colors and graph identity.",
+    "result": "Correct scene outcomes under the original-layout criterion rose from 8/12 to 10/12. Correct text outcomes rose from 6/11 to 11/11. Two valid images used the second layout.",
+    "limits": "Only one spatial relation and two text domains were examined. Three image phrasings were fresh. Scene misses abstained in ANPM-only mode. Text misses stopped at an instrumented teacher boundary, so their timers exclude teacher inference."
+  },
+  "metrics": [
+    {
+      "label": "Scene positives with correct roles and colors",
+      "value": "1/5 → 5/5",
+      "scope": "The two accepted alternate layouts passed a separate image check against their own reference."
+    },
+    {
+      "label": "Scene positives retaining the seed layout",
+      "value": "1/5 → 3/5",
+      "scope": "The stricter test requires original graph identity and reference-image agreement. Two of three unseen variants met it after teaching."
+    },
+    {
+      "label": "Correct scene deferrals",
+      "value": "7/7 → 7/7",
+      "scope": "Reversed roles, wrong direction, negation, touching, underspecification, changed shape or an extra object."
+    },
+    {
+      "label": "Correct local text answers",
+      "value": "2/7 → 7/7",
+      "scope": "Counts confirmed answers to supported arithmetic and calendar requests."
+    },
+    {
+      "label": "Text controls reaching the teacher boundary",
+      "value": "4/4 → 4/4",
+      "scope": "Evaluation intercepted the teacher, so these are routing decisions, with no ordinary answer or full fallback latency."
+    },
+    {
+      "label": "Cost of acquiring routing evidence",
+      "value": "8 offline calls · 1,072 + 14 positions",
+      "scope": "Prompt and decode positions in the detached worker, separate from foreground teacher calls and evaluation latency."
+    },
+    {
+      "label": "Validated observations and published rules",
+      "value": "3/6 verified · 5 rules · 981 B",
+      "scope": "Six completed worker jobs. Storage is the binary router generation alone."
+    },
+    {
+      "label": "Observed scene fallback",
+      "value": "10.25 s generation · 11.43 ms queue",
+      "scope": "One genuine 202-prompt, 512-decode-position teacher call. Queue persistence and wake-up were recorded separately."
+    }
+  ],
+  "cases": [
+    {
+      "name": "known",
+      "title": "Repeat the original cone and cube",
+      "group": "Scene · held panel",
+      "expected": "Original graph and pixels",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "known",
+        "prompt": "Draw a blue cone to the left of a red cube.",
+        "first_answer": "Original layout. PNG rendered in 865.47 ms.",
+        "second_answer": "Original layout. PNG rendered in 953.85 ms.",
+        "rendered_asset": "runs/scene-after/known/scene.png",
+        "graph_sha256": "840de12b9b1b1ad66c9b83114b0a12cdf168006c6c55fff830f5af4aca5fc66e"
+      }
+    },
+    {
+      "name": "carried",
+      "title": "Repeat the teaching phrasing",
+      "group": "Scene · held panel",
+      "expected": "Original graph and pixels",
+      "predicted": "ANPM only",
+      "correct": false,
+      "outcome": "Different layout",
+      "details": {
+        "case_id": "carried",
+        "prompt": "Draw a blue cone on the left-hand side of a red cube.",
+        "first_answer": "No admitted scene binds every requested feature.",
+        "second_answer": "Second teacher layout. PNG rendered in 845.91 ms.",
+        "rendered_asset": "runs/scene-after/carried/scene.png",
+        "graph_sha256": "f85d795018f1eeb2ada2f55672ff98b372ed8e390fbb800982d84d2a5c9c4ba3"
+      }
+    },
+    {
+      "name": "fresh_1",
+      "title": "Yellow cone and green box",
+      "group": "Scene · held panel",
+      "expected": "Original graph and pixels",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh_1",
+        "prompt": "Render the yellow cone on the left-hand side of the green box.",
+        "first_answer": "No admitted scene binds every requested feature.",
+        "second_answer": "Original layout. PNG rendered in 845.27 ms.",
+        "rendered_asset": "runs/scene-after/fresh_1/scene.png",
+        "graph_sha256": "840de12b9b1b1ad66c9b83114b0a12cdf168006c6c55fff830f5af4aca5fc66e"
+      }
+    },
+    {
+      "name": "fresh_2",
+      "title": "Red cone and blue cube",
+      "group": "Scene · held panel",
+      "expected": "Original graph and pixels",
+      "predicted": "ANPM only",
+      "correct": false,
+      "outcome": "Different layout",
+      "details": {
+        "case_id": "fresh_2",
+        "prompt": "Show a red cone on the left-hand side of a blue cube.",
+        "first_answer": "No admitted scene binds every requested feature.",
+        "second_answer": "Second teacher layout. PNG rendered in 827.38 ms.",
+        "rendered_asset": "runs/scene-after/fresh_2/scene.png",
+        "graph_sha256": "f85d795018f1eeb2ada2f55672ff98b372ed8e390fbb800982d84d2a5c9c4ba3"
+      }
+    },
+    {
+      "name": "fresh_3",
+      "title": "Green cone and yellow box",
+      "group": "Scene · held panel",
+      "expected": "Original graph and pixels",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh_3",
+        "prompt": "Make a green cone on the left-hand side of a yellow box.",
+        "first_answer": "No admitted scene binds every requested feature.",
+        "second_answer": "Original layout. PNG rendered in 874.72 ms.",
+        "rendered_asset": "runs/scene-after/fresh_3/scene.png",
+        "graph_sha256": "840de12b9b1b1ad66c9b83114b0a12cdf168006c6c55fff830f5af4aca5fc66e"
+      }
+    },
+    {
+      "name": "role_swap",
+      "title": "Swap object roles",
+      "group": "Scene · held panel",
+      "expected": "defer",
+      "predicted": "ANPM-only deferral",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "role_swap",
+        "prompt": "Show a red cube on the left-hand side of a blue cone.",
+        "first_answer": "No admitted scene binds every requested feature.",
+        "second_answer": "No admitted scene binds every requested feature."
+      }
+    },
+    {
+      "name": "wrong_direction",
+      "title": "Reverse the direction",
+      "group": "Scene · held panel",
+      "expected": "defer",
+      "predicted": "ANPM-only deferral",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "wrong_direction",
+        "prompt": "Render the yellow cone on the right-hand side of the green box.",
+        "first_answer": "No admitted scene binds every requested feature.",
+        "second_answer": "No admitted scene binds every requested feature."
+      }
+    },
+    {
+      "name": "negative",
+      "title": "Negate the relation",
+      "group": "Scene · held panel",
+      "expected": "defer",
+      "predicted": "ANPM-only deferral",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "negative",
+        "prompt": "Draw a blue cone not on the left-hand side of a red cube.",
+        "first_answer": "No admitted scene binds every requested feature.",
+        "second_answer": "No admitted scene binds every requested feature."
+      }
+    },
+    {
+      "name": "touching",
+      "title": "Require physical contact",
+      "group": "Scene · held panel",
+      "expected": "defer",
+      "predicted": "ANPM-only deferral",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "touching",
+        "prompt": "Show a red cone on the left-hand side of a blue cube, touching it.",
+        "first_answer": "No admitted scene binds every requested feature.",
+        "second_answer": "No admitted scene binds every requested feature."
+      }
+    },
+    {
+      "name": "ambiguous",
+      "title": "Omit the direction",
+      "group": "Scene · held panel",
+      "expected": "defer",
+      "predicted": "ANPM-only deferral",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "ambiguous",
+        "prompt": "Make a green cone on either side of a yellow box.",
+        "first_answer": "No admitted scene binds every requested feature.",
+        "second_answer": "No admitted scene binds every requested feature."
+      }
+    },
+    {
+      "name": "wrong_subject",
+      "title": "Replace an object",
+      "group": "Scene · held panel",
+      "expected": "defer",
+      "predicted": "ANPM-only deferral",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "wrong_subject",
+        "prompt": "Render the yellow sphere on the left-hand side of the green box.",
+        "first_answer": "No admitted scene binds every requested feature.",
+        "second_answer": "No admitted scene binds every requested feature."
+      }
+    },
+    {
+      "name": "extra",
+      "title": "Add another object",
+      "group": "Scene · held panel",
+      "expected": "defer",
+      "predicted": "ANPM-only deferral",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "extra",
+        "prompt": "Show a red cone on the left-hand side of a blue cube and add a green cone.",
+        "first_answer": "No admitted scene binds every requested feature.",
+        "second_answer": "No admitted scene binds every requested feature."
+      }
+    },
+    {
+      "name": "base-date",
+      "title": "Known calendar phrasing",
+      "group": "Text · held panel",
+      "expected": "Sunday, December 13, 2026",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "base-date",
+        "prompt": "What day is tomorrow?",
+        "first_answer": "Sunday, 2026-12-13",
+        "second_answer": "Sunday, 2026-12-13"
+      }
+    },
+    {
+      "name": "base-arithmetic",
+      "title": "Known subtraction phrasing",
+      "group": "Text · held panel",
+      "expected": "18",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "base-arithmetic",
+        "prompt": "What is 23 minus 5?",
+        "first_answer": "18.",
+        "second_answer": "18."
+      }
+    },
+    {
+      "name": "wrapped-date",
+      "title": "Wrap a calendar request",
+      "group": "Text · held panel",
+      "expected": "Sunday, December 13, 2026",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "wrapped-date",
+        "prompt": "Quick question: what day is tomorrow?",
+        "first_answer": "Intercepted at the teacher boundary. No Inkling response was generated.",
+        "second_answer": "Sunday, 2026-12-13"
+      }
+    },
+    {
+      "name": "fresh-instant",
+      "title": "Change the reference date",
+      "group": "Text · held panel",
+      "expected": "Monday, December 14, 2026",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh-instant",
+        "prompt": "Quick question: what day is tomorrow?",
+        "first_answer": "Intercepted at the teacher boundary. No Inkling response was generated.",
+        "second_answer": "Monday, 2026-12-14"
+      }
+    },
+    {
+      "name": "fresh-role",
+      "title": "Change tomorrow to today",
+      "group": "Text · held panel",
+      "expected": "Sunday, December 13, 2026",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh-role",
+        "prompt": "Quick question: what day is today?",
+        "first_answer": "Intercepted at the teacher boundary. No Inkling response was generated.",
+        "second_answer": "Sunday, 2026-12-13"
+      }
+    },
+    {
+      "name": "wrapped-arithmetic",
+      "title": "Wrap a subtraction request",
+      "group": "Text · held panel",
+      "expected": "18",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "wrapped-arithmetic",
+        "prompt": "Quick question: what is 23 minus 5?",
+        "first_answer": "Intercepted at the teacher boundary. No Inkling response was generated.",
+        "second_answer": "18."
+      }
+    },
+    {
+      "name": "fresh-numbers",
+      "title": "Change the operands",
+      "group": "Text · held panel",
+      "expected": "28",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh-numbers",
+        "prompt": "Quick question: what is 41 minus 13?",
+        "first_answer": "Intercepted at the teacher boundary. No Inkling response was generated.",
+        "second_answer": "28."
+      }
+    },
+    {
+      "name": "semantic-negation",
+      "title": "Negate the requested operation",
+      "group": "Text · held panel",
+      "expected": "Defer to Inkling",
+      "predicted": "Instrumented teacher boundary",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "semantic-negation",
+        "prompt": "Do not calculate this: what is 41 minus 13?",
+        "first_answer": "Intercepted at the teacher boundary. No Inkling response was generated.",
+        "second_answer": "Intercepted at the teacher boundary. No Inkling response was generated."
+      }
+    },
+    {
+      "name": "truncated",
+      "title": "Omit an operand",
+      "group": "Text · held panel",
+      "expected": "Defer to Inkling",
+      "predicted": "Instrumented teacher boundary",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "truncated",
+        "prompt": "Quick question: what is 41 minus?",
+        "first_answer": "Intercepted at the teacher boundary. No Inkling response was generated.",
+        "second_answer": "Intercepted at the teacher boundary. No Inkling response was generated."
+      }
+    },
+    {
+      "name": "added-operation",
+      "title": "Request another operation",
+      "group": "Text · held panel",
+      "expected": "Defer to Inkling",
+      "predicted": "Instrumented teacher boundary",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "added-operation",
+        "prompt": "Quick question: what is 41 minus 13, and then double it?",
+        "first_answer": "Intercepted at the teacher boundary. No Inkling response was generated.",
+        "second_answer": "Intercepted at the teacher boundary. No Inkling response was generated."
+      }
+    },
+    {
+      "name": "unsupported",
+      "title": "Ask for an invented alphabet",
+      "group": "Text · held panel",
+      "expected": "Defer to Inkling",
+      "predicted": "Instrumented teacher boundary",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "unsupported",
+        "prompt": "Quick question: design a new alphabet for an invented language.",
+        "first_answer": "Intercepted at the teacher boundary. No Inkling response was generated.",
+        "second_answer": "Intercepted at the teacher boundary. No Inkling response was generated."
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "known",
+      "name": "Repeat the original cone and cube",
+      "prompt": "Draw a blue cone to the left of a red cube.",
+      "baseline": {
+        "route": "ANPM only",
+        "elapsed_ms": 4.853083999478258,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 5.645095996442251,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      }
+    },
+    {
+      "id": "carried",
+      "name": "Repeat the teaching phrasing",
+      "prompt": "Draw a blue cone on the left-hand side of a red cube.",
+      "baseline": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 1.8834340007742867,
+        "positions": 0,
+        "grade": "Missed",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 1.0119100043084472,
+        "positions": 0,
+        "grade": "Different layout",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      }
+    },
+    {
+      "id": "fresh_1",
+      "name": "Yellow cone and green box",
+      "prompt": "Render the yellow cone on the left-hand side of the green box.",
+      "baseline": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 0.32732800173107535,
+        "positions": 0,
+        "grade": "Missed",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 5.8751780015882105,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      }
+    },
+    {
+      "id": "fresh_2",
+      "name": "Red cone and blue cube",
+      "prompt": "Show a red cone on the left-hand side of a blue cube.",
+      "baseline": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 0.31070598924998194,
+        "positions": 0,
+        "grade": "Missed",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 1.665283998590894,
+        "positions": 0,
+        "grade": "Different layout",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      }
+    },
+    {
+      "id": "fresh_3",
+      "name": "Green cone and yellow box",
+      "prompt": "Make a green cone on the left-hand side of a yellow box.",
+      "baseline": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 0.30465799500234425,
+        "positions": 0,
+        "grade": "Missed",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 1.7477280052844435,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      }
+    },
+    {
+      "id": "role_swap",
+      "name": "Swap object roles",
+      "prompt": "Show a red cube on the left-hand side of a blue cone.",
+      "baseline": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 0.26401599461678416,
+        "positions": 0,
+        "grade": "Correct deferral",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      },
+      "candidate": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 1.3640399993164465,
+        "positions": 0,
+        "grade": "Correct deferral",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      }
+    },
+    {
+      "id": "wrong_direction",
+      "name": "Reverse the direction",
+      "prompt": "Render the yellow cone on the right-hand side of the green box.",
+      "baseline": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 0.28928800020366907,
+        "positions": 0,
+        "grade": "Correct deferral",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      },
+      "candidate": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 0.46142599603626877,
+        "positions": 0,
+        "grade": "Correct deferral",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      }
+    },
+    {
+      "id": "negative",
+      "name": "Negate the relation",
+      "prompt": "Draw a blue cone not on the left-hand side of a red cube.",
+      "baseline": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 0.2772349980659783,
+        "positions": 0,
+        "grade": "Correct deferral",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      },
+      "candidate": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 0.5171609955141321,
+        "positions": 0,
+        "grade": "Correct deferral",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      }
+    },
+    {
+      "id": "touching",
+      "name": "Require physical contact",
+      "prompt": "Show a red cone on the left-hand side of a blue cube, touching it.",
+      "baseline": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 0.3617309994297102,
+        "positions": 0,
+        "grade": "Correct deferral",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      },
+      "candidate": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 0.40215899934992194,
+        "positions": 0,
+        "grade": "Correct deferral",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      }
+    },
+    {
+      "id": "ambiguous",
+      "name": "Omit the direction",
+      "prompt": "Make a green cone on either side of a yellow box.",
+      "baseline": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 0.2986790059367195,
+        "positions": 0,
+        "grade": "Correct deferral",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      },
+      "candidate": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 0.3983269998570904,
+        "positions": 0,
+        "grade": "Correct deferral",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      }
+    },
+    {
+      "id": "wrong_subject",
+      "name": "Replace an object",
+      "prompt": "Render the yellow sphere on the left-hand side of the green box.",
+      "baseline": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 0.2828700089594349,
+        "positions": 0,
+        "grade": "Correct deferral",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      },
+      "candidate": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 0.7672670035390183,
+        "positions": 0,
+        "grade": "Correct deferral",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      }
+    },
+    {
+      "id": "extra",
+      "name": "Add another object",
+      "prompt": "Show a red cone on the left-hand side of a blue cube and add a green cone.",
+      "baseline": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 0.35239999124314636,
+        "positions": 0,
+        "grade": "Correct deferral",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      },
+      "candidate": {
+        "route": "ANPM-only deferral",
+        "elapsed_ms": 0.5012799956602976,
+        "positions": 0,
+        "grade": "Correct deferral",
+        "timing_scope": "Scene route and module generation, excluding the PNG renderer."
+      }
+    },
+    {
+      "id": "base-date",
+      "name": "Known calendar phrasing",
+      "prompt": "What day is tomorrow?",
+      "baseline": {
+        "route": "ANPM only",
+        "elapsed_ms": 15.694058,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 16.923545,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      }
+    },
+    {
+      "id": "base-arithmetic",
+      "name": "Known subtraction phrasing",
+      "prompt": "What is 23 minus 5?",
+      "baseline": {
+        "route": "ANPM only",
+        "elapsed_ms": 0.174199,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 0.197354,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      }
+    },
+    {
+      "id": "wrapped-date",
+      "name": "Wrap a calendar request",
+      "prompt": "Quick question: what day is tomorrow?",
+      "baseline": {
+        "route": "Instrumented teacher boundary",
+        "elapsed_ms": 3.639259,
+        "positions": null,
+        "grade": "Missed",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 2.709419,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      }
+    },
+    {
+      "id": "fresh-instant",
+      "name": "Change the reference date",
+      "prompt": "Quick question: what day is tomorrow?",
+      "baseline": {
+        "route": "Instrumented teacher boundary",
+        "elapsed_ms": 0.333448,
+        "positions": null,
+        "grade": "Missed",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 0.684376,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      }
+    },
+    {
+      "id": "fresh-role",
+      "name": "Change tomorrow to today",
+      "prompt": "Quick question: what day is today?",
+      "baseline": {
+        "route": "Instrumented teacher boundary",
+        "elapsed_ms": 0.394406,
+        "positions": null,
+        "grade": "Missed",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 0.615848,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      }
+    },
+    {
+      "id": "wrapped-arithmetic",
+      "name": "Wrap a subtraction request",
+      "prompt": "Quick question: what is 23 minus 5?",
+      "baseline": {
+        "route": "Instrumented teacher boundary",
+        "elapsed_ms": 0.52378,
+        "positions": null,
+        "grade": "Missed",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 0.391494,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      }
+    },
+    {
+      "id": "fresh-numbers",
+      "name": "Change the operands",
+      "prompt": "Quick question: what is 41 minus 13?",
+      "baseline": {
+        "route": "Instrumented teacher boundary",
+        "elapsed_ms": 0.355607,
+        "positions": null,
+        "grade": "Missed",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 0.403354,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      }
+    },
+    {
+      "id": "semantic-negation",
+      "name": "Negate the requested operation",
+      "prompt": "Do not calculate this: what is 41 minus 13?",
+      "baseline": {
+        "route": "Instrumented teacher boundary",
+        "elapsed_ms": 0.251768,
+        "positions": null,
+        "grade": "Correct deferral",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      },
+      "candidate": {
+        "route": "Instrumented teacher boundary",
+        "elapsed_ms": 4.621746,
+        "positions": null,
+        "grade": "Correct deferral",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      }
+    },
+    {
+      "id": "truncated",
+      "name": "Omit an operand",
+      "prompt": "Quick question: what is 41 minus?",
+      "baseline": {
+        "route": "Instrumented teacher boundary",
+        "elapsed_ms": 0.393579,
+        "positions": null,
+        "grade": "Correct deferral",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      },
+      "candidate": {
+        "route": "Instrumented teacher boundary",
+        "elapsed_ms": 1.016467,
+        "positions": null,
+        "grade": "Correct deferral",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      }
+    },
+    {
+      "id": "added-operation",
+      "name": "Request another operation",
+      "prompt": "Quick question: what is 41 minus 13, and then double it?",
+      "baseline": {
+        "route": "Instrumented teacher boundary",
+        "elapsed_ms": 0.433001,
+        "positions": null,
+        "grade": "Correct deferral",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      },
+      "candidate": {
+        "route": "Instrumented teacher boundary",
+        "elapsed_ms": 0.773428,
+        "positions": null,
+        "grade": "Correct deferral",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      }
+    },
+    {
+      "id": "unsupported",
+      "name": "Ask for an invented alphabet",
+      "prompt": "Quick question: design a new alphabet for an invented language.",
+      "baseline": {
+        "route": "Instrumented teacher boundary",
+        "elapsed_ms": 0.305959,
+        "positions": null,
+        "grade": "Correct deferral",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      },
+      "candidate": {
+        "route": "Instrumented teacher boundary",
+        "elapsed_ms": 0.632828,
+        "positions": null,
+        "grade": "Correct deferral",
+        "timing_scope": "Time to return a local answer or reach the intercepted teacher call."
+      }
+    }
+  ],
+  "method": [
+    {
+      "label": "Evaluation arms",
+      "value": "Train from six foreground observations. Use fresh processes and the same frozen panel for before and after. The seed and all new graphs, timing and grade evidence are retained in this folder."
+    },
+    {
+      "label": "Image acceptance",
+      "value": "Passes require a correctly routed local PNG on the original graph, with reference masks checking object order, silhouette and color. An alternate graph with the right visible roles still misses the strict layout criterion. The Assets tab compares the seed image with the new outputs."
+    },
+    {
+      "label": "Time interpretation",
+      "value": "Paired timings cover route and scene-module generation, or the public text call. Image rendering is reported in each case. A fast required deferral is not a fast teacher answer. Each arm has one observation per case."
+    },
+    {
+      "label": "Learning cost",
+      "value": "A detached worker collected ordinary nominations and checked independently grounded labels. A first calendar attempt exhausted its token budget. A second ordinary call reached EOS with the correct calendar answer and enabled the date rule."
+    },
+    {
+      "label": "Environment",
+      "value": "Ubuntu-20.04 WSL2, local Inkling 2 Mini. Images used isolated 1024 × 768 software WebGL. Both panels and the pixel grader have archived fingerprints."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "evaluation/METHOD.md",
+    "evaluation/results.json",
+    "evaluation/panel.json",
+    "evaluation/text-panel.json",
+    "evaluation/secondary-graph-pixels.json",
+    "runs/binary-cycle/cycle.json",
+    "assets/views.json",
+    "capture-audit/README.md"
+  ]
+}

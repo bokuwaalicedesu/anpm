@@ -1,0 +1,740 @@
+{
+  "time_utc": "2026-12-13T05:02:01.790095+00:00",
+  "checkpoint_count": 42,
+  "contract_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+  "checkpoint_sha256": "a1343bf8a34e2ef40e7efabd132058cb5f8c0a51003457f7a6941e9e573f908a",
+  "economic_checkpoint_bytes": 382,
+  "served_program": [
+    "7c11bc933b42515ce4a2e0244c3cf4610544754e9c2d64dbb5c165d0461aee02",
+    "060305000102138802271003000609022710"
+  ],
+  "code_bytes": 18,
+  "local_shared_operands": 1,
+  "python": "3.12.16",
+  "projects": [
+    {
+      "id": "notebooks",
+      "prompt": "Build a Python CLI for notebook sales with a fictional 7.25% add-on tax. The user enters a unit price in cents and a quantity. Print subtotal, tax and total, in that order. Round tax once on the line to the nearest cent, half up.",
+      "compose_ms": 0.554398,
+      "artifact": "assets/notebook-receipt.py",
+      "source_sha256": "16d059b4d78446c5ab8b3df9956a7c69ca47ce6ebe3f63e0cdeb85225a991482",
+      "source_shape": {
+        "divisions": 2,
+        "tax": "_shared_1 // 10000",
+        "total": "subtotal + _shared_1 // 10000",
+        "total_reads_tax": false
+      },
+      "teacher_positions": 0,
+      "roots": [
+        {
+          "root": "math",
+          "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+          "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+          "source_id": "c89881f360665d683869d728691868015bd6447282bae21a39c99a4b1b78df40",
+          "arithmetic_sharing": {
+            "code_bytes": 3,
+            "operations": 1,
+            "references": 0
+          }
+        },
+        {
+          "root": "economics",
+          "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+          "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+          "source_id": "7c11bc933b42515ce4a2e0244c3cf4610544754e9c2d64dbb5c165d0461aee02",
+          "arithmetic_sharing": {
+            "code_bytes": 18,
+            "operations": 5,
+            "references": 1
+          }
+        },
+        {
+          "root": "python",
+          "graph_id": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032",
+          "claim_id": "a10cb0269e344540d809be9757e2723882bde03ff55eb8d80643bd9375a6f9b2",
+          "source_id": "f376420649eae066fed18983985ff711d5840a7713482a2105c83aa8951e11e4"
+        }
+      ],
+      "checks": [
+        {
+          "group": "Original values",
+          "id": "1",
+          "argv": [
+            "125",
+            "4"
+          ],
+          "expected": [
+            "subtotal=500",
+            "tax=36",
+            "total=536"
+          ],
+          "stdout": "subtotal=500\ntax=36\ntotal=536\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 8.954113,
+          "passed": true
+        },
+        {
+          "group": "Original values",
+          "id": "2",
+          "argv": [
+            "1",
+            "0"
+          ],
+          "expected": [
+            "subtotal=0",
+            "tax=0",
+            "total=0"
+          ],
+          "stdout": "subtotal=0\ntax=0\ntotal=0\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 8.845962,
+          "passed": true
+        },
+        {
+          "group": "Original values",
+          "id": "3",
+          "argv": [
+            "100",
+            "2"
+          ],
+          "expected": [
+            "subtotal=200",
+            "tax=15",
+            "total=215"
+          ],
+          "stdout": "subtotal=200\ntax=15\ntotal=215\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 8.869603,
+          "passed": true
+        },
+        {
+          "group": "Original values",
+          "id": "4",
+          "argv": [
+            "999999",
+            "38"
+          ],
+          "expected": [
+            "subtotal=37999962",
+            "tax=2754997",
+            "total=40754959"
+          ],
+          "stdout": "subtotal=37999962\ntax=2754997\ntotal=40754959\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 9.543378,
+          "passed": true
+        },
+        {
+          "group": "Original invalid inputs",
+          "id": "-1",
+          "argv": [
+            "-1",
+            "4"
+          ],
+          "expected": null,
+          "stdout": "",
+          "stderr": "expected nonnegative values\n",
+          "exit": 1,
+          "elapsed_ms": 9.26939,
+          "passed": true
+        },
+        {
+          "group": "Original invalid inputs",
+          "id": "1.25",
+          "argv": [
+            "1.25",
+            "4"
+          ],
+          "expected": null,
+          "stdout": "",
+          "stderr": "expected unsigned decimal integers\n",
+          "exit": 1,
+          "elapsed_ms": 9.910705,
+          "passed": true
+        },
+        {
+          "group": "Original invalid inputs",
+          "id": "nan",
+          "argv": [
+            "nan",
+            "4"
+          ],
+          "expected": null,
+          "stdout": "",
+          "stderr": "expected unsigned decimal integers\n",
+          "exit": 1,
+          "elapsed_ms": 9.350164,
+          "passed": true
+        },
+        {
+          "group": "Original invalid inputs",
+          "id": "missing operand",
+          "argv": [
+            "125"
+          ],
+          "expected": null,
+          "stdout": "",
+          "stderr": "usage: unit_price_cents quantity\n",
+          "exit": 1,
+          "elapsed_ms": 8.928728,
+          "passed": true
+        },
+        {
+          "group": "Original invalid inputs",
+          "id": "extra operand",
+          "argv": [
+            "125",
+            "4",
+            "0"
+          ],
+          "expected": null,
+          "stdout": "",
+          "stderr": "usage: unit_price_cents quantity\n",
+          "exit": 1,
+          "elapsed_ms": 8.603969,
+          "passed": true
+        },
+        {
+          "group": "Fresh values",
+          "id": "1",
+          "argv": [
+            "200",
+            "3"
+          ],
+          "expected": [
+            "subtotal=600",
+            "tax=44",
+            "total=644"
+          ],
+          "stdout": "subtotal=600\ntax=44\ntotal=644\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 8.987458,
+          "passed": true
+        },
+        {
+          "group": "Fresh values",
+          "id": "2",
+          "argv": [
+            "50",
+            "4"
+          ],
+          "expected": [
+            "subtotal=200",
+            "tax=15",
+            "total=215"
+          ],
+          "stdout": "subtotal=200\ntax=15\ntotal=215\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 9.610914,
+          "passed": true
+        },
+        {
+          "group": "Fresh values",
+          "id": "3",
+          "argv": [
+            "1000000000",
+            "300"
+          ],
+          "expected": [
+            "subtotal=300000000000",
+            "tax=21750000000",
+            "total=321750000000"
+          ],
+          "stdout": "subtotal=300000000000\ntax=21750000000\ntotal=321750000000\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 9.270475,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "buttons",
+      "prompt": "Create a Python command-line app for button sales with a made-up 12.5% tax on the pre-tax price. Take unit price in cents and quantity. Show total then tax. Use half-up cent rounding on the line.",
+      "compose_ms": 0.881344,
+      "artifact": "assets/button-receipt.py",
+      "source_sha256": "79afd1d305ac809da9b6d555c78a71886300966cce609ab5fde71f3e067d7ea9",
+      "source_shape": {
+        "divisions": 2,
+        "tax": "_shared_1 // 10000",
+        "total": "subtotal + _shared_1 // 10000",
+        "total_reads_tax": false
+      },
+      "teacher_positions": 0,
+      "roots": [
+        {
+          "root": "math",
+          "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+          "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+          "source_id": "c89881f360665d683869d728691868015bd6447282bae21a39c99a4b1b78df40",
+          "arithmetic_sharing": {
+            "code_bytes": 3,
+            "operations": 1,
+            "references": 0
+          }
+        },
+        {
+          "root": "economics",
+          "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+          "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+          "source_id": "7c11bc933b42515ce4a2e0244c3cf4610544754e9c2d64dbb5c165d0461aee02",
+          "arithmetic_sharing": {
+            "code_bytes": 18,
+            "operations": 5,
+            "references": 1
+          }
+        },
+        {
+          "root": "python",
+          "graph_id": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032",
+          "claim_id": "a10cb0269e344540d809be9757e2723882bde03ff55eb8d80643bd9375a6f9b2",
+          "source_id": "f376420649eae066fed18983985ff711d5840a7713482a2105c83aa8951e11e4"
+        }
+      ],
+      "checks": [
+        {
+          "group": "Original values",
+          "id": "1",
+          "argv": [
+            "4",
+            "1"
+          ],
+          "expected": [
+            "total=5",
+            "tax=1"
+          ],
+          "stdout": "total=5\ntax=1\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 8.807105,
+          "passed": true
+        },
+        {
+          "group": "Original values",
+          "id": "2",
+          "argv": [
+            "4",
+            "3"
+          ],
+          "expected": [
+            "total=14",
+            "tax=2"
+          ],
+          "stdout": "total=14\ntax=2\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 8.87865,
+          "passed": true
+        },
+        {
+          "group": "Original values",
+          "id": "3",
+          "argv": [
+            "12",
+            "1"
+          ],
+          "expected": [
+            "total=14",
+            "tax=2"
+          ],
+          "stdout": "total=14\ntax=2\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 8.96751,
+          "passed": true
+        },
+        {
+          "group": "Original values",
+          "id": "4",
+          "argv": [
+            "0",
+            "99"
+          ],
+          "expected": [
+            "total=0",
+            "tax=0"
+          ],
+          "stdout": "total=0\ntax=0\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 8.737721,
+          "passed": true
+        },
+        {
+          "group": "Original invalid inputs",
+          "id": "-1",
+          "argv": [
+            "-1",
+            "1"
+          ],
+          "expected": null,
+          "stdout": "",
+          "stderr": "expected nonnegative values\n",
+          "exit": 1,
+          "elapsed_ms": 8.708748,
+          "passed": true
+        },
+        {
+          "group": "Original invalid inputs",
+          "id": "1.25",
+          "argv": [
+            "1.25",
+            "1"
+          ],
+          "expected": null,
+          "stdout": "",
+          "stderr": "expected unsigned decimal integers\n",
+          "exit": 1,
+          "elapsed_ms": 9.104246,
+          "passed": true
+        },
+        {
+          "group": "Original invalid inputs",
+          "id": "nan",
+          "argv": [
+            "nan",
+            "1"
+          ],
+          "expected": null,
+          "stdout": "",
+          "stderr": "expected unsigned decimal integers\n",
+          "exit": 1,
+          "elapsed_ms": 9.906418,
+          "passed": true
+        },
+        {
+          "group": "Original invalid inputs",
+          "id": "missing operand",
+          "argv": [
+            "4"
+          ],
+          "expected": null,
+          "stdout": "",
+          "stderr": "usage: unit_price_cents quantity\n",
+          "exit": 1,
+          "elapsed_ms": 10.552608,
+          "passed": true
+        },
+        {
+          "group": "Original invalid inputs",
+          "id": "extra operand",
+          "argv": [
+            "4",
+            "1",
+            "0"
+          ],
+          "expected": null,
+          "stdout": "",
+          "stderr": "usage: unit_price_cents quantity\n",
+          "exit": 1,
+          "elapsed_ms": 8.765197,
+          "passed": true
+        },
+        {
+          "group": "Fresh values",
+          "id": "1",
+          "argv": [
+            "3",
+            "1"
+          ],
+          "expected": [
+            "total=3",
+            "tax=0"
+          ],
+          "stdout": "total=3\ntax=0\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 8.773682,
+          "passed": true
+        },
+        {
+          "group": "Fresh values",
+          "id": "2",
+          "argv": [
+            "5",
+            "1"
+          ],
+          "expected": [
+            "total=6",
+            "tax=1"
+          ],
+          "stdout": "total=6\ntax=1\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 9.554653,
+          "passed": true
+        },
+        {
+          "group": "Fresh values",
+          "id": "3",
+          "argv": [
+            "20",
+            "1"
+          ],
+          "expected": [
+            "total=23",
+            "tax=3"
+          ],
+          "stdout": "total=23\ntax=3\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 8.961755,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "plants",
+      "prompt": "Make a Python CLI for plant sales. Accept unit price in cents, quantity, and a user-supplied tax rate in basis points. Prices exclude tax. Output tax then total. Round the line tax half up to cents.",
+      "compose_ms": 0.646771,
+      "artifact": "assets/plant-receipt.py",
+      "source_sha256": "21b407417bbd570fa33f8cb021779ac7127075fe647bde309fe62bba8e15ae1c",
+      "source_shape": {
+        "divisions": 2,
+        "tax": "_shared_1 // 10000",
+        "total": "subtotal + _shared_1 // 10000",
+        "total_reads_tax": false
+      },
+      "teacher_positions": 0,
+      "roots": [
+        {
+          "root": "math",
+          "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+          "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+          "source_id": "c89881f360665d683869d728691868015bd6447282bae21a39c99a4b1b78df40",
+          "arithmetic_sharing": {
+            "code_bytes": 3,
+            "operations": 1,
+            "references": 0
+          }
+        },
+        {
+          "root": "economics",
+          "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+          "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+          "source_id": "7c11bc933b42515ce4a2e0244c3cf4610544754e9c2d64dbb5c165d0461aee02",
+          "arithmetic_sharing": {
+            "code_bytes": 18,
+            "operations": 5,
+            "references": 1
+          }
+        },
+        {
+          "root": "python",
+          "graph_id": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032",
+          "claim_id": "a10cb0269e344540d809be9757e2723882bde03ff55eb8d80643bd9375a6f9b2",
+          "source_id": "f376420649eae066fed18983985ff711d5840a7713482a2105c83aa8951e11e4"
+        }
+      ],
+      "checks": [
+        {
+          "group": "Original values",
+          "id": "1",
+          "argv": [
+            "3",
+            "7",
+            "0"
+          ],
+          "expected": [
+            "tax=0",
+            "total=21"
+          ],
+          "stdout": "tax=0\ntotal=21\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 8.603256,
+          "passed": true
+        },
+        {
+          "group": "Original values",
+          "id": "2",
+          "argv": [
+            "135",
+            "3",
+            "475"
+          ],
+          "expected": [
+            "tax=19",
+            "total=424"
+          ],
+          "stdout": "tax=19\ntotal=424\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 10.141625,
+          "passed": true
+        },
+        {
+          "group": "Original values",
+          "id": "3",
+          "argv": [
+            "655",
+            "7",
+            "10000"
+          ],
+          "expected": [
+            "tax=4585",
+            "total=9170"
+          ],
+          "stdout": "tax=4585\ntotal=9170\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 9.175691,
+          "passed": true
+        },
+        {
+          "group": "Original values",
+          "id": "4",
+          "argv": [
+            "1",
+            "1",
+            "5000"
+          ],
+          "expected": [
+            "tax=1",
+            "total=2"
+          ],
+          "stdout": "tax=1\ntotal=2\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 8.945181,
+          "passed": true
+        },
+        {
+          "group": "Original invalid inputs",
+          "id": "-1",
+          "argv": [
+            "-1",
+            "7",
+            "0"
+          ],
+          "expected": null,
+          "stdout": "",
+          "stderr": "expected nonnegative values\n",
+          "exit": 1,
+          "elapsed_ms": 8.899724,
+          "passed": true
+        },
+        {
+          "group": "Original invalid inputs",
+          "id": "1.25",
+          "argv": [
+            "1.25",
+            "7",
+            "0"
+          ],
+          "expected": null,
+          "stdout": "",
+          "stderr": "expected unsigned decimal integers\n",
+          "exit": 1,
+          "elapsed_ms": 9.165053,
+          "passed": true
+        },
+        {
+          "group": "Original invalid inputs",
+          "id": "nan",
+          "argv": [
+            "nan",
+            "7",
+            "0"
+          ],
+          "expected": null,
+          "stdout": "",
+          "stderr": "expected unsigned decimal integers\n",
+          "exit": 1,
+          "elapsed_ms": 8.109773,
+          "passed": true
+        },
+        {
+          "group": "Original invalid inputs",
+          "id": "missing operand",
+          "argv": [
+            "3",
+            "7"
+          ],
+          "expected": null,
+          "stdout": "",
+          "stderr": "usage: unit_price_cents quantity rate_bps\n",
+          "exit": 1,
+          "elapsed_ms": 8.171292,
+          "passed": true
+        },
+        {
+          "group": "Original invalid inputs",
+          "id": "extra operand",
+          "argv": [
+            "3",
+            "7",
+            "0",
+            "0"
+          ],
+          "expected": null,
+          "stdout": "",
+          "stderr": "usage: unit_price_cents quantity rate_bps\n",
+          "exit": 1,
+          "elapsed_ms": 8.667947,
+          "passed": true
+        },
+        {
+          "group": "Fresh values",
+          "id": "1",
+          "argv": [
+            "99",
+            "31",
+            "3333"
+          ],
+          "expected": [
+            "tax=1023",
+            "total=4092"
+          ],
+          "stdout": "tax=1023\ntotal=4092\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 8.177092,
+          "passed": true
+        },
+        {
+          "group": "Fresh values",
+          "id": "2",
+          "argv": [
+            "20001",
+            "1",
+            "4999"
+          ],
+          "expected": [
+            "tax=9998",
+            "total=29999"
+          ],
+          "stdout": "tax=9998\ntotal=29999\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 8.922271,
+          "passed": true
+        },
+        {
+          "group": "Fresh values",
+          "id": "3",
+          "argv": [
+            "7",
+            "29",
+            "1"
+          ],
+          "expected": [
+            "tax=0",
+            "total=203"
+          ],
+          "stdout": "tax=0\ntotal=203\n",
+          "stderr": "",
+          "exit": 0,
+          "elapsed_ms": 8.93137,
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

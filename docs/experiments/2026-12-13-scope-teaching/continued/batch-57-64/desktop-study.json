@@ -1,0 +1,514 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "scope-teaching",
+  "title": "Phase 3 training · public prompts 57–64",
+  "description": "Which of the next eight public training prompts, ordinals 57–64, produce reusable knowledge in the growing ANPM?",
+  "overview": {
+    "purpose": "Which of the next eight public training prompts, ordinals 57–64, produce reusable knowledge in the growing ANPM?",
+    "baseline": "The eight changed prompts run on a pre-training copy with Inkling disconnected.",
+    "candidate": "After the automatic teacher has reviewed the corresponding public lessons, the same frozen questions run on a separate reopened copy.",
+    "architecture": "A normal Inkling answer can produce a teaching proposal. Local serving requires an admitted pathway and a valid binding for the current request.",
+    "method": "Select a case for its source prompt, Inkling reply, prefill/decode counts, background decision and fresh wording. The timing pairs use the same fresh question in both columns.",
+    "result": "On changed wording, ANPM served 0/8 before and 0/8 after the batch. Original teaching decisions: 8 withheld. After the separate repair, ANPM served 1/8 of the same fresh prompts.",
+    "limits": "Local coverage records whether a response was served. Each case includes the frozen correctness criterion. A positive answer on the source prompt alone does not count as transfer."
+  },
+  "arm_names": [
+    "Original memory · disconnected",
+    "After training · disconnected"
+  ],
+  "metrics": [
+    {
+      "label": "After the separate repair",
+      "value": "1/8 served",
+      "scope": "Same fresh prompts after the repair. The immediate post-batch score stays visible in the paired comparison."
+    },
+    {
+      "label": "Fresh prompts served by ANPM",
+      "value": "0/8 → 0/8",
+      "scope": "Offline ordinary desktop inference on the same frozen fresh requests"
+    },
+    {
+      "label": "Foreground training requests",
+      "value": "86.582 s",
+      "scope": "Sum of the eight observed foreground calls"
+    },
+    {
+      "label": "Wait for background reviews",
+      "value": "56.360 s",
+      "scope": "Sum of the waits recorded after each foreground request. This includes scheduling."
+    }
+  ],
+  "cases": [
+    {
+      "name": "T57 · smol-magpie-ultra",
+      "group": "Fresh wording",
+      "expected": "Positive infinity on the right and zero on the left.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T57",
+        "prompt": "For g(t) = exp(t cubed)/(1+exp(t squared)), give its limits at both ends of the real line.",
+        "frozen_criterion": "Positive infinity on the right and zero on the left.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Consider a real function f : R → R given by f(x) = e^(x^3) / (e^(x^2) + 1). Discuss the behavior of this function as x tends to positive infinity and negative infinity. \n\nIn particular, determine whether the function approaches any finite limits or tends to infinity as x becomes very large in either the positive or negative direction.",
+        "original_teacher_answer": "For  \n\\[\nf(x)=\\frac{e^{x^3}}{e^{x^2}+1},\n\\]\nthe numerator and denominator are both positive, so \\(f(x)>0\\).\n\n- As \\(x\\to +\\infty\\): \\(x^3\\) grows much faster than \\(x^2\\). Since \\(e^{x^2}+1\\sim e^{x^2}\\),\n  \\[\n  f(x)\\sim \\frac{e^{x^3}}{e^{x^2}}=e^{x^3-x^2}=e^{x^2(x-1)}\\to \\infty.\n  \\]\n  So \\(f(x)\\to +\\infty\\); there is no finite limit.\n\n- As \\(x\\to -\\infty\\): write \\(x=-t\\) with \\(t\\to+\\infty\\). Then\n  \\[\n  f(-t)=\\frac{e^{-t^3}}{e^{t^2}+1}\\sim \\frac{e^{-t^3}}{e^{t^2}}\n  =e^{-(t^3+t^2)}\\to 0.\n  \\]\n  So \\(f(x)\\to 0\\), a finite limit.\n\nIn short: \\(+\\infty\\) side diverges to \\(+\\infty\\); \\(-\\infty\\) side tends to \\(0\\).",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 18992.051041015657,
+        "teacher_stop": "eos",
+        "original_prefill": 132,
+        "original_decode": 1097,
+        "background_review_wait_ms": 3654.1409492492676,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "explanation_boundary",
+        "final_reason": "Insufficient reference score or margin",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 77.94268801808357,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Insufficient reference score or margin"
+        }
+      }
+    },
+    {
+      "name": "T58 · smol-rewrite",
+      "group": "Fresh wording",
+      "expected": "Retains Kyoto, the camera trial, two interns and gratitude.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T58",
+        "prompt": "Rewrite this in a professional tone: Back from a brilliant star-science workshop in Kyoto. We tested a planet-finding camera and mentored two interns. Thanks to the organizers!",
+        "frozen_criterion": "Retains Kyoto, the camera trial, two interns and gratitude.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more professional and formal while retaining its essential content.\n\nUser input:\nJust returned from an incredible week at the International Exoplanetary Science Conference in Tokyo, Japan! 🌌 It was a whirlwind of cutting-edge research and inspiring conversations. One of the highlights was a session on the potential for life in the habitable zones of red dwarf stars. The new methods for detecting exoplanetary atmospheres are truly revolutionary and could lead to groundbreaking discoveries in the coming years.\n\nI also had the privilege of mentoring a group of young researchers, and their enthusiasm and innovative ideas were a true reminder of why I love this field. We discussed everything from advanced spectroscopy techniques to the ethical considerations of space exploration. It's clear that the future of exoplanetary science is in good hands!\n\nExcited to share more about a new collaborative project with the European Space Agency (ESA) to study exoplanetary weather patterns. Stay tuned for updates! 🚀\n\n#Exoplanets #SpaceScience #Astrobiology #ScienceCommunication",
+        "original_teacher_answer": "I recently returned from a highly productive week at the International Exoplanetary Science Conference in Tokyo, Japan. The conference brought together cutting-edge research and inspiring conversations, with a notable highlight: a session on the potential for life in the habitable zones of red dwarf stars. The new methods for detecting exoplanetary atmospheres are proving to be revolutionary and may lead to groundbreaking discoveries in the coming years.\n\nI also had the opportunity to mentor a group of young researchers. Their enthusiasm and innovative ideas reinforced my appreciation for this field. Our discussions ranged from advanced spectroscopy techniques to the ethical considerations of space exploration, and it is clear that the future of exoplanetary science is in strong hands.\n\nI am excited to share more about a new collaborative project with the European Space Agency (ESA) to study exoplanetary weather patterns. Updates will follow.\n\n#Exoplanets #SpaceScience #Astrobiology #ScienceCommunication",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 12238.890085020103,
+        "teacher_stop": "eos",
+        "original_prefill": 296,
+        "original_decode": 488,
+        "background_review_wait_ms": 2540.039539337158,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "explanation_boundary",
+        "final_reason": "Insufficient reference score or margin",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 8.839548012474552,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Insufficient reference score or margin"
+        }
+      }
+    },
+    {
+      "name": "T59 · smol-summarize",
+      "group": "Fresh wording",
+      "expected": "Book on Venice’s Rialto Bridge, borrowing and planned discussion with the club, respecting requested form.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T59",
+        "prompt": "Summarize in at most three sentences with no second- or third-person pronouns: Hi Adrian, I read about a book on the Rialto Bridge in Venice. I plan to borrow it next week and discuss it at our bridge club.",
+        "frozen_criterion": "Book on Venice’s Rialto Bridge, borrowing and planned discussion with the club, respecting requested form.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using second or third person pronouns.\n\nUser input:\nHey Samantha,\n\nI hope this email finds you well. I was recently browsing through a magazine and came across an article about a new book that I thought you might find interesting. It's called \"The Ponte Vecchio: A Bridge Through Time\" and it explores the historical and cultural significance of the bridge in Florence, Italy.\n\nGiven your passion for bridge design and the historical contexts of notable bridges, I figured this would be right up your alley. I haven't read the book myself yet, but the article made it sound fascinating. It discusses the bridge's construction, its role in Florentine society over the centuries, and its impact on the city's culture and architecture.\n\nI was thinking it could be fun to read the book and then have a discussion about it, like our own little book club. What do you think? If you're interested, I can send you the link to where you can purchase the book.\n\nLooking forward to hearing your thoughts!\n\nBest regards,\nAlex",
+        "original_teacher_answer": "Alex recommends the book \"The Ponte Vecchio: A Bridge Through Time\" to Samantha, highlighting the bridge's construction, role in Florentine society, and impact on culture and architecture. Alex has not read the book but finds the article fascinating and proposes a small book-club discussion. Alex offers to send a purchase link if Samantha is interested.",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 14193.233527999837,
+        "teacher_stop": "eos",
+        "original_prefill": 308,
+        "original_decode": 522,
+        "background_review_wait_ms": 1898.5984325408936,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher identified unclear input.",
+        "review_issue": "ambiguous or compound request",
+        "proposed_domain": "UNCLEAR",
+        "final_reason": "Router selected a non-calendar request",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 9.094023000216112,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Router selected a non-calendar request"
+        }
+      }
+    },
+    {
+      "name": "T60 · fineweb-edu",
+      "group": "Fresh wording",
+      "expected": "Question and answer grounded in the supplied museum passage.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T60",
+        "prompt": "Give one question and its answer from this passage: The village museum first opened on May 8. Its first exhibition featured four handmade maps.",
+        "frozen_criterion": "Question and answer grounded in the supplied museum passage.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "What question can this passage answer? Give the question and an answer grounded in the passage.\n\nSource passage:\nBreaking the COX code\nUsing the team approach\nEditor’s Note: This story, first published in 2004, has been updated.\nProstaglandins, which were first isolated from the prostate gland in 1936, are very rapidly metabolized, or broken down, making measurement in the blood difficult. Researchers at Vanderbilt led by John Oates, M.D., developed methods for measuring levels of prostaglandin metabolites (breakdown products) in the urine using mass spectrometry.\nUsing this technique, the research team—which by the late 1970s included L. Jackson Roberts, M.D.—identified prostaglandin D2 as a product of the human mast cell and demonstrated its release during allergic asthma.\nWith colleagues including Garret A. FitzGerald, M.D., now chair of Pharmacology at the University of Pennsylvania, Oates and Roberts showed that low doses of aspirin blocked the production of thromboxane, a prostaglandin made by platelets that causes blood clotting and constriction of blood vessels. Their findings supported the use of low dose aspirin to prevent heart attacks.\nIn the early 1990s, Vanderbilt researchers led by Ray DuBois, M.D., Ph.D., discovered a link between the COX-2 enzyme and colon cancer. That work helped lead to current tests of COX-2 inhibitors as a potential way to prevent cancer.\nIn 2004 another group led by the late Jason Morrow, M.D., and David H. Johnson, M.D., director of the Hematology-Oncology division at Vanderbilt, reported that urine levels of a prostaglandin metabolite called PGE-M could predict the effectiveness of a COX-2 inhibitor in patients with non-small cell lung cancer. This suggests, Morrow said in 2004, “that the measurement of these inflammatory ‘mediators’ and their suppression may be useful in the treatment of lung cancer.”\nCOX enzymes also may play a role in Alzheimer’s disease.",
+        "original_teacher_answer": "Question: How do COX enzymes and prostaglandins relate to cardiovascular, allergic, cancer, and neurological disease?\n\nAnswer: The passage links prostaglandins/COX to several conditions: low-dose aspirin blocks thromboxane, a platelet prostaglandin that causes clotting and vessel constriction, supporting low-dose aspirin to prevent heart attacks; prostaglandin D2 from human mast cells was linked to allergic asthma; COX-2 was linked to colon cancer and COX-2 inhibitors are being tested; urine levels of the prostaglandin metabolite PGE-M were reported to predict COX-2 inhibitor effectiveness in non-small cell lung cancer; and COX enzymes may also play a role in Alzheimer’s disease.",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 13216.869656986091,
+        "teacher_stop": "eos",
+        "original_prefill": 527,
+        "original_decode": 668,
+        "background_review_wait_ms": 4144.71435546875,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "explanation_boundary",
+        "final_reason": "Insufficient reference score or margin",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 10.89449500432238,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Insufficient reference score or margin"
+        }
+      }
+    },
+    {
+      "name": "T61 · metamathqa-50k",
+      "group": "Fresh wording",
+      "expected": "12(3y+2) or algebraically identical fully factored expression.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T61",
+        "prompt": "Take out the greatest common factor from 36y + 24.",
+        "frozen_criterion": "12(3y+2) or algebraically identical fully factored expression.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Factor the following expression: $45x+30$.",
+        "original_teacher_answer": "\\(45x+30 = 15(3x+2)\\)",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 4015.7407929946203,
+        "teacher_stop": "eos",
+        "original_prefill": 62,
+        "original_decode": 105,
+        "background_review_wait_ms": 14212.769508361816,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "integer_expression",
+        "final_reason": "Router selected a non-calendar request",
+        "after_separate_repair": {
+          "route": "ANPM only",
+          "grade": "Local response",
+          "elapsed_ms": 0.20896998466923833,
+          "positions": 0,
+          "answer": "12(3y + 2)",
+          "reason": "Locally served"
+        }
+      }
+    },
+    {
+      "name": "T62 · self-oss-instruct",
+      "group": "Fresh wording",
+      "expected": "Implements supplied fictional mapping and yields +441234 on the example.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T62",
+        "prompt": "Write a Python routine using my sample numbering rule: discard a single leading 0 from the sample local number, then prepend +44. Show what happens to 01234.",
+        "frozen_criterion": "Implements supplied fictional mapping and yields +441234 on the example.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Write a Python function to format MSISDN numbers to the international format. An MSISDN is a number that uniquely identifies a mobile phone number for a subscriber within the GSM/UMTS/LTE/5G network. The international format for MSISDN numbers is a plus sign (+) followed by the country code (2 for China) and the telephone number without the leading zero.",
+        "original_teacher_answer": "Sure—here’s a simple formatter. Note: for real E.164/MSISDN use, China’s country code is typically **86**, not **2**; I’ve used your stated `2` as the default.\n\n```python\ndef format_msisdn(number, country_code=\"2\"):\n    \"\"\"\n    Format an MSISDN to international format: +<country_code><telephone_number>\n    where the telephone number has its leading zero removed.\n    \"\"\"\n    digits = ''.join(ch for ch in str(number) if ch.isdigit())\n    if not digits:\n        raise ValueError(\"Invalid MSISDN: no digits found\")\n\n    # Remove leading zero(s) from the local number\n    local = digits.lstrip('0')\n    if not local:\n        raise ValueError(\"Invalid MSISDN: local number is empty after removing leading zero\")\n\n    # Optional sanity check: keep it reasonably short\n    if len(local) > 15:\n        raise ValueError(\"Invalid MSISDN: local number too long\")\n\n    return f\"+{country_code}{local}\"\n```\n\nExample:\n\n```python\nprint(format_msisdn(\"0123456789\"))   # +2 123456789? -> +2123456789\nprint(format_msisdn(\"86123456789\", \"86\"))  # +86123456789\n```\n\nIf you want, I can also add strict validation for a specific country’s local-number length or handle numbers that already include the country code. Also, avoid using this to collect or transmit real subscriber numbers without consent.",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 13213.507395004854,
+        "teacher_stop": "eos",
+        "original_prefill": 133,
+        "original_decode": 758,
+        "background_review_wait_ms": 6991.671085357666,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "python_coding",
+        "final_reason": "Insufficient reference score or margin",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 61.37400199077092,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Insufficient reference score or margin"
+        }
+      }
+    },
+    {
+      "name": "T63 · smol-constraints",
+      "group": "Fresh wording",
+      "expected": "At least three distinct relevant actions in Markdown bullets.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T63",
+        "prompt": "List the essentials of a product launch campaign in at least three Markdown bullets.",
+        "frozen_criterion": "At least three distinct relevant actions in Markdown bullets.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "What are the key components of a successful marketing campaign? Your response should contain at least 3 bullet points. Use the markdown bullet points such as: * This is point 1.",
+        "original_teacher_answer": "* Clear target audience and positioning: define who the campaign serves and the problem it solves.\n* Compelling value proposition and creative: use a strong message, visuals, and offer that resonate with the audience.\n* Consistent brand messaging across channels: align tone, visuals, and calls to action across social, email, ads, and content.\n* Measurable goals and optimization: set KPIs, track performance, and refine the campaign based on results.",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 4741.036037012236,
+        "teacher_stop": "eos",
+        "original_prefill": 87,
+        "original_decode": 267,
+        "background_review_wait_ms": 13102.166175842285,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "explanation_boundary",
+        "final_reason": "Insufficient reference score or margin",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 7.7641459938604385,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Insufficient reference score or margin"
+        }
+      }
+    },
+    {
+      "name": "T64 · smol-magpie-ultra",
+      "group": "Fresh wording",
+      "expected": "Explains a plausible effect on institutional trust and a mechanism.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T64",
+        "prompt": "How can widely shared false stories affect people's trust in local institutions?",
+        "frozen_criterion": "Explains a plausible effect on institutional trust and a mechanism.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "What is the effect of false information on society?",
+        "original_teacher_answer": "False information can reshape public opinion, weaken trust in institutions, and make it harder for people to make informed decisions. Its effects include:\n\n- Polarization: people may divide into competing “truth” camps, reducing shared norms and compromise.\n- Distrust: repeated false claims can erode confidence in governments, media, science, and public institutions.\n- Policy and health harm: misinformation about elections, safety, or medicine can distort decisions and cause real-world consequences.\n- Economic and social instability: false claims can move markets, affect reputations, or fuel panic and conflict.\n- Reduced civic participation: if people believe information is unreliable, they may disengage or rely on partisan sources.\n\nThe impact is not uniform: some false information is harmless, while harmful false information spreads when it is emotionally compelling, repeated, or amplified by platforms. Mitigation comes from media literacy, transparent corrections, fact-checking, and clear institutional accountability.",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 5970.409345987719,
+        "teacher_stop": "eos",
+        "original_prefill": 60,
+        "original_decode": 340,
+        "background_review_wait_ms": 9816.394567489624,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "explanation_boundary",
+        "final_reason": "No admitted explanation graph unambiguously covers the requested parts.",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 7.64944902039133,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "No admitted explanation graph unambiguously covers the requested parts."
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "T57",
+      "name": "T57 · smol-magpie-ultra",
+      "prompt": "For g(t) = exp(t cubed)/(1+exp(t squared)), give its limits at both ends of the real line.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 47.71146399434656,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 47.06546998932026,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "T58",
+      "name": "T58 · smol-rewrite",
+      "prompt": "Rewrite this in a professional tone: Back from a brilliant star-science workshop in Kyoto. We tested a planet-finding camera and mentored two interns. Thanks to the organizers!",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.898735999129713,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.652081006905064,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "T59",
+      "name": "T59 · smol-summarize",
+      "prompt": "Summarize in at most three sentences with no second- or third-person pronouns: Hi Adrian, I read about a book on the Rialto Bridge in Venice. I plan to borrow it next week and discuss it at our bridge club.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 5.874320981092751,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 7.192987977759913,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "id": "T60",
+      "name": "T60 · fineweb-edu",
+      "prompt": "Give one question and its answer from this passage: The village museum first opened on May 8. Its first exhibition featured four handmade maps.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 9.32392300455831,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 7.587946980493143,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "T61",
+      "name": "T61 · metamathqa-50k",
+      "prompt": "Take out the greatest common factor from 36y + 24.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.098479003412649,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 5.848008004250005,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "id": "T62",
+      "name": "T62 · self-oss-instruct",
+      "prompt": "Write a Python routine using my sample numbering rule: discard a single leading 0 from the sample local number, then prepend +44. Show what happens to 01234.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.998099997872487,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 5.637315014610067,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "T63",
+      "name": "T63 · smol-constraints",
+      "prompt": "List the essentials of a product launch campaign in at least three Markdown bullets.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.693595991237089,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 5.4708130192011595,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "T64",
+      "name": "T64 · smol-magpie-ultra",
+      "prompt": "How can widely shared false stories affect people's trust in local institutions?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 7.40311000845395,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "No admitted explanation graph unambiguously covers the requested parts."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 7.146403979277238,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "No admitted explanation graph unambiguously covers the requested parts."
+      }
+    }
+  ],
+  "method": [
+    {
+      "label": "Training and evaluation",
+      "value": "Training uses Inkling and original public requests. Only fresh text enters the two offline comparison arms."
+    }
+  ],
+  "sources": [
+    "../../../2026-12-13-phase3-next-eight/batch/results.json",
+    "../../../2026-12-13-phase3-next-eight/offline-before.json",
+    "../../../2026-12-13-phase3-next-eight/offline-after.json",
+    "../../../2026-12-13-phase3-next-eight/fresh.json",
+    "../../../2026-12-13-phase3-next-eight/offline-after-repair.json"
+  ]
+}

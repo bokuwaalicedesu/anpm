@@ -1,0 +1,277 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "direct-consolidation",
+  "title": "Graph size and inference time with the same executor",
+  "description": "Compare the exact bytes of two physical arrangements and time the same four numerical requests at two boundaries.",
+  "overview": {
+    "purpose": "Does sharing the percentage computations save graph memory, and what happens to inference time with the serving machinery held fixed?",
+    "architecture": "15 admitted pathways and a common C++ direct evaluator. Both public arms select and lease a published generation in disposable stores.",
+    "baseline": "Local definitions repeat each percentage expression at its root.",
+    "candidate": "Four compact call instructions reuse two shared percentage definitions.",
+    "method": "Measure the saved graph, the native C++ arithmetic path and end-to-end public request latency independently.",
+    "result": "Sharing saved 10 graph bytes. Native lookup and execution took 18.8% longer. The paired public median difference was +0.67 µs and varied in sign across fresh interpreters.",
+    "limits": "All timing results describe warm reads of this frozen 15-root store on one WSL host. Results for larger graphs or different request mixes require new measurements."
+  },
+  "arm_names": [
+    "Local definitions",
+    "Shared definitions"
+  ],
+  "cases": [
+    {
+      "name": "Volume lost and new volume",
+      "group": "Two-clause numerical requests",
+      "expected": "20 and 220",
+      "predicted": "1. 20 litres\n2. 220 litres",
+      "correct": true,
+      "details": {
+        "case_id": "public-1",
+        "prompt": "A reservoir held 200 litres and lost 10 percent. How much was lost? || A tank held 200 litres and increased by 10 percent. What is the new volume?",
+        "first_answer": "1. 20 litres\n2. 220 litres",
+        "second_answer": "1. 20 litres\n2. 220 litres",
+        "checked": "Compared answers and visit, transfer and scheduling traces on every request pair."
+      }
+    },
+    {
+      "name": "Volume remaining and fractional gain",
+      "group": "Two-clause numerical requests",
+      "expected": "72 and 72",
+      "predicted": "1. 72 litres\n2. 72 litres",
+      "correct": true,
+      "details": {
+        "case_id": "public-2",
+        "prompt": "A tank held 80 litres and lost 10 percent. How much remains? || A tank held 64 litres and increased by 12.5 percent. What is the new volume?",
+        "first_answer": "1. 72 litres\n2. 72 litres",
+        "second_answer": "1. 72 litres\n2. 72 litres",
+        "checked": "Compared answers and visit, transfer and scheduling traces on every request pair."
+      }
+    },
+    {
+      "name": "New volume and volume lost",
+      "group": "Two-clause numerical requests",
+      "expected": "180 and 30",
+      "predicted": "1. 180 litres\n2. 30 litres",
+      "correct": true,
+      "details": {
+        "case_id": "public-3",
+        "prompt": "A tank held 150 litres and increased by 20 percent. What is the new volume? || A tank held 150 litres and lost 20 percent. How much was lost?",
+        "first_answer": "1. 180 litres\n2. 30 litres",
+        "second_answer": "1. 180 litres\n2. 30 litres",
+        "checked": "Compared answers and visit, transfer and scheduling traces on every request pair."
+      }
+    },
+    {
+      "name": "Shipment and reservoir arithmetic",
+      "group": "Two-clause numerical requests",
+      "expected": "30 and 150",
+      "predicted": "1. 30 litres\n2. 150 kg",
+      "correct": true,
+      "details": {
+        "case_id": "public-4",
+        "prompt": "A tank held 120 litres and lost 25 percent. How much was lost? || A shipment weighed 120 kg and increased by 25 percent. What is the new weight?",
+        "first_answer": "1. 30 litres\n2. 150 kg",
+        "second_answer": "1. 30 litres\n2. 150 kg",
+        "checked": "Compared answers and visit, transfer and scheduling traces on every request pair."
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Whole packed graph",
+      "value": "766 / 756 B",
+      "scope": "Exact serialized bytes. Columns show local definitions and shared definitions."
+    },
+    {
+      "label": "Graph header",
+      "value": "8 / 8 B",
+      "scope": "Exact serialized bytes. Columns show local definitions and shared definitions."
+    },
+    {
+      "label": "Index of 15 contracts",
+      "value": "600 / 600 B",
+      "scope": "Exact serialized bytes. Columns show local definitions and shared definitions."
+    },
+    {
+      "label": "Programs at their roots",
+      "value": "158 / 130 B",
+      "scope": "Exact serialized bytes. Columns show local definitions and shared definitions."
+    },
+    {
+      "label": "Shared definitions",
+      "value": "0 / 18 B",
+      "scope": "Exact serialized bytes. Columns show local definitions and shared definitions."
+    },
+    {
+      "label": "Allocated native image",
+      "value": "776 / 760 B",
+      "scope": "Capacity returned by the allocator for the entire packed graph after loading."
+    },
+    {
+      "label": "Common portable records",
+      "value": "93,069 B",
+      "scope": "The source records are identical in both arms. These include learned inputs and evidence preserved alongside an optional serving image."
+    },
+    {
+      "label": "Native lookup and execution",
+      "value": "229.4 / 272.8 ns",
+      "scope": "Per two-clause request, C++ only. Shared was +18.8% on paired blocks. Median of 9 worker summaries. Timed boundaries are separate trials."
+    },
+    {
+      "label": "Native lookup alone",
+      "value": "58.7 / 82.5 ns",
+      "scope": "Per two-clause request, C++ only. Shared was +40.4% on paired blocks. Median of 9 worker summaries. Timed boundaries are separate trials."
+    },
+    {
+      "label": "Native execution after binding",
+      "value": "168.1 / 182.6 ns",
+      "scope": "Per two-clause request, C++ only. Shared was +8.2% on paired blocks. Median of 9 worker summaries. Timed boundaries are separate trials."
+    },
+    {
+      "label": "Whole public request · median",
+      "value": "684.28 / 683.29 µs",
+      "scope": "Common leased serving path. 3,072 requests per arm. Shared minus local, paired worker median difference: median +0.67 µs, range -6.48 to +5.82 µs."
+    },
+    {
+      "label": "Whole public request · p95",
+      "value": "948.56 / 938.16 µs",
+      "scope": "Common leased serving path. 3,072 requests per arm. Shared minus local, paired worker p95 difference: median -14.02 µs, range -101.57 to +167.31 µs."
+    },
+    {
+      "label": "Earlier serving-stack experiment",
+      "value": "892,401 / 1,054,928 B",
+      "scope": "Historical comparator only. Growing Python/C++ serving stack versus the leased-generation stack. These values include modules, bindings, native arenas and retained runtime objects."
+    }
+  ],
+  "pairs": [
+    {
+      "id": "public-1",
+      "name": "Volume lost and new volume",
+      "prompt": "A reservoir held 200 litres and lost 10 percent. How much was lost? || A tank held 200 litres and increased by 10 percent. What is the new volume?",
+      "baseline": {
+        "elapsed_ms": 0.71741375,
+        "route_kind": "anpm_only",
+        "grade": "Pass",
+        "positions": 0,
+        "reason": "The same admitted contracts and verified input bindings serve both clauses.",
+        "timing_scope": "Median worker median for this warm public request"
+      },
+      "candidate": {
+        "elapsed_ms": 0.72073325,
+        "route_kind": "anpm_only",
+        "grade": "Pass",
+        "positions": 0,
+        "reason": "The same admitted contracts and verified input bindings serve both clauses.",
+        "timing_scope": "Median worker median for this warm public request"
+      }
+    },
+    {
+      "id": "public-2",
+      "name": "Volume remaining and fractional gain",
+      "prompt": "A tank held 80 litres and lost 10 percent. How much remains? || A tank held 64 litres and increased by 12.5 percent. What is the new volume?",
+      "baseline": {
+        "elapsed_ms": 0.6494485,
+        "route_kind": "anpm_only",
+        "grade": "Pass",
+        "positions": 0,
+        "reason": "The same admitted contracts and verified input bindings serve both clauses.",
+        "timing_scope": "Median worker median for this warm public request"
+      },
+      "candidate": {
+        "elapsed_ms": 0.6470405,
+        "route_kind": "anpm_only",
+        "grade": "Pass",
+        "positions": 0,
+        "reason": "The same admitted contracts and verified input bindings serve both clauses.",
+        "timing_scope": "Median worker median for this warm public request"
+      }
+    },
+    {
+      "id": "public-3",
+      "name": "New volume and volume lost",
+      "prompt": "A tank held 150 litres and increased by 20 percent. What is the new volume? || A tank held 150 litres and lost 20 percent. How much was lost?",
+      "baseline": {
+        "elapsed_ms": 0.71931675,
+        "route_kind": "anpm_only",
+        "grade": "Pass",
+        "positions": 0,
+        "reason": "The same admitted contracts and verified input bindings serve both clauses.",
+        "timing_scope": "Median worker median for this warm public request"
+      },
+      "candidate": {
+        "elapsed_ms": 0.71862825,
+        "route_kind": "anpm_only",
+        "grade": "Pass",
+        "positions": 0,
+        "reason": "The same admitted contracts and verified input bindings serve both clauses.",
+        "timing_scope": "Median worker median for this warm public request"
+      }
+    },
+    {
+      "id": "public-4",
+      "name": "Shipment and reservoir arithmetic",
+      "prompt": "A tank held 120 litres and lost 25 percent. How much was lost? || A shipment weighed 120 kg and increased by 25 percent. What is the new weight?",
+      "baseline": {
+        "elapsed_ms": 0.64098275,
+        "route_kind": "anpm_only",
+        "grade": "Pass",
+        "positions": 0,
+        "reason": "The same admitted contracts and verified input bindings serve both clauses.",
+        "timing_scope": "Median worker median for this warm public request"
+      },
+      "candidate": {
+        "elapsed_ms": 0.638906,
+        "route_kind": "anpm_only",
+        "grade": "Pass",
+        "positions": 0,
+        "reason": "The same admitted contracts and verified input bindings serve both clauses.",
+        "timing_scope": "Median worker median for this warm public request"
+      }
+    }
+  ],
+  "method": [
+    {
+      "label": "Initial state",
+      "value": "35 portable source files with 15 pathways. Verify each image digest across storage, native execution and public serving."
+    },
+    {
+      "label": "Storage experiment",
+      "value": "Count the bytes in each kept graph file, including its directory, program payload and shared helper definitions."
+    },
+    {
+      "label": "Native computation",
+      "value": "Freeze the same typed plan for the four public prompts. Time native lookup and execution on CPU 2 with nine fresh workers and counterbalanced pairs."
+    },
+    {
+      "label": "Public serving",
+      "value": "Use a real generation lease and direct evaluator in both arms. Pin to CPU 8. In each of 12 interpreters, warm both stores then alternate arm order for each prompt."
+    },
+    {
+      "label": "Correctness",
+      "value": "Require the same answers, visits, dependencies and transfer values. Each timed request must finish locally with zero Inkling positions."
+    },
+    {
+      "label": "Time scope",
+      "value": "The public timer includes parsing, admission, the generation lease, numerical execution, trace creation and answer formatting. The native timer starts with bound numerical inputs."
+    },
+    {
+      "label": "Earlier experiment",
+      "value": "The earlier deployment comparison switched both the layout and the serving stack. Its runtime allocation increase answers a separate question about deployment."
+    },
+    {
+      "label": "Limits",
+      "value": "All timing results describe warm reads of this frozen 15-root store on one WSL host. Results for larger graphs or different request mixes require new measurements."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "storage.json",
+    "public-protocol.md",
+    "public-results.json",
+    "native-protocol.md",
+    "native-method.md",
+    "native-results.json",
+    "storage.py",
+    "measure-native.py",
+    "graph-latency.cpp",
+    "public-benchmark.py"
+  ]
+}

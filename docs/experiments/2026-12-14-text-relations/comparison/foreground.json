@@ -1,0 +1,1005 @@
+{
+  "prompt": "Who is taller?\nIvy is taller than Leon.",
+  "wall_ms": 2428.0109960236587,
+  "request": {
+    "id": "de1c9f65a2cd485fbd7bfce081e75e72",
+    "created_at": "2026-12-14T12:24:18.126+09:00",
+    "prompt": "Who is taller?\nIvy is taller than Leon.",
+    "instant": "2026-12-14T03:24:18.124843+00:00",
+    "clock_source": "live",
+    "default_zone": "Asia/Tokyo",
+    "variant": "teacher_first",
+    "artifact_sha256": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+    "graph": {
+      "primitives": {
+        "explicit_date": {
+          "input_type": "frame",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 32,
+          "example_id": "demo-049"
+        },
+        "iso": {
+          "input_type": "date",
+          "output_type": "text",
+          "provenance": "supplied calendar primitive",
+          "training_count": 64,
+          "example_id": "demo-001"
+        },
+        "local_date": {
+          "input_type": "frame",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 54,
+          "example_id": "demo-001"
+        },
+        "shift_days": {
+          "input_type": "date",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 32,
+          "example_id": "demo-017"
+        },
+        "weekday_iso": {
+          "input_type": "date",
+          "output_type": "text",
+          "provenance": "supplied calendar primitive",
+          "training_count": 22,
+          "example_id": "demo-065"
+        }
+      },
+      "training_programs": [
+        [
+          "explicit_date",
+          "iso"
+        ],
+        [
+          "explicit_date",
+          "weekday_iso"
+        ],
+        [
+          "local_date",
+          "iso"
+        ],
+        [
+          "local_date",
+          "shift_days",
+          "iso"
+        ],
+        [
+          "local_date",
+          "weekday_iso"
+        ]
+      ],
+      "training_junctions": [
+        [
+          "explicit_date",
+          "iso"
+        ],
+        [
+          "explicit_date",
+          "weekday_iso"
+        ],
+        [
+          "local_date",
+          "iso"
+        ],
+        [
+          "local_date",
+          "shift_days"
+        ],
+        [
+          "local_date",
+          "weekday_iso"
+        ],
+        [
+          "shift_days",
+          "iso"
+        ]
+      ]
+    },
+    "training_junctions": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ],
+      [
+        "shift_days",
+        "iso"
+      ]
+    ],
+    "new_junctions": [],
+    "route": "inkling",
+    "accepted": false,
+    "answer": "Ivy is taller than Leon.",
+    "reason": "Insufficient reference score or margin",
+    "bindings": {},
+    "router_work": {
+      "router": "linear_ngram",
+      "features": 12,
+      "score_additions": 2,
+      "softmax_exp": 8,
+      "neural_macs": 0
+    },
+    "program": [],
+    "candidate_program": [],
+    "prompt_rows": 83,
+    "decode_rows": 101,
+    "stages": [
+      {
+        "name": "task_facets",
+        "label": "Requested work",
+        "status": "observed",
+        "details": {
+          "facets": [],
+          "scores": {
+            "explain": 0.087639,
+            "compute": 0.160117,
+            "current_lookup": 0.046481,
+            "create_artifact": 0.115966,
+            "inspect_image": 0.156014,
+            "calendar": 0.032389
+          },
+          "threshold": 0.55,
+          "abstained": true,
+          "evidence": {},
+          "spans": [
+            {
+              "start": 0,
+              "end": 13,
+              "text": "Who is taller",
+              "facets": [],
+              "scores": {
+                "explain": 0.087639,
+                "compute": 0.160117,
+                "current_lookup": 0.046481,
+                "create_artifact": 0.115966,
+                "inspect_image": 0.156014,
+                "calendar": 0.032389
+              }
+            },
+            {
+              "start": 15,
+              "end": 38,
+              "text": "Ivy is taller than Leon",
+              "facets": [],
+              "scores": {
+                "explain": 0.087639,
+                "compute": 0.160117,
+                "current_lookup": 0.046481,
+                "create_artifact": 0.115966,
+                "inspect_image": 0.156014,
+                "calendar": 0.032389
+              }
+            }
+          ],
+          "truncated": false,
+          "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+          "source": "offline supervised action clauses v2 · int8",
+          "scope": "Observed task requirements. Serving eligibility is decided independently."
+        },
+        "elapsed_us": 29762.886
+      },
+      {
+        "name": "normalize",
+        "label": "Normalize request",
+        "status": "ok",
+        "details": {
+          "source": "Who is taller?\nIvy is taller than Leon.",
+          "normalized": "who is taller ivy is taller than leon",
+          "clock_in_router_input": false
+        },
+        "elapsed_us": 9.241
+      },
+      {
+        "name": "route",
+        "label": "Recognize context and fields",
+        "status": "ok",
+        "details": {
+          "winners": {
+            "domain": "calendar",
+            "reference": "today",
+            "format": "iso"
+          },
+          "scores": {
+            "domain": {
+              "calendar": 0.537413437768782,
+              "other": 0.46258656223121797
+            },
+            "format": {
+              "iso": 0.5,
+              "weekday_iso": 0.5
+            },
+            "reference": {
+              "today": 0.25,
+              "tomorrow": 0.25,
+              "yesterday": 0.25,
+              "explicit": 0.25
+            }
+          },
+          "margins": {
+            "domain": 0.07482687553756406,
+            "reference": 0.0,
+            "format": 0.0
+          },
+          "work": {
+            "router": "linear_ngram",
+            "features": 12,
+            "score_additions": 2,
+            "softmax_exp": 8,
+            "neural_macs": 0
+          },
+          "score_kind": "classifier output; uncalibrated"
+        },
+        "elapsed_us": 38.022
+      },
+      {
+        "name": "abstain",
+        "label": "Gate abstained",
+        "status": "abstain",
+        "details": {
+          "reason": "Insufficient reference score or margin"
+        },
+        "elapsed_us": 2.922
+      },
+      {
+        "name": "admission",
+        "label": "No supported procedure",
+        "status": "miss",
+        "details": {
+          "decision": "unrecognized",
+          "reason": "Insufficient reference score or margin"
+        },
+        "elapsed_us": 341.769
+      },
+      {
+        "name": "native",
+        "label": "Inkling inference",
+        "status": "executed",
+        "details": {
+          "request_id": "5ee2fcb404b9409a8ca3f4d16c4e8684",
+          "prompt_rows": 83,
+          "decode_rows": 101,
+          "stop": "eos",
+          "llama_cpp_timings": {
+            "cache_n": 0,
+            "prompt_n": 83,
+            "prompt_ms": 666.181,
+            "prompt_per_token_ms": 8.026277108433735,
+            "prompt_per_second": 124.59076437184488,
+            "predicted_n": 102,
+            "predicted_ms": 1685.963,
+            "predicted_per_token_ms": 16.69270297029703,
+            "predicted_per_second": 59.906415502594065
+          },
+          "output": "Ivy is taller than Leon.",
+          "clock_policy": "general_text",
+          "max_tokens": 4005
+        },
+        "elapsed_us": 2364869.85
+      },
+      {
+        "name": "router_feedback",
+        "label": "Offer ordinary fallback to the offline router trainer",
+        "status": "queued",
+        "details": {
+          "decision": "queued",
+          "id": "64f627618acf0a6551b367a4d69c1f470e87f4961c2c9acc717a7d5219460791",
+          "work_id": "64f627618acf0a6551b367a4d69c1f470e87f4961c2c9acc717a7d5219460791"
+        },
+        "elapsed_us": 15313.866
+      },
+      {
+        "name": "conversation",
+        "label": "Resolve conversation context",
+        "status": "ok",
+        "details": {
+          "id": "557c8df89f0544c098e72b2f14a2920f",
+          "turn": 1,
+          "before": {},
+          "after": {},
+          "committed": false,
+          "steps": [
+            {
+              "kind": "ordinary",
+              "question": "Who is taller?\nIvy is taller than Leon.",
+              "route": "inkling"
+            }
+          ],
+          "clarification": null,
+          "prior_turns_sent_to_teacher": [],
+          "explanation_subject": null
+        },
+        "elapsed_us": 2427984.67
+      }
+    ],
+    "foreground_teacher_calls": [
+      {
+        "request_id": "5ee2fcb404b9409a8ca3f4d16c4e8684",
+        "engine_timings": {
+          "cache_n": 0,
+          "prompt_n": 83,
+          "prompt_ms": 666.181,
+          "prompt_per_token_ms": 8.026277108433735,
+          "prompt_per_second": 124.59076437184488,
+          "predicted_n": 102,
+          "predicted_ms": 1685.963,
+          "predicted_per_token_ms": 16.69270297029703,
+          "predicted_per_second": 59.906415502594065
+        },
+        "teacher_provider": "Inkling 2 Mini"
+      }
+    ],
+    "task_facets": {
+      "facets": [],
+      "scores": {
+        "explain": 0.087639,
+        "compute": 0.160117,
+        "current_lookup": 0.046481,
+        "create_artifact": 0.115966,
+        "inspect_image": 0.156014,
+        "calendar": 0.032389
+      },
+      "threshold": 0.55,
+      "abstained": true,
+      "evidence": {},
+      "spans": [
+        {
+          "start": 0,
+          "end": 13,
+          "text": "Who is taller",
+          "facets": [],
+          "scores": {
+            "explain": 0.087639,
+            "compute": 0.160117,
+            "current_lookup": 0.046481,
+            "create_artifact": 0.115966,
+            "inspect_image": 0.156014,
+            "calendar": 0.032389
+          }
+        },
+        {
+          "start": 15,
+          "end": 38,
+          "text": "Ivy is taller than Leon",
+          "facets": [],
+          "scores": {
+            "explain": 0.087639,
+            "compute": 0.160117,
+            "current_lookup": 0.046481,
+            "create_artifact": 0.115966,
+            "inspect_image": 0.156014,
+            "calendar": 0.032389
+          }
+        }
+      ],
+      "truncated": false,
+      "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+      "source": "offline supervised action clauses v2 · int8",
+      "scope": "Observed task requirements. Serving eligibility is decided independently."
+    },
+    "admission": {
+      "decision": "unrecognized",
+      "reason": "Insufficient reference score or margin"
+    },
+    "teacher_provider": "Inkling 2 Mini",
+    "ordinary_wall_ms": 2363.090221,
+    "native": {
+      "id": "5ee2fcb404b9409a8ca3f4d16c4e8684",
+      "created_at": "2026-12-14T12:24:18.159+09:00",
+      "namespace": "moc-control",
+      "mode": "control",
+      "prompt": "Who is taller?\nIvy is taller than Leon.",
+      "rendered_prompt": "<|message_system|><|content_text|>Answer the user's request directly. This is a text conversation without a connected live-data tool or an image attachment. If necessary inputs are missing, identify them. If stated requirements conflict and choosing between them changes the answer, explain the conflict and ask which requirement to follow.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>Who is taller?\nIvy is taller than Leon.<|end_message|>",
+      "answer": "Ivy is taller than Leon.",
+      "finish_reason": "eos",
+      "route": "inkling",
+      "elapsed_ms": 2355.540091,
+      "tokens": [
+        {
+          "token_id": 200001,
+          "position": 83
+        },
+        {
+          "token_id": 200008,
+          "position": 84
+        },
+        {
+          "token_id": 371,
+          "position": 85
+        },
+        {
+          "token_id": 150409,
+          "position": 86
+        },
+        {
+          "token_id": 171960,
+          "position": 87
+        },
+        {
+          "token_id": 196980,
+          "position": 88
+        },
+        {
+          "token_id": 32053,
+          "position": 89
+        },
+        {
+          "token_id": 149884,
+          "position": 90
+        },
+        {
+          "token_id": 195113,
+          "position": 91
+        },
+        {
+          "token_id": 30,
+          "position": 92
+        },
+        {
+          "token_id": 220,
+          "position": 93
+        },
+        {
+          "token_id": 43446,
+          "position": 94
+        },
+        {
+          "token_id": 149884,
+          "position": 95
+        },
+        {
+          "token_id": 195113,
+          "position": 96
+        },
+        {
+          "token_id": 150112,
+          "position": 97
+        },
+        {
+          "token_id": 177658,
+          "position": 98
+        },
+        {
+          "token_id": 13,
+          "position": 99
+        },
+        {
+          "token_id": 1,
+          "position": 100
+        },
+        {
+          "token_id": 170289,
+          "position": 101
+        },
+        {
+          "token_id": 150893,
+          "position": 102
+        },
+        {
+          "token_id": 150567,
+          "position": 103
+        },
+        {
+          "token_id": 149894,
+          "position": 104
+        },
+        {
+          "token_id": 150466,
+          "position": 105
+        },
+        {
+          "token_id": 152664,
+          "position": 106
+        },
+        {
+          "token_id": 13,
+          "position": 107
+        },
+        {
+          "token_id": 150197,
+          "position": 108
+        },
+        {
+          "token_id": 149952,
+          "position": 109
+        },
+        {
+          "token_id": 150130,
+          "position": 110
+        },
+        {
+          "token_id": 155535,
+          "position": 111
+        },
+        {
+          "token_id": 25,
+          "position": 112
+        },
+        {
+          "token_id": 220,
+          "position": 113
+        },
+        {
+          "token_id": 43446,
+          "position": 114
+        },
+        {
+          "token_id": 195113,
+          "position": 115
+        },
+        {
+          "token_id": 150112,
+          "position": 116
+        },
+        {
+          "token_id": 177658,
+          "position": 117
+        },
+        {
+          "token_id": 13,
+          "position": 118
+        },
+        {
+          "token_id": 150397,
+          "position": 119
+        },
+        {
+          "token_id": 220,
+          "position": 120
+        },
+        {
+          "token_id": 43446,
+          "position": 121
+        },
+        {
+          "token_id": 149884,
+          "position": 122
+        },
+        {
+          "token_id": 195113,
+          "position": 123
+        },
+        {
+          "token_id": 13,
+          "position": 124
+        },
+        {
+          "token_id": 170289,
+          "position": 125
+        },
+        {
+          "token_id": 149895,
+          "position": 126
+        },
+        {
+          "token_id": 162944,
+          "position": 127
+        },
+        {
+          "token_id": 25,
+          "position": 128
+        },
+        {
+          "token_id": 149923,
+          "position": 129
+        },
+        {
+          "token_id": 150064,
+          "position": 130
+        },
+        {
+          "token_id": 150006,
+          "position": 131
+        },
+        {
+          "token_id": 13,
+          "position": 132
+        },
+        {
+          "token_id": 154710,
+          "position": 133
+        },
+        {
+          "token_id": 149911,
+          "position": 134
+        },
+        {
+          "token_id": 4123,
+          "position": 135
+        },
+        {
+          "token_id": 13,
+          "position": 136
+        },
+        {
+          "token_id": 179027,
+          "position": 137
+        },
+        {
+          "token_id": 153522,
+          "position": 138
+        },
+        {
+          "token_id": 150567,
+          "position": 139
+        },
+        {
+          "token_id": 149894,
+          "position": 140
+        },
+        {
+          "token_id": 149876,
+          "position": 141
+        },
+        {
+          "token_id": 153014,
+          "position": 142
+        },
+        {
+          "token_id": 11,
+          "position": 143
+        },
+        {
+          "token_id": 220,
+          "position": 144
+        },
+        {
+          "token_id": 43446,
+          "position": 145
+        },
+        {
+          "token_id": 149884,
+          "position": 146
+        },
+        {
+          "token_id": 195113,
+          "position": 147
+        },
+        {
+          "token_id": 150112,
+          "position": 148
+        },
+        {
+          "token_id": 177658,
+          "position": 149
+        },
+        {
+          "token_id": 13,
+          "position": 150
+        },
+        {
+          "token_id": 150166,
+          "position": 151
+        },
+        {
+          "token_id": 150261,
+          "position": 152
+        },
+        {
+          "token_id": 151974,
+          "position": 153
+        },
+        {
+          "token_id": 13,
+          "position": 154
+        },
+        {
+          "token_id": 174520,
+          "position": 155
+        },
+        {
+          "token_id": 149935,
+          "position": 156
+        },
+        {
+          "token_id": 150053,
+          "position": 157
+        },
+        {
+          "token_id": 2651,
+          "position": 158
+        },
+        {
+          "token_id": 30,
+          "position": 159
+        },
+        {
+          "token_id": 150129,
+          "position": 160
+        },
+        {
+          "token_id": 6,
+          "position": 161
+        },
+        {
+          "token_id": 82,
+          "position": 162
+        },
+        {
+          "token_id": 150934,
+          "position": 163
+        },
+        {
+          "token_id": 13,
+          "position": 164
+        },
+        {
+          "token_id": 154879,
+          "position": 165
+        },
+        {
+          "token_id": 25,
+          "position": 166
+        },
+        {
+          "token_id": 220,
+          "position": 167
+        },
+        {
+          "token_id": 43446,
+          "position": 168
+        },
+        {
+          "token_id": 149884,
+          "position": 169
+        },
+        {
+          "token_id": 195113,
+          "position": 170
+        },
+        {
+          "token_id": 150112,
+          "position": 171
+        },
+        {
+          "token_id": 177658,
+          "position": 172
+        },
+        {
+          "token_id": 13,
+          "position": 173
+        },
+        {
+          "token_id": 200010,
+          "position": 174
+        },
+        {
+          "token_id": 200001,
+          "position": 175
+        },
+        {
+          "token_id": 200004,
+          "position": 176
+        },
+        {
+          "token_id": 43446,
+          "position": 177
+        },
+        {
+          "token_id": 149884,
+          "position": 178
+        },
+        {
+          "token_id": 195113,
+          "position": 179
+        },
+        {
+          "token_id": 150112,
+          "position": 180
+        },
+        {
+          "token_id": 177658,
+          "position": 181
+        },
+        {
+          "token_id": 13,
+          "position": 182
+        },
+        {
+          "token_id": 200010,
+          "position": 183
+        },
+        {
+          "token_id": 200006,
+          "position": 184
+        }
+      ],
+      "native": {
+        "request_id": "5ee2fcb404b9409a8ca3f4d16c4e8684",
+        "namespace": "moc-control",
+        "route": "inkling",
+        "runtime": "inkling-observer-v1",
+        "eligible": false,
+        "recorded": false,
+        "lookup_us": 0,
+        "record_us": 0,
+        "before": {
+          "paths": 0,
+          "edges": 0,
+          "nodes": 0,
+          "file_bytes": 0,
+          "payload_bytes": 0,
+          "reserved_bytes": 0
+        },
+        "after": {
+          "paths": 0,
+          "edges": 0,
+          "nodes": 0,
+          "file_bytes": 0,
+          "payload_bytes": 0,
+          "reserved_bytes": 0
+        },
+        "prompt_rows": 83,
+        "decode_rows": 101,
+        "prompt_ids": [
+          200002,
+          200004,
+          3256,
+          149876,
+          150409,
+          6,
+          82,
+          151501,
+          152721,
+          13,
+          150078,
+          149884,
+          149878,
+          150311,
+          162956,
+          150471,
+          149878,
+          153457,
+          152206,
+          12,
+          822,
+          151955,
+          149918,
+          149916,
+          150641,
+          175585,
+          13,
+          150271,
+          151528,
+          161371,
+          149914,
+          154621,
+          11,
+          151967,
+          150190,
+          13,
+          150271,
+          157869,
+          152787,
+          155985,
+          149880,
+          174785,
+          150134,
+          150190,
+          151122,
+          149876,
+          150893,
+          11,
+          152198,
+          149876,
+          155985,
+          149880,
+          151974,
+          149984,
+          161191,
+          149882,
+          151736,
+          13,
+          200010,
+          200002,
+          200004,
+          34182,
+          279,
+          154554,
+          150628,
+          25,
+          220,
+          15,
+          200010,
+          200000,
+          200004,
+          32053,
+          149884,
+          195113,
+          30,
+          198,
+          43446,
+          149884,
+          195113,
+          150112,
+          177658,
+          13,
+          200010
+        ],
+        "elapsed_us": 2352283
+      },
+      "response_model": "anpm-inkling-2-mini",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 83,
+        "prompt_ms": 666.181,
+        "prompt_per_token_ms": 8.026277108433735,
+        "prompt_per_second": 124.59076437184488,
+        "predicted_n": 102,
+        "predicted_ms": 1685.963,
+        "predicted_per_token_ms": 16.69270297029703,
+        "predicted_per_second": 59.906415502594065
+      },
+      "prompt_rows": 83,
+      "decode_rows": 101,
+      "before": {
+        "paths": 0,
+        "edges": 0,
+        "nodes": 0,
+        "file_bytes": 0,
+        "payload_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "after": {
+        "paths": 0,
+        "edges": 0,
+        "nodes": 0,
+        "file_bytes": 0,
+        "payload_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "lookup_us": 0,
+      "record_us": 0,
+      "token_budget": {
+        "requested": null,
+        "context_size": 4096,
+        "prompt_tokens": 83,
+        "reserve": 8,
+        "effective": 4005,
+        "sampled": 102
+      },
+      "teacher_provider": "Inkling 2 Mini",
+      "teacher_adapter": "native"
+    },
+    "elapsed_ms": 2427.986832,
+    "router_feedback": {
+      "decision": "queued",
+      "id": "64f627618acf0a6551b367a4d69c1f470e87f4961c2c9acc717a7d5219460791",
+      "work_id": "64f627618acf0a6551b367a4d69c1f470e87f4961c2c9acc717a7d5219460791"
+    },
+    "conversation": {
+      "id": "557c8df89f0544c098e72b2f14a2920f",
+      "turn": 1,
+      "before": {},
+      "after": {},
+      "committed": false,
+      "steps": [
+        {
+          "kind": "ordinary",
+          "question": "Who is taller?\nIvy is taller than Leon.",
+          "route": "inkling"
+        }
+      ],
+      "clarification": null,
+      "prior_turns_sent_to_teacher": [],
+      "explanation_subject": null
+    }
+  }
+}

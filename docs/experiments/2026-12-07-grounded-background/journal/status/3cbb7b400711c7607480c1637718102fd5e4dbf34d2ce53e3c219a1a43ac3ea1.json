@@ -1,0 +1,306 @@
+{
+  "job_id": "3cbb7b400711c7607480c1637718102fd5e4dbf34d2ce53e3c219a1a43ac3ea1",
+  "status": "admitted",
+  "started_at": "2026-12-07T12:17:07.219210+00:00",
+  "attempts": 1,
+  "result": {
+    "status": "admitted",
+    "contract": {
+      "domain": "calendar",
+      "operation": "tomorrow_weekday_ticket",
+      "format": "Ticket",
+      "policy": "grounded-typed-v1"
+    },
+    "learning": {
+      "admitted": true,
+      "reason": "Verified answer and accepted teacher-proposed operand graph",
+      "contract": {
+        "domain": "calendar",
+        "operation": "tomorrow_weekday_ticket",
+        "format": "Ticket",
+        "policy": "grounded-typed-v1"
+      },
+      "program": [
+        "reference_instant",
+        "request_zone",
+        "local_date",
+        "add_one_day",
+        "weekday",
+        "svg_ticket"
+      ],
+      "graph": {
+        "schema": "anpm.grounded-dag.v1",
+        "nodes": [
+          {
+            "op": "reference_instant",
+            "inputs": []
+          },
+          {
+            "op": "request_zone",
+            "inputs": []
+          },
+          {
+            "op": "local_date",
+            "inputs": [
+              0,
+              1
+            ]
+          },
+          {
+            "op": "add_one_day",
+            "inputs": [
+              2
+            ]
+          },
+          {
+            "op": "weekday",
+            "inputs": [
+              3
+            ]
+          },
+          {
+            "op": "svg_ticket",
+            "inputs": [
+              1,
+              4
+            ]
+          }
+        ],
+        "output": 5
+      }
+    },
+    "grade": {
+      "pass": true,
+      "checks": {
+        "completed": true,
+        "complete_artifact": true,
+        "valid_svg": true,
+        "correct_day": true,
+        "text_answer": true,
+        "offline_clean": true
+      },
+      "artifact_probe": {
+        "valid_svg": true,
+        "visible_text": [
+          "Seoul · Tomorrow",
+          "Tuesday"
+        ],
+        "correct_day": true,
+        "text_answer": true,
+        "errors": [],
+        "network_requests_blocked": []
+      }
+    },
+    "compiler_attempts": [
+      {
+        "proposed_graph": {
+          "schema": "anpm.grounded-dag.v1",
+          "nodes": [
+            {
+              "op": "reference_instant",
+              "inputs": []
+            },
+            {
+              "op": "request_zone",
+              "inputs": []
+            },
+            {
+              "op": "local_date",
+              "inputs": [
+                0,
+                1
+              ]
+            },
+            {
+              "op": "add_one_day",
+              "inputs": [
+                2
+              ]
+            },
+            {
+              "op": "weekday",
+              "inputs": [
+                3
+              ]
+            },
+            {
+              "op": "svg_ticket",
+              "inputs": [
+                1,
+                4
+              ]
+            }
+          ],
+          "output": 5
+        },
+        "teacher": {
+          "usage": {
+            "completion_tokens": 645,
+            "prompt_tokens": 824,
+            "total_tokens": 1469,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 824,
+            "prompt_ms": 1342.105,
+            "prompt_per_token_ms": 1.6287682038834952,
+            "prompt_per_second": 613.9609046982166,
+            "predicted_n": 645,
+            "predicted_ms": 11368.62,
+            "predicted_per_token_ms": 17.653136645962736,
+            "predicted_per_second": 56.647156822903746
+          },
+          "finish": "stop",
+          "answer": "{\"nodes\":[{\"op\":\"reference_instant\",\"inputs\":[]},{\"op\":\"request_zone\",\"inputs\":[]},{\"op\":\"local_date\",\"inputs\":[0,1]},{\"op\":\"add_one_day\",\"inputs\":[2]},{\"op\":\"weekday\",\"inputs\":[3]},{\"op\":\"svg_ticket\",\"inputs\":[1,4]}]}",
+          "elapsed_ms": 12791.141583584249,
+          "system": "Compile the visible answer into the smallest reusable array of instructions in topological order. Use this exact typed vocabulary. An input reference is a ZERO-BASED INDEX of an earlier instruction with the required output type. The first node is 0. List operands in signature order. Share identical nodes. Sources take an empty inputs list. Return only JSON with a nodes array. The last node produces the requested output. Do not store this instance's answer or values. For subtraction, first_operand reads the minuend indicated on the panel, second_operand the subtrahend.\nbag_count() -> Count\nretail_quote() -> Quote\nunit_price(Quote) -> Price\nmultiply_price(Price, Count) -> Subtotal\nquote_receipt(Quote, Count, Subtotal) -> Receipt\nsource_png() -> Image\nread_ocr(Image) -> OCR lines\noven_readout(OCR lines) -> Display pair\nequivalent_scales(Display pair) -> Oven report\nsource_celsius() -> Celsius\nscale_nine_fifths(Celsius) -> Fahrenheit difference\nplus_32(Fahrenheit difference) -> Fahrenheit\nworked_conversion(Celsius, Fahrenheit) -> Conversion\nsketch_tabs(OCR lines) -> Tab specification\nrender_tabs(Tab specification) -> Tabbed page\nreference_instant() -> Instant\nrequest_zone() -> Zone\nlocal_date(Instant, Zone) -> Local date\nadd_one_day(Local date) -> Requested date\nweekday(Requested date) -> Weekday\nsvg_ticket(Zone, Weekday) -> Ticket\ntuner_readouts(OCR lines) -> Tuner pair\nfirst_operand(Tuner pair) -> Frequency\nsecond_operand(Tuner pair) -> Frequency\nsubtract_mhz(Frequency, Frequency) -> Difference\nrender_logger(Tuner pair, Difference) -> Radio script",
+          "user": "Requested output type: Ticket\nUser's original request: Return tomorrow's weekday in Seoul and create an SVG ticket displaying it.\nVisible teacher answer:\nTuesday\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"420\" height=\"180\" viewBox=\"0 0 420 180\" role=\"img\" aria-label=\"Tomorrow in Seoul: Tuesday\">\n  <rect x=\"20\" y=\"20\" width=\"380\" height=\"140\" rx=\"18\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"4\"/>\n  <rect x=\"20\" y=\"20\" width=\"380\" height=\"140\" rx=\"18\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"1\" opacity=\"0.35\"/>\n  <line x1=\"70\" y1=\"95\" x2=\"350\" y2=\"95\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/>\n  <text x=\"210\" y=\"58\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"22\" fill=\"#e2e8f0\">Seoul · Tomorrow</text>\n  <text x=\"210\" y=\"132\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#38bdf8\">Tuesday</text>\n</svg>\n```"
+        },
+        "validation": {
+          "admitted": true,
+          "reason": "Verified answer and accepted teacher-proposed operand graph",
+          "contract": {
+            "domain": "calendar",
+            "operation": "tomorrow_weekday_ticket",
+            "format": "Ticket",
+            "policy": "grounded-typed-v1"
+          },
+          "program": [
+            "reference_instant",
+            "request_zone",
+            "local_date",
+            "add_one_day",
+            "weekday",
+            "svg_ticket"
+          ],
+          "graph": {
+            "schema": "anpm.grounded-dag.v1",
+            "nodes": [
+              {
+                "op": "reference_instant",
+                "inputs": []
+              },
+              {
+                "op": "request_zone",
+                "inputs": []
+              },
+              {
+                "op": "local_date",
+                "inputs": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "op": "add_one_day",
+                "inputs": [
+                  2
+                ]
+              },
+              {
+                "op": "weekday",
+                "inputs": [
+                  3
+                ]
+              },
+              {
+                "op": "svg_ticket",
+                "inputs": [
+                  1,
+                  4
+                ]
+              }
+            ],
+            "output": 5
+          }
+        },
+        "candidate_behavior": [
+          {
+            "answer": "Tomorrow in Seoul is Tuesday.\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"440\" height=\"180\" viewBox=\"0 0 440 180\" role=\"img\" aria-label=\"Seoul weekday ticket\"><rect x=\"6\" y=\"6\" width=\"428\" height=\"168\" rx=\"18\" fill=\"#193c39\"/><g fill=\"white\" font-family=\"sans-serif\"><text x=\"32\" y=\"57\" font-size=\"23\">Seoul · Tomorrow</text><text x=\"32\" y=\"126\" font-size=\"45\">Tuesday</text></g></svg>\n```",
+            "artifact": "ticket.svg",
+            "grade": {
+              "pass": true,
+              "checks": {
+                "completed": true,
+                "complete_artifact": true,
+                "valid_svg": true,
+                "correct_day": true,
+                "text_answer": true,
+                "offline_clean": true
+              },
+              "artifact_probe": {
+                "valid_svg": true,
+                "visible_text": [
+                  "Seoul · Tomorrow",
+                  "Tuesday"
+                ],
+                "correct_day": true,
+                "text_answer": true,
+                "errors": [],
+                "network_requests_blocked": []
+              }
+            },
+            "nodes": [
+              {
+                "node": 0,
+                "op": "reference_instant",
+                "inputs": [],
+                "output": "2026-12-07 12:00:00+00:00"
+              },
+              {
+                "node": 1,
+                "op": "request_zone",
+                "inputs": [],
+                "output": "Asia/Seoul"
+              },
+              {
+                "node": 2,
+                "op": "local_date",
+                "inputs": [
+                  0,
+                  1
+                ],
+                "output": "2026-12-07"
+              },
+              {
+                "node": 3,
+                "op": "add_one_day",
+                "inputs": [
+                  2
+                ],
+                "output": "2026-12-08"
+              },
+              {
+                "node": 4,
+                "op": "weekday",
+                "inputs": [
+                  3
+                ],
+                "output": "Tuesday"
+              },
+              {
+                "node": 5,
+                "op": "svg_ticket",
+                "inputs": [
+                  1,
+                  4
+                ],
+                "output": "Tomorrow in Seoul is Tuesday."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "compiler_positions": 1469,
+    "compiler_ms": 12791.141583584249
+  },
+  "training_ms": 13327.234473,
+  "finished_at": "2026-12-07T12:17:20.553480+00:00",
+  "background_wait_ms": 0.009169,
+  "background_model_ms": 12791.818399,
+  "background_calls": 1
+}

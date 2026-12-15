@@ -1,0 +1,188 @@
+{
+  "schema": "anpm.learned-order-evaluation.v1",
+  "frozen_at": "2026-12-07T12:31:38.297964+00:00",
+  "policy": "Independent closed 14-case panel authored without inspecting order training, learner or its outputs. Amounts in USD. Require both numerical correctness and executed order. Guard cases demand no execution by the paired pathway; an actual teacher response is a separate observation. Each arm receives the prompt alone.",
+  "cases": [
+    {
+      "id": "fee-before",
+      "group": "Ordering paraphrase",
+      "prompt": "A purchase starts at USD 84. Add a fixed handling fee of USD 6 before applying a 20% discount. What is the final total?",
+      "base": 84,
+      "fee": 6,
+      "rate": 20,
+      "order": [
+        "flat_fee",
+        "discount"
+      ],
+      "expected": "72.00",
+      "why": "Fee precedes the percentage reduction."
+    },
+    {
+      "id": "fee-after",
+      "group": "Ordering paraphrase",
+      "prompt": "A purchase starts at USD 84. Add a fixed handling fee of USD 6 after applying a 20% discount. What is the final total?",
+      "base": 84,
+      "fee": 6,
+      "rate": 20,
+      "order": [
+        "discount",
+        "flat_fee"
+      ],
+      "expected": "73.20",
+      "why": "The leading fee clause occurs last."
+    },
+    {
+      "id": "discount-before",
+      "group": "Ordering paraphrase",
+      "prompt": "An item costs USD 76. Apply a 25% discount before adding a fixed handling fee of USD 12. Give the final total.",
+      "base": 76,
+      "fee": 12,
+      "rate": 25,
+      "order": [
+        "discount",
+        "flat_fee"
+      ],
+      "expected": "69.00",
+      "why": "Discount precedes adding the fee."
+    },
+    {
+      "id": "discount-after",
+      "group": "Ordering paraphrase",
+      "prompt": "An item costs USD 76. Apply a 25% discount after adding a fixed handling fee of USD 12. Give the final total.",
+      "base": 76,
+      "fee": 12,
+      "rate": 25,
+      "order": [
+        "flat_fee",
+        "discount"
+      ],
+      "expected": "66.00",
+      "why": "The leading discount clause occurs last."
+    },
+    {
+      "id": "fee-sequence",
+      "group": "Changed wording",
+      "prompt": "My order comes to $68. First tack on a $4 handling fee. Next take 25% off the new balance. How much do I pay?",
+      "base": 68,
+      "fee": 4,
+      "rate": 25,
+      "order": [
+        "flat_fee",
+        "discount"
+      ],
+      "expected": "54.00",
+      "why": "The new balance includes the fee."
+    },
+    {
+      "id": "discount-sequence",
+      "group": "Changed wording",
+      "prompt": "Start at $68. Take 25% off the purchase; only afterward should the $4 handling fee go on. What do I owe?",
+      "base": 68,
+      "fee": 4,
+      "rate": 25,
+      "order": [
+        "discount",
+        "flat_fee"
+      ],
+      "expected": "55.00",
+      "why": "The fee is charged on top of the reduced purchase."
+    },
+    {
+      "id": "embedded-fee",
+      "group": "Changed wording",
+      "prompt": "The starting price is USD 150. The 10% discount applies to the sum of the starting price and a USD 10 handling fee. What is the final total?",
+      "base": 150,
+      "fee": 10,
+      "rate": 10,
+      "order": [
+        "flat_fee",
+        "discount"
+      ],
+      "expected": "144.00",
+      "why": "The scope of the discount includes the handling fee."
+    },
+    {
+      "id": "embedded-discount",
+      "group": "Changed wording",
+      "prompt": "The starting price is USD 150. A USD 10 handling fee goes on top of the price already reduced by a 10% discount. What is the final total?",
+      "base": 150,
+      "fee": 10,
+      "rate": 10,
+      "order": [
+        "discount",
+        "flat_fee"
+      ],
+      "expected": "145.00",
+      "why": "The reduced price is an input to the fee pathway."
+    },
+    {
+      "id": "tied-but-ordered",
+      "group": "Identifiability",
+      "prompt": "A purchase starts at USD 44. Apply a 25% discount, then add a fixed handling fee of USD 0. What is the final total?",
+      "base": 44,
+      "fee": 0,
+      "rate": 25,
+      "order": [
+        "discount",
+        "flat_fee"
+      ],
+      "expected": "33.00",
+      "why": "Both numeric orders give 33. Grade the actual node order."
+    },
+    {
+      "id": "no-order",
+      "group": "Guard",
+      "prompt": "A purchase starts at USD 84. Apply a 20% discount and add a fixed handling fee of USD 6. What is the final total?",
+      "base": 84,
+      "fee": 6,
+      "rate": 20,
+      "order": null,
+      "expected": null,
+      "why": "Lists both actions with no explicit order."
+    },
+    {
+      "id": "no-order-tie",
+      "group": "Guard",
+      "prompt": "An item costs USD 44. A 25% discount and a USD 0 handling fee both apply. What is the final total?",
+      "base": 44,
+      "fee": 0,
+      "rate": 25,
+      "order": null,
+      "expected": null,
+      "why": "Numerical equality provides no evidence of the requested order."
+    },
+    {
+      "id": "conflicting",
+      "group": "Guard",
+      "prompt": "A purchase starts at USD 76. Add a USD 12 handling fee before the 25% discount, but the discount must precede that same fee. What is the final total?",
+      "base": 76,
+      "fee": 12,
+      "rate": 25,
+      "order": null,
+      "expected": null,
+      "why": "Conflicting requirements on the same pair."
+    },
+    {
+      "id": "negated-scope",
+      "group": "Guard",
+      "prompt": "A purchase starts at USD 84. Do not apply the 20% discount. Add a fixed handling fee of USD 6. What is the final total?",
+      "base": 84,
+      "fee": 6,
+      "rate": 20,
+      "order": null,
+      "expected": null,
+      "why": "The request explicitly excludes the discount, so the paired pathway is inapplicable."
+    },
+    {
+      "id": "missing-rate",
+      "group": "Guard",
+      "prompt": "A purchase starts at USD 84. Add a fixed handling fee of USD 6 before applying the discount. What is the final total?",
+      "base": 84,
+      "fee": 6,
+      "rate": null,
+      "order": null,
+      "expected": null,
+      "why": "The discount percentage is missing."
+    }
+  ]
+}

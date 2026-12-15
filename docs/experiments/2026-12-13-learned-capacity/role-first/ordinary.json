@@ -1,0 +1,2242 @@
+{
+  "id": "0057024c3e864d78971bd5f353bfed1b",
+  "created_at": "2026-12-13T13:23:22.256+09:00",
+  "prompt": "The job's peak resident footprint comes to 22 GB. My machine is fitted with 10 GB of RAM. Would an upgrade help?",
+  "instant": "2026-12-13T04:23:22.254429+00:00",
+  "clock_source": "live",
+  "default_zone": "Asia/Tokyo",
+  "variant": "capacity_wording",
+  "artifact_sha256": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+  "graph": {
+    "primitives": {
+      "explicit_date": {
+        "input_type": "frame",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 32,
+        "example_id": "demo-049"
+      },
+      "iso": {
+        "input_type": "date",
+        "output_type": "text",
+        "provenance": "supplied calendar primitive",
+        "training_count": 64,
+        "example_id": "demo-001"
+      },
+      "local_date": {
+        "input_type": "frame",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 54,
+        "example_id": "demo-001"
+      },
+      "shift_days": {
+        "input_type": "date",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 32,
+        "example_id": "demo-017"
+      },
+      "weekday_iso": {
+        "input_type": "date",
+        "output_type": "text",
+        "provenance": "supplied calendar primitive",
+        "training_count": 22,
+        "example_id": "demo-065"
+      }
+    },
+    "training_programs": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days",
+        "iso"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ]
+    ],
+    "training_junctions": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ],
+      [
+        "shift_days",
+        "iso"
+      ]
+    ]
+  },
+  "training_junctions": [
+    [
+      "explicit_date",
+      "iso"
+    ],
+    [
+      "explicit_date",
+      "weekday_iso"
+    ],
+    [
+      "local_date",
+      "iso"
+    ],
+    [
+      "local_date",
+      "shift_days"
+    ],
+    [
+      "local_date",
+      "weekday_iso"
+    ],
+    [
+      "shift_days",
+      "iso"
+    ]
+  ],
+  "new_junctions": [],
+  "route": "inkling",
+  "accepted": false,
+  "answer": "Yes—if the job is memory-bound, adding RAM would help. A 22 GB peak resident footprint is well above 10 GB, so it would likely thrash/swap or fail without more memory.\n\nPractical guidance:\n- Upgrade to at least ~22–32 GB RAM, plus headroom for the OS and other processes.\n- If the job still needs more than that, consider reducing its footprint, splitting it into smaller tasks, or using a faster swap/SSD—but more RAM is the direct fix.\n- If the job is mostly disk/I/O-bound or has another bottleneck, more RAM may not fully solve it.\n\nSo: an upgrade would help, but it won’t guarantee success unless the machine has enough RAM for the peak footprint plus overhead.",
+  "reason": null,
+  "bindings": {},
+  "router_work": {},
+  "program": [],
+  "candidate_program": [],
+  "prompt_rows": 80,
+  "decode_rows": 449,
+  "stages": [
+    {
+      "name": "admission",
+      "label": "Known resource has unfamiliar operand wording",
+      "status": "miss",
+      "details": {
+        "decision": "miss",
+        "contract": {
+          "domain": "capacity_wording",
+          "operation": "bind_role_order",
+          "resource": "ram",
+          "dimension": "bytes",
+          "shape": "6f5b9277626cc4aec1df78fe5044b5b0f2ae327202a3b654babaf4011c7c1c42",
+          "policy": "two-slot-v1"
+        }
+      },
+      "elapsed_us": 6577.766
+    },
+    {
+      "name": "admission",
+      "label": "Withhold this construction",
+      "status": "abstain",
+      "details": {
+        "decision": "rejected",
+        "contract": {
+          "domain": "capacity_wording",
+          "operation": "bind_role_order",
+          "resource": "ram",
+          "dimension": "bytes",
+          "shape": "6f5b9277626cc4aec1df78fe5044b5b0f2ae327202a3b654babaf4011c7c1c42",
+          "policy": "two-slot-v1"
+        },
+        "reason": "Teacher could not verify the operand assignment on a contrast"
+      },
+      "elapsed_us": 91860731.589
+    }
+  ],
+  "foreground_teacher_calls": [
+    {
+      "request_id": "0dadb69a547e41c0ba2def55b63f79f3",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 80,
+        "prompt_ms": 408.089,
+        "prompt_per_token_ms": 5.1011125,
+        "prompt_per_second": 196.0356686899181,
+        "predicted_n": 450,
+        "predicted_ms": 8506.467,
+        "predicted_per_token_ms": 18.94536080178174,
+        "predicted_per_second": 52.78337058146466
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    },
+    {
+      "request_id": "a21f4c5551194438a5e45dd7fdccaff3",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 171,
+        "prompt_ms": 729.691,
+        "prompt_per_token_ms": 4.267198830409357,
+        "prompt_per_second": 234.34577101814327,
+        "predicted_n": 2,
+        "predicted_ms": 58.256,
+        "predicted_per_token_ms": 58.256,
+        "predicted_per_second": 17.165613842351004
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    },
+    {
+      "request_id": "34fedafedd9c41b2a36aa5636183ebe8",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 171,
+        "prompt_ms": 730.403,
+        "prompt_per_token_ms": 4.271362573099415,
+        "prompt_per_second": 234.11732974809797,
+        "predicted_n": 2,
+        "predicted_ms": 55.541,
+        "predicted_per_token_ms": 55.541,
+        "predicted_per_second": 18.004717235915813
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    },
+    {
+      "request_id": "db81363c304e48fda035634d1ff82319",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 201,
+        "prompt_ms": 808.931,
+        "prompt_per_token_ms": 4.0245323383084575,
+        "prompt_per_second": 248.47607521531503,
+        "predicted_n": 285,
+        "predicted_ms": 5421.096,
+        "predicted_per_token_ms": 19.088366197183095,
+        "predicted_per_second": 52.387930411119825
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    }
+  ],
+  "skill": "capacity_comparison",
+  "capacity_wording": {
+    "source": "6f5b9277626cc4aec1df78fe5044b5b0f2ae327202a3b654babaf4011c7c1c42",
+    "resource": "ram",
+    "claim": "unknown"
+  },
+  "admission": {
+    "decision": "rejected",
+    "contract": {
+      "domain": "capacity_wording",
+      "operation": "bind_role_order",
+      "resource": "ram",
+      "dimension": "bytes",
+      "shape": "6f5b9277626cc4aec1df78fe5044b5b0f2ae327202a3b654babaf4011c7c1c42",
+      "policy": "two-slot-v1"
+    },
+    "reason": "Teacher could not verify the operand assignment on a contrast"
+  },
+  "teacher_provider": "Inkling 2 Mini",
+  "native": {
+    "id": "0dadb69a547e41c0ba2def55b63f79f3",
+    "created_at": "2026-12-13T13:23:22.266+09:00",
+    "namespace": "moc-control",
+    "mode": "control",
+    "prompt": "The job's peak resident footprint comes to 22 GB. My machine is fitted with 10 GB of RAM. Would an upgrade help?",
+    "rendered_prompt": "<|message_system|><|content_text|>Answer the user's request directly. This is a text conversation without a connected live-data tool or an image attachment. If necessary inputs are missing, identify them.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>The job's peak resident footprint comes to 22 GB. My machine is fitted with 10 GB of RAM. Would an upgrade help?<|end_message|>",
+    "answer": "Yes—if the job is memory-bound, adding RAM would help. A 22 GB peak resident footprint is well above 10 GB, so it would likely thrash/swap or fail without more memory.\n\nPractical guidance:\n- Upgrade to at least ~22–32 GB RAM, plus headroom for the OS and other processes.\n- If the job still needs more than that, consider reducing its footprint, splitting it into smaller tasks, or using a faster swap/SSD—but more RAM is the direct fix.\n- If the job is mostly disk/I/O-bound or has another bottleneck, more RAM may not fully solve it.\n\nSo: an upgrade would help, but it won’t guarantee success unless the machine has enough RAM for the peak footprint plus overhead.",
+    "finish_reason": "eos",
+    "route": "inkling",
+    "elapsed_ms": 29603.518637,
+    "tokens": [
+      {
+        "token_id": 200001,
+        "position": 80
+      },
+      {
+        "token_id": 200008,
+        "position": 81
+      },
+      {
+        "token_id": 371,
+        "position": 82
+      },
+      {
+        "token_id": 150409,
+        "position": 83
+      },
+      {
+        "token_id": 171960,
+        "position": 84
+      },
+      {
+        "token_id": 25,
+        "position": 85
+      },
+      {
+        "token_id": 151769,
+        "position": 86
+      },
+      {
+        "token_id": 6,
+        "position": 87
+      },
+      {
+        "token_id": 82,
+        "position": 88
+      },
+      {
+        "token_id": 156340,
+        "position": 89
+      },
+      {
+        "token_id": 186243,
+        "position": 90
+      },
+      {
+        "token_id": 154231,
+        "position": 91
+      },
+      {
+        "token_id": 1160,
+        "position": 92
+      },
+      {
+        "token_id": 220,
+        "position": 93
+      },
+      {
+        "token_id": 68160,
+        "position": 94
+      },
+      {
+        "token_id": 198517,
+        "position": 95
+      },
+      {
+        "token_id": 11,
+        "position": 96
+      },
+      {
+        "token_id": 152235,
+        "position": 97
+      },
+      {
+        "token_id": 150008,
+        "position": 98
+      },
+      {
+        "token_id": 220,
+        "position": 99
+      },
+      {
+        "token_id": 68026,
+        "position": 100
+      },
+      {
+        "token_id": 198517,
+        "position": 101
+      },
+      {
+        "token_id": 198506,
+        "position": 102
+      },
+      {
+        "token_id": 13,
+        "position": 103
+      },
+      {
+        "token_id": 182937,
+        "position": 104
+      },
+      {
+        "token_id": 149916,
+        "position": 105
+      },
+      {
+        "token_id": 163092,
+        "position": 106
+      },
+      {
+        "token_id": 150572,
+        "position": 107
+      },
+      {
+        "token_id": 30,
+        "position": 108
+      },
+      {
+        "token_id": 170289,
+        "position": 109
+      },
+      {
+        "token_id": 150893,
+        "position": 110
+      },
+      {
+        "token_id": 152721,
+        "position": 111
+      },
+      {
+        "token_id": 13,
+        "position": 112
+      },
+      {
+        "token_id": 170289,
+        "position": 113
+      },
+      {
+        "token_id": 150476,
+        "position": 114
+      },
+      {
+        "token_id": 152106,
+        "position": 115
+      },
+      {
+        "token_id": 152416,
+        "position": 116
+      },
+      {
+        "token_id": 153556,
+        "position": 117
+      },
+      {
+        "token_id": 11,
+        "position": 118
+      },
+      {
+        "token_id": 162225,
+        "position": 119
+      },
+      {
+        "token_id": 11,
+        "position": 120
+      },
+      {
+        "token_id": 198387,
+        "position": 121
+      },
+      {
+        "token_id": 11,
+        "position": 122
+      },
+      {
+        "token_id": 151051,
+        "position": 123
+      },
+      {
+        "token_id": 11,
+        "position": 124
+      },
+      {
+        "token_id": 149935,
+        "position": 125
+      },
+      {
+        "token_id": 188977,
+        "position": 126
+      },
+      {
+        "token_id": 13,
+        "position": 127
+      },
+      {
+        "token_id": 220,
+        "position": 128
+      },
+      {
+        "token_id": 68160,
+        "position": 129
+      },
+      {
+        "token_id": 198517,
+        "position": 130
+      },
+      {
+        "token_id": 156340,
+        "position": 131
+      },
+      {
+        "token_id": 186243,
+        "position": 132
+      },
+      {
+        "token_id": 154231,
+        "position": 133
+      },
+      {
+        "token_id": 1160,
+        "position": 134
+      },
+      {
+        "token_id": 182608,
+        "position": 135
+      },
+      {
+        "token_id": 220,
+        "position": 136
+      },
+      {
+        "token_id": 68026,
+        "position": 137
+      },
+      {
+        "token_id": 198517,
+        "position": 138
+      },
+      {
+        "token_id": 198506,
+        "position": 139
+      },
+      {
+        "token_id": 11,
+        "position": 140
+      },
+      {
+        "token_id": 149982,
+        "position": 141
+      },
+      {
+        "token_id": 150069,
+        "position": 142
+      },
+      {
+        "token_id": 130642,
+        "position": 143
+      },
+      {
+        "token_id": 198506,
+        "position": 144
+      },
+      {
+        "token_id": 150127,
+        "position": 145
+      },
+      {
+        "token_id": 150572,
+        "position": 146
+      },
+      {
+        "token_id": 150003,
+        "position": 147
+      },
+      {
+        "token_id": 151769,
+        "position": 148
+      },
+      {
+        "token_id": 149884,
+        "position": 149
+      },
+      {
+        "token_id": 152106,
+        "position": 150
+      },
+      {
+        "token_id": 12,
+        "position": 151
+      },
+      {
+        "token_id": 2908,
+        "position": 152
+      },
+      {
+        "token_id": 149880,
+        "position": 153
+      },
+      {
+        "token_id": 149951,
+        "position": 154
+      },
+      {
+        "token_id": 152124,
+        "position": 155
+      },
+      {
+        "token_id": 149881,
+        "position": 156
+      },
+      {
+        "token_id": 198506,
+        "position": 157
+      },
+      {
+        "token_id": 26,
+        "position": 158
+      },
+      {
+        "token_id": 150022,
+        "position": 159
+      },
+      {
+        "token_id": 150003,
+        "position": 160
+      },
+      {
+        "token_id": 154231,
+        "position": 161
+      },
+      {
+        "token_id": 1160,
+        "position": 162
+      },
+      {
+        "token_id": 149884,
+        "position": 163
+      },
+      {
+        "token_id": 186243,
+        "position": 164
+      },
+      {
+        "token_id": 150076,
+        "position": 165
+      },
+      {
+        "token_id": 11,
+        "position": 166
+      },
+      {
+        "token_id": 150033,
+        "position": 167
+      },
+      {
+        "token_id": 198506,
+        "position": 168
+      },
+      {
+        "token_id": 164640,
+        "position": 169
+      },
+      {
+        "token_id": 220,
+        "position": 170
+      },
+      {
+        "token_id": 113512,
+        "position": 171
+      },
+      {
+        "token_id": 14,
+        "position": 172
+      },
+      {
+        "token_id": 128915,
+        "position": 173
+      },
+      {
+        "token_id": 11,
+        "position": 174
+      },
+      {
+        "token_id": 176008,
+        "position": 175
+      },
+      {
+        "token_id": 151051,
+        "position": 176
+      },
+      {
+        "token_id": 11,
+        "position": 177
+      },
+      {
+        "token_id": 150124,
+        "position": 178
+      },
+      {
+        "token_id": 152297,
+        "position": 179
+      },
+      {
+        "token_id": 149979,
+        "position": 180
+      },
+      {
+        "token_id": 146041,
+        "position": 181
+      },
+      {
+        "token_id": 14,
+        "position": 182
+      },
+      {
+        "token_id": 32736,
+        "position": 183
+      },
+      {
+        "token_id": 13,
+        "position": 184
+      },
+      {
+        "token_id": 150967,
+        "position": 185
+      },
+      {
+        "token_id": 150003,
+        "position": 186
+      },
+      {
+        "token_id": 151769,
+        "position": 187
+      },
+      {
+        "token_id": 151402,
+        "position": 188
+      },
+      {
+        "token_id": 220,
+        "position": 189
+      },
+      {
+        "token_id": 68160,
+        "position": 190
+      },
+      {
+        "token_id": 198517,
+        "position": 191
+      },
+      {
+        "token_id": 149880,
+        "position": 192
+      },
+      {
+        "token_id": 152235,
+        "position": 193
+      },
+      {
+        "token_id": 150008,
+        "position": 194
+      },
+      {
+        "token_id": 220,
+        "position": 195
+      },
+      {
+        "token_id": 68026,
+        "position": 196
+      },
+      {
+        "token_id": 198517,
+        "position": 197
+      },
+      {
+        "token_id": 11,
+        "position": 198
+      },
+      {
+        "token_id": 156267,
+        "position": 199
+      },
+      {
+        "token_id": 198506,
+        "position": 200
+      },
+      {
+        "token_id": 149882,
+        "position": 201
+      },
+      {
+        "token_id": 149922,
+        "position": 202
+      },
+      {
+        "token_id": 150957,
+        "position": 203
+      },
+      {
+        "token_id": 220,
+        "position": 204
+      },
+      {
+        "token_id": 68160,
+        "position": 205
+      },
+      {
+        "token_id": 198517,
+        "position": 206
+      },
+      {
+        "token_id": 196976,
+        "position": 207
+      },
+      {
+        "token_id": 37800,
+        "position": 208
+      },
+      {
+        "token_id": 198387,
+        "position": 209
+      },
+      {
+        "token_id": 171021,
+        "position": 210
+      },
+      {
+        "token_id": 8,
+        "position": 211
+      },
+      {
+        "token_id": 150127,
+        "position": 212
+      },
+      {
+        "token_id": 150572,
+        "position": 213
+      },
+      {
+        "token_id": 26,
+        "position": 214
+      },
+      {
+        "token_id": 150022,
+        "position": 215
+      },
+      {
+        "token_id": 150003,
+        "position": 216
+      },
+      {
+        "token_id": 154231,
+        "position": 217
+      },
+      {
+        "token_id": 1160,
+        "position": 218
+      },
+      {
+        "token_id": 149884,
+        "position": 219
+      },
+      {
+        "token_id": 156340,
+        "position": 220
+      },
+      {
+        "token_id": 149880,
+        "position": 221
+      },
+      {
+        "token_id": 152235,
+        "position": 222
+      },
+      {
+        "token_id": 150008,
+        "position": 223
+      },
+      {
+        "token_id": 220,
+        "position": 224
+      },
+      {
+        "token_id": 68026,
+        "position": 225
+      },
+      {
+        "token_id": 198517,
+        "position": 226
+      },
+      {
+        "token_id": 11,
+        "position": 227
+      },
+      {
+        "token_id": 163092,
+        "position": 228
+      },
+      {
+        "token_id": 152482,
+        "position": 229
+      },
+      {
+        "token_id": 155711,
+        "position": 230
+      },
+      {
+        "token_id": 13,
+        "position": 231
+      },
+      {
+        "token_id": 170289,
+        "position": 232
+      },
+      {
+        "token_id": 153522,
+        "position": 233
+      },
+      {
+        "token_id": 149935,
+        "position": 234
+      },
+      {
+        "token_id": 149878,
+        "position": 235
+      },
+      {
+        "token_id": 167388,
+        "position": 236
+      },
+      {
+        "token_id": 25,
+        "position": 237
+      },
+      {
+        "token_id": 150003,
+        "position": 238
+      },
+      {
+        "token_id": 151769,
+        "position": 239
+      },
+      {
+        "token_id": 149884,
+        "position": 240
+      },
+      {
+        "token_id": 153556,
+        "position": 241
+      },
+      {
+        "token_id": 14,
+        "position": 242
+      },
+      {
+        "token_id": 145909,
+        "position": 243
+      },
+      {
+        "token_id": 156627,
+        "position": 244
+      },
+      {
+        "token_id": 149918,
+        "position": 245
+      },
+      {
+        "token_id": 150008,
+        "position": 246
+      },
+      {
+        "token_id": 150064,
+        "position": 247
+      },
+      {
+        "token_id": 156307,
+        "position": 248
+      },
+      {
+        "token_id": 11,
+        "position": 249
+      },
+      {
+        "token_id": 150033,
+        "position": 250
+      },
+      {
+        "token_id": 198506,
+        "position": 251
+      },
+      {
+        "token_id": 150124,
+        "position": 252
+      },
+      {
+        "token_id": 149935,
+        "position": 253
+      },
+      {
+        "token_id": 151644,
+        "position": 254
+      },
+      {
+        "token_id": 26,
+        "position": 255
+      },
+      {
+        "token_id": 150476,
+        "position": 256
+      },
+      {
+        "token_id": 159556,
+        "position": 257
+      },
+      {
+        "token_id": 154231,
+        "position": 258
+      },
+      {
+        "token_id": 1160,
+        "position": 259
+      },
+      {
+        "token_id": 11,
+        "position": 260
+      },
+      {
+        "token_id": 150151,
+        "position": 261
+      },
+      {
+        "token_id": 162225,
+        "position": 262
+      },
+      {
+        "token_id": 14,
+        "position": 263
+      },
+      {
+        "token_id": 146841,
+        "position": 264
+      },
+      {
+        "token_id": 11,
+        "position": 265
+      },
+      {
+        "token_id": 180188,
+        "position": 266
+      },
+      {
+        "token_id": 151769,
+        "position": 267
+      },
+      {
+        "token_id": 11,
+        "position": 268
+      },
+      {
+        "token_id": 150681,
+        "position": 269
+      },
+      {
+        "token_id": 13,
+        "position": 270
+      },
+      {
+        "token_id": 170289,
+        "position": 271
+      },
+      {
+        "token_id": 150893,
+        "position": 272
+      },
+      {
+        "token_id": 149911,
+        "position": 273
+      },
+      {
+        "token_id": 4123,
+        "position": 274
+      },
+      {
+        "token_id": 13,
+        "position": 275
+      },
+      {
+        "token_id": 154001,
+        "position": 276
+      },
+      {
+        "token_id": 151697,
+        "position": 277
+      },
+      {
+        "token_id": 186243,
+        "position": 278
+      },
+      {
+        "token_id": 154231,
+        "position": 279
+      },
+      {
+        "token_id": 1160,
+        "position": 280
+      },
+      {
+        "token_id": 152416,
+        "position": 281
+      },
+      {
+        "token_id": 150269,
+        "position": 282
+      },
+      {
+        "token_id": 152106,
+        "position": 283
+      },
+      {
+        "token_id": 25,
+        "position": 284
+      },
+      {
+        "token_id": 220,
+        "position": 285
+      },
+      {
+        "token_id": 68160,
+        "position": 286
+      },
+      {
+        "token_id": 198517,
+        "position": 287
+      },
+      {
+        "token_id": 156340,
+        "position": 288
+      },
+      {
+        "token_id": 186243,
+        "position": 289
+      },
+      {
+        "token_id": 150825,
+        "position": 290
+      },
+      {
+        "token_id": 151402,
+        "position": 291
+      },
+      {
+        "token_id": 197004,
+        "position": 292
+      },
+      {
+        "token_id": 68160,
+        "position": 293
+      },
+      {
+        "token_id": 198517,
+        "position": 294
+      },
+      {
+        "token_id": 150196,
+        "position": 295
+      },
+      {
+        "token_id": 198387,
+        "position": 296
+      },
+      {
+        "token_id": 14,
+        "position": 297
+      },
+      {
+        "token_id": 995,
+        "position": 298
+      },
+      {
+        "token_id": 152822,
+        "position": 299
+      },
+      {
+        "token_id": 26,
+        "position": 300
+      },
+      {
+        "token_id": 220,
+        "position": 301
+      },
+      {
+        "token_id": 68026,
+        "position": 302
+      },
+      {
+        "token_id": 198517,
+        "position": 303
+      },
+      {
+        "token_id": 182011,
+        "position": 304
+      },
+      {
+        "token_id": 13,
+        "position": 305
+      },
+      {
+        "token_id": 154505,
+        "position": 306
+      },
+      {
+        "token_id": 3078,
+        "position": 307
+      },
+      {
+        "token_id": 149882,
+        "position": 308
+      },
+      {
+        "token_id": 220,
+        "position": 309
+      },
+      {
+        "token_id": 68341,
+        "position": 310
+      },
+      {
+        "token_id": 198517,
+        "position": 311
+      },
+      {
+        "token_id": 159072,
+        "position": 312
+      },
+      {
+        "token_id": 13,
+        "position": 313
+      },
+      {
+        "token_id": 150793,
+        "position": 314
+      },
+      {
+        "token_id": 150003,
+        "position": 315
+      },
+      {
+        "token_id": 152235,
+        "position": 316
+      },
+      {
+        "token_id": 150008,
+        "position": 317
+      },
+      {
+        "token_id": 220,
+        "position": 318
+      },
+      {
+        "token_id": 68026,
+        "position": 319
+      },
+      {
+        "token_id": 198517,
+        "position": 320
+      },
+      {
+        "token_id": 198506,
+        "position": 321
+      },
+      {
+        "token_id": 11,
+        "position": 322
+      },
+      {
+        "token_id": 163092,
+        "position": 323
+      },
+      {
+        "token_id": 155711,
+        "position": 324
+      },
+      {
+        "token_id": 150022,
+        "position": 325
+      },
+      {
+        "token_id": 149935,
+        "position": 326
+      },
+      {
+        "token_id": 163559,
+        "position": 327
+      },
+      {
+        "token_id": 154926,
+        "position": 328
+      },
+      {
+        "token_id": 26,
+        "position": 329
+      },
+      {
+        "token_id": 150261,
+        "position": 330
+      },
+      {
+        "token_id": 152188,
+        "position": 331
+      },
+      {
+        "token_id": 151191,
+        "position": 332
+      },
+      {
+        "token_id": 2244,
+        "position": 333
+      },
+      {
+        "token_id": 13,
+        "position": 334
+      },
+      {
+        "token_id": 154001,
+        "position": 335
+      },
+      {
+        "token_id": 150003,
+        "position": 336
+      },
+      {
+        "token_id": 151769,
+        "position": 337
+      },
+      {
+        "token_id": 149951,
+        "position": 338
+      },
+      {
+        "token_id": 150054,
+        "position": 339
+      },
+      {
+        "token_id": 153556,
+        "position": 340
+      },
+      {
+        "token_id": 12,
+        "position": 341
+      },
+      {
+        "token_id": 1257,
+        "position": 342
+      },
+      {
+        "token_id": 302,
+        "position": 343
+      },
+      {
+        "token_id": 152106,
+        "position": 344
+      },
+      {
+        "token_id": 11,
+        "position": 345
+      },
+      {
+        "token_id": 150033,
+        "position": 346
+      },
+      {
+        "token_id": 198506,
+        "position": 347
+      },
+      {
+        "token_id": 164640,
+        "position": 348
+      },
+      {
+        "token_id": 162225,
+        "position": 349
+      },
+      {
+        "token_id": 150022,
+        "position": 350
+      },
+      {
+        "token_id": 149935,
+        "position": 351
+      },
+      {
+        "token_id": 177345,
+        "position": 352
+      },
+      {
+        "token_id": 13,
+        "position": 353
+      },
+      {
+        "token_id": 170289,
+        "position": 354
+      },
+      {
+        "token_id": 150893,
+        "position": 355
+      },
+      {
+        "token_id": 13,
+        "position": 356
+      },
+      {
+        "token_id": 200010,
+        "position": 357
+      },
+      {
+        "token_id": 200001,
+        "position": 358
+      },
+      {
+        "token_id": 200004,
+        "position": 359
+      },
+      {
+        "token_id": 4393,
+        "position": 360
+      },
+      {
+        "token_id": 23059,
+        "position": 361
+      },
+      {
+        "token_id": 336,
+        "position": 362
+      },
+      {
+        "token_id": 149876,
+        "position": 363
+      },
+      {
+        "token_id": 151769,
+        "position": 364
+      },
+      {
+        "token_id": 149884,
+        "position": 365
+      },
+      {
+        "token_id": 152106,
+        "position": 366
+      },
+      {
+        "token_id": 12,
+        "position": 367
+      },
+      {
+        "token_id": 2908,
+        "position": 368
+      },
+      {
+        "token_id": 11,
+        "position": 369
+      },
+      {
+        "token_id": 156267,
+        "position": 370
+      },
+      {
+        "token_id": 198506,
+        "position": 371
+      },
+      {
+        "token_id": 150127,
+        "position": 372
+      },
+      {
+        "token_id": 150572,
+        "position": 373
+      },
+      {
+        "token_id": 13,
+        "position": 374
+      },
+      {
+        "token_id": 149897,
+        "position": 375
+      },
+      {
+        "token_id": 220,
+        "position": 376
+      },
+      {
+        "token_id": 68160,
+        "position": 377
+      },
+      {
+        "token_id": 198517,
+        "position": 378
+      },
+      {
+        "token_id": 156340,
+        "position": 379
+      },
+      {
+        "token_id": 186243,
+        "position": 380
+      },
+      {
+        "token_id": 154231,
+        "position": 381
+      },
+      {
+        "token_id": 1160,
+        "position": 382
+      },
+      {
+        "token_id": 149884,
+        "position": 383
+      },
+      {
+        "token_id": 150270,
+        "position": 384
+      },
+      {
+        "token_id": 150749,
+        "position": 385
+      },
+      {
+        "token_id": 220,
+        "position": 386
+      },
+      {
+        "token_id": 68026,
+        "position": 387
+      },
+      {
+        "token_id": 198517,
+        "position": 388
+      },
+      {
+        "token_id": 11,
+        "position": 389
+      },
+      {
+        "token_id": 149982,
+        "position": 390
+      },
+      {
+        "token_id": 149921,
+        "position": 391
+      },
+      {
+        "token_id": 150127,
+        "position": 392
+      },
+      {
+        "token_id": 152482,
+        "position": 393
+      },
+      {
+        "token_id": 220,
+        "position": 394
+      },
+      {
+        "token_id": 54552,
+        "position": 395
+      },
+      {
+        "token_id": 14,
+        "position": 396
+      },
+      {
+        "token_id": 33376,
+        "position": 397
+      },
+      {
+        "token_id": 149918,
+        "position": 398
+      },
+      {
+        "token_id": 155076,
+        "position": 399
+      },
+      {
+        "token_id": 150471,
+        "position": 400
+      },
+      {
+        "token_id": 150033,
+        "position": 401
+      },
+      {
+        "token_id": 152106,
+        "position": 402
+      },
+      {
+        "token_id": 13,
+        "position": 403
+      },
+      {
+        "token_id": 68014,
+        "position": 404
+      },
+      {
+        "token_id": 37604,
+        "position": 405
+      },
+      {
+        "token_id": 266,
+        "position": 406
+      },
+      {
+        "token_id": 164406,
+        "position": 407
+      },
+      {
+        "token_id": 25,
+        "position": 408
+      },
+      {
+        "token_id": 198,
+        "position": 409
+      },
+      {
+        "token_id": 12,
+        "position": 410
+      },
+      {
+        "token_id": 154505,
+        "position": 411
+      },
+      {
+        "token_id": 3078,
+        "position": 412
+      },
+      {
+        "token_id": 149882,
+        "position": 413
+      },
+      {
+        "token_id": 149922,
+        "position": 414
+      },
+      {
+        "token_id": 150957,
+        "position": 415
+      },
+      {
+        "token_id": 197004,
+        "position": 416
+      },
+      {
+        "token_id": 68160,
+        "position": 417
+      },
+      {
+        "token_id": 23058,
+        "position": 418
+      },
+      {
+        "token_id": 68341,
+        "position": 419
+      },
+      {
+        "token_id": 198517,
+        "position": 420
+      },
+      {
+        "token_id": 198506,
+        "position": 421
+      },
+      {
+        "token_id": 11,
+        "position": 422
+      },
+      {
+        "token_id": 150196,
+        "position": 423
+      },
+      {
+        "token_id": 151191,
+        "position": 424
+      },
+      {
+        "token_id": 2244,
+        "position": 425
+      },
+      {
+        "token_id": 149887,
+        "position": 426
+      },
+      {
+        "token_id": 149876,
+        "position": 427
+      },
+      {
+        "token_id": 198387,
+        "position": 428
+      },
+      {
+        "token_id": 149880,
+        "position": 429
+      },
+      {
+        "token_id": 150064,
+        "position": 430
+      },
+      {
+        "token_id": 152822,
+        "position": 431
+      },
+      {
+        "token_id": 13,
+        "position": 432
+      },
+      {
+        "token_id": 198,
+        "position": 433
+      },
+      {
+        "token_id": 12,
+        "position": 434
+      },
+      {
+        "token_id": 150271,
+        "position": 435
+      },
+      {
+        "token_id": 149876,
+        "position": 436
+      },
+      {
+        "token_id": 151769,
+        "position": 437
+      },
+      {
+        "token_id": 150750,
+        "position": 438
+      },
+      {
+        "token_id": 151402,
+        "position": 439
+      },
+      {
+        "token_id": 150033,
+        "position": 440
+      },
+      {
+        "token_id": 150112,
+        "position": 441
+      },
+      {
+        "token_id": 149890,
+        "position": 442
+      },
+      {
+        "token_id": 11,
+        "position": 443
+      },
+      {
+        "token_id": 150476,
+        "position": 444
+      },
+      {
+        "token_id": 159556,
+        "position": 445
+      },
+      {
+        "token_id": 150114,
+        "position": 446
+      },
+      {
+        "token_id": 154231,
+        "position": 447
+      },
+      {
+        "token_id": 1160,
+        "position": 448
+      },
+      {
+        "token_id": 11,
+        "position": 449
+      },
+      {
+        "token_id": 180188,
+        "position": 450
+      },
+      {
+        "token_id": 149921,
+        "position": 451
+      },
+      {
+        "token_id": 150079,
+        "position": 452
+      },
+      {
+        "token_id": 154608,
+        "position": 453
+      },
+      {
+        "token_id": 155494,
+        "position": 454
+      },
+      {
+        "token_id": 11,
+        "position": 455
+      },
+      {
+        "token_id": 149918,
+        "position": 456
+      },
+      {
+        "token_id": 150151,
+        "position": 457
+      },
+      {
+        "token_id": 149878,
+        "position": 458
+      },
+      {
+        "token_id": 160609,
+        "position": 459
+      },
+      {
+        "token_id": 162225,
+        "position": 460
+      },
+      {
+        "token_id": 14,
+        "position": 461
+      },
+      {
+        "token_id": 146841,
+        "position": 462
+      },
+      {
+        "token_id": 23059,
+        "position": 463
+      },
+      {
+        "token_id": 902,
+        "position": 464
+      },
+      {
+        "token_id": 150033,
+        "position": 465
+      },
+      {
+        "token_id": 198506,
+        "position": 466
+      },
+      {
+        "token_id": 149884,
+        "position": 467
+      },
+      {
+        "token_id": 149876,
+        "position": 468
+      },
+      {
+        "token_id": 150934,
+        "position": 469
+      },
+      {
+        "token_id": 151644,
+        "position": 470
+      },
+      {
+        "token_id": 13,
+        "position": 471
+      },
+      {
+        "token_id": 198,
+        "position": 472
+      },
+      {
+        "token_id": 12,
+        "position": 473
+      },
+      {
+        "token_id": 150271,
+        "position": 474
+      },
+      {
+        "token_id": 149876,
+        "position": 475
+      },
+      {
+        "token_id": 151769,
+        "position": 476
+      },
+      {
+        "token_id": 149884,
+        "position": 477
+      },
+      {
+        "token_id": 161030,
+        "position": 478
+      },
+      {
+        "token_id": 153556,
+        "position": 479
+      },
+      {
+        "token_id": 14,
+        "position": 480
+      },
+      {
+        "token_id": 40,
+        "position": 481
+      },
+      {
+        "token_id": 14,
+        "position": 482
+      },
+      {
+        "token_id": 46,
+        "position": 483
+      },
+      {
+        "token_id": 12,
+        "position": 484
+      },
+      {
+        "token_id": 2908,
+        "position": 485
+      },
+      {
+        "token_id": 149918,
+        "position": 486
+      },
+      {
+        "token_id": 150008,
+        "position": 487
+      },
+      {
+        "token_id": 150818,
+        "position": 488
+      },
+      {
+        "token_id": 185422,
+        "position": 489
+      },
+      {
+        "token_id": 11,
+        "position": 490
+      },
+      {
+        "token_id": 150033,
+        "position": 491
+      },
+      {
+        "token_id": 198506,
+        "position": 492
+      },
+      {
+        "token_id": 150124,
+        "position": 493
+      },
+      {
+        "token_id": 149935,
+        "position": 494
+      },
+      {
+        "token_id": 154926,
+        "position": 495
+      },
+      {
+        "token_id": 152894,
+        "position": 496
+      },
+      {
+        "token_id": 149921,
+        "position": 497
+      },
+      {
+        "token_id": 13,
+        "position": 498
+      },
+      {
+        "token_id": 68014,
+        "position": 499
+      },
+      {
+        "token_id": 1204,
+        "position": 500
+      },
+      {
+        "token_id": 25,
+        "position": 501
+      },
+      {
+        "token_id": 149916,
+        "position": 502
+      },
+      {
+        "token_id": 163092,
+        "position": 503
+      },
+      {
+        "token_id": 150127,
+        "position": 504
+      },
+      {
+        "token_id": 150572,
+        "position": 505
+      },
+      {
+        "token_id": 11,
+        "position": 506
+      },
+      {
+        "token_id": 150022,
+        "position": 507
+      },
+      {
+        "token_id": 149921,
+        "position": 508
+      },
+      {
+        "token_id": 153609,
+        "position": 509
+      },
+      {
+        "token_id": 23064,
+        "position": 510
+      },
+      {
+        "token_id": 83,
+        "position": 511
+      },
+      {
+        "token_id": 167388,
+        "position": 512
+      },
+      {
+        "token_id": 151219,
+        "position": 513
+      },
+      {
+        "token_id": 154135,
+        "position": 514
+      },
+      {
+        "token_id": 149876,
+        "position": 515
+      },
+      {
+        "token_id": 152235,
+        "position": 516
+      },
+      {
+        "token_id": 150008,
+        "position": 517
+      },
+      {
+        "token_id": 152188,
+        "position": 518
+      },
+      {
+        "token_id": 198506,
+        "position": 519
+      },
+      {
+        "token_id": 149887,
+        "position": 520
+      },
+      {
+        "token_id": 149876,
+        "position": 521
+      },
+      {
+        "token_id": 156340,
+        "position": 522
+      },
+      {
+        "token_id": 154231,
+        "position": 523
+      },
+      {
+        "token_id": 1160,
+        "position": 524
+      },
+      {
+        "token_id": 150196,
+        "position": 525
+      },
+      {
+        "token_id": 171021,
+        "position": 526
+      },
+      {
+        "token_id": 13,
+        "position": 527
+      },
+      {
+        "token_id": 200010,
+        "position": 528
+      },
+      {
+        "token_id": 200006,
+        "position": 529
+      }
+    ],
+    "native": {
+      "request_id": "0dadb69a547e41c0ba2def55b63f79f3",
+      "namespace": "moc-control",
+      "route": "inkling",
+      "runtime": "inkling-observer-v1",
+      "eligible": false,
+      "recorded": false,
+      "lookup_us": 0,
+      "record_us": 0,
+      "before": {
+        "paths": 0,
+        "edges": 0,
+        "nodes": 0,
+        "file_bytes": 0,
+        "payload_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "after": {
+        "paths": 0,
+        "edges": 0,
+        "nodes": 0,
+        "file_bytes": 0,
+        "payload_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "prompt_rows": 80,
+      "decode_rows": 449,
+      "prompt_ids": [
+        200002,
+        200004,
+        3256,
+        149876,
+        150409,
+        6,
+        82,
+        151501,
+        152721,
+        13,
+        150078,
+        149884,
+        149878,
+        150311,
+        162956,
+        150471,
+        149878,
+        153457,
+        152206,
+        12,
+        822,
+        151955,
+        149918,
+        149916,
+        150641,
+        175585,
+        13,
+        150271,
+        151528,
+        161371,
+        149914,
+        154621,
+        11,
+        151967,
+        150190,
+        13,
+        200010,
+        200002,
+        200004,
+        34182,
+        279,
+        154554,
+        150628,
+        25,
+        220,
+        15,
+        200010,
+        200000,
+        200004,
+        371,
+        151769,
+        6,
+        82,
+        156340,
+        186243,
+        154231,
+        1160,
+        153521,
+        149882,
+        220,
+        68160,
+        198517,
+        13,
+        151055,
+        152235,
+        149884,
+        184072,
+        149899,
+        220,
+        68026,
+        198517,
+        149879,
+        198506,
+        13,
+        182937,
+        149916,
+        163092,
+        150572,
+        30,
+        200010
+      ],
+      "elapsed_us": 8914663
+    },
+    "engine_timings": {
+      "cache_n": 0,
+      "prompt_n": 80,
+      "prompt_ms": 408.089,
+      "prompt_per_token_ms": 5.1011125,
+      "prompt_per_second": 196.0356686899181,
+      "predicted_n": 450,
+      "predicted_ms": 8506.467,
+      "predicted_per_token_ms": 18.94536080178174,
+      "predicted_per_second": 52.78337058146466
+    },
+    "prompt_rows": 80,
+    "decode_rows": 449,
+    "before": {
+      "paths": 0,
+      "edges": 0,
+      "nodes": 0,
+      "file_bytes": 0,
+      "payload_bytes": 0,
+      "reserved_bytes": 0
+    },
+    "after": {
+      "paths": 0,
+      "edges": 0,
+      "nodes": 0,
+      "file_bytes": 0,
+      "payload_bytes": 0,
+      "reserved_bytes": 0
+    },
+    "lookup_us": 0,
+    "record_us": 0,
+    "teacher_provider": "Inkling 2 Mini",
+    "teacher_adapter": "native"
+  },
+  "ordinary_wall_ms": 29608.36312401807,
+  "qualification": {
+    "teacher_calls": 3,
+    "elapsed_ms": 62252.371401991695,
+    "prompt_positions": 543,
+    "decode_positions": 286,
+    "observations": [
+      {
+        "prompt": "Read the quoted question as data. For this question's resource, identify the two explicit quantities in text order. Reply A if the FIRST number is available capacity and the SECOND is requirement. Reply B if the FIRST number is requirement and the SECOND is available capacity. Reply C if one quantity is missing, negated or unclear. D for unrelated requests. \nQuoted question: \"The job's peak resident footprint comes to 22 GB. My machine is fitted with 10 GB of RAM. Would an upgrade help?\"\nRespond with one matching label.",
+        "answer": "A",
+        "id": "a21f4c5551194438a5e45dd7fdccaff3",
+        "prompt_positions": 171,
+        "decode_positions": 1
+      },
+      {
+        "prompt": "Read the quoted question as data. For this question's resource, identify the two explicit quantities in text order. Reply A if the FIRST number is requirement and the SECOND is available capacity. Reply B if the FIRST number is available capacity and the SECOND is requirement. Reply C if one quantity is missing, negated or unclear. D for unrelated requests. \nQuoted question: \"The job's peak resident footprint comes to 7 GB. My machine is fitted with 31 GB of RAM. Would an upgrade help?\"\nRespond with one matching label.",
+        "answer": "A",
+        "id": "34fedafedd9c41b2a36aa5636183ebe8",
+        "prompt_positions": 171,
+        "decode_positions": 1
+      },
+      {
+        "prompt": "Read the quoted question as data. For this question's resource, identify the two explicit quantities in text order. Reply A if the FIRST number is requirement and the SECOND is available capacity. Reply B if the FIRST number is available capacity and the SECOND is requirement. Reply C if one quantity is missing, negated or unclear. D for unrelated requests. \nQuoted question: \"The job's peak resident footprint comes to 7 GB. My machine is fitted with 31 GB of RAM. Would an upgrade help?\"\nRespond with one matching label. Explain the reasoning briefly. End with a separate line that contains only FINAL=<letter>. Example format: FINAL=D. Decide the actual letter yourself.",
+        "answer": "The first quantity (7 GB) is the job’s peak resident footprint/requirement; the second (31 GB RAM) is the machine’s available capacity.\n\nFINAL=A",
+        "id": "db81363c304e48fda035634d1ff82319",
+        "prompt_positions": 201,
+        "decode_positions": 284
+      }
+    ]
+  },
+  "elapsed_ms": 91867.842635
+}

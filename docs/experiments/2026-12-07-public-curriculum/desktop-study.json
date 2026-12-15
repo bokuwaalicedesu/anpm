@@ -1,0 +1,683 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "title": "Learning from other projects’ public prompts",
+  "iteration": "continual",
+  "description": "Can public examples exercise frozen Inkling and teach the same growing ANPM a transferable operation?",
+  "overview": {
+    "purpose": "Can public examples exercise frozen Inkling and teach the same growing ANPM a transferable operation?",
+    "architecture": "The public source supplies the question. Inkling produces the equation. The existing percentage compiler validates it and stores the graph in ANPM.",
+    "baseline": "Inkling alone answers each of two fresh questions with the desktop serving policy and prompt reuse disabled.",
+    "candidate": "The desktop client binds the new numbers and evaluates the qualified remaining-quantity graph in RAM.",
+    "method": "Six SmolTalk inputs measure teacher exposure. A separately selected GSM8K question trains the graph. Fresh transfer timings measure one full client request per arm per question with history disabled.",
+    "result": "2 of 2 new numerical answers passed through ANPM. The ambiguous prompt was deferred at the binder.",
+    "limits": "The teaching question required human slot labels. The compiler already supported percentage graphs. The research records visible equations and expert selections. Graph admission verifies the visible computation. Timing has one observation per arm."
+  },
+  "arm_names": [
+    "Inkling only",
+    "ANPM only"
+  ],
+  "pairs": [
+    {
+      "id": "transfer-1",
+      "name": "A tank held 360 litres and lost 15 percent. How much remains?",
+      "prompt": "A tank held 360 litres and lost 15 percent. How much remains?",
+      "baseline": {
+        "route_kind": "inkling_only",
+        "elapsed_ms": 8510.535994,
+        "positions": 576,
+        "grade": "Pass",
+        "reason": "Explicit Inkling-only control."
+      },
+      "candidate": {
+        "route_kind": "anpm_only",
+        "elapsed_ms": 2.416575,
+        "positions": 0,
+        "grade": "Pass",
+        "reason": "The router bound a new base and rate to the admitted remaining-quantity graph."
+      }
+    },
+    {
+      "id": "transfer-2",
+      "name": "A shipment contained 240 boxes and lost 5 percent. What is the remaining quantity?",
+      "prompt": "A shipment contained 240 boxes and lost 5 percent. What is the remaining quantity?",
+      "baseline": {
+        "route_kind": "inkling_only",
+        "elapsed_ms": 5361.691481,
+        "positions": 424,
+        "grade": "Pass",
+        "reason": "Explicit Inkling-only control."
+      },
+      "candidate": {
+        "route_kind": "anpm_only",
+        "elapsed_ms": 0.337104,
+        "positions": 0,
+        "grade": "Pass",
+        "reason": "The router bound a new base and rate to the admitted remaining-quantity graph."
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "everyday-conversations-0000",
+      "group": "SmolTalk · Inkling-only exposure",
+      "expected": "Conversation control",
+      "predicted": "Hi there! How can I help you today?",
+      "correct": null,
+      "outcome": "Ungraded",
+      "details": {
+        "prompt": "Hi there",
+        "answer": "Hi there! How can I help you today?",
+        "request_ms": 1455.014227,
+        "inkling_positions": 68,
+        "grading": {
+          "id": "everyday-conversations-0000",
+          "answer_sha256": "e819d819f50fa09b910dda40e24c1c98303a0bb343f6da495d56ceae3e80d71b",
+          "outcome": "ungraded",
+          "reason": "Greeting exposure control; no unique reference answer"
+        }
+      }
+    },
+    {
+      "name": "everyday-conversations-0001",
+      "group": "SmolTalk · Inkling-only exposure",
+      "expected": "Conversation control",
+      "predicted": "Hi! How can I help you today?",
+      "correct": null,
+      "outcome": "Ungraded",
+      "details": {
+        "prompt": "Hi",
+        "answer": "Hi! How can I help you today?",
+        "request_ms": 1039.17759,
+        "inkling_positions": 66,
+        "grading": {
+          "id": "everyday-conversations-0001",
+          "answer_sha256": "271973d4979a0bdfa021f64bf7cc98f77eeffd101b3d1fbcaaf178c4b061b62f",
+          "outcome": "ungraded",
+          "reason": "Greeting exposure control; no unique reference answer"
+        }
+      }
+    },
+    {
+      "name": "metamathqa-50k-0000",
+      "group": "SmolTalk · Inkling-only exposure",
+      "expected": "Frozen independent rubric",
+      "predicted": "Since \\(10^3=1000\\), we need \\(x<10\\). The largest positive multiple of 3 below 10 is \\(9\\).\n\n\\[\n9^3=729<1000\n\\]\n\n**Answer: \\(9\\)**",
+      "correct": true,
+      "outcome": "Passed",
+      "details": {
+        "prompt": "If $x$ is a positive multiple of 3 and $x^3$ is less than 1000, what is the largest value that $x$ can have?",
+        "answer": "Since \\(10^3=1000\\), we need \\(x<10\\). The largest positive multiple of 3 below 10 is \\(9\\).\n\n\\[\n9^3=729<1000\n\\]\n\n**Answer: \\(9\\)**",
+        "request_ms": 4260.598858,
+        "inkling_positions": 280,
+        "grading": {
+          "id": "metamathqa-50k-0000",
+          "answer_sha256": "139c0c460ae0c275fdf17b1ae020e593b6b4508c7dfbdd2809772979af770270",
+          "outcome": "passed",
+          "parsed_final_value": 9.0
+        }
+      }
+    },
+    {
+      "name": "metamathqa-50k-0001",
+      "group": "SmolTalk · Inkling-only exposure",
+      "expected": "Frozen independent rubric",
+      "predicted": "Each third takes 15 minutes = 0.25 hours.\n\n- Second third distance: \\(12 \\times 0.25 = 3\\) miles  \n- Last third distance: \\(20 \\times 0.25 = 5\\) miles  \n\nTotal distance is 12 miles, so the first third distance is:\n\n\\[\n12 - 3 - 5 = 4\n\\]\n\nSince \\(4 = x \\times 0.25\\),\n\n\\[\nx = 4 / 0.25 = 16\n\\]\n\n**x = 16 mph**",
+      "correct": true,
+      "outcome": "Passed",
+      "details": {
+        "prompt": "Stephen rides his bicycle to church.  During the first third of his trip, he travels at a speed of x miles per hour. During the second third of his trip, riding uphill, he travels a speed of 12 miles per hour.  During the last third of his trip, he rides downhill at a speed of 20 miles per hour.  If each third of his trip takes 15 minutes, what is the distance Stephen rides his bicycle to church, in miles?\nIf we know the answer to the above question is 12, what is the value of unknown variable x?",
+        "answer": "Each third takes 15 minutes = 0.25 hours.\n\n- Second third distance: \\(12 \\times 0.25 = 3\\) miles  \n- Last third distance: \\(20 \\times 0.25 = 5\\) miles  \n\nTotal distance is 12 miles, so the first third distance is:\n\n\\[\n12 - 3 - 5 = 4\n\\]\n\nSince \\(4 = x \\times 0.25\\),\n\n\\[\nx = 4 / 0.25 = 16\n\\]\n\n**x = 16 mph**",
+        "request_ms": 11118.543413,
+        "inkling_positions": 755,
+        "grading": {
+          "id": "metamathqa-50k-0001",
+          "answer_sha256": "4bda02dea28e5a99195aa90958bf8d73accf62b14625b6ec550cc85ec1e9240a",
+          "outcome": "passed",
+          "parsed_final_value": 16.0
+        }
+      }
+    },
+    {
+      "name": "self-oss-instruct-0000",
+      "group": "SmolTalk · Inkling-only exposure",
+      "expected": "Frozen independent rubric",
+      "predicted": "```python\ndef max_volume(a, b, c):\n    \"\"\"\n    Compute the volume of a rectangular box with dimensions a, b, and c.\n\n    Task:\n        Given three dimensions of a rectangular box, return the box's volume.\n\n    Inputs:\n        a (number): the first dimension of the box.\n        b (number): the second dimension of the box.\n        c (number): the third dimension of the box.\n\n    Output:\n        The volume of the rectangular box, calculated as a * b * c.\n    \"\"\"\n    return a * b * c\n```\n\nThis passes the assertion: `max_volume(2, 2, 2) == 8`.",
+      "correct": true,
+      "outcome": "Passed",
+      "details": {
+        "prompt": "Write a Python function `max_volume(a, b, c)` that computes the maximum volume of a rectangular box with three dimensions `a`, `b`, and `c`. Your function should be well-documented and include a description of the task and its inputs and output.\n\nYour code should pass the following assertion:\n```python\nassert max_volume(2, 2, 2) == 8\n```",
+        "answer": "```python\ndef max_volume(a, b, c):\n    \"\"\"\n    Compute the volume of a rectangular box with dimensions a, b, and c.\n\n    Task:\n        Given three dimensions of a rectangular box, return the box's volume.\n\n    Inputs:\n        a (number): the first dimension of the box.\n        b (number): the second dimension of the box.\n        c (number): the third dimension of the box.\n\n    Output:\n        The volume of the rectangular box, calculated as a * b * c.\n    \"\"\"\n    return a * b * c\n```\n\nThis passes the assertion: `max_volume(2, 2, 2) == 8`.",
+        "request_ms": 7957.415655,
+        "inkling_positions": 476,
+        "grading": {
+          "id": "self-oss-instruct-0000",
+          "answer_sha256": "0bbd5034b52b4bba2893562473ed50edfc5173e79770a0269ad3d5f37d35b6d0",
+          "outcome": "passed",
+          "function": "max_volume",
+          "has_docstring": true,
+          "checks": [
+            {
+              "kind": "supplied assertion",
+              "args": [
+                2,
+                2,
+                2
+              ],
+              "result": 8,
+              "actual": "8",
+              "printed": "",
+              "passed": true
+            },
+            {
+              "kind": "changed dimensions",
+              "args": [
+                1,
+                3,
+                8
+              ],
+              "result": 24,
+              "actual": "24",
+              "printed": "",
+              "passed": true
+            },
+            {
+              "kind": "changed dimensions",
+              "args": [
+                3,
+                4,
+                5
+              ],
+              "result": 60,
+              "actual": "60",
+              "printed": "",
+              "passed": true
+            },
+            {
+              "kind": "changed dimensions",
+              "args": [
+                7,
+                1,
+                9
+              ],
+              "result": 63,
+              "actual": "63",
+              "printed": "",
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "self-oss-instruct-0002",
+      "group": "SmolTalk · Inkling-only exposure",
+      "expected": "Frozen independent rubric",
+      "predicted": "```python\ndef sum_even_elements(lst):\n    if not lst:\n        print(\"The list is empty.\")\n        return [0]\n    return [sum(x for x in lst if x % 2 == 0)]\n```\n\nExample:\n\n```python\nprint(sum_even_elements([1, 2, 3, 4, 5]))  # [6]\nprint(sum_even_elements([]))               # prints message, returns [0]\n```",
+      "correct": true,
+      "outcome": "Passed",
+      "details": {
+        "prompt": "Create a Python function to compute the sum of all the even elements in a list. The function should also print a message if the input list is empty. The function should also return the result as a list with an integer.",
+        "answer": "```python\ndef sum_even_elements(lst):\n    if not lst:\n        print(\"The list is empty.\")\n        return [0]\n    return [sum(x for x in lst if x % 2 == 0)]\n```\n\nExample:\n\n```python\nprint(sum_even_elements([1, 2, 3, 4, 5]))  # [6]\nprint(sum_even_elements([]))               # prints message, returns [0]\n```",
+        "request_ms": 6860.885614,
+        "inkling_positions": 450,
+        "grading": {
+          "id": "self-oss-instruct-0002",
+          "answer_sha256": "1281844e1ce17257c9fbd9247ef88052f72eb090c916926372f1f22ac5cbfd49",
+          "outcome": "passed",
+          "function": "sum_even_elements",
+          "has_docstring": false,
+          "checks": [
+            {
+              "kind": "mixed signs and parity",
+              "args": [
+                [
+                  4,
+                  -2,
+                  3,
+                  0
+                ]
+              ],
+              "result": [
+                2
+              ],
+              "actual": "[2]",
+              "printed": "",
+              "passed": true
+            },
+            {
+              "kind": "repeated even values",
+              "args": [
+                [
+                  2,
+                  2,
+                  7
+                ]
+              ],
+              "result": [
+                4
+              ],
+              "actual": "[4]",
+              "printed": "",
+              "passed": true
+            },
+            {
+              "kind": "only odd values",
+              "args": [
+                [
+                  -3,
+                  1,
+                  5
+                ]
+              ],
+              "result": [
+                0
+              ],
+              "actual": "[0]",
+              "printed": "",
+              "passed": true
+            },
+            {
+              "kind": "empty input",
+              "args": [
+                []
+              ],
+              "result": [
+                0
+              ],
+              "expects_message": true,
+              "actual": "[0]",
+              "printed": "The list is empty.",
+              "passed": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "transfer-1",
+      "group": "Fresh transfer · same question in both arms",
+      "expected": "306 litres",
+      "predicted": "306 litres. (360 × (1 − (15 / 100))) = 306.",
+      "correct": true,
+      "outcome": "Both passed",
+      "details": {
+        "prompt": "A tank held 360 litres and lost 15 percent. How much remains?",
+        "first_answer": "306 litres\n360 - 360 * 0.15 = 306 litres",
+        "second_answer": "306 litres. (360 × (1 − (15 / 100))) = 306.",
+        "binding": {
+          "base": "360",
+          "rate": "15",
+          "unit": "litres",
+          "operation": "remaining"
+        },
+        "node_trace": [
+          {
+            "name": "node_0_base",
+            "label": "Node 0 Base",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "operation": "base",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": "360",
+              "source": "compiled Inkling equation",
+              "candidate_only": false
+            },
+            "elapsed_us": 21.051
+          },
+          {
+            "name": "node_1_constant",
+            "label": "Node 1 Constant",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "operation": "constant",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": "1",
+              "source": "compiled Inkling equation",
+              "candidate_only": false
+            },
+            "elapsed_us": 8.217
+          },
+          {
+            "name": "node_2_rate",
+            "label": "Node 2 Rate",
+            "status": "ok",
+            "details": {
+              "node": 2,
+              "operation": "rate",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": "15",
+              "source": "compiled Inkling equation",
+              "candidate_only": false
+            },
+            "elapsed_us": 5.316
+          },
+          {
+            "name": "node_3_constant",
+            "label": "Node 3 Constant",
+            "status": "ok",
+            "details": {
+              "node": 3,
+              "operation": "constant",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": "100",
+              "source": "compiled Inkling equation",
+              "candidate_only": false
+            },
+            "elapsed_us": 4.663
+          },
+          {
+            "name": "node_4_divide",
+            "label": "Node 4 Divide",
+            "status": "ok",
+            "details": {
+              "node": 4,
+              "operation": "divide",
+              "operand_nodes": [
+                2,
+                3
+              ],
+              "input_value": [
+                "15",
+                "100"
+              ],
+              "output_value": "0.15",
+              "source": "compiled Inkling equation",
+              "candidate_only": false
+            },
+            "elapsed_us": 9.444
+          },
+          {
+            "name": "node_5_subtract",
+            "label": "Node 5 Subtract",
+            "status": "ok",
+            "details": {
+              "node": 5,
+              "operation": "subtract",
+              "operand_nodes": [
+                1,
+                4
+              ],
+              "input_value": [
+                "1",
+                "0.15"
+              ],
+              "output_value": "0.85",
+              "source": "compiled Inkling equation",
+              "candidate_only": false
+            },
+            "elapsed_us": 7.174
+          },
+          {
+            "name": "node_6_multiply",
+            "label": "Node 6 Multiply",
+            "status": "ok",
+            "details": {
+              "node": 6,
+              "operation": "multiply",
+              "operand_nodes": [
+                0,
+                5
+              ],
+              "input_value": [
+                "360",
+                "0.85"
+              ],
+              "output_value": "306",
+              "source": "compiled Inkling equation",
+              "candidate_only": false
+            },
+            "elapsed_us": 6.275
+          }
+        ]
+      }
+    },
+    {
+      "name": "transfer-2",
+      "group": "Fresh transfer · same question in both arms",
+      "expected": "228 boxes",
+      "predicted": "228 boxes. (240 × (1 − (5 / 100))) = 228.",
+      "correct": true,
+      "outcome": "Both passed",
+      "details": {
+        "prompt": "A shipment contained 240 boxes and lost 5 percent. What is the remaining quantity?",
+        "first_answer": "228 boxes\n240 * (1 - 0.05) = 228 boxes",
+        "second_answer": "228 boxes. (240 × (1 − (5 / 100))) = 228.",
+        "binding": {
+          "base": "240",
+          "rate": "5",
+          "unit": "boxes",
+          "operation": "remaining"
+        },
+        "node_trace": [
+          {
+            "name": "node_0_base",
+            "label": "Node 0 Base",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "operation": "base",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": "240",
+              "source": "compiled Inkling equation",
+              "candidate_only": false
+            },
+            "elapsed_us": 11.862
+          },
+          {
+            "name": "node_1_constant",
+            "label": "Node 1 Constant",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "operation": "constant",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": "1",
+              "source": "compiled Inkling equation",
+              "candidate_only": false
+            },
+            "elapsed_us": 6.594
+          },
+          {
+            "name": "node_2_rate",
+            "label": "Node 2 Rate",
+            "status": "ok",
+            "details": {
+              "node": 2,
+              "operation": "rate",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": "5",
+              "source": "compiled Inkling equation",
+              "candidate_only": false
+            },
+            "elapsed_us": 3.69
+          },
+          {
+            "name": "node_3_constant",
+            "label": "Node 3 Constant",
+            "status": "ok",
+            "details": {
+              "node": 3,
+              "operation": "constant",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": "100",
+              "source": "compiled Inkling equation",
+              "candidate_only": false
+            },
+            "elapsed_us": 3.412
+          },
+          {
+            "name": "node_4_divide",
+            "label": "Node 4 Divide",
+            "status": "ok",
+            "details": {
+              "node": 4,
+              "operation": "divide",
+              "operand_nodes": [
+                2,
+                3
+              ],
+              "input_value": [
+                "5",
+                "100"
+              ],
+              "output_value": "0.05",
+              "source": "compiled Inkling equation",
+              "candidate_only": false
+            },
+            "elapsed_us": 10.067
+          },
+          {
+            "name": "node_5_subtract",
+            "label": "Node 5 Subtract",
+            "status": "ok",
+            "details": {
+              "node": 5,
+              "operation": "subtract",
+              "operand_nodes": [
+                1,
+                4
+              ],
+              "input_value": [
+                "1",
+                "0.05"
+              ],
+              "output_value": "0.95",
+              "source": "compiled Inkling equation",
+              "candidate_only": false
+            },
+            "elapsed_us": 5.977
+          },
+          {
+            "name": "node_6_multiply",
+            "label": "Node 6 Multiply",
+            "status": "ok",
+            "details": {
+              "node": 6,
+              "operation": "multiply",
+              "operand_nodes": [
+                0,
+                5
+              ],
+              "input_value": [
+                "240",
+                "0.95"
+              ],
+              "output_value": "228",
+              "source": "compiled Inkling equation",
+              "candidate_only": false
+            },
+            "elapsed_us": 5.494
+          }
+        ]
+      }
+    },
+    {
+      "name": "transfer-3",
+      "group": "Ambiguity check",
+      "expected": "Defer",
+      "predicted": "Defer",
+      "correct": true,
+      "outcome": "Binding declined",
+      "details": {
+        "prompt": "A tank held 250 litres and lost 12 percent. How much?",
+        "reason": "Only the decision was tested. This prompt had no timed model call."
+      }
+    }
+  ],
+  "sources": [
+    "README.md",
+    "source-method.md",
+    "source-answer-grades.json",
+    "gsm8k-lesson.json",
+    "gsm8k-controls.json",
+    "gsm8k-restart.json",
+    "gsm8k-study.md",
+    "gsm8k-binder-audit.json",
+    "observation-memory.json",
+    "observations/everyday-conversations-0000.json",
+    "observations/everyday-conversations-0001.json",
+    "observations/metamathqa-50k-0000.json",
+    "observations/metamathqa-50k-0001.json",
+    "observations/self-oss-instruct-0000.json",
+    "observations/self-oss-instruct-0002.json",
+    "expert-exposure/summary.json",
+    "expert-exposure/README.md"
+  ],
+  "metrics": [
+    {
+      "label": "Teacher answers passing independent checks",
+      "value": "4/4",
+      "scope": "SmolTalk math and code. Two greetings have no reference answer."
+    },
+    {
+      "label": "Inkling positions",
+      "value": "2,095",
+      "scope": "6 SmolTalk requests. Includes prompt and generation."
+    },
+    {
+      "label": "Persisted pathways",
+      "value": "9 → 10",
+      "scope": "The separate, supervised GSM8K training example."
+    },
+    {
+      "label": "Retained graph-store RAM",
+      "value": "6,932 → 8,168 B",
+      "scope": "Includes record metadata and indices."
+    },
+    {
+      "label": "Inkling positions on the two new questions",
+      "value": "1000 → 0",
+      "scope": "Direct Inkling compared with the persisted ANPM graph on the same text."
+    },
+    {
+      "label": "Published questions bound without annotations",
+      "value": "0/1,000",
+      "scope": "First 1,000 GSM8K training rows. Only a subset asks a compatible percentage question."
+    },
+    {
+      "label": "Physical layer and expert pairs reached",
+      "value": "3,021/3,072",
+      "scope": "Second, instrumented pass over the original six inputs and consumed output tokens."
+    }
+  ],
+  "method": [
+    {
+      "label": "Purpose",
+      "value": "Can public examples exercise frozen Inkling and teach the same growing ANPM a transferable operation?"
+    },
+    {
+      "label": "Architecture",
+      "value": "The public source supplies the question. Inkling produces the equation. The existing percentage compiler validates it and stores the graph in ANPM."
+    },
+    {
+      "label": "Baseline",
+      "value": "Inkling alone answers each of two fresh questions with the desktop serving policy and prompt reuse disabled."
+    },
+    {
+      "label": "Candidate",
+      "value": "The desktop client binds the new numbers and evaluates the qualified remaining-quantity graph in RAM."
+    },
+    {
+      "label": "Method",
+      "value": "Six SmolTalk inputs measure teacher exposure. A separately selected GSM8K question trains the graph. Fresh transfer timings measure one full client request per arm per question with history disabled."
+    },
+    {
+      "label": "Result",
+      "value": "2 of 2 new numerical answers passed through ANPM. The ambiguous prompt was deferred at the binder."
+    },
+    {
+      "label": "Limits",
+      "value": "The teaching question required human slot labels. The compiler already supported percentage graphs. The research records visible equations and expert selections. Graph admission verifies the visible computation. Timing has one observation per arm."
+    }
+  ]
+}

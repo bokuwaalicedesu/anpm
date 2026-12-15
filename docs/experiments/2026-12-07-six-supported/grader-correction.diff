@@ -1,0 +1,18 @@
+--- a/scripts/grade-supported-six.py
++++ b/scripts/grade-supported-six.py
+@@ -37,8 +37,13 @@
+                 control=page.get_by_role("button",name=label,exact=True).or_(page.get_by_role("tab",name=label,exact=True))
+                 if not control.count(): control=page.get_by_text(label,exact=True)
+                 control.first.click(timeout=4000)
+-                text=page.locator("body").inner_text().casefold()
+-                states.append({"clicked":label,"expected_visible":item in text,"previous_hidden":other not in text})
++                # A sketch may include permanent instructions naming both exhibits.
++                # Read the displayed exhibit contents, retaining the per-click evidence.
++                panels=page.locator('[role="tabpanel"]:visible')
++                text=("\\n".join(panels.all_inner_texts()) if panels.count() else page.locator("body").inner_text()).casefold()
++                states.append({"clicked":label,"expected_visible":item in text,"previous_hidden":other not in text,
++                               "scope":"visible exhibit panels" if panels.count() else "document",
++                               "visible_content":text[:450]})
+             result["states"]=states
+             result["interactive"]=all(s["expected_visible"] and s["previous_hidden"] for s in states)
+             commentary=row["answer"].split(chr(96)*3)[0]+row["answer"].rsplit(chr(96)*3,1)[-1]

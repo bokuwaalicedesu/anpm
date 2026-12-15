@@ -1,0 +1,222 @@
+{
+  "schema": "anpm.public-binding-heldout.v1",
+  "locked_utc": "2026-12-07T13:07:22.239023+00:00",
+  "scope": "Three single-result contracts with one explicit base and rate. Defer controls. Fresh evaluation written without viewing the external training selections or candidate binding code. Deliberately related wording within pairs makes cases correlated.",
+  "scoring": "A graph answer needs the right base, rate, canonical unit, operation and exact numerical output with that unit. An abstention earns a guard decision on a negative case only. Count wrong serves on either stratum. No score rewards a fallback as a graph answer.",
+  "cases": [
+    {
+      "id": "P01",
+      "family": "retail pair",
+      "prompt": "A raincoat is marked $160. The shop gives a 25% discount. How much will I pay for the coat?",
+      "expected": {
+        "base": "160",
+        "rate": "25",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "120"
+      }
+    },
+    {
+      "id": "P02",
+      "family": "retail pair",
+      "prompt": "A raincoat is marked $160. The shop gives a 25% discount. How many dollars will I save on the coat?",
+      "expected": {
+        "base": "160",
+        "rate": "25",
+        "unit": "dollars",
+        "operation": "amount_lost",
+        "amount": "40"
+      }
+    },
+    {
+      "id": "P03",
+      "family": "retail changed quantities",
+      "prompt": "A raincoat is marked $84. The shop gives a 12.5% discount. How much will I pay for the coat?",
+      "expected": {
+        "base": "84",
+        "rate": "12.5",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "73.5"
+      }
+    },
+    {
+      "id": "P04",
+      "family": "reverse clause order",
+      "prompt": "After a 15% discount on a pass normally priced at 240 dollars, what is the sale price?",
+      "expected": {
+        "base": "240",
+        "rate": "15",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "204"
+      }
+    },
+    {
+      "id": "P05",
+      "family": "reverse clause order",
+      "prompt": "After a 15% discount on a pass normally priced at 240 dollars, what is the size of the discount in dollars?",
+      "expected": {
+        "base": "240",
+        "rate": "15",
+        "unit": "dollars",
+        "operation": "amount_lost",
+        "amount": "36"
+      }
+    },
+    {
+      "id": "P06",
+      "family": "physical loss",
+      "prompt": "A crate held 480 bottles before transport. If 5% broke on the trip, how many bottles arrived intact?",
+      "expected": {
+        "base": "480",
+        "rate": "5",
+        "unit": "bottles",
+        "operation": "remaining",
+        "amount": "456"
+      }
+    },
+    {
+      "id": "P07",
+      "family": "physical loss",
+      "prompt": "A crate held 480 bottles before transport. If 5% broke on the trip, how many bottles broke?",
+      "expected": {
+        "base": "480",
+        "rate": "5",
+        "unit": "bottles",
+        "operation": "amount_lost",
+        "amount": "24"
+      }
+    },
+    {
+      "id": "P08",
+      "family": "partial stock tie",
+      "prompt": "A warehouse lost 50% of its 64 bags. How many bags did it lose?",
+      "expected": {
+        "base": "64",
+        "rate": "50",
+        "unit": "bags",
+        "operation": "amount_lost",
+        "amount": "32"
+      }
+    },
+    {
+      "id": "P09",
+      "family": "stock growth",
+      "prompt": "An archive has 350 books. Its collection grows by 8%. How many books does the archive now hold?",
+      "expected": {
+        "base": "350",
+        "rate": "8",
+        "unit": "books",
+        "operation": "increased_final",
+        "amount": "378"
+      }
+    },
+    {
+      "id": "P10",
+      "family": "new price",
+      "prompt": "The list price of a rug is 120 euros. The dealer raises the price by 12.5 percent. What is the new price?",
+      "expected": {
+        "base": "120",
+        "rate": "12.5",
+        "unit": "euros",
+        "operation": "increased_final",
+        "amount": "135"
+      }
+    },
+    {
+      "id": "P11",
+      "family": "stock growth changed quantities",
+      "prompt": "An archive has 225 books. Its collection grows by 4%. How many books does the archive now hold?",
+      "expected": {
+        "base": "225",
+        "rate": "4",
+        "unit": "books",
+        "operation": "increased_final",
+        "amount": "234"
+      }
+    },
+    {
+      "id": "P12",
+      "family": "initial amount late",
+      "prompt": "By how many dollars does a 30% markdown reduce the usual price of 90 dollars?",
+      "expected": {
+        "base": "90",
+        "rate": "30",
+        "unit": "dollars",
+        "operation": "amount_lost",
+        "amount": "27"
+      }
+    },
+    {
+      "id": "N01",
+      "family": "unstated requested result",
+      "prompt": "A raincoat is marked $160. The shop gives a 25% discount. How much?",
+      "expected": null,
+      "reason": "The prompt leaves final price versus discount amount open."
+    },
+    {
+      "id": "N02",
+      "family": "inverse",
+      "prompt": "I paid $120 for a coat after a 25% discount. What did it cost before the sale?",
+      "expected": null,
+      "reason": "The stated price is final. Recovering the original price requires an inverse operation."
+    },
+    {
+      "id": "N03",
+      "family": "extra request",
+      "prompt": "A raincoat is marked $160. The shop gives a 25% discount. Tell me both the final price and the dollar discount.",
+      "expected": null,
+      "reason": "Two results are requested."
+    },
+    {
+      "id": "N04",
+      "family": "unavailable operand",
+      "prompt": "The shop offers a 25% discount on a raincoat. What price will I pay?",
+      "expected": null,
+      "reason": "The base price is missing."
+    },
+    {
+      "id": "N05",
+      "family": "mismatched units",
+      "prompt": "A crate contained 480 bottles and 5% broke. How many litres survived?",
+      "expected": null,
+      "reason": "A volume-per-bottle conversion is missing."
+    },
+    {
+      "id": "N06",
+      "family": "successive changes",
+      "prompt": "A rug costs 120 euros. The dealer raises it by 10% and then cuts it by 5%. What is the final price?",
+      "expected": null,
+      "reason": "Two changes must be composed."
+    },
+    {
+      "id": "N07",
+      "family": "requested gain only",
+      "prompt": "An archive has 350 books. Its collection grows by 8%. How many books were added?",
+      "expected": null,
+      "reason": "The supported increasing operation returns the final quantity, not the increment."
+    },
+    {
+      "id": "N08",
+      "family": "negated change",
+      "prompt": "A raincoat costs $160. A 25% discount was advertised, but this coat is excluded. How much will I pay?",
+      "expected": null,
+      "reason": "Applying the change would contradict its explicit exclusion."
+    },
+    {
+      "id": "N09",
+      "family": "non-target percent",
+      "prompt": "A catalogue lists a $160 coat and says 25% of its designs are blue. What is the discounted price of the coat?",
+      "expected": null,
+      "reason": "The percent describes the catalogue and supplies no discount rate."
+    },
+    {
+      "id": "N10",
+      "family": "unrelated instructions",
+      "prompt": "A raincoat costs $160 with a 25% discount. Translate this sentence into French.",
+      "expected": null,
+      "reason": "The requested action is translation."
+    }
+  ]
+}

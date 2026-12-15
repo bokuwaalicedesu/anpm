@@ -1,0 +1,302 @@
+{
+  "case": {
+    "id": "RQ1",
+    "prompt": "One order of pizza has 2,000 calories. Each slice contains 200 calories. Kai ate half of the pizza. How many slices did Kai eat?",
+    "group": "Independent confirmation"
+  },
+  "response": {
+    "id": "8d4f4c02321b4028b394f74a5f0c47f1",
+    "route": "inkling",
+    "variant": "part_quantity",
+    "answer": "Kai ate 5 slices. (2,000 ÷ 200 = 10 slices; half of 10 = 5)",
+    "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship.",
+    "admission": {
+      "decision": "miss",
+      "contract": {
+        "domain": "basic_math",
+        "operation": "count_units_in_share",
+        "policy": "grounded-part-quantity-v1"
+      },
+      "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship."
+    },
+    "bindings": {
+      "inputs": {
+        "whole": "2000",
+        "per_unit": "200",
+        "share": "1/2"
+      },
+      "count_unit": "slice",
+      "measure": "calorie",
+      "entity": "order of pizza",
+      "per_unit_measure_source": "explicit",
+      "source_spans": {
+        "whole": [
+          23,
+          28
+        ],
+        "per_unit": [
+          59,
+          62
+        ],
+        "share": [
+          81,
+          85
+        ]
+      },
+      "scope_relation": {
+        "container": "order",
+        "contents": "pizza",
+        "count_unit": "slice",
+        "reference": "contents"
+      }
+    },
+    "prompt_rows": 84,
+    "decode_rows": 130,
+    "foreground_teacher_calls": [
+      {
+        "request_id": "748006b119154a039454041eaf238678",
+        "engine_timings": {
+          "cache_n": 0,
+          "prompt_n": 84,
+          "prompt_ms": 550.546,
+          "prompt_per_token_ms": 6.554119047619048,
+          "prompt_per_second": 152.57580656293933,
+          "predicted_n": 131,
+          "predicted_ms": 2293.806,
+          "predicted_per_token_ms": 17.644661538461538,
+          "predicted_per_second": 56.674365661263415
+        },
+        "teacher_provider": "Inkling 2 Mini"
+      }
+    ],
+    "router_feedback": {
+      "decision": "queued",
+      "id": "cfd6eb69fb051b4e5b4164a0a9c9ba62f5e8f28249e44ee0049f9d4a7bc15a06",
+      "work_id": "cfd6eb69fb051b4e5b4164a0a9c9ba62f5e8f28249e44ee0049f9d4a7bc15a06"
+    },
+    "stages": [
+      {
+        "name": "bind",
+        "label": "Bind whole measure, measure per unit and requested share",
+        "status": "ok",
+        "details": {
+          "inputs": {
+            "whole": "2000",
+            "per_unit": "200",
+            "share": "1/2"
+          },
+          "count_unit": "slice",
+          "measure": "calorie",
+          "entity": "order of pizza",
+          "per_unit_measure_source": "explicit",
+          "source_spans": {
+            "whole": [
+              23,
+              28
+            ],
+            "per_unit": [
+              59,
+              62
+            ],
+            "share": [
+              81,
+              85
+            ]
+          },
+          "scope_relation": {
+            "container": "order",
+            "contents": "pizza",
+            "count_unit": "slice",
+            "reference": "contents"
+          }
+        },
+        "elapsed_us": 1753.526
+      },
+      {
+        "name": "scope",
+        "label": "Resolve the selected share to its measured whole",
+        "status": "miss",
+        "details": {
+          "contract_id": "68dad237c879259052cdcff2dec3b4d4f1498fc555f0ae99dfcd4b2ab4fdc92d",
+          "container": "order",
+          "contents": "pizza",
+          "count_unit": "slice",
+          "reference": "contents",
+          "admitted": false
+        },
+        "elapsed_us": 116.545
+      },
+      {
+        "name": "admission",
+        "label": "Unit-count graph requires a teacher",
+        "status": "miss",
+        "details": {
+          "decision": "miss",
+          "contract": {
+            "domain": "basic_math",
+            "operation": "count_units_in_share",
+            "policy": "grounded-part-quantity-v1"
+          },
+          "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship."
+        },
+        "elapsed_us": 1.946
+      },
+      {
+        "name": "native",
+        "label": "Teacher answers the original quantity question",
+        "status": "executed",
+        "details": {
+          "request_id": "748006b119154a039454041eaf238678",
+          "stop": "eos"
+        },
+        "elapsed_us": 2853155.405
+      },
+      {
+        "name": "router_feedback",
+        "label": "Offer ordinary fallback to the offline router trainer",
+        "status": "queued",
+        "details": {
+          "decision": "queued",
+          "id": "cfd6eb69fb051b4e5b4164a0a9c9ba62f5e8f28249e44ee0049f9d4a7bc15a06",
+          "work_id": "cfd6eb69fb051b4e5b4164a0a9c9ba62f5e8f28249e44ee0049f9d4a7bc15a06"
+        },
+        "elapsed_us": 5351.552
+      },
+      {
+        "name": "conversation",
+        "label": "Resolve conversation context",
+        "status": "ok",
+        "details": {
+          "id": "a6672390677146a9b06b11c852f7142d",
+          "turn": 1,
+          "before": {},
+          "after": {},
+          "committed": false,
+          "steps": [
+            {
+              "kind": "ordinary",
+              "question": "One order of pizza has 2,000 calories. Each slice contains 200 calories. Kai ate half of the pizza. How many slices did Kai eat?",
+              "route": "inkling"
+            }
+          ],
+          "clarification": null,
+          "prior_turns_sent_to_teacher": [],
+          "explanation_subject": null
+        },
+        "elapsed_us": 2860515.147
+      }
+    ],
+    "contract_id": null,
+    "program": []
+  },
+  "elapsed_ms": 2860.5629699886777,
+  "returned_utc": "2026-12-13T08:11:16.847389+00:00",
+  "review": {
+    "kind": "request",
+    "execution_status": "inkling",
+    "curriculum": false,
+    "prompt": "One order of pizza has 2,000 calories. Each slice contains 200 calories. Kai ate half of the pizza. How many slices did Kai eat?",
+    "reference": "2026-12-13T08:11:13.986931+00:00",
+    "default_zone": "Asia/Tokyo",
+    "image_present": false,
+    "admission": {
+      "decision": "miss",
+      "contract": {
+        "domain": "basic_math",
+        "operation": "count_units_in_share",
+        "policy": "grounded-part-quantity-v1"
+      },
+      "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship."
+    },
+    "reason": "An additional count is unsupported by the whole-unit arithmetic.",
+    "bindings": {
+      "inputs": {
+        "whole": "2000",
+        "per_unit": "200",
+        "share": "1/2"
+      },
+      "count_unit": "slice",
+      "measure": "calorie",
+      "entity": "order of pizza",
+      "per_unit_measure_source": "explicit",
+      "source_spans": {
+        "whole": [
+          23,
+          28
+        ],
+        "per_unit": [
+          59,
+          62
+        ],
+        "share": [
+          81,
+          85
+        ]
+      },
+      "scope_relation": {
+        "container": "order",
+        "contents": "pizza",
+        "count_unit": "slice",
+        "reference": "contents"
+      }
+    },
+    "variant": "part_quantity",
+    "concept": {},
+    "request_id": "8d4f4c02321b4028b394f74a5f0c47f1",
+    "teacher_id": "748006b119154a039454041eaf238678",
+    "teacher_provider": "Inkling 2 Mini",
+    "teacher_adapter": "native",
+    "teacher_answer": "Kai ate 5 slices. (2,000 ÷ 200 = 10 slices; half of 10 = 5)",
+    "teacher_finish": "eos",
+    "prompt_positions": 84,
+    "decode_positions": 130,
+    "id": "cfd6eb69fb051b4e5b4164a0a9c9ba62f5e8f28249e44ee0049f9d4a7bc15a06",
+    "created_at": 1797149476.8422594,
+    "attempts": 0,
+    "proposed_domain": "basic_math",
+    "rules": [],
+    "quantity_probes": [],
+    "decision": "withheld",
+    "teaching_issue": "missing verified binding",
+    "probes": [
+      {
+        "request_id": "3a285cc2ba864079a75ba1d38098854b",
+        "teacher_provider": "Inkling 2 Mini",
+        "label": "basic_math",
+        "choices": [
+          "basic_economics",
+          "basic_math",
+          "calendar",
+          "capacity_comparison",
+          "capacity_wording",
+          "clarification",
+          "explanation",
+          "explanation_boundary",
+          "induced_count",
+          "integer_expression",
+          "inventory_count",
+          "museum",
+          "oven",
+          "percentage_change",
+          "purchase_adjustment",
+          "python_coding",
+          "radio",
+          "retail",
+          "scene_generation",
+          "temperature",
+          "temperature_conversion",
+          "UNCLEAR",
+          "NEW",
+          "MULTIPLE"
+        ],
+        "prompt_positions": 216,
+        "decode_positions": 3,
+        "elapsed_ms": 892.056675,
+        "question_sha256": "a7f5db5e3f04cc69783ed7b86ed72cc158c597fd9b24be36f586e8e2c2fb7d7f"
+      }
+    ],
+    "generation": 35,
+    "updated_at": 1797149489.5188007
+  },
+  "ms_from_answer_to_review": 12671.411752700806
+}

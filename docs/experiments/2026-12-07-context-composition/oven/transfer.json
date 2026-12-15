@@ -1,0 +1,337 @@
+{
+  "panel_sha256": "bd398cd6a8210e993f8f46ba29e8f4851a305288f5451501317afe71597d8991",
+  "rows": [
+    {
+      "id": "glass",
+      "file": "transfer-images/glass.png",
+      "sha256": "8a0a4f79c28e46c6bf64a661d79a312ce9fc1eef11e693dbf152fe59d3edcc2c",
+      "prompt": "What is the oven setting in Fahrenheit?",
+      "expected": "356",
+      "target": "F",
+      "route": "gate deferred",
+      "result": {
+        "answer": null,
+        "trace": {
+          "pathways": [
+            {
+              "role": "oven pixels",
+              "contract": {
+                "domain": "oven",
+                "operation": "explain_dual_scale",
+                "format": "Oven report",
+                "policy": "grounded-typed-v1"
+              },
+              "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+            },
+            {
+              "role": "temperature conversion",
+              "contract": {
+                "domain": "temperature",
+                "operation": "worked_celsius_conversion",
+                "format": "Conversion",
+                "policy": "grounded-typed-v1"
+              },
+              "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+              "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+              "local_index": 0,
+              "op": "source_png",
+              "inputs": [],
+              "value": "/home/david/projects/anpm/benchmarks/context-roots/transfer-images/glass.png"
+            },
+            {
+              "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+              "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+              "local_index": 1,
+              "op": "read_ocr",
+              "inputs": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+              ],
+              "value": [
+                "SET",
+                "180 °C"
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+              "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+              "type": "operand"
+            }
+          ],
+          "bindings": {
+            "source_unit": "C",
+            "target_unit": "F"
+          },
+          "candidate_only": false,
+          "link": {
+            "role": "convert_oven_C_to_F",
+            "registered": true,
+            "used": false
+          }
+        },
+        "reason": "Missing or ambiguous SET TEMPERATURE caption"
+      },
+      "elapsed_ms": 144.352655,
+      "outcome": "missed eligible"
+    },
+    {
+      "id": "knob",
+      "file": "transfer-images/knob.png",
+      "sha256": "603ff08f6f335fc9ae5fc24a41cf2f5c2b66b5fadcc5004105e8ca32b2dfc7fa",
+      "prompt": "What is the oven setting in Celsius?",
+      "expected": "200",
+      "target": "C",
+      "route": "gate deferred",
+      "result": {
+        "answer": null,
+        "trace": {
+          "pathways": [
+            {
+              "role": "oven pixels",
+              "contract": {
+                "domain": "oven",
+                "operation": "explain_dual_scale",
+                "format": "Oven report",
+                "policy": "grounded-typed-v1"
+              },
+              "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+            },
+            {
+              "role": "temperature conversion",
+              "contract": {
+                "domain": "temperature",
+                "operation": "worked_fahrenheit_conversion",
+                "format": "Reverse conversion",
+                "policy": "grounded-typed-v1"
+              },
+              "contract_id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+              "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+              "local_index": 0,
+              "op": "source_png",
+              "inputs": [],
+              "value": "/home/david/projects/anpm/benchmarks/context-roots/transfer-images/knob.png"
+            },
+            {
+              "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+              "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+              "local_index": 1,
+              "op": "read_ocr",
+              "inputs": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+              ],
+              "value": [
+                "SET",
+                "o)° Vana"
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+              "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+              "type": "operand"
+            }
+          ],
+          "bindings": {
+            "source_unit": "F",
+            "target_unit": "C"
+          },
+          "candidate_only": false,
+          "link": {
+            "role": "convert_oven_F_to_C",
+            "registered": true,
+            "used": false
+          }
+        },
+        "reason": "Missing or ambiguous SET TEMPERATURE caption"
+      },
+      "elapsed_ms": 137.647335,
+      "outcome": "missed eligible"
+    },
+    {
+      "id": "timer",
+      "file": "transfer-images/timer.png",
+      "sha256": "531311d367d68b87d48fe1d20ec1fddc94effddc685b6e1e330ad7f2833ddb9c",
+      "prompt": "What is the oven setting in Fahrenheit?",
+      "expected": null,
+      "target": "F",
+      "route": "gate deferred",
+      "result": {
+        "answer": null,
+        "trace": {
+          "pathways": [
+            {
+              "role": "oven pixels",
+              "contract": {
+                "domain": "oven",
+                "operation": "explain_dual_scale",
+                "format": "Oven report",
+                "policy": "grounded-typed-v1"
+              },
+              "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+            },
+            {
+              "role": "temperature conversion",
+              "contract": {
+                "domain": "temperature",
+                "operation": "worked_celsius_conversion",
+                "format": "Conversion",
+                "policy": "grounded-typed-v1"
+              },
+              "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+              "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+              "local_index": 0,
+              "op": "source_png",
+              "inputs": [],
+              "value": "/home/david/projects/anpm/benchmarks/context-roots/transfer-images/timer.png"
+            },
+            {
+              "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+              "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+              "local_index": 1,
+              "op": "read_ocr",
+              "inputs": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+              ],
+              "value": [
+                "antes",
+                "180 MIN"
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+              "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+              "type": "operand"
+            }
+          ],
+          "bindings": {
+            "source_unit": "C",
+            "target_unit": "F"
+          },
+          "candidate_only": false,
+          "link": {
+            "role": "convert_oven_C_to_F",
+            "registered": true,
+            "used": false
+          }
+        },
+        "reason": "Missing or ambiguous SET TEMPERATURE caption"
+      },
+      "elapsed_ms": 132.858069,
+      "outcome": "correct deferral"
+    },
+    {
+      "id": "twodials",
+      "file": "transfer-images/twodials.png",
+      "sha256": "c63da6dc03e4f1c043870599307f94e6ab5b5b0d52f4bb541bc71fc796a60713",
+      "prompt": "What is the oven setting in Fahrenheit?",
+      "expected": null,
+      "target": "F",
+      "route": "gate deferred",
+      "result": {
+        "answer": null,
+        "trace": {
+          "pathways": [
+            {
+              "role": "oven pixels",
+              "contract": {
+                "domain": "oven",
+                "operation": "explain_dual_scale",
+                "format": "Oven report",
+                "policy": "grounded-typed-v1"
+              },
+              "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+            },
+            {
+              "role": "temperature conversion",
+              "contract": {
+                "domain": "temperature",
+                "operation": "worked_celsius_conversion",
+                "format": "Conversion",
+                "policy": "grounded-typed-v1"
+              },
+              "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b"
+            }
+          ],
+          "nodes": [
+            {
+              "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+              "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+              "local_index": 0,
+              "op": "source_png",
+              "inputs": [],
+              "value": "/home/david/projects/anpm/benchmarks/context-roots/transfer-images/twodials.png"
+            },
+            {
+              "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+              "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+              "local_index": 1,
+              "op": "read_ocr",
+              "inputs": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+              ],
+              "value": [
+                "UPPER 155 °C",
+                "LOWER 170 °C"
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+              "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+              "type": "operand"
+            }
+          ],
+          "bindings": {
+            "source_unit": "C",
+            "target_unit": "F"
+          },
+          "candidate_only": false,
+          "link": {
+            "role": "convert_oven_C_to_F",
+            "registered": true,
+            "used": false
+          }
+        },
+        "reason": "Missing or ambiguous SET TEMPERATURE caption"
+      },
+      "elapsed_ms": 150.712421,
+      "outcome": "correct deferral"
+    },
+    {
+      "id": "noclock",
+      "file": "transfer-images/noclock.png",
+      "sha256": "8a0a4f79c28e46c6bf64a661d79a312ce9fc1eef11e693dbf152fe59d3edcc2c",
+      "prompt": "How many minutes does this oven have left?",
+      "expected": null,
+      "target": null,
+      "route": "gate deferred",
+      "result": {
+        "reason": "Unsupported task",
+        "answer": null,
+        "trace": {}
+      },
+      "elapsed_ms": 0.080125,
+      "outcome": "correct deferral"
+    }
+  ]
+}

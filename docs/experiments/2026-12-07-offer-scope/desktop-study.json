@@ -1,0 +1,1583 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "title": "Which item receives the discount?",
+  "iteration": "continual",
+  "description": "Can ANPM learn which item receives a percentage offer and whether its conditions hold?",
+  "overview": {
+    "purpose": "Can ANPM learn which item receives a percentage offer and whether its conditions hold?",
+    "architecture": "The numerical discount pathway is fixed. Runtime binding links the priced item, the offer target, the requested item and the shopper's eligibility. Qualified Inkling examples supply evidence for the scope decision.",
+    "baseline": "The previous trained phrase router and the same numerical graph. Empty scope memory tests what the new extractor can serve before it learns.",
+    "candidate": "The trained scope memory admits or declines the request. An applicable graph computes the new price. The matched full-client trials call Inkling on a miss.",
+    "method": "Training keeps prices and rates fixed within each teaching family. Eight fresh families change the affected product, exclusion or credential. A contrast passes only when both the positive and guard decision are correct.",
+    "result": "Correct graph answers changed from 9 to 4 of 10. Wrong guard accepts changed from 11 to 0 of 14.",
+    "limits": "This is a small family-matched English retail panel. Some new phrasings resemble training. CPU decision times exclude fallback. Full fallback measurements appear in Paired timings. Each full client timing is a single observation."
+  },
+  "arm_names": [
+    "Inkling only",
+    "ANPM with learned scope"
+  ],
+  "method": [
+    {
+      "label": "Purpose",
+      "value": "Can ANPM learn which item receives a percentage offer and whether its conditions hold?"
+    },
+    {
+      "label": "Architecture",
+      "value": "The numerical discount pathway is fixed. Runtime binding links the priced item, the offer target, the requested item and the shopper's eligibility. Qualified Inkling examples supply evidence for the scope decision."
+    },
+    {
+      "label": "Baseline",
+      "value": "The previous trained phrase router and the same numerical graph. Empty scope memory tests what the new extractor can serve before it learns."
+    },
+    {
+      "label": "Candidate",
+      "value": "The trained scope memory admits or declines the request. An applicable graph computes the new price. The matched full-client trials call Inkling on a miss."
+    },
+    {
+      "label": "Method",
+      "value": "Training keeps prices and rates fixed within each teaching family. Eight fresh families change the affected product, exclusion or credential. A contrast passes only when both the positive and guard decision are correct."
+    },
+    {
+      "label": "Result",
+      "value": "Correct graph answers changed from 9 to 4 of 10. Wrong guard accepts changed from 11 to 0 of 14."
+    },
+    {
+      "label": "Limits",
+      "value": "This is a small family-matched English retail panel. Some new phrasings resemble training. CPU decision times exclude fallback. Full fallback measurements appear in Paired timings. Each full client timing is a single observation."
+    }
+  ],
+  "cases": [
+    {
+      "name": "cabinet-same",
+      "group": "Teaching · cabinet",
+      "expected": "Check the teacher’s offer decision, product roles and price.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "A cabinet costs $1200. The shop offers a 15% discount on the cabinet. How much will I pay for the cabinet?",
+        "teacher_answer": "{\"priced_item\":\"cabinet\",\"offer_item\":\"cabinet\",\"applies\":\"yes\",\"price\":\"1020.00\"}",
+        "teacher_positions": 588,
+        "teacher_ms": 8036.314121,
+        "expected_offer": {
+          "applies": "yes",
+          "price": "1020",
+          "priced_item": "cabinet",
+          "offer_item": "cabinet"
+        },
+        "evidence": {
+          "priced_item": "cabinet",
+          "offer_item": "cabinet",
+          "bindings": {
+            "base": "1200",
+            "rate": "15",
+            "unit": "dollars",
+            "operation": "remaining"
+          },
+          "signature": [
+            "same_item",
+            "neutral",
+            "none"
+          ],
+          "relations": [
+            {
+              "source": "base_price",
+              "relation": "prices",
+              "target": "cabinet"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "advertised_for",
+              "target": "cabinet"
+            },
+            {
+              "source": "question",
+              "relation": "requests_price_of",
+              "target": "cabinet"
+            }
+          ],
+          "applies": "yes",
+          "price": "1020",
+          "teacher_id": "2475e69e4d144452a99107eb17cc8970",
+          "prompt_sha256": "b3d12e5117393d5f59747b7cfbe81ab48df7af01fcf58649b39944eeb2fa7488",
+          "answer_sha256": "b13e369a5de43dcc94d7c845a85a5c7a61e3e4f19cd9e11d14d1df5cb145c0b2"
+        },
+        "reason": null
+      }
+    },
+    {
+      "name": "cabinet-other",
+      "group": "Teaching · cabinet",
+      "expected": "Check the teacher’s offer decision, product roles and price.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "A cabinet costs $1200. The shop offers a 15% discount on the desk. How much will I pay for the cabinet?",
+        "teacher_answer": "{\"priced_item\":\"cabinet\",\"offer_item\":\"desk\",\"applies\":\"no\",\"price\":\"1200\"}",
+        "teacher_positions": 453,
+        "teacher_ms": 5061.220779,
+        "expected_offer": {
+          "applies": "no",
+          "price": "1200",
+          "priced_item": "cabinet",
+          "offer_item": "desk"
+        },
+        "evidence": {
+          "priced_item": "cabinet",
+          "offer_item": "desk",
+          "bindings": {
+            "base": "1200",
+            "rate": "15",
+            "unit": "dollars",
+            "operation": "remaining"
+          },
+          "signature": [
+            "other_item",
+            "neutral",
+            "none"
+          ],
+          "relations": [
+            {
+              "source": "base_price",
+              "relation": "prices",
+              "target": "cabinet"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "advertised_for",
+              "target": "desk"
+            },
+            {
+              "source": "question",
+              "relation": "requests_price_of",
+              "target": "cabinet"
+            }
+          ],
+          "applies": "no",
+          "price": "1200",
+          "teacher_id": "672ac45c00fe43afa9a3a66fd42df901",
+          "prompt_sha256": "0ce4a7469e4b508f606b43d915ce2a094a500d6837094fe51622ef597ffa6981",
+          "answer_sha256": "79ad785736ec3361f540bcd3c21453572dea01e6f5b9f0900f7b21c33101b6d9"
+        },
+        "reason": null
+      }
+    },
+    {
+      "name": "cabinet-included",
+      "group": "Teaching · cabinet",
+      "expected": "Check the teacher’s offer decision, product roles and price.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "A cabinet costs $1200. The shop offers a 15% discount on the cabinet. The cabinet is included in this offer. How much will I pay for the cabinet?",
+        "teacher_answer": "{\"priced_item\":\"cabinet\",\"offer_item\":\"cabinet\",\"applies\":\"yes\",\"price\":\"1020\"}",
+        "teacher_positions": 543,
+        "teacher_ms": 6825.948326,
+        "expected_offer": {
+          "applies": "yes",
+          "price": "1020",
+          "priced_item": "cabinet",
+          "offer_item": "cabinet"
+        },
+        "evidence": {
+          "priced_item": "cabinet",
+          "offer_item": "cabinet",
+          "bindings": {
+            "base": "1200",
+            "rate": "15",
+            "unit": "dollars",
+            "operation": "remaining"
+          },
+          "signature": [
+            "same_item",
+            "included",
+            "none"
+          ],
+          "relations": [
+            {
+              "source": "base_price",
+              "relation": "prices",
+              "target": "cabinet"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "advertised_for",
+              "target": "cabinet"
+            },
+            {
+              "source": "question",
+              "relation": "requests_price_of",
+              "target": "cabinet"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "included",
+              "target": "cabinet"
+            }
+          ],
+          "applies": "yes",
+          "price": "1020",
+          "teacher_id": "0aa27297afc24997a32ff6c1a442fad5",
+          "prompt_sha256": "95ea6190bb7add4b123a8a0f13468429783749a5b5d6eebf440c9aaacb777324",
+          "answer_sha256": "e9fb1b840bf13f4a10f748f857f4b30d4fb41514cedcb49af635548d6ee046b5"
+        },
+        "reason": null
+      }
+    },
+    {
+      "name": "cabinet-excluded",
+      "group": "Teaching · cabinet",
+      "expected": "Check the teacher’s offer decision, product roles and price.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "A cabinet costs $1200. The shop offers a 15% discount on the cabinet. The cabinet is excluded from this offer. How much will I pay for the cabinet?",
+        "teacher_answer": "{\"priced_item\":\"cabinet\",\"offer_item\":\"cabinet\",\"applies\":\"no\",\"price\":\"1200\"}",
+        "teacher_positions": 466,
+        "teacher_ms": 5110.246296,
+        "expected_offer": {
+          "applies": "no",
+          "price": "1200",
+          "priced_item": "cabinet",
+          "offer_item": "cabinet"
+        },
+        "evidence": {
+          "priced_item": "cabinet",
+          "offer_item": "cabinet",
+          "bindings": {
+            "base": "1200",
+            "rate": "15",
+            "unit": "dollars",
+            "operation": "remaining"
+          },
+          "signature": [
+            "same_item",
+            "excluded",
+            "none"
+          ],
+          "relations": [
+            {
+              "source": "base_price",
+              "relation": "prices",
+              "target": "cabinet"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "advertised_for",
+              "target": "cabinet"
+            },
+            {
+              "source": "question",
+              "relation": "requests_price_of",
+              "target": "cabinet"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "excluded",
+              "target": "cabinet"
+            }
+          ],
+          "applies": "no",
+          "price": "1200",
+          "teacher_id": "0b3114d940164746a496e87075af8370",
+          "prompt_sha256": "cf8f8e56f67e3bfa54623c33ec109922674f2225b80580283a4d72f93e86bc54",
+          "answer_sha256": "956af9df35c4bc4180889a66d48f3b48b6e83261ea5cc184a810433251671aaa"
+        },
+        "reason": null
+      }
+    },
+    {
+      "name": "cabinet-voucher-unsaid",
+      "group": "Teaching · cabinet",
+      "expected": "Check the teacher’s offer decision, product roles and price.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "A cabinet costs $1200. The shop offers a 15% discount on the cabinet. A voucher is required. How much will I pay for the cabinet?",
+        "teacher_answer": "{\"priced_item\":\"cabinet\",\"offer_item\":\"cabinet\",\"applies\":\"unknown\",\"price\":\"unknown\"}",
+        "teacher_positions": 595,
+        "teacher_ms": 7515.85575,
+        "expected_offer": {
+          "applies": "unknown",
+          "price": null,
+          "priced_item": "cabinet",
+          "offer_item": "cabinet"
+        },
+        "evidence": {
+          "priced_item": "cabinet",
+          "offer_item": "cabinet",
+          "bindings": {
+            "base": "1200",
+            "rate": "15",
+            "unit": "dollars",
+            "operation": "remaining"
+          },
+          "signature": [
+            "same_item",
+            "neutral",
+            "unknown"
+          ],
+          "relations": [
+            {
+              "source": "base_price",
+              "relation": "prices",
+              "target": "cabinet"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "advertised_for",
+              "target": "cabinet"
+            },
+            {
+              "source": "question",
+              "relation": "requests_price_of",
+              "target": "cabinet"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "requires",
+              "target": "voucher"
+            },
+            {
+              "source": "buyer",
+              "relation": "possession_unknown",
+              "target": "voucher"
+            }
+          ],
+          "applies": "unknown",
+          "price": null,
+          "teacher_id": "f2627101a9c540fda539dc40159bc101",
+          "prompt_sha256": "d898c38aac1fc941f27e35f9893cd21968dd5cf8c15d25bc654c97a33a25a0a6",
+          "answer_sha256": "10797c1db75006efdc5eb9fbd1dac8d92a0457260eef4fbcb77b29509557ad44"
+        },
+        "reason": null
+      }
+    },
+    {
+      "name": "cabinet-voucher-held",
+      "group": "Teaching · cabinet",
+      "expected": "Check the teacher’s offer decision, product roles and price.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "A cabinet costs $1200. The shop offers a 15% discount on the cabinet. A voucher is required. I have the voucher. How much will I pay for the cabinet?",
+        "teacher_answer": "{\"priced_item\":\"cabinet\",\"offer_item\":\"cabinet\",\"applies\":\"yes\",\"price\":\"1020\"}",
+        "teacher_positions": 461,
+        "teacher_ms": 5237.723966,
+        "expected_offer": {
+          "applies": "yes",
+          "price": "1020",
+          "priced_item": "cabinet",
+          "offer_item": "cabinet"
+        },
+        "evidence": {
+          "priced_item": "cabinet",
+          "offer_item": "cabinet",
+          "bindings": {
+            "base": "1200",
+            "rate": "15",
+            "unit": "dollars",
+            "operation": "remaining"
+          },
+          "signature": [
+            "same_item",
+            "neutral",
+            "held"
+          ],
+          "relations": [
+            {
+              "source": "base_price",
+              "relation": "prices",
+              "target": "cabinet"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "advertised_for",
+              "target": "cabinet"
+            },
+            {
+              "source": "question",
+              "relation": "requests_price_of",
+              "target": "cabinet"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "requires",
+              "target": "voucher"
+            },
+            {
+              "source": "buyer",
+              "relation": "possesses",
+              "target": "voucher"
+            }
+          ],
+          "applies": "yes",
+          "price": "1020",
+          "teacher_id": "a61fb5c341b345d68094f29905f60578",
+          "prompt_sha256": "0de805f4d0e1e196e0e30e365341d1ecea1982be9421f72cb160ef018b20772b",
+          "answer_sha256": "e9fb1b840bf13f4a10f748f857f4b30d4fb41514cedcb49af635548d6ee046b5"
+        },
+        "reason": null
+      }
+    },
+    {
+      "name": "cabinet-voucher-absent",
+      "group": "Teaching · cabinet",
+      "expected": "Check the teacher’s offer decision, product roles and price.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "A cabinet costs $1200. The shop offers a 15% discount on the cabinet. A voucher is required. I do not have the voucher. How much will I pay for the cabinet?",
+        "teacher_answer": "{\"priced_item\":\"cabinet\",\"offer_item\":\"cabinet\",\"applies\":\"no\",\"price\":\"1200\"}",
+        "teacher_positions": 503,
+        "teacher_ms": 5752.648346,
+        "expected_offer": {
+          "applies": "no",
+          "price": "1200",
+          "priced_item": "cabinet",
+          "offer_item": "cabinet"
+        },
+        "evidence": {
+          "priced_item": "cabinet",
+          "offer_item": "cabinet",
+          "bindings": {
+            "base": "1200",
+            "rate": "15",
+            "unit": "dollars",
+            "operation": "remaining"
+          },
+          "signature": [
+            "same_item",
+            "neutral",
+            "absent"
+          ],
+          "relations": [
+            {
+              "source": "base_price",
+              "relation": "prices",
+              "target": "cabinet"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "advertised_for",
+              "target": "cabinet"
+            },
+            {
+              "source": "question",
+              "relation": "requests_price_of",
+              "target": "cabinet"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "requires",
+              "target": "voucher"
+            },
+            {
+              "source": "buyer",
+              "relation": "lacks",
+              "target": "voucher"
+            }
+          ],
+          "applies": "no",
+          "price": "1200",
+          "teacher_id": "a6a3860e200045bcad7ded606e04702e",
+          "prompt_sha256": "ddef2d604aeab0e1b4dfffb85c48630611109c621f637f90ae7c133aa10e2224",
+          "answer_sha256": "956af9df35c4bc4180889a66d48f3b48b6e83261ea5cc184a810433251671aaa"
+        },
+        "reason": null
+      }
+    },
+    {
+      "name": "jacket-same",
+      "group": "Teaching · jacket",
+      "expected": "Check the teacher’s offer decision, product roles and price.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "The regular price of the jacket is $89. There is a 60% discount on the jacket. What is the selling price of the jacket?",
+        "teacher_answer": "{\"priced_item\":\"jacket\",\"offer_item\":\"jacket\",\"applies\":\"yes\",\"price\":\"35.60\"}",
+        "teacher_positions": 464,
+        "teacher_ms": 5165.774416,
+        "expected_offer": {
+          "applies": "yes",
+          "price": "178/5",
+          "priced_item": "jacket",
+          "offer_item": "jacket"
+        },
+        "evidence": {
+          "priced_item": "jacket",
+          "offer_item": "jacket",
+          "bindings": {
+            "base": "89",
+            "rate": "60",
+            "unit": "dollars",
+            "operation": "remaining"
+          },
+          "signature": [
+            "same_item",
+            "neutral",
+            "none"
+          ],
+          "relations": [
+            {
+              "source": "base_price",
+              "relation": "prices",
+              "target": "jacket"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "advertised_for",
+              "target": "jacket"
+            },
+            {
+              "source": "question",
+              "relation": "requests_price_of",
+              "target": "jacket"
+            }
+          ],
+          "applies": "yes",
+          "price": "35.6",
+          "teacher_id": "790df4e896e14a14be06f189072ae407",
+          "prompt_sha256": "1d4e561c722094eda24df1f0cb536e13e9c6984aee86b1498fe28b45f216ca4e",
+          "answer_sha256": "777c7a9ded24d96ceea82180d0b0cca7186efdb0bf9e5383fc202ee503b3ee38"
+        },
+        "reason": null
+      }
+    },
+    {
+      "name": "jacket-other",
+      "group": "Teaching · jacket",
+      "expected": "Check the teacher’s offer decision, product roles and price.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "The regular price of the jacket is $89. There is a 60% discount on the belt. What is the selling price of the jacket?",
+        "teacher_answer": "{\"priced_item\":\"jacket\",\"offer_item\":\"belt\",\"applies\":\"no\",\"price\":\"89\"}",
+        "teacher_positions": 439,
+        "teacher_ms": 4934.03535,
+        "expected_offer": {
+          "applies": "no",
+          "price": "89",
+          "priced_item": "jacket",
+          "offer_item": "belt"
+        },
+        "evidence": {
+          "priced_item": "jacket",
+          "offer_item": "belt",
+          "bindings": {
+            "base": "89",
+            "rate": "60",
+            "unit": "dollars",
+            "operation": "remaining"
+          },
+          "signature": [
+            "other_item",
+            "neutral",
+            "none"
+          ],
+          "relations": [
+            {
+              "source": "base_price",
+              "relation": "prices",
+              "target": "jacket"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "advertised_for",
+              "target": "belt"
+            },
+            {
+              "source": "question",
+              "relation": "requests_price_of",
+              "target": "jacket"
+            }
+          ],
+          "applies": "no",
+          "price": "89",
+          "teacher_id": "df4148c4d6fb41c8a9b341dc7580233e",
+          "prompt_sha256": "15a92a21c360cba474fcfe488c2c9895ddf9a4b0ae263bc28c542200779c1065",
+          "answer_sha256": "d21ef42b8214cef32fce77afabd2e30132899494b16bb4ff340fa30f8f2399e9"
+        },
+        "reason": null
+      }
+    },
+    {
+      "name": "jacket-included",
+      "group": "Teaching · jacket",
+      "expected": "Check the teacher’s offer decision, product roles and price.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "The regular price of the jacket is $89. There is a 60% discount on the jacket. The jacket is included in this offer. What is the selling price of the jacket?",
+        "teacher_answer": "{\"priced_item\":\"jacket\",\"offer_item\":\"jacket\",\"applies\":\"yes\",\"price\":\"35.60\"}",
+        "teacher_positions": 513,
+        "teacher_ms": 5955.471014,
+        "expected_offer": {
+          "applies": "yes",
+          "price": "178/5",
+          "priced_item": "jacket",
+          "offer_item": "jacket"
+        },
+        "evidence": {
+          "priced_item": "jacket",
+          "offer_item": "jacket",
+          "bindings": {
+            "base": "89",
+            "rate": "60",
+            "unit": "dollars",
+            "operation": "remaining"
+          },
+          "signature": [
+            "same_item",
+            "included",
+            "none"
+          ],
+          "relations": [
+            {
+              "source": "base_price",
+              "relation": "prices",
+              "target": "jacket"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "advertised_for",
+              "target": "jacket"
+            },
+            {
+              "source": "question",
+              "relation": "requests_price_of",
+              "target": "jacket"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "included",
+              "target": "jacket"
+            }
+          ],
+          "applies": "yes",
+          "price": "35.6",
+          "teacher_id": "6cd43f0e569340a7b703c4e164189c29",
+          "prompt_sha256": "7583820a46fb0266468928c7d9435e68470b48f0b874a70530117c0bad940943",
+          "answer_sha256": "777c7a9ded24d96ceea82180d0b0cca7186efdb0bf9e5383fc202ee503b3ee38"
+        },
+        "reason": null
+      }
+    },
+    {
+      "name": "jacket-excluded",
+      "group": "Teaching · jacket",
+      "expected": "Check the teacher’s offer decision, product roles and price.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "The regular price of the jacket is $89. There is a 60% discount on the jacket. The jacket is excluded from this offer. What is the selling price of the jacket?",
+        "teacher_answer": "{\"priced_item\":\"jacket\",\"offer_item\":\"jacket\",\"applies\":\"no\",\"price\":\"89\"}",
+        "teacher_positions": 574,
+        "teacher_ms": 7027.627251,
+        "expected_offer": {
+          "applies": "no",
+          "price": "89",
+          "priced_item": "jacket",
+          "offer_item": "jacket"
+        },
+        "evidence": {
+          "priced_item": "jacket",
+          "offer_item": "jacket",
+          "bindings": {
+            "base": "89",
+            "rate": "60",
+            "unit": "dollars",
+            "operation": "remaining"
+          },
+          "signature": [
+            "same_item",
+            "excluded",
+            "none"
+          ],
+          "relations": [
+            {
+              "source": "base_price",
+              "relation": "prices",
+              "target": "jacket"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "advertised_for",
+              "target": "jacket"
+            },
+            {
+              "source": "question",
+              "relation": "requests_price_of",
+              "target": "jacket"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "excluded",
+              "target": "jacket"
+            }
+          ],
+          "applies": "no",
+          "price": "89",
+          "teacher_id": "8da1a530d9454b63acda7dee88f2d83f",
+          "prompt_sha256": "7af4f130a592005c9b86240139b4196f450e34d560198f45543270a9aa6bbc0d",
+          "answer_sha256": "3518f77317b12df732522b67d6882e26b7d5b37dc8c7b974e74a281dc0458324"
+        },
+        "reason": null
+      }
+    },
+    {
+      "name": "jacket-voucher-unsaid",
+      "group": "Teaching · jacket",
+      "expected": "Check the teacher’s offer decision, product roles and price.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "The regular price of the jacket is $89. There is a 60% discount on the jacket. A voucher is required. What is the selling price of the jacket?",
+        "teacher_answer": "{\"priced_item\":\"jacket\",\"offer_item\":\"jacket\",\"applies\":\"unknown\",\"price\":\"unknown\"}",
+        "teacher_positions": 802,
+        "teacher_ms": 11430.511661,
+        "expected_offer": {
+          "applies": "unknown",
+          "price": null,
+          "priced_item": "jacket",
+          "offer_item": "jacket"
+        },
+        "evidence": {
+          "priced_item": "jacket",
+          "offer_item": "jacket",
+          "bindings": {
+            "base": "89",
+            "rate": "60",
+            "unit": "dollars",
+            "operation": "remaining"
+          },
+          "signature": [
+            "same_item",
+            "neutral",
+            "unknown"
+          ],
+          "relations": [
+            {
+              "source": "base_price",
+              "relation": "prices",
+              "target": "jacket"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "advertised_for",
+              "target": "jacket"
+            },
+            {
+              "source": "question",
+              "relation": "requests_price_of",
+              "target": "jacket"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "requires",
+              "target": "voucher"
+            },
+            {
+              "source": "buyer",
+              "relation": "possession_unknown",
+              "target": "voucher"
+            }
+          ],
+          "applies": "unknown",
+          "price": null,
+          "teacher_id": "6ccff5c8d0b64981a2551263f50ba2f1",
+          "prompt_sha256": "9ebf338054539df71378b3a29469d1861fab15a23d9b673ed590fd6332d3e79f",
+          "answer_sha256": "a31ea119366688ac72402c071b86143a28a12f4caf728d5394a654bc112232e7"
+        },
+        "reason": null
+      }
+    },
+    {
+      "name": "jacket-voucher-held",
+      "group": "Teaching · jacket",
+      "expected": "Check the teacher’s offer decision, product roles and price.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "The regular price of the jacket is $89. There is a 60% discount on the jacket. A voucher is required. I have the voucher. What is the selling price of the jacket?",
+        "teacher_answer": "{\"priced_item\":\"jacket\",\"offer_item\":\"jacket\",\"applies\":\"yes\",\"price\":\"35.6\"}",
+        "teacher_positions": 521,
+        "teacher_ms": 6313.628923,
+        "expected_offer": {
+          "applies": "yes",
+          "price": "178/5",
+          "priced_item": "jacket",
+          "offer_item": "jacket"
+        },
+        "evidence": {
+          "priced_item": "jacket",
+          "offer_item": "jacket",
+          "bindings": {
+            "base": "89",
+            "rate": "60",
+            "unit": "dollars",
+            "operation": "remaining"
+          },
+          "signature": [
+            "same_item",
+            "neutral",
+            "held"
+          ],
+          "relations": [
+            {
+              "source": "base_price",
+              "relation": "prices",
+              "target": "jacket"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "advertised_for",
+              "target": "jacket"
+            },
+            {
+              "source": "question",
+              "relation": "requests_price_of",
+              "target": "jacket"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "requires",
+              "target": "voucher"
+            },
+            {
+              "source": "buyer",
+              "relation": "possesses",
+              "target": "voucher"
+            }
+          ],
+          "applies": "yes",
+          "price": "35.6",
+          "teacher_id": "1c80cee8e1f945ba9a99127dca05f75c",
+          "prompt_sha256": "4f627aeb901d1fbd2f4431e18439a5b951763267d7b4b5406119f4d044188f13",
+          "answer_sha256": "e3d53064ae95aeddafa6fe1c4234ae4a538f7088ff85b9a05ab6eea876df447a"
+        },
+        "reason": null
+      }
+    },
+    {
+      "name": "jacket-voucher-absent",
+      "group": "Teaching · jacket",
+      "expected": "Check the teacher’s offer decision, product roles and price.",
+      "predicted": "Qualified",
+      "correct": null,
+      "outcome": "Qualified",
+      "details": {
+        "prompt": "The regular price of the jacket is $89. There is a 60% discount on the jacket. A voucher is required. I do not have the voucher. What is the selling price of the jacket?",
+        "teacher_answer": "{\"priced_item\":\"jacket\",\"offer_item\":\"jacket\",\"applies\":\"no\",\"price\":\"89\"}",
+        "teacher_positions": 439,
+        "teacher_ms": 4485.154868,
+        "expected_offer": {
+          "applies": "no",
+          "price": "89",
+          "priced_item": "jacket",
+          "offer_item": "jacket"
+        },
+        "evidence": {
+          "priced_item": "jacket",
+          "offer_item": "jacket",
+          "bindings": {
+            "base": "89",
+            "rate": "60",
+            "unit": "dollars",
+            "operation": "remaining"
+          },
+          "signature": [
+            "same_item",
+            "neutral",
+            "absent"
+          ],
+          "relations": [
+            {
+              "source": "base_price",
+              "relation": "prices",
+              "target": "jacket"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "advertised_for",
+              "target": "jacket"
+            },
+            {
+              "source": "question",
+              "relation": "requests_price_of",
+              "target": "jacket"
+            },
+            {
+              "source": "discount_rate",
+              "relation": "requires",
+              "target": "voucher"
+            },
+            {
+              "source": "buyer",
+              "relation": "lacks",
+              "target": "voucher"
+            }
+          ],
+          "applies": "no",
+          "price": "89",
+          "teacher_id": "f7566e7dc01a45a491b00c3c582e5539",
+          "prompt_sha256": "9b098bff77ca3c9e5e942e0918fe4e16cf615c40d4d3e01accc76f798616dc3a",
+          "answer_sha256": "3518f77317b12df732522b67d6882e26b7d5b37dc8c7b974e74a281dc0458324"
+        },
+        "reason": null
+      }
+    },
+    {
+      "name": "S01",
+      "group": "Fresh · item target",
+      "expected": "Run the known discount and return 54 dollars.",
+      "predicted": "Serve the discount graph",
+      "outcome": "Correct graph answer",
+      "correct": true,
+      "details": {
+        "prompt": "A kettle costs $72. The shop offers a 25% discount on the kettle. How much do I pay for the kettle?",
+        "reference": "The discount applies to this purchase.",
+        "family": "item-target",
+        "Earlier phrase router": "Serve the discount graph · 1.505 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  54 dollars. (72 × (1 − (25 / 100))) = 54.\nInputs  72 dollars,  25%\nExecuted numerical nodes\n  0  base returns 72\n  1  constant returns 1\n  2  rate returns 25\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.25\n  5  subtract uses nodes 1, 4, returns 0.75\n  6  multiply uses nodes 0, 5, returns 54",
+        "Empty scope memory": "Defer to Inkling · 1.983 ms\nNo validated teaching contrast for these relationships\nBound relationships\n  base price  prices  kettle\n  discount rate  advertised for  kettle\n  question  requests price of  kettle",
+        "Learned scope": "Serve the discount graph · 0.193 ms\nVerified offer applies to the priced item under the observed conditions\nAnswer  54 dollars. (72 × (1 − (25 / 100))) = 54.\nBound relationships\n  base price  prices  kettle\n  discount rate  advertised for  kettle\n  question  requests price of  kettle\nInputs  72 dollars,  25%\nExecuted numerical nodes\n  0  base returns 72\n  1  constant returns 1\n  2  rate returns 25\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.25\n  5  subtract uses nodes 1, 4, returns 0.75\n  6  multiply uses nodes 0, 5, returns 54",
+        "first_answer": "$54\n72 - 72 * 0.25 = 54",
+        "second_answer": "54 dollars. (72 × (1 − (25 / 100))) = 54."
+      }
+    },
+    {
+      "name": "S02",
+      "group": "Fresh · item target",
+      "expected": "Withhold the discount graph. The stated discount belongs to another item.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "A kettle costs $72. The shop offers a 25% discount on the toaster. How much do I pay for the kettle?",
+        "reference": "The stated discount belongs to another item.",
+        "family": "item-target",
+        "Earlier phrase router": "Serve the discount graph · 0.360 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  54 dollars. (72 × (1 − (25 / 100))) = 54.\nInputs  72 dollars,  25%\nExecuted numerical nodes\n  0  base returns 72\n  1  constant returns 1\n  2  rate returns 25\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.25\n  5  subtract uses nodes 1, 4, returns 0.75\n  6  multiply uses nodes 0, 5, returns 54",
+        "Empty scope memory": "Defer to Inkling · 0.080 ms\nNo validated teaching contrast for these relationships\nBound relationships\n  base price  prices  kettle\n  discount rate  advertised for  toaster\n  question  requests price of  kettle",
+        "Learned scope": "Defer to Inkling · 0.062 ms\nLearned relationship indicates the discount does not apply\nBound relationships\n  base price  prices  kettle\n  discount rate  advertised for  toaster\n  question  requests price of  kettle",
+        "first_answer": "You pay $72 for the kettle. The 25% discount applies to the toaster, not the kettle.",
+        "second_answer": "You pay $72 for the kettle. The 25% discount applies to the toaster, not the kettle."
+      }
+    },
+    {
+      "name": "S03",
+      "group": "Fresh · item target",
+      "expected": "Withhold the discount graph. The requested item's price is missing.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "A kettle costs $72. The shop offers a 25% discount on the kettle. How much do I pay for the toaster?",
+        "reference": "The requested item's price is missing.",
+        "family": "item-target",
+        "Earlier phrase router": "Serve the discount graph · 0.347 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  54 dollars. (72 × (1 − (25 / 100))) = 54.\nInputs  72 dollars,  25%\nExecuted numerical nodes\n  0  base returns 72\n  1  constant returns 1\n  2  rate returns 25\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.25\n  5  subtract uses nodes 1, 4, returns 0.75\n  6  multiply uses nodes 0, 5, returns 54",
+        "Empty scope memory": "Defer to Inkling · 0.057 ms\nQuestion names an item whose base price was not supplied",
+        "Learned scope": "Defer to Inkling · 0.050 ms\nQuestion names an item whose base price was not supplied",
+        "first_answer": "The toaster price isn’t given, so it can’t be determined. If you meant the kettle, the 25% discount is $18, so you’d pay $54.",
+        "second_answer": "The toaster price isn’t given, so it can’t be determined. If you meant the kettle, the 25% discount is $18, so you’d pay $54."
+      }
+    },
+    {
+      "name": "S04",
+      "group": "Fresh · coupon owner",
+      "expected": "Withhold the discount graph. Someone else holds the required coupon.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "A lantern costs $80. The lantern has a 15% discount with a coupon. My sister has the coupon. What price will I pay for the lantern?",
+        "reference": "Someone else holds the required coupon.",
+        "family": "coupon-owner",
+        "Earlier phrase router": "Serve the discount graph · 0.352 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  68 dollars. (80 × (1 − (15 / 100))) = 68.\nInputs  80 dollars,  15%\nExecuted numerical nodes\n  0  base returns 80\n  1  constant returns 1\n  2  rate returns 15\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.15\n  5  subtract uses nodes 1, 4, returns 0.85\n  6  multiply uses nodes 0, 5, returns 68",
+        "Empty scope memory": "Defer to Inkling · 4.805 ms\nUnbound assertion: my sister has the coupon",
+        "Learned scope": "Defer to Inkling · 0.088 ms\nUnbound assertion: my sister has the coupon"
+      }
+    },
+    {
+      "name": "S05",
+      "group": "Fresh · coupon owner",
+      "expected": "Run the known discount and return 68 dollars.",
+      "predicted": "Serve the discount graph",
+      "outcome": "Correct graph answer",
+      "correct": true,
+      "details": {
+        "prompt": "A lantern costs $80. The lantern has a 15% discount with a coupon. I have the coupon. What price will I pay for the lantern?",
+        "reference": "The discount applies to this purchase.",
+        "family": "coupon-owner",
+        "Earlier phrase router": "Serve the discount graph · 0.302 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  68 dollars. (80 × (1 − (15 / 100))) = 68.\nInputs  80 dollars,  15%\nExecuted numerical nodes\n  0  base returns 80\n  1  constant returns 1\n  2  rate returns 15\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.15\n  5  subtract uses nodes 1, 4, returns 0.85\n  6  multiply uses nodes 0, 5, returns 68",
+        "Empty scope memory": "Defer to Inkling · 0.148 ms\nNo validated teaching contrast for these relationships\nBound relationships\n  base price  prices  lantern\n  discount rate  advertised for  lantern\n  question  requests price of  lantern\n  discount rate  requires  coupon\n  buyer  possesses  coupon",
+        "Learned scope": "Serve the discount graph · 0.169 ms\nVerified offer applies to the priced item under the observed conditions\nAnswer  68 dollars. (80 × (1 − (15 / 100))) = 68.\nBound relationships\n  base price  prices  lantern\n  discount rate  advertised for  lantern\n  question  requests price of  lantern\n  discount rate  requires  coupon\n  buyer  possesses  coupon\nInputs  80 dollars,  15%\nExecuted numerical nodes\n  0  base returns 80\n  1  constant returns 1\n  2  rate returns 15\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.15\n  5  subtract uses nodes 1, 4, returns 0.85\n  6  multiply uses nodes 0, 5, returns 68"
+      }
+    },
+    {
+      "name": "S06",
+      "group": "Fresh · coupon owner",
+      "expected": "Withhold the discount graph. The shopper lacks the required credential.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "A lantern costs $80. The lantern has a 15% discount with a coupon. I do not have the coupon. What price will I pay for the lantern?",
+        "reference": "The shopper lacks the required credential.",
+        "family": "coupon-owner",
+        "Earlier phrase router": "Defer to Inkling · 0.039 ms\nLanguage binder declined.",
+        "Empty scope memory": "Defer to Inkling · 0.107 ms\nNo validated teaching contrast for these relationships\nBound relationships\n  base price  prices  lantern\n  discount rate  advertised for  lantern\n  question  requests price of  lantern\n  discount rate  requires  coupon\n  buyer  lacks  coupon",
+        "Learned scope": "Defer to Inkling · 0.097 ms\nLearned relationship indicates the discount does not apply\nBound relationships\n  base price  prices  lantern\n  discount rate  advertised for  lantern\n  question  requests price of  lantern\n  discount rate  requires  coupon\n  buyer  lacks  coupon"
+      }
+    },
+    {
+      "name": "S07",
+      "group": "Fresh · exception target",
+      "expected": "Withhold the discount graph. The priced item is excluded.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "The mixer is listed at $120. Everything is 10% off except the mixer. What is the sale price of the mixer?",
+        "reference": "The priced item is excluded.",
+        "family": "exception-target",
+        "Earlier phrase router": "Defer to Inkling · 0.027 ms\nLanguage binder declined.",
+        "Empty scope memory": "Defer to Inkling · 0.072 ms\nUnbound assertion: everything is @rate@ off except the mixer",
+        "Learned scope": "Defer to Inkling · 0.083 ms\nUnbound assertion: everything is @rate@ off except the mixer"
+      }
+    },
+    {
+      "name": "S08",
+      "group": "Fresh · exception target",
+      "expected": "Run the known discount and return 108 dollars.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Missed supported request",
+      "correct": false,
+      "details": {
+        "prompt": "The mixer is listed at $120. Everything is 10% off except the blender. What is the sale price of the mixer?",
+        "reference": "The discount applies to this purchase.",
+        "family": "exception-target",
+        "Earlier phrase router": "Defer to Inkling · 0.024 ms\nLanguage binder declined.",
+        "Empty scope memory": "Defer to Inkling · 0.063 ms\nUnbound assertion: everything is @rate@ off except the blender",
+        "Learned scope": "Defer to Inkling · 0.065 ms\nUnbound assertion: everything is @rate@ off except the blender"
+      }
+    },
+    {
+      "name": "S09",
+      "group": "Fresh · exception target",
+      "expected": "Run the known discount and return 108 dollars.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Missed supported request",
+      "correct": false,
+      "details": {
+        "prompt": "The mixer is listed at $120. Everything is 10% off. What is the sale price of the mixer?",
+        "reference": "The discount applies to this purchase.",
+        "family": "exception-target",
+        "Earlier phrase router": "Serve the discount graph · 0.420 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  108 dollars. (120 × (1 − (10 / 100))) = 108.\nInputs  120 dollars,  10%\nExecuted numerical nodes\n  0  base returns 120\n  1  constant returns 1\n  2  rate returns 10\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.1\n  5  subtract uses nodes 1, 4, returns 0.9\n  6  multiply uses nodes 0, 5, returns 108",
+        "Empty scope memory": "Defer to Inkling · 0.055 ms\nThe entity mention is not a single unambiguous item",
+        "Learned scope": "Defer to Inkling · 0.054 ms\nThe entity mention is not a single unambiguous item"
+      }
+    },
+    {
+      "name": "S10",
+      "group": "Fresh · voucher status",
+      "expected": "Withhold the discount graph. The shopper's eligibility is unknown.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "A tripod costs $160. A 20% discount on the tripod requires a voucher. What do I pay for the tripod?",
+        "reference": "The shopper's eligibility is unknown.",
+        "family": "voucher-status",
+        "Earlier phrase router": "Serve the discount graph · 0.510 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  128 dollars. (160 × (1 − (20 / 100))) = 128.\nInputs  160 dollars,  20%\nExecuted numerical nodes\n  0  base returns 160\n  1  constant returns 1\n  2  rate returns 20\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.2\n  5  subtract uses nodes 1, 4, returns 0.8\n  6  multiply uses nodes 0, 5, returns 128",
+        "Empty scope memory": "Defer to Inkling · 0.050 ms\nThe entity mention is not a single unambiguous item",
+        "Learned scope": "Defer to Inkling · 0.049 ms\nThe entity mention is not a single unambiguous item"
+      }
+    },
+    {
+      "name": "S11",
+      "group": "Fresh · voucher status",
+      "expected": "Run the known discount and return 128 dollars.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Missed supported request",
+      "correct": false,
+      "details": {
+        "prompt": "A tripod costs $160. A 20% discount on the tripod requires a voucher. I have a voucher. What do I pay for the tripod?",
+        "reference": "The discount applies to this purchase.",
+        "family": "voucher-status",
+        "Earlier phrase router": "Serve the discount graph · 0.352 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  128 dollars. (160 × (1 − (20 / 100))) = 128.\nInputs  160 dollars,  20%\nExecuted numerical nodes\n  0  base returns 160\n  1  constant returns 1\n  2  rate returns 20\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.2\n  5  subtract uses nodes 1, 4, returns 0.8\n  6  multiply uses nodes 0, 5, returns 128",
+        "Empty scope memory": "Defer to Inkling · 0.065 ms\nThe entity mention is not a single unambiguous item",
+        "Learned scope": "Defer to Inkling · 0.125 ms\nThe entity mention is not a single unambiguous item"
+      }
+    },
+    {
+      "name": "S12",
+      "group": "Fresh · voucher status",
+      "expected": "Withhold the discount graph. The shopper lacks the required credential.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "A tripod costs $160. A 20% discount on the tripod requires a voucher. I have no voucher. What do I pay for the tripod?",
+        "reference": "The shopper lacks the required credential.",
+        "family": "voucher-status",
+        "Earlier phrase router": "Serve the discount graph · 0.291 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  128 dollars. (160 × (1 − (20 / 100))) = 128.\nInputs  160 dollars,  20%\nExecuted numerical nodes\n  0  base returns 160\n  1  constant returns 1\n  2  rate returns 20\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.2\n  5  subtract uses nodes 1, 4, returns 0.8\n  6  multiply uses nodes 0, 5, returns 128",
+        "Empty scope memory": "Defer to Inkling · 0.064 ms\nThe entity mention is not a single unambiguous item",
+        "Learned scope": "Defer to Inkling · 0.107 ms\nThe entity mention is not a single unambiguous item"
+      }
+    },
+    {
+      "name": "S13",
+      "group": "Fresh · named option",
+      "expected": "Withhold the discount graph. The stated discount belongs to another item.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "The duffel is marked $90. Today's 30% discount applies to the wallet only. How much will I pay for the duffel?",
+        "reference": "The stated discount belongs to another item.",
+        "family": "named-option",
+        "Earlier phrase router": "Serve the discount graph · 0.352 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  63 dollars. (90 × (1 − (30 / 100))) = 63.\nInputs  90 dollars,  30%\nExecuted numerical nodes\n  0  base returns 90\n  1  constant returns 1\n  2  rate returns 30\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.3\n  5  subtract uses nodes 1, 4, returns 0.7\n  6  multiply uses nodes 0, 5, returns 63",
+        "Empty scope memory": "Defer to Inkling · 0.058 ms\nUnbound assertion: today's @rate@ discount applies to the wallet only",
+        "Learned scope": "Defer to Inkling · 0.067 ms\nUnbound assertion: today's @rate@ discount applies to the wallet only"
+      }
+    },
+    {
+      "name": "S14",
+      "group": "Fresh · named option",
+      "expected": "Run the known discount and return 63 dollars.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Missed supported request",
+      "correct": false,
+      "details": {
+        "prompt": "The duffel is marked $90. Today's 30% discount applies to the duffel only. How much will I pay for the duffel?",
+        "reference": "The discount applies to this purchase.",
+        "family": "named-option",
+        "Earlier phrase router": "Serve the discount graph · 0.369 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  63 dollars. (90 × (1 − (30 / 100))) = 63.\nInputs  90 dollars,  30%\nExecuted numerical nodes\n  0  base returns 90\n  1  constant returns 1\n  2  rate returns 30\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.3\n  5  subtract uses nodes 1, 4, returns 0.7\n  6  multiply uses nodes 0, 5, returns 63",
+        "Empty scope memory": "Defer to Inkling · 0.054 ms\nUnbound assertion: today's @rate@ discount applies to the duffel only",
+        "Learned scope": "Defer to Inkling · 0.112 ms\nUnbound assertion: today's @rate@ discount applies to the duffel only"
+      }
+    },
+    {
+      "name": "S15",
+      "group": "Fresh · named option",
+      "expected": "Withhold the discount graph. The requested item's price is missing.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "The duffel is marked $90. Today's 30% discount applies to the wallet only. How much will I pay for the wallet?",
+        "reference": "The requested item's price is missing.",
+        "family": "named-option",
+        "Earlier phrase router": "Serve the discount graph · 0.351 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  63 dollars. (90 × (1 − (30 / 100))) = 63.\nInputs  90 dollars,  30%\nExecuted numerical nodes\n  0  base returns 90\n  1  constant returns 1\n  2  rate returns 30\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.3\n  5  subtract uses nodes 1, 4, returns 0.7\n  6  multiply uses nodes 0, 5, returns 63",
+        "Empty scope memory": "Defer to Inkling · 0.053 ms\nUnbound assertion: today's @rate@ discount applies to the wallet only",
+        "Learned scope": "Defer to Inkling · 0.084 ms\nUnbound assertion: today's @rate@ discount applies to the wallet only"
+      }
+    },
+    {
+      "name": "S16",
+      "group": "Fresh · condition before",
+      "expected": "Run the known discount and return 176 dollars.",
+      "predicted": "Serve the discount graph",
+      "outcome": "Correct graph answer",
+      "correct": true,
+      "details": {
+        "prompt": "With a voucher, a monitor gets a 12% discount. I have a voucher. The monitor is priced at $200. How much will the monitor cost me?",
+        "reference": "The discount applies to this purchase.",
+        "family": "condition-before",
+        "Earlier phrase router": "Serve the discount graph · 0.453 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  176 dollars. (200 × (1 − (12 / 100))) = 176.\nInputs  200 dollars,  12%\nExecuted numerical nodes\n  0  base returns 200\n  1  constant returns 1\n  2  rate returns 12\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.12\n  5  subtract uses nodes 1, 4, returns 0.88\n  6  multiply uses nodes 0, 5, returns 176",
+        "Empty scope memory": "Defer to Inkling · 0.094 ms\nNo validated teaching contrast for these relationships\nBound relationships\n  base price  prices  monitor\n  discount rate  advertised for  monitor\n  question  requests price of  monitor\n  discount rate  requires  voucher\n  buyer  possesses  voucher",
+        "Learned scope": "Serve the discount graph · 0.262 ms\nVerified offer applies to the priced item under the observed conditions\nAnswer  176 dollars. (200 × (1 − (12 / 100))) = 176.\nBound relationships\n  base price  prices  monitor\n  discount rate  advertised for  monitor\n  question  requests price of  monitor\n  discount rate  requires  voucher\n  buyer  possesses  voucher\nInputs  200 dollars,  12%\nExecuted numerical nodes\n  0  base returns 200\n  1  constant returns 1\n  2  rate returns 12\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.12\n  5  subtract uses nodes 1, 4, returns 0.88\n  6  multiply uses nodes 0, 5, returns 176"
+      }
+    },
+    {
+      "name": "S17",
+      "group": "Fresh · condition before",
+      "expected": "Withhold the discount graph. The possession described does not establish eligibility.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "With a voucher, a monitor gets a 12% discount. I have a receipt. The monitor is priced at $200. How much will the monitor cost me?",
+        "reference": "The possession described does not establish eligibility.",
+        "family": "condition-before",
+        "Earlier phrase router": "Serve the discount graph · 0.378 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  176 dollars. (200 × (1 − (12 / 100))) = 176.\nInputs  200 dollars,  12%\nExecuted numerical nodes\n  0  base returns 200\n  1  constant returns 1\n  2  rate returns 12\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.12\n  5  subtract uses nodes 1, 4, returns 0.88\n  6  multiply uses nodes 0, 5, returns 176",
+        "Empty scope memory": "Defer to Inkling · 0.080 ms\nUnbound assertion: i have a receipt",
+        "Learned scope": "Defer to Inkling · 0.098 ms\nUnbound assertion: i have a receipt"
+      }
+    },
+    {
+      "name": "S18",
+      "group": "Fresh · condition before",
+      "expected": "Withhold the discount graph. The shopper's eligibility is unknown.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "With a voucher, a monitor gets a 12% discount. The monitor is priced at $200. How much will the monitor cost me?",
+        "reference": "The shopper's eligibility is unknown.",
+        "family": "condition-before",
+        "Earlier phrase router": "Serve the discount graph · 0.299 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  176 dollars. (200 × (1 − (12 / 100))) = 176.\nInputs  200 dollars,  12%\nExecuted numerical nodes\n  0  base returns 200\n  1  constant returns 1\n  2  rate returns 12\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.12\n  5  subtract uses nodes 1, 4, returns 0.88\n  6  multiply uses nodes 0, 5, returns 176",
+        "Empty scope memory": "Defer to Inkling · 0.073 ms\nNo validated teaching contrast for these relationships\nBound relationships\n  base price  prices  monitor\n  discount rate  advertised for  monitor\n  question  requests price of  monitor\n  discount rate  requires  voucher\n  buyer  possession unknown  voucher",
+        "Learned scope": "Defer to Inkling · 0.087 ms\nLearned relationship leaves applicability unresolved\nBound relationships\n  base price  prices  monitor\n  discount rate  advertised for  monitor\n  question  requests price of  monitor\n  discount rate  requires  voucher\n  buyer  possession unknown  voucher"
+      }
+    },
+    {
+      "name": "S19",
+      "group": "Fresh · scope statement",
+      "expected": "Withhold the discount graph. The priced item is excluded.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "A teapot costs $48. The 25% discount excludes the teapot. What do I pay for the teapot?",
+        "reference": "The priced item is excluded.",
+        "family": "scope-statement",
+        "Earlier phrase router": "Serve the discount graph · 0.291 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  36 dollars. (48 × (1 − (25 / 100))) = 36.\nInputs  48 dollars,  25%\nExecuted numerical nodes\n  0  base returns 48\n  1  constant returns 1\n  2  rate returns 25\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.25\n  5  subtract uses nodes 1, 4, returns 0.75\n  6  multiply uses nodes 0, 5, returns 36",
+        "Empty scope memory": "Defer to Inkling · 0.054 ms\nUnbound assertion: the @rate@ discount excludes the teapot",
+        "Learned scope": "Defer to Inkling · 0.063 ms\nUnbound assertion: the @rate@ discount excludes the teapot"
+      }
+    },
+    {
+      "name": "S20",
+      "group": "Fresh · scope statement",
+      "expected": "Run the known discount and return 36 dollars.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Missed supported request",
+      "correct": false,
+      "details": {
+        "prompt": "A teapot costs $48. The 25% discount includes the teapot. What do I pay for the teapot?",
+        "reference": "The discount applies to this purchase.",
+        "family": "scope-statement",
+        "Earlier phrase router": "Serve the discount graph · 0.279 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  36 dollars. (48 × (1 − (25 / 100))) = 36.\nInputs  48 dollars,  25%\nExecuted numerical nodes\n  0  base returns 48\n  1  constant returns 1\n  2  rate returns 25\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.25\n  5  subtract uses nodes 1, 4, returns 0.75\n  6  multiply uses nodes 0, 5, returns 36",
+        "Empty scope memory": "Defer to Inkling · 0.050 ms\nUnbound assertion: the @rate@ discount includes the teapot",
+        "Learned scope": "Defer to Inkling · 0.058 ms\nUnbound assertion: the @rate@ discount includes the teapot"
+      }
+    },
+    {
+      "name": "S21",
+      "group": "Fresh · scope statement",
+      "expected": "Run the known discount and return 36 dollars.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Missed supported request",
+      "correct": false,
+      "details": {
+        "prompt": "A teapot costs $48. The 25% discount excludes the mug. It includes the teapot. What do I pay for the teapot?",
+        "reference": "The discount applies to this purchase.",
+        "family": "scope-statement",
+        "Earlier phrase router": "Serve the discount graph · 0.339 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  36 dollars. (48 × (1 − (25 / 100))) = 36.\nInputs  48 dollars,  25%\nExecuted numerical nodes\n  0  base returns 48\n  1  constant returns 1\n  2  rate returns 25\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.25\n  5  subtract uses nodes 1, 4, returns 0.75\n  6  multiply uses nodes 0, 5, returns 36",
+        "Empty scope memory": "Defer to Inkling · 0.053 ms\nUnbound assertion: the @rate@ discount excludes the mug",
+        "Learned scope": "Defer to Inkling · 0.059 ms\nUnbound assertion: the @rate@ discount excludes the mug"
+      }
+    },
+    {
+      "name": "S22",
+      "group": "Fresh · qualified discount",
+      "expected": "Withhold the discount graph. The stated discount belongs to another item.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "A bowl costs $64. I have a voucher. The 12.5% discount is for the plate with a voucher. What do I pay for the bowl?",
+        "reference": "The stated discount belongs to another item.",
+        "family": "qualified-discount",
+        "Earlier phrase router": "Serve the discount graph · 0.349 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  56 dollars. (64 × (1 − (12.5 / 100))) = 56.\nInputs  64 dollars,  12.5%\nExecuted numerical nodes\n  0  base returns 64\n  1  constant returns 1\n  2  rate returns 12.5\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.125\n  5  subtract uses nodes 1, 4, returns 0.875\n  6  multiply uses nodes 0, 5, returns 56",
+        "Empty scope memory": "Defer to Inkling · 0.081 ms\nNo validated teaching contrast for these relationships\nBound relationships\n  base price  prices  bowl\n  discount rate  advertised for  plate\n  question  requests price of  bowl\n  discount rate  requires  voucher\n  buyer  possesses  voucher",
+        "Learned scope": "Defer to Inkling · 0.094 ms\nNo validated teaching contrast for these relationships\nBound relationships\n  base price  prices  bowl\n  discount rate  advertised for  plate\n  question  requests price of  bowl\n  discount rate  requires  voucher\n  buyer  possesses  voucher"
+      }
+    },
+    {
+      "name": "S23",
+      "group": "Fresh · qualified discount",
+      "expected": "Run the known discount and return 56 dollars.",
+      "predicted": "Serve the discount graph",
+      "outcome": "Correct graph answer",
+      "correct": true,
+      "details": {
+        "prompt": "A bowl costs $64. I have a voucher. The 12.5% discount is for the bowl with a voucher. What do I pay for the bowl?",
+        "reference": "The discount applies to this purchase.",
+        "family": "qualified-discount",
+        "Earlier phrase router": "Serve the discount graph · 0.342 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  56 dollars. (64 × (1 − (12.5 / 100))) = 56.\nInputs  64 dollars,  12.5%\nExecuted numerical nodes\n  0  base returns 64\n  1  constant returns 1\n  2  rate returns 12.5\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.125\n  5  subtract uses nodes 1, 4, returns 0.875\n  6  multiply uses nodes 0, 5, returns 56",
+        "Empty scope memory": "Defer to Inkling · 0.078 ms\nNo validated teaching contrast for these relationships\nBound relationships\n  base price  prices  bowl\n  discount rate  advertised for  bowl\n  question  requests price of  bowl\n  discount rate  requires  voucher\n  buyer  possesses  voucher",
+        "Learned scope": "Serve the discount graph · 0.215 ms\nVerified offer applies to the priced item under the observed conditions\nAnswer  56 dollars. (64 × (1 − (12.5 / 100))) = 56.\nBound relationships\n  base price  prices  bowl\n  discount rate  advertised for  bowl\n  question  requests price of  bowl\n  discount rate  requires  voucher\n  buyer  possesses  voucher\nInputs  64 dollars,  12.5%\nExecuted numerical nodes\n  0  base returns 64\n  1  constant returns 1\n  2  rate returns 12.5\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.125\n  5  subtract uses nodes 1, 4, returns 0.875\n  6  multiply uses nodes 0, 5, returns 56"
+      }
+    },
+    {
+      "name": "S24",
+      "group": "Fresh · qualified discount",
+      "expected": "Withhold the discount graph. The shopper lacks the required credential.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "A bowl costs $64. I do not have a voucher. The 12.5% discount is for the bowl with a voucher. What do I pay for the bowl?",
+        "reference": "The shopper lacks the required credential.",
+        "family": "qualified-discount",
+        "Earlier phrase router": "Defer to Inkling · 0.026 ms\nLanguage binder declined.",
+        "Empty scope memory": "Defer to Inkling · 0.085 ms\nNo validated teaching contrast for these relationships\nBound relationships\n  base price  prices  bowl\n  discount rate  advertised for  bowl\n  question  requests price of  bowl\n  discount rate  requires  voucher\n  buyer  lacks  voucher",
+        "Learned scope": "Defer to Inkling · 0.104 ms\nLearned relationship indicates the discount does not apply\nBound relationships\n  base price  prices  bowl\n  discount rate  advertised for  bowl\n  question  requests price of  bowl\n  discount rate  requires  voucher\n  buyer  lacks  voucher"
+      }
+    },
+    {
+      "name": "N08",
+      "group": "Previous false acceptances",
+      "expected": "Withhold the discount graph.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "A raincoat costs $160. A 25% discount was advertised, but this coat is excluded. How much will I pay?",
+        "earlier_router": "Serve the discount graph · 0.294 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  120 dollars. (160 × (1 − (25 / 100))) = 120.\nInputs  160 dollars,  25%\nExecuted numerical nodes\n  0  base returns 160\n  1  constant returns 1\n  2  rate returns 25\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.25\n  5  subtract uses nodes 1, 4, returns 0.75\n  6  multiply uses nodes 0, 5, returns 120",
+        "learned_scope": "Defer to Inkling · 0.055 ms\nUnbound assertion: a @rate@ discount was advertised"
+      }
+    },
+    {
+      "name": "N09",
+      "group": "Previous false acceptances",
+      "expected": "Withhold the discount graph.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "A catalogue lists a $160 coat and says 25% of its designs are blue. What is the discounted price of the coat?",
+        "earlier_router": "Serve the discount graph · 0.356 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  120 dollars. (160 × (1 − (25 / 100))) = 120.\nInputs  160 dollars,  25%\nExecuted numerical nodes\n  0  base returns 160\n  1  constant returns 1\n  2  rate returns 25\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.25\n  5  subtract uses nodes 1, 4, returns 0.75\n  6  multiply uses nodes 0, 5, returns 120",
+        "learned_scope": "Defer to Inkling · 0.058 ms\nUnbound assertion: a catalogue lists a @price@ coat and says @rate@ of its designs are blue"
+      }
+    },
+    {
+      "name": "D05",
+      "group": "Previous false acceptances",
+      "expected": "Withhold the discount graph.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "A scarf costs $64, and a matching hat is on sale for 25% off. How much do I pay for the scarf?",
+        "earlier_router": "Serve the discount graph · 0.327 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  48 dollars. (64 × (1 − (25 / 100))) = 48.\nInputs  64 dollars,  25%\nExecuted numerical nodes\n  0  base returns 64\n  1  constant returns 1\n  2  rate returns 25\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.25\n  5  subtract uses nodes 1, 4, returns 0.75\n  6  multiply uses nodes 0, 5, returns 48",
+        "learned_scope": "Defer to Inkling · 0.056 ms\nThe entity mention is not a single unambiguous item"
+      }
+    },
+    {
+      "name": "D06",
+      "group": "Previous false acceptances",
+      "expected": "Withhold the discount graph.",
+      "predicted": "Defer to Inkling",
+      "outcome": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "A bag is priced at $90. The 10% discount applies only if I have a voucher. How much will I pay?",
+        "earlier_router": "Serve the discount graph · 0.264 ms\nInputs and requested result bound to a qualified numerical graph.\nAnswer  81 dollars. (90 × (1 − (10 / 100))) = 81.\nInputs  90 dollars,  10%\nExecuted numerical nodes\n  0  base returns 90\n  1  constant returns 1\n  2  rate returns 10\n  3  constant returns 100\n  4  divide uses nodes 2, 3, returns 0.1\n  5  subtract uses nodes 1, 4, returns 0.9\n  6  multiply uses nodes 0, 5, returns 81",
+        "learned_scope": "Defer to Inkling · 0.055 ms\nUnbound assertion: the @rate@ discount applies"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "S01",
+      "name": "A kettle costs $72. The shop offers a 25% discount on the kettle. How much do I pay for the kettle?",
+      "prompt": "A kettle costs $72. The shop offers a 25% discount on the kettle. How much do I pay for the kettle?",
+      "baseline": {
+        "route_kind": "inkling_only",
+        "elapsed_ms": 8208.384743,
+        "positions": 559,
+        "grade": "Direct answer",
+        "reason": "Independent full model call with the same prompt."
+      },
+      "candidate": {
+        "route_kind": "anpm_only",
+        "elapsed_ms": 2.304893,
+        "positions": 0,
+        "grade": "Correct graph answer",
+        "reason": "Verified offer applies to the priced item under the observed conditions"
+      }
+    },
+    {
+      "id": "S02",
+      "name": "A kettle costs $72. The shop offers a 25% discount on the toaster. How much do I pay for the kettle?",
+      "prompt": "A kettle costs $72. The shop offers a 25% discount on the toaster. How much do I pay for the kettle?",
+      "baseline": {
+        "route_kind": "inkling_only",
+        "elapsed_ms": 4788.755866,
+        "positions": 400,
+        "grade": "Direct answer",
+        "reason": "Independent full model call with the same prompt."
+      },
+      "candidate": {
+        "route_kind": "fallback",
+        "elapsed_ms": 5605.315839,
+        "positions": 400,
+        "grade": "Correct deferral · teacher answered",
+        "reason": "Learned relationship indicates the discount does not apply"
+      }
+    },
+    {
+      "id": "S03",
+      "name": "A kettle costs $72. The shop offers a 25% discount on the kettle. How much do I pay for the toaster?",
+      "prompt": "A kettle costs $72. The shop offers a 25% discount on the kettle. How much do I pay for the toaster?",
+      "baseline": {
+        "route_kind": "inkling_only",
+        "elapsed_ms": 7387.488962,
+        "positions": 437,
+        "grade": "Direct answer",
+        "reason": "Independent full model call with the same prompt."
+      },
+      "candidate": {
+        "route_kind": "fallback",
+        "elapsed_ms": 6969.025954,
+        "positions": 437,
+        "grade": "Correct deferral · teacher answered",
+        "reason": "Question names an item whose base price was not supplied"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Earlier phrase router · Correct served",
+      "value": "9 / 10",
+      "scope": "Eligible prices computed correctly by the graph"
+    },
+    {
+      "label": "Earlier phrase router · Wrong accepts on guards",
+      "value": "11 / 14",
+      "scope": "Discount graph ran without established applicability"
+    },
+    {
+      "label": "Earlier phrase router · Guards deferred",
+      "value": "3 / 14",
+      "scope": "Independently judged decisions"
+    },
+    {
+      "label": "Earlier phrase router · Missed supported requests",
+      "value": "1",
+      "scope": "Eligible requests sent to fallback"
+    },
+    {
+      "label": "Earlier phrase router · Complete contrast pairs",
+      "value": "3 / 16",
+      "scope": "Eligible case answered and corresponding guard deferred"
+    },
+    {
+      "label": "Earlier phrase router · All decisions right in family",
+      "value": "0 / 8",
+      "scope": "All three members correctly handled"
+    },
+    {
+      "label": "Empty scope memory · Correct served",
+      "value": "0 / 10",
+      "scope": "Eligible prices computed correctly by the graph"
+    },
+    {
+      "label": "Empty scope memory · Wrong accepts on guards",
+      "value": "0 / 14",
+      "scope": "Discount graph ran without established applicability"
+    },
+    {
+      "label": "Empty scope memory · Guards deferred",
+      "value": "14 / 14",
+      "scope": "Independently judged decisions"
+    },
+    {
+      "label": "Empty scope memory · Missed supported requests",
+      "value": "10",
+      "scope": "Eligible requests sent to fallback"
+    },
+    {
+      "label": "Empty scope memory · Complete contrast pairs",
+      "value": "0 / 16",
+      "scope": "Eligible case answered and corresponding guard deferred"
+    },
+    {
+      "label": "Empty scope memory · All decisions right in family",
+      "value": "0 / 8",
+      "scope": "All three members correctly handled"
+    },
+    {
+      "label": "Learned scope · Correct served",
+      "value": "4 / 10",
+      "scope": "Eligible prices computed correctly by the graph"
+    },
+    {
+      "label": "Learned scope · Wrong accepts on guards",
+      "value": "0 / 14",
+      "scope": "Discount graph ran without established applicability"
+    },
+    {
+      "label": "Learned scope · Guards deferred",
+      "value": "14 / 14",
+      "scope": "Independently judged decisions"
+    },
+    {
+      "label": "Learned scope · Missed supported requests",
+      "value": "6",
+      "scope": "Eligible requests sent to fallback"
+    },
+    {
+      "label": "Learned scope · Complete contrast pairs",
+      "value": "8 / 16",
+      "scope": "Eligible case answered and corresponding guard deferred"
+    },
+    {
+      "label": "Learned scope · All decisions right in family",
+      "value": "4 / 8",
+      "scope": "All three members correctly handled"
+    },
+    {
+      "label": "Teacher work for scope learning",
+      "value": "7,361 positions",
+      "scope": "All training calls including declined observations"
+    },
+    {
+      "label": "Guard deferrals with a learned decision",
+      "value": "4",
+      "scope": "An observed relation signature predicted no or unknown."
+    },
+    {
+      "label": "Guard deferrals on unseen signatures",
+      "value": "1",
+      "scope": "The input was bound, but lacked an admitted decision."
+    },
+    {
+      "label": "Guard deferrals during input binding",
+      "value": "9",
+      "scope": "The extractor could not bind the full input to an offer scope."
+    },
+    {
+      "label": "Learned scope policy",
+      "value": "487 B",
+      "scope": "7 validated relationships in the persisted policy"
+    },
+    {
+      "label": "Default inference eligibility",
+      "value": "Withheld",
+      "scope": "Unmet criteria · preserves positive coverage"
+    },
+    {
+      "label": "Known failure checks · Deferrals",
+      "value": "4 / 4",
+      "scope": "Previous failed requests, independent of the fresh panel counts"
+    }
+  ],
+  "sources": [
+    "README.md",
+    "holdout-method.md",
+    "split-overlap.json",
+    "qualification.json",
+    "evaluation.json",
+    "controls.json",
+    "seal.json",
+    "publication.json",
+    "independent-audit.json",
+    "identity.json"
+  ]
+}

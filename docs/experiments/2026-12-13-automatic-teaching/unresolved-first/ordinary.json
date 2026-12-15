@@ -1,0 +1,1090 @@
+{
+  "id": "350fe2fb9393427482bdecbd8cb9a170",
+  "created_at": "2026-12-13T12:43:11.850+09:00",
+  "prompt": "Which shelf holds the missing sketch? I haven't said which room or which sketch.",
+  "instant": "2026-12-13T03:43:11.848360+00:00",
+  "clock_source": "live",
+  "default_zone": "Asia/Tokyo",
+  "variant": "teacher_first",
+  "artifact_sha256": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+  "graph": {
+    "primitives": {
+      "explicit_date": {
+        "input_type": "frame",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 32,
+        "example_id": "demo-049"
+      },
+      "iso": {
+        "input_type": "date",
+        "output_type": "text",
+        "provenance": "supplied calendar primitive",
+        "training_count": 64,
+        "example_id": "demo-001"
+      },
+      "local_date": {
+        "input_type": "frame",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 54,
+        "example_id": "demo-001"
+      },
+      "shift_days": {
+        "input_type": "date",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 32,
+        "example_id": "demo-017"
+      },
+      "weekday_iso": {
+        "input_type": "date",
+        "output_type": "text",
+        "provenance": "supplied calendar primitive",
+        "training_count": 22,
+        "example_id": "demo-065"
+      }
+    },
+    "training_programs": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days",
+        "iso"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ]
+    ],
+    "training_junctions": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ],
+      [
+        "shift_days",
+        "iso"
+      ]
+    ]
+  },
+  "training_junctions": [
+    [
+      "explicit_date",
+      "iso"
+    ],
+    [
+      "explicit_date",
+      "weekday_iso"
+    ],
+    [
+      "local_date",
+      "iso"
+    ],
+    [
+      "local_date",
+      "shift_days"
+    ],
+    [
+      "local_date",
+      "weekday_iso"
+    ],
+    [
+      "shift_days",
+      "iso"
+    ]
+  ],
+  "new_junctions": [],
+  "route": "inkling",
+  "accepted": false,
+  "answer": "I need two details: which room you\u2019re talking about and which sketch is missing. Without those, I can\u2019t determine which shelf holds it.",
+  "reason": "Insufficient reference score or margin",
+  "bindings": {},
+  "router_work": {
+    "router": "linear_ngram",
+    "features": 26,
+    "score_additions": 12,
+    "softmax_exp": 8,
+    "neural_macs": 0
+  },
+  "program": [],
+  "candidate_program": [],
+  "prompt_rows": 69,
+  "decode_rows": 139,
+  "stages": [
+    {
+      "name": "task_facets",
+      "label": "Requested work",
+      "status": "observed",
+      "details": {
+        "facets": [],
+        "scores": {
+          "explain": 0.037248,
+          "compute": 0.053254,
+          "current_lookup": 0.066764,
+          "create_artifact": 0.070264,
+          "inspect_image": 0.51034,
+          "calendar": 0.06837
+        },
+        "threshold": 0.55,
+        "abstained": true,
+        "evidence": {},
+        "spans": [
+          {
+            "start": 0,
+            "end": 36,
+            "text": "Which shelf holds the missing sketch",
+            "facets": [],
+            "scores": {
+              "explain": 0.032063,
+              "compute": 0.042587,
+              "current_lookup": 0.066764,
+              "create_artifact": 0.058486,
+              "inspect_image": 0.51034,
+              "calendar": 0.06837
+            }
+          },
+          {
+            "start": 38,
+            "end": 79,
+            "text": "I haven't said which room or which sketch",
+            "facets": [],
+            "scores": {
+              "explain": 0.037248,
+              "compute": 0.053254,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.070264,
+              "inspect_image": 0.234997,
+              "calendar": 0.034014
+            }
+          }
+        ],
+        "truncated": false,
+        "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+        "source": "offline supervised action clauses v2 \u00b7 int8",
+        "scope": "Observed task requirements. Serving eligibility is decided independently."
+      },
+      "elapsed_us": 14915.654
+    },
+    {
+      "name": "normalize",
+      "label": "Normalize request",
+      "status": "ok",
+      "details": {
+        "source": "Which shelf holds the missing sketch? I haven't said which room or which sketch.",
+        "normalized": "which shelf holds the missing sketch i haven t said which room or which sketch",
+        "clock_in_router_input": false
+      },
+      "elapsed_us": 11.16
+    },
+    {
+      "name": "route",
+      "label": "Recognize context and fields",
+      "status": "ok",
+      "details": {
+        "winners": {
+          "domain": "other",
+          "reference": "tomorrow",
+          "format": "iso"
+        },
+        "scores": {
+          "domain": {
+            "calendar": 0.4084922121475626,
+            "other": 0.5915077878524373
+          },
+          "format": {
+            "iso": 0.6418741970093563,
+            "weekday_iso": 0.35812580299064367
+          },
+          "reference": {
+            "today": 0.22234086529430527,
+            "tomorrow": 0.3338900120684753,
+            "yesterday": 0.3122229867205204,
+            "explicit": 0.13154613591669906
+          }
+        },
+        "margins": {
+          "domain": 0.1830155757048747,
+          "reference": 0.021667025347954894,
+          "format": 0.28374839401871266
+        },
+        "work": {
+          "router": "linear_ngram",
+          "features": 26,
+          "score_additions": 12,
+          "softmax_exp": 8,
+          "neural_macs": 0
+        },
+        "score_kind": "classifier output; uncalibrated"
+      },
+      "elapsed_us": 43.239
+    },
+    {
+      "name": "abstain",
+      "label": "Gate abstained",
+      "status": "abstain",
+      "details": {
+        "reason": "Insufficient reference score or margin"
+      },
+      "elapsed_us": 3.289
+    },
+    {
+      "name": "admission",
+      "label": "No supported procedure",
+      "status": "miss",
+      "details": {
+        "decision": "unrecognized",
+        "reason": "Insufficient reference score or margin"
+      },
+      "elapsed_us": 5199.109
+    },
+    {
+      "name": "native",
+      "label": "Inkling inference",
+      "status": "executed",
+      "details": {
+        "request_id": "4698963720d742399e372f5d1f66b5b6",
+        "prompt_rows": 69,
+        "decode_rows": 139,
+        "stop": "eos",
+        "llama_cpp_timings": {
+          "cache_n": 0,
+          "prompt_n": 69,
+          "prompt_ms": 677.315,
+          "prompt_per_token_ms": 9.816159420289855,
+          "prompt_per_second": 101.87283612499354,
+          "predicted_n": 140,
+          "predicted_ms": 2102.024,
+          "predicted_per_token_ms": 15.122474820143884,
+          "predicted_per_second": 66.12674260617386
+        },
+        "output": "I need two details: which room you\u2019re talking about and which sketch is missing. Without those, I can\u2019t determine which shelf holds it.",
+        "clock_policy": "general_text",
+        "max_tokens": 1024
+      },
+      "elapsed_us": 2789372.718
+    },
+    {
+      "name": "router_feedback",
+      "label": "Offer ordinary fallback to the offline router trainer",
+      "status": "queued",
+      "details": {
+        "decision": "queued",
+        "id": "9037172508ed702074c366c588f2d7357d584d7ad6b2d3a2c1ca8a775fc00d76",
+        "work_id": "9037172508ed702074c366c588f2d7357d584d7ad6b2d3a2c1ca8a775fc00d76"
+      },
+      "elapsed_us": 14995.896
+    }
+  ],
+  "foreground_teacher_calls": [
+    {
+      "request_id": "4698963720d742399e372f5d1f66b5b6",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 69,
+        "prompt_ms": 677.315,
+        "prompt_per_token_ms": 9.816159420289855,
+        "prompt_per_second": 101.87283612499354,
+        "predicted_n": 140,
+        "predicted_ms": 2102.024,
+        "predicted_per_token_ms": 15.122474820143884,
+        "predicted_per_second": 66.12674260617386
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    }
+  ],
+  "task_facets": {
+    "facets": [],
+    "scores": {
+      "explain": 0.037248,
+      "compute": 0.053254,
+      "current_lookup": 0.066764,
+      "create_artifact": 0.070264,
+      "inspect_image": 0.51034,
+      "calendar": 0.06837
+    },
+    "threshold": 0.55,
+    "abstained": true,
+    "evidence": {},
+    "spans": [
+      {
+        "start": 0,
+        "end": 36,
+        "text": "Which shelf holds the missing sketch",
+        "facets": [],
+        "scores": {
+          "explain": 0.032063,
+          "compute": 0.042587,
+          "current_lookup": 0.066764,
+          "create_artifact": 0.058486,
+          "inspect_image": 0.51034,
+          "calendar": 0.06837
+        }
+      },
+      {
+        "start": 38,
+        "end": 79,
+        "text": "I haven't said which room or which sketch",
+        "facets": [],
+        "scores": {
+          "explain": 0.037248,
+          "compute": 0.053254,
+          "current_lookup": 0.046481,
+          "create_artifact": 0.070264,
+          "inspect_image": 0.234997,
+          "calendar": 0.034014
+        }
+      }
+    ],
+    "truncated": false,
+    "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+    "source": "offline supervised action clauses v2 \u00b7 int8",
+    "scope": "Observed task requirements. Serving eligibility is decided independently."
+  },
+  "admission": {
+    "decision": "unrecognized",
+    "reason": "Insufficient reference score or margin"
+  },
+  "teacher_provider": "Inkling 2 Mini",
+  "ordinary_wall_ms": 2789.362074,
+  "native": {
+    "id": "4698963720d742399e372f5d1f66b5b6",
+    "created_at": "2026-12-13T12:43:11.872+09:00",
+    "namespace": "moc-control",
+    "mode": "control",
+    "prompt": "Which shelf holds the missing sketch? I haven't said which room or which sketch.",
+    "rendered_prompt": "<|message_system|><|content_text|>Answer the user's request directly. This is a text conversation without a connected live-data tool or an image attachment. If necessary inputs are missing, identify them.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>Which shelf holds the missing sketch? I haven't said which room or which sketch.<|end_message|>",
+    "answer": "I need two details: which room you\u2019re talking about and which sketch is missing. Without those, I can\u2019t determine which shelf holds it.",
+    "finish_reason": "eos",
+    "route": "inkling",
+    "elapsed_ms": 2786.450079,
+    "tokens": [
+      {
+        "token_id": 200001,
+        "position": 69
+      },
+      {
+        "token_id": 200008,
+        "position": 70
+      },
+      {
+        "token_id": 371,
+        "position": 71
+      },
+      {
+        "token_id": 150409,
+        "position": 72
+      },
+      {
+        "token_id": 171960,
+        "position": 73
+      },
+      {
+        "token_id": 25,
+        "position": 74
+      },
+      {
+        "token_id": 196980,
+        "position": 75
+      },
+      {
+        "token_id": 30970,
+        "position": 76
+      },
+      {
+        "token_id": 220,
+        "position": 77
+      },
+      {
+        "token_id": 37304,
+        "position": 78
+      },
+      {
+        "token_id": 158555,
+        "position": 79
+      },
+      {
+        "token_id": 149876,
+        "position": 80
+      },
+      {
+        "token_id": 154621,
+        "position": 81
+      },
+      {
+        "token_id": 175018,
+        "position": 82
+      },
+      {
+        "token_id": 30,
+        "position": 83
+      },
+      {
+        "token_id": 149904,
+        "position": 84
+      },
+      {
+        "token_id": 160773,
+        "position": 85
+      },
+      {
+        "token_id": 6,
+        "position": 86
+      },
+      {
+        "token_id": 83,
+        "position": 87
+      },
+      {
+        "token_id": 150330,
+        "position": 88
+      },
+      {
+        "token_id": 149984,
+        "position": 89
+      },
+      {
+        "token_id": 152432,
+        "position": 90
+      },
+      {
+        "token_id": 149918,
+        "position": 91
+      },
+      {
+        "token_id": 149984,
+        "position": 92
+      },
+      {
+        "token_id": 175018,
+        "position": 93
+      },
+      {
+        "token_id": 13,
+        "position": 94
+      },
+      {
+        "token_id": 1,
+        "position": 95
+      },
+      {
+        "token_id": 150078,
+        "position": 96
+      },
+      {
+        "token_id": 149884,
+        "position": 97
+      },
+      {
+        "token_id": 149878,
+        "position": 98
+      },
+      {
+        "token_id": 150377,
+        "position": 99
+      },
+      {
+        "token_id": 149890,
+        "position": 100
+      },
+      {
+        "token_id": 153043,
+        "position": 101
+      },
+      {
+        "token_id": 154621,
+        "position": 102
+      },
+      {
+        "token_id": 161371,
+        "position": 103
+      },
+      {
+        "token_id": 25,
+        "position": 104
+      },
+      {
+        "token_id": 149984,
+        "position": 105
+      },
+      {
+        "token_id": 152432,
+        "position": 106
+      },
+      {
+        "token_id": 149880,
+        "position": 107
+      },
+      {
+        "token_id": 149984,
+        "position": 108
+      },
+      {
+        "token_id": 175018,
+        "position": 109
+      },
+      {
+        "token_id": 13,
+        "position": 110
+      },
+      {
+        "token_id": 170289,
+        "position": 111
+      },
+      {
+        "token_id": 150893,
+        "position": 112
+      },
+      {
+        "token_id": 152721,
+        "position": 113
+      },
+      {
+        "token_id": 11,
+        "position": 114
+      },
+      {
+        "token_id": 151967,
+        "position": 115
+      },
+      {
+        "token_id": 154621,
+        "position": 116
+      },
+      {
+        "token_id": 161371,
+        "position": 117
+      },
+      {
+        "token_id": 13,
+        "position": 118
+      },
+      {
+        "token_id": 150197,
+        "position": 119
+      },
+      {
+        "token_id": 150201,
+        "position": 120
+      },
+      {
+        "token_id": 149935,
+        "position": 121
+      },
+      {
+        "token_id": 156572,
+        "position": 122
+      },
+      {
+        "token_id": 13,
+        "position": 123
+      },
+      {
+        "token_id": 170289,
+        "position": 124
+      },
+      {
+        "token_id": 150657,
+        "position": 125
+      },
+      {
+        "token_id": 150261,
+        "position": 126
+      },
+      {
+        "token_id": 152432,
+        "position": 127
+      },
+      {
+        "token_id": 149880,
+        "position": 128
+      },
+      {
+        "token_id": 175018,
+        "position": 129
+      },
+      {
+        "token_id": 13,
+        "position": 130
+      },
+      {
+        "token_id": 168362,
+        "position": 131
+      },
+      {
+        "token_id": 153522,
+        "position": 132
+      },
+      {
+        "token_id": 151599,
+        "position": 133
+      },
+      {
+        "token_id": 151608,
+        "position": 134
+      },
+      {
+        "token_id": 13,
+        "position": 135
+      },
+      {
+        "token_id": 170248,
+        "position": 136
+      },
+      {
+        "token_id": 149911,
+        "position": 137
+      },
+      {
+        "token_id": 4123,
+        "position": 138
+      },
+      {
+        "token_id": 13,
+        "position": 139
+      },
+      {
+        "token_id": 174520,
+        "position": 140
+      },
+      {
+        "token_id": 149923,
+        "position": 141
+      },
+      {
+        "token_id": 158366,
+        "position": 142
+      },
+      {
+        "token_id": 151955,
+        "position": 143
+      },
+      {
+        "token_id": 153522,
+        "position": 144
+      },
+      {
+        "token_id": 13,
+        "position": 145
+      },
+      {
+        "token_id": 154879,
+        "position": 146
+      },
+      {
+        "token_id": 150893,
+        "position": 147
+      },
+      {
+        "token_id": 25,
+        "position": 148
+      },
+      {
+        "token_id": 149904,
+        "position": 149
+      },
+      {
+        "token_id": 150261,
+        "position": 150
+      },
+      {
+        "token_id": 149876,
+        "position": 151
+      },
+      {
+        "token_id": 152432,
+        "position": 152
+      },
+      {
+        "token_id": 149880,
+        "position": 153
+      },
+      {
+        "token_id": 149876,
+        "position": 154
+      },
+      {
+        "token_id": 175018,
+        "position": 155
+      },
+      {
+        "token_id": 26,
+        "position": 156
+      },
+      {
+        "token_id": 150471,
+        "position": 157
+      },
+      {
+        "token_id": 150460,
+        "position": 158
+      },
+      {
+        "token_id": 11,
+        "position": 159
+      },
+      {
+        "token_id": 149951,
+        "position": 160
+      },
+      {
+        "token_id": 6,
+        "position": 161
+      },
+      {
+        "token_id": 83,
+        "position": 162
+      },
+      {
+        "token_id": 151967,
+        "position": 163
+      },
+      {
+        "token_id": 220,
+        "position": 164
+      },
+      {
+        "token_id": 37304,
+        "position": 165
+      },
+      {
+        "token_id": 13,
+        "position": 166
+      },
+      {
+        "token_id": 179027,
+        "position": 167
+      },
+      {
+        "token_id": 151974,
+        "position": 168
+      },
+      {
+        "token_id": 149887,
+        "position": 169
+      },
+      {
+        "token_id": 152662,
+        "position": 170
+      },
+      {
+        "token_id": 13,
+        "position": 171
+      },
+      {
+        "token_id": 200010,
+        "position": 172
+      },
+      {
+        "token_id": 200001,
+        "position": 173
+      },
+      {
+        "token_id": 200004,
+        "position": 174
+      },
+      {
+        "token_id": 40,
+        "position": 175
+      },
+      {
+        "token_id": 150261,
+        "position": 176
+      },
+      {
+        "token_id": 150103,
+        "position": 177
+      },
+      {
+        "token_id": 152662,
+        "position": 178
+      },
+      {
+        "token_id": 25,
+        "position": 179
+      },
+      {
+        "token_id": 149984,
+        "position": 180
+      },
+      {
+        "token_id": 152432,
+        "position": 181
+      },
+      {
+        "token_id": 149941,
+        "position": 182
+      },
+      {
+        "token_id": 23064,
+        "position": 183
+      },
+      {
+        "token_id": 261,
+        "position": 184
+      },
+      {
+        "token_id": 160983,
+        "position": 185
+      },
+      {
+        "token_id": 150081,
+        "position": 186
+      },
+      {
+        "token_id": 149880,
+        "position": 187
+      },
+      {
+        "token_id": 149984,
+        "position": 188
+      },
+      {
+        "token_id": 175018,
+        "position": 189
+      },
+      {
+        "token_id": 149884,
+        "position": 190
+      },
+      {
+        "token_id": 154621,
+        "position": 191
+      },
+      {
+        "token_id": 13,
+        "position": 192
+      },
+      {
+        "token_id": 172858,
+        "position": 193
+      },
+      {
+        "token_id": 150460,
+        "position": 194
+      },
+      {
+        "token_id": 11,
+        "position": 195
+      },
+      {
+        "token_id": 149904,
+        "position": 196
+      },
+      {
+        "token_id": 149951,
+        "position": 197
+      },
+      {
+        "token_id": 23064,
+        "position": 198
+      },
+      {
+        "token_id": 83,
+        "position": 199
+      },
+      {
+        "token_id": 151608,
+        "position": 200
+      },
+      {
+        "token_id": 149984,
+        "position": 201
+      },
+      {
+        "token_id": 220,
+        "position": 202
+      },
+      {
+        "token_id": 37304,
+        "position": 203
+      },
+      {
+        "token_id": 158555,
+        "position": 204
+      },
+      {
+        "token_id": 149921,
+        "position": 205
+      },
+      {
+        "token_id": 13,
+        "position": 206
+      },
+      {
+        "token_id": 200010,
+        "position": 207
+      },
+      {
+        "token_id": 200006,
+        "position": 208
+      }
+    ],
+    "native": {
+      "request_id": "4698963720d742399e372f5d1f66b5b6",
+      "namespace": "moc-control",
+      "route": "inkling",
+      "runtime": "inkling-observer-v1",
+      "eligible": false,
+      "recorded": false,
+      "lookup_us": 0,
+      "record_us": 0,
+      "before": {
+        "paths": 0,
+        "edges": 0,
+        "nodes": 0,
+        "file_bytes": 0,
+        "payload_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "after": {
+        "paths": 0,
+        "edges": 0,
+        "nodes": 0,
+        "file_bytes": 0,
+        "payload_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "prompt_rows": 69,
+      "decode_rows": 139,
+      "prompt_ids": [
+        200002,
+        200004,
+        3256,
+        149876,
+        150409,
+        6,
+        82,
+        151501,
+        152721,
+        13,
+        150078,
+        149884,
+        149878,
+        150311,
+        162956,
+        150471,
+        149878,
+        153457,
+        152206,
+        12,
+        822,
+        151955,
+        149918,
+        149916,
+        150641,
+        175585,
+        13,
+        150271,
+        151528,
+        161371,
+        149914,
+        154621,
+        11,
+        151967,
+        150190,
+        13,
+        200010,
+        200002,
+        200004,
+        34182,
+        279,
+        154554,
+        150628,
+        25,
+        220,
+        15,
+        200010,
+        200000,
+        200004,
+        30970,
+        220,
+        37304,
+        158555,
+        149876,
+        154621,
+        175018,
+        30,
+        149904,
+        160773,
+        6,
+        83,
+        150330,
+        149984,
+        152432,
+        149918,
+        149984,
+        175018,
+        13,
+        200010
+      ],
+      "elapsed_us": 2779625
+    },
+    "engine_timings": {
+      "cache_n": 0,
+      "prompt_n": 69,
+      "prompt_ms": 677.315,
+      "prompt_per_token_ms": 9.816159420289855,
+      "prompt_per_second": 101.87283612499354,
+      "predicted_n": 140,
+      "predicted_ms": 2102.024,
+      "predicted_per_token_ms": 15.122474820143884,
+      "predicted_per_second": 66.12674260617386
+    },
+    "prompt_rows": 69,
+    "decode_rows": 139,
+    "before": {
+      "paths": 0,
+      "edges": 0,
+      "nodes": 0,
+      "file_bytes": 0,
+      "payload_bytes": 0,
+      "reserved_bytes": 0
+    },
+    "after": {
+      "paths": 0,
+      "edges": 0,
+      "nodes": 0,
+      "file_bytes": 0,
+      "payload_bytes": 0,
+      "reserved_bytes": 0
+    },
+    "lookup_us": 0,
+    "record_us": 0,
+    "teacher_provider": "Inkling 2 Mini",
+    "teacher_adapter": "native"
+  },
+  "elapsed_ms": 2824.667068,
+  "router_feedback": {
+    "decision": "queued",
+    "id": "9037172508ed702074c366c588f2d7357d584d7ad6b2d3a2c1ca8a775fc00d76",
+    "work_id": "9037172508ed702074c366c588f2d7357d584d7ad6b2d3a2c1ca8a775fc00d76"
+  }
+}

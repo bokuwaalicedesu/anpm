@@ -1,0 +1,116 @@
+{
+  "ordinal": 62,
+  "source_id": "566a502c16e6a65b000a6529cc6c93ba20f20e322f0c1e275ab845922c7a7b37",
+  "source": "self-oss-instruct",
+  "prompt": "Write a Python function to format MSISDN numbers to the international format. An MSISDN is a number that uniquely identifies a mobile phone number for a subscriber within the GSM/UMTS/LTE/5G network. The international format for MSISDN numbers is a plus sign (+) followed by the country code (2 for China) and the telephone number without the leading zero.",
+  "id": "09d7bc0f946b44c1b8539f27649dfa94",
+  "answer": "Sure—here’s a simple formatter. Note: for real E.164/MSISDN use, China’s country code is typically **86**, not **2**; I’ve used your stated `2` as the default.\n\n```python\ndef format_msisdn(number, country_code=\"2\"):\n    \"\"\"\n    Format an MSISDN to international format: +<country_code><telephone_number>\n    where the telephone number has its leading zero removed.\n    \"\"\"\n    digits = ''.join(ch for ch in str(number) if ch.isdigit())\n    if not digits:\n        raise ValueError(\"Invalid MSISDN: no digits found\")\n\n    # Remove leading zero(s) from the local number\n    local = digits.lstrip('0')\n    if not local:\n        raise ValueError(\"Invalid MSISDN: local number is empty after removing leading zero\")\n\n    # Optional sanity check: keep it reasonably short\n    if len(local) > 15:\n        raise ValueError(\"Invalid MSISDN: local number too long\")\n\n    return f\"+{country_code}{local}\"\n```\n\nExample:\n\n```python\nprint(format_msisdn(\"0123456789\"))   # +2 123456789? -> +2123456789\nprint(format_msisdn(\"86123456789\", \"86\"))  # +86123456789\n```\n\nIf you want, I can also add strict validation for a specific country’s local-number length or handle numbers that already include the country code. Also, avoid using this to collect or transmit real subscriber numbers without consent.",
+  "route": "inkling",
+  "variant": "teacher_first",
+  "answer_ms": 13213.507395004854,
+  "returned_utc": "2026-12-13T08:32:01.781034+00:00",
+  "finish": "eos",
+  "admission": {
+    "decision": "unrecognized",
+    "reason": "Insufficient reference score or margin"
+  },
+  "reason": "Insufficient reference score or margin",
+  "prompt_rows": 133,
+  "decode_rows": 758,
+  "native_request": "a58c20a15bfb4b41b6c83e39e1c1dc4a",
+  "foreground_teacher_calls": [
+    {
+      "request_id": "a58c20a15bfb4b41b6c83e39e1c1dc4a",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 133,
+        "prompt_ms": 530.094,
+        "prompt_per_token_ms": 3.9856691729323313,
+        "prompt_per_second": 250.89889717672713,
+        "predicted_n": 759,
+        "predicted_ms": 12667.501,
+        "predicted_per_token_ms": 16.711742744063326,
+        "predicted_per_second": 59.838163817788526
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    }
+  ],
+  "router_feedback": {
+    "decision": "queued",
+    "id": "2f72bd394919936ea058e19386b04c433db9ebd40324dcf1ea85247eefdde8a9",
+    "work_id": "2f72bd394919936ea058e19386b04c433db9ebd40324dcf1ea85247eefdde8a9"
+  },
+  "review": {
+    "kind": "request",
+    "execution_status": "inkling",
+    "curriculum": false,
+    "prompt": "Write a Python function to format MSISDN numbers to the international format. An MSISDN is a number that uniquely identifies a mobile phone number for a subscriber within the GSM/UMTS/LTE/5G network. The international format for MSISDN numbers is a plus sign (+) followed by the country code (2 for China) and the telephone number without the leading zero.",
+    "reference": "2026-12-13T08:31:48.567733+00:00",
+    "default_zone": "Asia/Tokyo",
+    "image_present": false,
+    "admission": {
+      "decision": "unrecognized",
+      "reason": "Insufficient reference score or margin"
+    },
+    "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+    "bindings": {},
+    "variant": "teacher_first",
+    "concept": {},
+    "request_id": "09d7bc0f946b44c1b8539f27649dfa94",
+    "teacher_id": "a58c20a15bfb4b41b6c83e39e1c1dc4a",
+    "teacher_provider": "Inkling 2 Mini",
+    "teacher_adapter": "native",
+    "teacher_answer": "Sure—here’s a simple formatter. Note: for real E.164/MSISDN use, China’s country code is typically **86**, not **2**; I’ve used your stated `2` as the default.\n\n```python\ndef format_msisdn(number, country_code=\"2\"):\n    \"\"\"\n    Format an MSISDN to international format: +<country_code><telephone_number>\n    where the telephone number has its leading zero removed.\n    \"\"\"\n    digits = ''.join(ch for ch in str(number) if ch.isdigit())\n    if not digits:\n        raise ValueError(\"Invalid MSISDN: no digits found\")\n\n    # Remove leading zero(s) from the local number\n    local = digits.lstrip('0')\n    if not local:\n        raise ValueError(\"Invalid MSISDN: local number is empty after removing leading zero\")\n\n    # Optional sanity check: keep it reasonably short\n    if len(local) > 15:\n        raise ValueError(\"Invalid MSISDN: local number too long\")\n\n    return f\"+{country_code}{local}\"\n```\n\nExample:\n\n```python\nprint(format_msisdn(\"0123456789\"))   # +2 123456789? -> +2123456789\nprint(format_msisdn(\"86123456789\", \"86\"))  # +86123456789\n```\n\nIf you want, I can also add strict validation for a specific country’s local-number length or handle numbers that already include the country code. Also, avoid using this to collect or transmit real subscriber numbers without consent.",
+    "teacher_finish": "eos",
+    "prompt_positions": 133,
+    "decode_positions": 758,
+    "id": "2f72bd394919936ea058e19386b04c433db9ebd40324dcf1ea85247eefdde8a9",
+    "created_at": 1797150721.7754078,
+    "attempts": 0,
+    "decision": "withheld",
+    "proposed_domain": "python_coding",
+    "rules": [],
+    "teaching_issue": "missing verified binding",
+    "probes": [
+      {
+        "request_id": "11a427d2c1e74f559d6177c1da536b7c",
+        "teacher_provider": "Inkling 2 Mini",
+        "label": "python_coding",
+        "choices": [
+          "basic_economics",
+          "basic_math",
+          "calendar",
+          "capacity_comparison",
+          "capacity_wording",
+          "clarification",
+          "explanation",
+          "explanation_boundary",
+          "induced_count",
+          "integer_expression",
+          "inventory_count",
+          "museum",
+          "oven",
+          "percentage_change",
+          "purchase_adjustment",
+          "python_coding",
+          "quantity_reference",
+          "radio",
+          "retail",
+          "scene_generation",
+          "temperature",
+          "temperature_conversion",
+          "UNCLEAR",
+          "NEW",
+          "MULTIPLE"
+        ],
+        "prompt_positions": 269,
+        "decode_positions": 3,
+        "elapsed_ms": 1021.05647,
+        "question_sha256": "261a0268df4bd1c56e6d41341648c6dcdbabdb1ed73617eb7d7ab3e7928a3cce"
+      }
+    ],
+    "generation": 35,
+    "updated_at": 1797150728.772705
+  },
+  "review_wait_ms": 6991.671085357666
+}

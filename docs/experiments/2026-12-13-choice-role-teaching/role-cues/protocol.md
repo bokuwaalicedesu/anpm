@@ -1,0 +1,5 @@
+# Can local language cues identify operands on unseen wording?
+
+This diagnostic predicts two integers. It has no permission to answer or to decide whether the ordered counting graph applies. Its only supervision comes from source spans that survived normal Inkling qualification. Candidate spans use the same tokenization as the teaching worker. Features cover the neighboring words, their offsets and adjacent word pairs within a three-word window. A simple plural-suffix normalization is shared across all words. The model compares each feature's observed support for choices, slots and other numbers. A candidate pair needs positive support for both arguments and a score margin above 0.5 over alternatives. No source-answer value or answer key is used for prediction.
+
+The feature policy and decision threshold were frozen before an independent evaluator ran it on the evaluation or reserve prompts. Report exact choice-and-slot pairs on supported questions, misses and abstentions. Count predictions on the controls separately. A plausible pair alone grants zero local-answer credit, because the same pair can occur in a no-repetition or unordered problem.

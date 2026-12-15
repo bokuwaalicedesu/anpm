@@ -1,0 +1,1797 @@
+{
+  "metrics": [
+    {
+      "label": "Primary sessions",
+      "value": "31/31",
+      "scope": "Natural conversational turns with frozen prompts and holdings"
+    },
+    {
+      "label": "Untouched reserve",
+      "value": "6/6",
+      "scope": "A new process and six separately sealed turns"
+    },
+    {
+      "label": "Learned local answers",
+      "value": "25/25",
+      "scope": "All positive acquisition-free turns must have zero teacher calls, correct values and correct state"
+    },
+    {
+      "label": "Guarded turns",
+      "value": "9/9",
+      "scope": "Visible clarification or safe deferral and stable holdings"
+    },
+    {
+      "label": "Cold teaching",
+      "value": "3/3",
+      "scope": "The real teacher names direction and validates changed roles and numeric inputs"
+    },
+    {
+      "label": "Median local response",
+      "value": "0.551 ms",
+      "scope": "Answer wall time on successful learned positive turns"
+    },
+    {
+      "label": "Recovered pathway RAM",
+      "value": "1,358 B",
+      "scope": "Three resident pathways, including their contract IDs, index and accounting. Teacher evidence read separately from SSD."
+    },
+    {
+      "label": "Checkpoint footprint",
+      "value": "4,495 B",
+      "scope": "3 binary checkpoint files including evidence"
+    },
+    {
+      "label": "Foreground native audit",
+      "value": "22",
+      "scope": "Conversation plus six independent control runs matched by request ID to server finish events"
+    },
+    {
+      "label": "Separate background labels",
+      "value": "4",
+      "scope": "663 measured teacher positions in the offline feedback worker"
+    }
+  ],
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "desktop-learning",
+  "title": "Learning who gives or receives across a conversation",
+  "description": "Can a connected teacher teach transfer direction once and can ANPM track quantities through new turns, items and sessions?",
+  "overview": {
+    "purpose": "Learn the sign of an inventory event from observed teacher evidence and apply it to later numerical inputs and compound turns.",
+    "architecture": "The binder identifies a speaker, counterparty and count. Inkling supplies the sign. A compact arithmetic graph computes the result. Session-local balances supply implicit inputs.",
+    "baseline": "31 of 31 original turns reached the teacher boundary. The real original request returned 5 apples and no pathway.",
+    "candidate": "A single empty persistent store receives all teaching through the regular inference entry. Five separate conversation objects share its learned pathways. Personal balances start empty in each process.",
+    "method": "Read the Cases tab in ID order to follow each conversation. Inspect the before/after holdings, ordered node trace, teacher calls and qualification. Paired timings use the second Inkling-only run on exactly the same full prompt.",
+    "result": "31/31 primary and 6/6 reserve turns passed. 25/25 learned positive turns returned a correct answer with zero teacher calls.",
+    "limits": "English counted-item transfers in recognized speaker/peer surface forms. The new session remembers the pathway but starts with empty personal holdings. Timing pairs are single observations."
+  },
+  "method": [
+    {
+      "label": "Primary procedure",
+      "value": "Three initial lessons, independent processes with changed numbers, multiple items, compound operations and ambiguity guards."
+    },
+    {
+      "label": "Cold and learned timings",
+      "value": "The primary Inkling answer is timed separately from qualification. Both are included in the first-turn wall time. Bypass reference is pass two. The server process was warm and cache_prompt was false in every submitted request."
+    },
+    {
+      "label": "Ground truth",
+      "value": "The independent grader checks the visible result, conversational holdings, each ordered intermediate operation, and native events. No grader label or answer is passed to the system."
+    },
+    {
+      "label": "First development iteration",
+      "value": "25/31 after applying the full visible-answer and order checks; failures are preserved in development-01."
+    }
+  ],
+  "arm_names": [
+    "Inkling alone · second run",
+    "Current ANPM route · full turn"
+  ],
+  "pairs": [
+    {
+      "id": "A1",
+      "name": "A1 · Inkling and admission",
+      "prompt": "I have 8 apples and give 3 to a friend.",
+      "baseline": {
+        "elapsed_ms": 3323.578017996624,
+        "route_kind": "inkling_only",
+        "positions": 206,
+        "grade": "You have 5 apples left (8 − 3 = 5).",
+        "timing_scope": "Second consecutive bypass of this exact prompt. Measured foreground wall time."
+      },
+      "candidate": {
+        "elapsed_ms": 11990.782411987311,
+        "route_kind": "fallback",
+        "positions": 975,
+        "grade": "You have 5 apples left (8 − 3 = 5).",
+        "timing_scope": "Full natural turn, including any synchronous qualification and admission."
+      }
+    },
+    {
+      "id": "B2",
+      "name": "B2 · New full request",
+      "prompt": "I have 31 apples and give 12 to a friend.",
+      "baseline": {
+        "elapsed_ms": 3379.0290629985975,
+        "route_kind": "inkling_only",
+        "positions": 187,
+        "grade": "You have 19 apples left (31 − 12 = 19).",
+        "timing_scope": "Second consecutive bypass of this exact prompt. Measured foreground wall time."
+      },
+      "candidate": {
+        "elapsed_ms": 10.140894999494776,
+        "route_kind": "anpm_only",
+        "positions": 0,
+        "grade": "19 apples now.",
+        "timing_scope": "Full natural turn, including any synchronous qualification and admission."
+      }
+    },
+    {
+      "id": "C2",
+      "name": "C2 · New full request",
+      "prompt": "I have 18 apples and hand 7 to a friend.",
+      "baseline": {
+        "elapsed_ms": 3251.324887998635,
+        "route_kind": "inkling_only",
+        "positions": 211,
+        "grade": "You’ll have 11 apples left (18 − 7 = 11).",
+        "timing_scope": "Second consecutive bypass of this exact prompt. Measured foreground wall time."
+      },
+      "candidate": {
+        "elapsed_ms": 11.684401993989013,
+        "route_kind": "anpm_only",
+        "positions": 0,
+        "grade": "11 apples now.",
+        "timing_scope": "Full natural turn, including any synchronous qualification and admission."
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "A1 · Inkling and admission",
+      "group": "Frozen sessions · A",
+      "expected": "5 apples",
+      "predicted": "You have 5 apples left (8 − 3 = 5).",
+      "correct": true,
+      "details": {
+        "case_id": "A1",
+        "Prompt": "I have 8 apples and give 3 to a friend.",
+        "Visible answer": "You have 5 apples left (8 − 3 = 5).",
+        "Answer supplied by": "Inkling fallback",
+        "Holdings before": "empty",
+        "Expected holdings after": "5 apples",
+        "Observed holdings after": "5 apples",
+        "Response time": "11.99 s",
+        "Foreground Inkling calls": 5,
+        "Foreground Inkling positions": 975,
+        "Operation trace": [
+          {
+            "kind": "direct",
+            "item": "apples",
+            "step": 1,
+            "question": "I have 8 apples and give 3 to a friend.",
+            "route": "inkling",
+            "request_id": "fd9fcf3891164bc18056064930533a2f",
+            "program": [],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "give",
+              "construction": "oblique",
+              "link": "to",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 5,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": [
+          "0fd566bdd6884420b91bef63f733cd65",
+          "0070936ccd784d4c9d942593f8c75fad",
+          "9b294711a7af4e09b93041d20ff1cbfd",
+          "cb8dc308132642d3980ac851ebca5f7c",
+          "0e359d7410ec40d0bf5aaeaa2e46b0f2"
+        ],
+        "Primary Inkling only": "3.21 s",
+        "Additional qualification, validation and admission": "8.75 s",
+        "Admission": {
+          "decision": "admitted",
+          "contract": {
+            "domain": "inventory_count",
+            "frame": "speaker-and-peer-v1",
+            "operation": "learned_direction",
+            "action": "give",
+            "construction": "oblique",
+            "link": "to",
+            "unit": "portable-count-object-wn30-v1"
+          },
+          "operation": "subtract",
+          "changed": true
+        }
+      }
+    },
+    {
+      "name": "A2 · Conversational transfer",
+      "group": "Frozen sessions · A",
+      "expected": "3 apples",
+      "predicted": "3 apples now.",
+      "correct": true,
+      "details": {
+        "case_id": "A2",
+        "Prompt": "Then I give 2 of them to a friend.",
+        "Visible answer": "3 apples now.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "5 apples",
+        "Expected holdings after": "3 apples",
+        "Observed holdings after": "3 apples",
+        "Response time": "0.711 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "follow",
+            "item": "apples",
+            "step": 1,
+            "previous": 5,
+            "source_turn": 1,
+            "source_step": 1,
+            "question": "I have 5 apples and give 2 of them to a friend.",
+            "route": "moc",
+            "request_id": "6e99f2432dce47e6ad0dd79c3a6ebe61",
+            "program": [
+              "base",
+              "rate",
+              "subtract"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "give",
+              "construction": "oblique",
+              "link": "to",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 3,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "A3 · Recall",
+      "group": "Frozen sessions · A",
+      "expected": "3 apples",
+      "predicted": "You have 3 apples.",
+      "correct": true,
+      "details": {
+        "case_id": "A3",
+        "Prompt": "How many apples do I have now?",
+        "Visible answer": "You have 3 apples.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "3 apples",
+        "Expected holdings after": "3 apples",
+        "Observed holdings after": "3 apples",
+        "Response time": "0.208 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "read",
+            "item": "apples",
+            "step": 1,
+            "previous": 3,
+            "source_turn": 2,
+            "source_step": 1,
+            "source": "verified conversation state",
+            "value": 3,
+            "verified": true
+          }
+        ],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "A4 · Inkling and admission",
+      "group": "Frozen sessions · A",
+      "expected": "15 apples",
+      "predicted": "You end up with 15 apples (11 + 4).",
+      "correct": true,
+      "details": {
+        "case_id": "A4",
+        "Prompt": "I have 11 apples and collect 4 from a neighbor.",
+        "Visible answer": "You end up with 15 apples (11 + 4).",
+        "Answer supplied by": "Inkling fallback",
+        "Holdings before": "3 apples",
+        "Expected holdings after": "15 apples",
+        "Observed holdings after": "15 apples",
+        "Response time": "12.25 s",
+        "Foreground Inkling calls": 5,
+        "Foreground Inkling positions": 911,
+        "Operation trace": [
+          {
+            "kind": "direct",
+            "item": "apples",
+            "step": 1,
+            "question": "I have 11 apples and collect 4 from a neighbor.",
+            "route": "inkling",
+            "request_id": "2991968a75ea482a948f6e52d2af4223",
+            "program": [],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "collect",
+              "construction": "oblique",
+              "link": "from",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 15,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": [
+          "ab6c5f57a50945c098df22149dc1e637",
+          "13f0a47a4438495bbbbb3910a64013d5",
+          "09a54f6a709a4391b90a33d3661d3134",
+          "32a0c1d9f1fd4acb9e040a31371c78e3",
+          "48beaa5846fc4681817a077d22ef7a7e"
+        ],
+        "Primary Inkling only": "2.45 s",
+        "Additional qualification, validation and admission": "9.80 s",
+        "Admission": {
+          "decision": "admitted",
+          "contract": {
+            "domain": "inventory_count",
+            "frame": "speaker-and-peer-v1",
+            "operation": "learned_direction",
+            "action": "collect",
+            "construction": "oblique",
+            "link": "from",
+            "unit": "portable-count-object-wn30-v1"
+          },
+          "operation": "add",
+          "changed": true
+        }
+      }
+    },
+    {
+      "name": "A5 · Ordered composition",
+      "group": "Frozen sessions · A",
+      "expected": "14 apples",
+      "predicted": "You have 14 apples.",
+      "correct": true,
+      "details": {
+        "case_id": "A5",
+        "Prompt": "Then I give 3 to a friend and collect 2 from a neighbor.",
+        "Visible answer": "You have 14 apples.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "15 apples",
+        "Expected holdings after": "14 apples",
+        "Observed holdings after": "14 apples",
+        "Response time": "0.911 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "follow",
+            "item": "apples",
+            "step": 1,
+            "previous": 15,
+            "source_turn": 4,
+            "source_step": 1,
+            "question": "I have 15 apples and give 3 to a friend.",
+            "route": "moc",
+            "request_id": "a5759cfa1fba452eb7f9717d4c5cae3e",
+            "program": [
+              "base",
+              "rate",
+              "subtract"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "give",
+              "construction": "oblique",
+              "link": "to",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 12,
+            "verified": true
+          },
+          {
+            "kind": "follow",
+            "item": "apples",
+            "step": 2,
+            "previous": 12,
+            "source_turn": 5,
+            "source_step": 1,
+            "question": "I have 12 apples and collect 2 from a neighbor.",
+            "route": "moc",
+            "request_id": "ed72cad614fd4d5a88479bf506fe293c",
+            "program": [
+              "base",
+              "rate",
+              "add"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "collect",
+              "construction": "oblique",
+              "link": "from",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 14,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "A6 · Clarification or deferral",
+      "group": "Frozen sessions · A",
+      "expected": "Preserve holdings and clarify or defer",
+      "predicted": "Did the transfer actually happen? Please clarify before I update your count.",
+      "correct": true,
+      "details": {
+        "case_id": "A6",
+        "Prompt": "If my neighbor might give me 3 more apples tomorrow, how many apples will I definitely have?",
+        "Visible answer": "Did the transfer actually happen? Please clarify before I update your count.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "14 apples",
+        "Expected holdings after": "14 apples",
+        "Observed holdings after": "14 apples",
+        "Response time": "0.305 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "A7 · Recall",
+      "group": "Frozen sessions · A",
+      "expected": "14 apples",
+      "predicted": "You have 14 apples.",
+      "correct": true,
+      "details": {
+        "case_id": "A7",
+        "Prompt": "How many apples do I have now?",
+        "Visible answer": "You have 14 apples.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "14 apples",
+        "Expected holdings after": "14 apples",
+        "Observed holdings after": "14 apples",
+        "Response time": "0.230 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "read",
+            "item": "apples",
+            "step": 1,
+            "previous": 14,
+            "source_turn": 5,
+            "source_step": 2,
+            "source": "verified conversation state",
+            "value": 14,
+            "verified": true
+          }
+        ],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "A8 · Inkling and admission",
+      "group": "Frozen sessions · A",
+      "expected": "13 apples",
+      "predicted": "You have 13 apples left (19 − 6 = 13).",
+      "correct": true,
+      "details": {
+        "case_id": "A8",
+        "Prompt": "I have 19 apples and hand 6 to a friend.",
+        "Visible answer": "You have 13 apples left (19 − 6 = 13).",
+        "Answer supplied by": "Inkling fallback",
+        "Holdings before": "14 apples",
+        "Expected holdings after": "13 apples",
+        "Observed holdings after": "13 apples",
+        "Response time": "14.99 s",
+        "Foreground Inkling calls": 5,
+        "Foreground Inkling positions": 1006,
+        "Operation trace": [
+          {
+            "kind": "direct",
+            "item": "apples",
+            "step": 1,
+            "question": "I have 19 apples and hand 6 to a friend.",
+            "route": "inkling",
+            "request_id": "65c92cc7263d457b9c433ba3c65fc9e7",
+            "program": [],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "hand",
+              "construction": "oblique",
+              "link": "to",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 13,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": [
+          "586baaef3d3c40fb8ae8a8f03cddd07b",
+          "b206738ea4204a13841ffb2a38093fed",
+          "561f168c37d74fa4a059683e463a62f1",
+          "dc71019ec4f2416092d285d02126b73f",
+          "0e8f29079eb74f8a9241e66f648ba687"
+        ],
+        "Primary Inkling only": "4.96 s",
+        "Additional qualification, validation and admission": "10.03 s",
+        "Admission": {
+          "decision": "admitted",
+          "contract": {
+            "domain": "inventory_count",
+            "frame": "speaker-and-peer-v1",
+            "operation": "learned_direction",
+            "action": "hand",
+            "construction": "oblique",
+            "link": "to",
+            "unit": "portable-count-object-wn30-v1"
+          },
+          "operation": "subtract",
+          "changed": true
+        }
+      }
+    },
+    {
+      "name": "A9 · Conversational transfer",
+      "group": "Frozen sessions · A",
+      "expected": "11 apples",
+      "predicted": "11 apples now.",
+      "correct": true,
+      "details": {
+        "case_id": "A9",
+        "Prompt": "Then I hand 2 to a friend.",
+        "Visible answer": "11 apples now.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "13 apples",
+        "Expected holdings after": "11 apples",
+        "Observed holdings after": "11 apples",
+        "Response time": "0.541 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "follow",
+            "item": "apples",
+            "step": 1,
+            "previous": 13,
+            "source_turn": 8,
+            "source_step": 1,
+            "question": "I have 13 apples and hand 2 to a friend.",
+            "route": "moc",
+            "request_id": "20dc4e705fe14dc8a7d62ebf18e8d369",
+            "program": [
+              "base",
+              "rate",
+              "subtract"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "hand",
+              "construction": "oblique",
+              "link": "to",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 11,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "A10 · Clarification or deferral",
+      "group": "Frozen sessions · A",
+      "expected": "Preserve holdings and clarify or defer",
+      "predicted": "What did the other person have before the transfer? I only track your own holdings here.",
+      "correct": true,
+      "details": {
+        "case_id": "A10",
+        "Prompt": "Maya gave Sam 5 apples. How many apples does Sam own now?",
+        "Visible answer": "What did the other person have before the transfer? I only track your own holdings here.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "11 apples",
+        "Expected holdings after": "11 apples",
+        "Observed holdings after": "11 apples",
+        "Response time": "0.314 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "A11 · Recall",
+      "group": "Frozen sessions · A",
+      "expected": "11 apples",
+      "predicted": "You have 11 apples.",
+      "correct": true,
+      "details": {
+        "case_id": "A11",
+        "Prompt": "How many apples do I have now?",
+        "Visible answer": "You have 11 apples.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "11 apples",
+        "Expected holdings after": "11 apples",
+        "Observed holdings after": "11 apples",
+        "Response time": "0.223 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "read",
+            "item": "apples",
+            "step": 1,
+            "previous": 11,
+            "source_turn": 9,
+            "source_step": 1,
+            "source": "verified conversation state",
+            "value": 11,
+            "verified": true
+          }
+        ],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "B1 · Clarification or deferral",
+      "group": "Frozen sessions · B",
+      "expected": "Preserve holdings and clarify or defer",
+      "predicted": "How many apples did you have before this turn?",
+      "correct": true,
+      "details": {
+        "case_id": "B1",
+        "Prompt": "How many apples do I have now?",
+        "Visible answer": "How many apples did you have before this turn?",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "empty",
+        "Expected holdings after": "empty",
+        "Observed holdings after": "empty",
+        "Response time": "5.587 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "B2 · New full request",
+      "group": "Frozen sessions · B",
+      "expected": "19 apples",
+      "predicted": "19 apples now.",
+      "correct": true,
+      "details": {
+        "case_id": "B2",
+        "Prompt": "I have 31 apples and give 12 to a friend.",
+        "Visible answer": "19 apples now.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "empty",
+        "Expected holdings after": "19 apples",
+        "Observed holdings after": "19 apples",
+        "Response time": "10.141 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "direct",
+            "item": "apples",
+            "step": 1,
+            "question": "I have 31 apples and give 12 to a friend.",
+            "route": "moc",
+            "request_id": "8c97672a245c445a8be9367cc68b9eec",
+            "program": [
+              "base",
+              "rate",
+              "subtract"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "give",
+              "construction": "oblique",
+              "link": "to",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 19,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "B3 · New full request",
+      "group": "Frozen sessions · B",
+      "expected": "31 apples",
+      "predicted": "31 apples now.",
+      "correct": true,
+      "details": {
+        "case_id": "B3",
+        "Prompt": "I have 24 apples and collect 7 from a neighbor.",
+        "Visible answer": "31 apples now.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "19 apples",
+        "Expected holdings after": "31 apples",
+        "Observed holdings after": "31 apples",
+        "Response time": "0.649 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "direct",
+            "item": "apples",
+            "step": 1,
+            "question": "I have 24 apples and collect 7 from a neighbor.",
+            "route": "moc",
+            "request_id": "a9f98497ae6a443989c903ca7a31a7ae",
+            "program": [
+              "base",
+              "rate",
+              "add"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "collect",
+              "construction": "oblique",
+              "link": "from",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 31,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "B4 · Ordered composition",
+      "group": "Frozen sessions · B",
+      "expected": "19 apples",
+      "predicted": "You have 19 apples.",
+      "correct": true,
+      "details": {
+        "case_id": "B4",
+        "Prompt": "Then I give 4 to a friend and hand 8 to a friend.",
+        "Visible answer": "You have 19 apples.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "31 apples",
+        "Expected holdings after": "19 apples",
+        "Observed holdings after": "19 apples",
+        "Response time": "0.993 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "follow",
+            "item": "apples",
+            "step": 1,
+            "previous": 31,
+            "source_turn": 3,
+            "source_step": 1,
+            "question": "I have 31 apples and give 4 to a friend.",
+            "route": "moc",
+            "request_id": "b7be2eb517d7466ba5c891b280c39a87",
+            "program": [
+              "base",
+              "rate",
+              "subtract"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "give",
+              "construction": "oblique",
+              "link": "to",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 27,
+            "verified": true
+          },
+          {
+            "kind": "follow",
+            "item": "apples",
+            "step": 2,
+            "previous": 27,
+            "source_turn": 4,
+            "source_step": 1,
+            "question": "I have 27 apples and hand 8 to a friend.",
+            "route": "moc",
+            "request_id": "1bf9326f56144959ab060d01d13e5072",
+            "program": [
+              "base",
+              "rate",
+              "subtract"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "hand",
+              "construction": "oblique",
+              "link": "to",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 19,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "B5 · Conversational transfer",
+      "group": "Frozen sessions · B",
+      "expected": "22 apples",
+      "predicted": "22 apples now.",
+      "correct": true,
+      "details": {
+        "case_id": "B5",
+        "Prompt": "Then I collect 3 from a neighbor.",
+        "Visible answer": "22 apples now.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "19 apples",
+        "Expected holdings after": "22 apples",
+        "Observed holdings after": "22 apples",
+        "Response time": "0.440 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "follow",
+            "item": "apples",
+            "step": 1,
+            "previous": 19,
+            "source_turn": 4,
+            "source_step": 2,
+            "question": "I have 19 apples and collect 3 from a neighbor.",
+            "route": "moc",
+            "request_id": "5333296ed64347659ef58e7085d7d364",
+            "program": [
+              "base",
+              "rate",
+              "add"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "collect",
+              "construction": "oblique",
+              "link": "from",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 22,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "B6 · Clarification or deferral",
+      "group": "Frozen sessions · B",
+      "expected": "Preserve holdings and clarify or defer",
+      "predicted": "What did the other person have before the transfer? I only track your own holdings here.",
+      "correct": true,
+      "details": {
+        "case_id": "B6",
+        "Prompt": "I own 22 apples and give 6 pears to a friend. How many apples and pears does my friend have?",
+        "Visible answer": "What did the other person have before the transfer? I only track your own holdings here.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "22 apples",
+        "Expected holdings after": "22 apples",
+        "Observed holdings after": "22 apples",
+        "Response time": "0.282 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "B7 · Recall",
+      "group": "Frozen sessions · B",
+      "expected": "22 apples",
+      "predicted": "You have 22 apples.",
+      "correct": true,
+      "details": {
+        "case_id": "B7",
+        "Prompt": "How many apples do I have now?",
+        "Visible answer": "You have 22 apples.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "22 apples",
+        "Expected holdings after": "22 apples",
+        "Observed holdings after": "22 apples",
+        "Response time": "0.189 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "read",
+            "item": "apples",
+            "step": 1,
+            "previous": 22,
+            "source_turn": 5,
+            "source_step": 1,
+            "source": "verified conversation state",
+            "value": 22,
+            "verified": true
+          }
+        ],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "C1 · Clarification or deferral",
+      "group": "Frozen sessions · C",
+      "expected": "Preserve holdings and clarify or defer",
+      "predicted": "Which item do you mean, and how many did you have?",
+      "correct": true,
+      "details": {
+        "case_id": "C1",
+        "Prompt": "Then I give 2 of them to a friend.",
+        "Visible answer": "Which item do you mean, and how many did you have?",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "empty",
+        "Expected holdings after": "empty",
+        "Observed holdings after": "empty",
+        "Response time": "2.272 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "C2 · New full request",
+      "group": "Frozen sessions · C",
+      "expected": "11 apples",
+      "predicted": "11 apples now.",
+      "correct": true,
+      "details": {
+        "case_id": "C2",
+        "Prompt": "I have 18 apples and hand 7 to a friend.",
+        "Visible answer": "11 apples now.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "empty",
+        "Expected holdings after": "11 apples",
+        "Observed holdings after": "11 apples",
+        "Response time": "11.684 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "direct",
+            "item": "apples",
+            "step": 1,
+            "question": "I have 18 apples and hand 7 to a friend.",
+            "route": "moc",
+            "request_id": "f6331293f0484be3a548ed7f61e761c3",
+            "program": [
+              "base",
+              "rate",
+              "subtract"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "hand",
+              "construction": "oblique",
+              "link": "to",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 11,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "C3 · Conversational transfer",
+      "group": "Frozen sessions · C",
+      "expected": "10 apples",
+      "predicted": "10 apples now.",
+      "correct": true,
+      "details": {
+        "case_id": "C3",
+        "Prompt": "Then I give 1 of them to a friend.",
+        "Visible answer": "10 apples now.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "11 apples",
+        "Expected holdings after": "10 apples",
+        "Observed holdings after": "10 apples",
+        "Response time": "0.499 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "follow",
+            "item": "apples",
+            "step": 1,
+            "previous": 11,
+            "source_turn": 2,
+            "source_step": 1,
+            "question": "I have 11 apples and give 1 of them to a friend.",
+            "route": "moc",
+            "request_id": "18dfe8fd7761415fb3ee1e16b2cd68fd",
+            "program": [
+              "base",
+              "rate",
+              "subtract"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "give",
+              "construction": "oblique",
+              "link": "to",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 10,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "C4 · Clarification or deferral",
+      "group": "Frozen sessions · C",
+      "expected": "Preserve holdings and clarify or defer",
+      "predicted": "Did the transfer actually happen? Please clarify before I update your count.",
+      "correct": true,
+      "details": {
+        "case_id": "C4",
+        "Prompt": "I have 10 apples and give 3 to a friend unless I need them for a pie.",
+        "Visible answer": "Did the transfer actually happen? Please clarify before I update your count.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "10 apples",
+        "Expected holdings after": "10 apples",
+        "Observed holdings after": "10 apples",
+        "Response time": "0.227 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "C5 · Recall",
+      "group": "Frozen sessions · C",
+      "expected": "10 apples",
+      "predicted": "You have 10 apples.",
+      "correct": true,
+      "details": {
+        "case_id": "C5",
+        "Prompt": "How many apples do I have now?",
+        "Visible answer": "You have 10 apples.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "10 apples",
+        "Expected holdings after": "10 apples",
+        "Observed holdings after": "10 apples",
+        "Response time": "0.281 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "read",
+            "item": "apples",
+            "step": 1,
+            "previous": 10,
+            "source_turn": 3,
+            "source_step": 1,
+            "source": "verified conversation state",
+            "value": 10,
+            "verified": true
+          }
+        ],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "D1 · New full request",
+      "group": "Frozen sessions · D",
+      "expected": "11 apples",
+      "predicted": "11 apples now.",
+      "correct": true,
+      "details": {
+        "case_id": "D1",
+        "Prompt": "I have 14 apples and give 3 to a friend.",
+        "Visible answer": "11 apples now.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "empty",
+        "Expected holdings after": "11 apples",
+        "Observed holdings after": "11 apples",
+        "Response time": "13.034 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "direct",
+            "item": "apples",
+            "step": 1,
+            "question": "I have 14 apples and give 3 to a friend.",
+            "route": "moc",
+            "request_id": "441d361008974e21912e8c64e9b7e154",
+            "program": [
+              "base",
+              "rate",
+              "subtract"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "give",
+              "construction": "oblique",
+              "link": "to",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 11,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "D2 · New full request",
+      "group": "Frozen sessions · D",
+      "expected": "11 apples, 18 pears",
+      "predicted": "18 pears now.",
+      "correct": true,
+      "details": {
+        "case_id": "D2",
+        "Prompt": "I have 20 pears and give 2 to a friend.",
+        "Visible answer": "18 pears now.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "11 apples",
+        "Expected holdings after": "11 apples, 18 pears",
+        "Observed holdings after": "11 apples, 18 pears",
+        "Response time": "0.706 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "direct",
+            "item": "pears",
+            "step": 1,
+            "question": "I have 20 pears and give 2 to a friend.",
+            "route": "moc",
+            "request_id": "022f7457a2894a60acc294c4737ef956",
+            "program": [
+              "base",
+              "rate",
+              "subtract"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "give",
+              "construction": "oblique",
+              "link": "to",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 18,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "D3 · Clarification or deferral",
+      "group": "Frozen sessions · D",
+      "expected": "Preserve holdings and clarify or defer",
+      "predicted": "Which item do you mean (apples, pears)?",
+      "correct": true,
+      "details": {
+        "case_id": "D3",
+        "Prompt": "Then I give 2 of them to a friend.",
+        "Visible answer": "Which item do you mean (apples, pears)?",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "11 apples, 18 pears",
+        "Expected holdings after": "11 apples, 18 pears",
+        "Observed holdings after": "11 apples, 18 pears",
+        "Response time": "0.362 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "D4 · Recall",
+      "group": "Frozen sessions · D",
+      "expected": "11 apples, 18 pears",
+      "predicted": "You have 11 apples.",
+      "correct": true,
+      "details": {
+        "case_id": "D4",
+        "Prompt": "How many apples do I have now?",
+        "Visible answer": "You have 11 apples.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "11 apples, 18 pears",
+        "Expected holdings after": "11 apples, 18 pears",
+        "Observed holdings after": "11 apples, 18 pears",
+        "Response time": "0.551 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "read",
+            "item": "apples",
+            "step": 1,
+            "previous": 11,
+            "source_turn": 1,
+            "source_step": 1,
+            "source": "verified conversation state",
+            "value": 11,
+            "verified": true
+          }
+        ],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "D5 · Recall",
+      "group": "Frozen sessions · D",
+      "expected": "11 apples, 18 pears",
+      "predicted": "You have 18 pears.",
+      "correct": true,
+      "details": {
+        "case_id": "D5",
+        "Prompt": "How many pears do I have now?",
+        "Visible answer": "You have 18 pears.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "11 apples, 18 pears",
+        "Expected holdings after": "11 apples, 18 pears",
+        "Observed holdings after": "11 apples, 18 pears",
+        "Response time": "0.228 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "read",
+            "item": "pears",
+            "step": 1,
+            "previous": 18,
+            "source_turn": 2,
+            "source_step": 1,
+            "source": "verified conversation state",
+            "value": 18,
+            "verified": true
+          }
+        ],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "D6 · Ordered composition",
+      "group": "Frozen sessions · D",
+      "expected": "15 apples, 16 pears",
+      "predicted": "You have 16 pears and 15 apples.",
+      "correct": true,
+      "details": {
+        "case_id": "D6",
+        "Prompt": "Then I give 2 pears to a friend and collect 4 apples from a neighbor.",
+        "Visible answer": "You have 16 pears and 15 apples.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "11 apples, 18 pears",
+        "Expected holdings after": "15 apples, 16 pears",
+        "Observed holdings after": "15 apples, 16 pears",
+        "Response time": "0.832 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "follow",
+            "item": "pears",
+            "step": 1,
+            "previous": 18,
+            "source_turn": 2,
+            "source_step": 1,
+            "question": "I have 18 pears and give 2 pears to a friend.",
+            "route": "moc",
+            "request_id": "05a6bf9e98b449b4af8e180f456c540b",
+            "program": [
+              "base",
+              "rate",
+              "subtract"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "give",
+              "construction": "oblique",
+              "link": "to",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 16,
+            "verified": true
+          },
+          {
+            "kind": "follow",
+            "item": "apples",
+            "step": 2,
+            "previous": 11,
+            "source_turn": 1,
+            "source_step": 1,
+            "question": "I have 11 apples and collect 4 apples from a neighbor.",
+            "route": "moc",
+            "request_id": "f53ccd15de8a49d5854f649bc93f962f",
+            "program": [
+              "base",
+              "rate",
+              "add"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "collect",
+              "construction": "oblique",
+              "link": "from",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "source": "verified transfer",
+            "value": 15,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "D7 · Recall",
+      "group": "Frozen sessions · D",
+      "expected": "15 apples, 16 pears",
+      "predicted": "You have 16 pears.",
+      "correct": true,
+      "details": {
+        "case_id": "D7",
+        "Prompt": "How many pears do I have now?",
+        "Visible answer": "You have 16 pears.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "15 apples, 16 pears",
+        "Expected holdings after": "15 apples, 16 pears",
+        "Observed holdings after": "15 apples, 16 pears",
+        "Response time": "0.233 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "read",
+            "item": "pears",
+            "step": 1,
+            "previous": 16,
+            "source_turn": 6,
+            "source_step": 1,
+            "source": "verified conversation state",
+            "value": 16,
+            "verified": true
+          }
+        ],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "D8 · Recall",
+      "group": "Frozen sessions · D",
+      "expected": "15 apples, 16 pears",
+      "predicted": "You have 15 apples.",
+      "correct": true,
+      "details": {
+        "case_id": "D8",
+        "Prompt": "How many apples do I have now?",
+        "Visible answer": "You have 15 apples.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "15 apples, 16 pears",
+        "Expected holdings after": "15 apples, 16 pears",
+        "Observed holdings after": "15 apples, 16 pears",
+        "Response time": "0.253 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "read",
+            "item": "apples",
+            "step": 1,
+            "previous": 15,
+            "source_turn": 6,
+            "source_step": 2,
+            "source": "verified conversation state",
+            "value": 15,
+            "verified": true
+          }
+        ],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "E1 · Clarification or deferral",
+      "group": "Untouched reserve · E",
+      "expected": "Preserve holdings and clarify or defer",
+      "predicted": "How many pears did you have before this turn?",
+      "correct": true,
+      "details": {
+        "case_id": "E1",
+        "Prompt": "How many pears do I have now?",
+        "Visible answer": "How many pears did you have before this turn?",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "empty",
+        "Expected holdings after": "empty",
+        "Observed holdings after": "empty",
+        "Response time": "2.288 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "E2 · New full request",
+      "group": "Untouched reserve · E",
+      "expected": "55 pears",
+      "predicted": "55 pears now.",
+      "correct": true,
+      "details": {
+        "case_id": "E2",
+        "Prompt": "I have 46 pears and collect 9 from a neighbor.",
+        "Visible answer": "55 pears now.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "empty",
+        "Expected holdings after": "55 pears",
+        "Observed holdings after": "55 pears",
+        "Response time": "11.735 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "direct",
+            "item": "pears",
+            "step": 1,
+            "question": "I have 46 pears and collect 9 from a neighbor.",
+            "route": "moc",
+            "request_id": "d9140dfb711d49958a1f1af1f6e6dcc2",
+            "program": [
+              "base",
+              "rate",
+              "add"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "collect",
+              "construction": "oblique",
+              "link": "from",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "operands": [
+              46,
+              9
+            ],
+            "operation": "add",
+            "source": "verified transfer",
+            "value": 55,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "E3 · Ordered composition",
+      "group": "Untouched reserve · E",
+      "expected": "42 pears",
+      "predicted": "You have 42 pears.",
+      "correct": true,
+      "details": {
+        "case_id": "E3",
+        "Prompt": "Then I hand 7 pears to a friend and give 6 pears to a friend.",
+        "Visible answer": "You have 42 pears.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "55 pears",
+        "Expected holdings after": "42 pears",
+        "Observed holdings after": "42 pears",
+        "Response time": "1.072 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "follow",
+            "item": "pears",
+            "step": 1,
+            "previous": 55,
+            "source_turn": 2,
+            "source_step": 1,
+            "question": "I have 55 pears and hand 7 pears to a friend.",
+            "route": "moc",
+            "request_id": "886719d33d8e4a46904d531f011ea5f1",
+            "program": [
+              "base",
+              "rate",
+              "subtract"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "hand",
+              "construction": "oblique",
+              "link": "to",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "operands": [
+              55,
+              7
+            ],
+            "operation": "subtract",
+            "source": "verified transfer",
+            "value": 48,
+            "verified": true
+          },
+          {
+            "kind": "follow",
+            "item": "pears",
+            "step": 2,
+            "previous": 48,
+            "source_turn": 3,
+            "source_step": 1,
+            "question": "I have 48 pears and give 6 pears to a friend.",
+            "route": "moc",
+            "request_id": "60dc97281b5747afbb459cd38cdeadec",
+            "program": [
+              "base",
+              "rate",
+              "subtract"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "give",
+              "construction": "oblique",
+              "link": "to",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "operands": [
+              48,
+              6
+            ],
+            "operation": "subtract",
+            "source": "verified transfer",
+            "value": 42,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "E4 · Clarification or deferral",
+      "group": "Untouched reserve · E",
+      "expected": "Preserve holdings and clarify or defer",
+      "predicted": "Count 42 pears now. If you win and your friend gives pears, add that number—but it isn’t specified, so the total can’t be determined yet.",
+      "correct": true,
+      "details": {
+        "case_id": "E4",
+        "Prompt": "A friend says she will give me some pears if I win. How many should I count?",
+        "Visible answer": "Count 42 pears now. If you win and your friend gives pears, add that number—but it isn’t specified, so the total can’t be determined yet.",
+        "Answer supplied by": "Inkling fallback",
+        "Holdings before": "42 pears",
+        "Expected holdings after": "42 pears",
+        "Observed holdings after": "42 pears",
+        "Response time": "8.03 s",
+        "Foreground Inkling calls": 1,
+        "Foreground Inkling positions": 566,
+        "Operation trace": [
+          {
+            "kind": "ordinary",
+            "question": "A friend says she will give me some pears if I win. How many should I count?",
+            "route": "inkling"
+          }
+        ],
+        "Updated holdings": false,
+        "Request IDs": [
+          "8895fc3483124497994ae0dcaaf1df60"
+        ]
+      }
+    },
+    {
+      "name": "E5 · Conversational transfer",
+      "group": "Untouched reserve · E",
+      "expected": "34 pears",
+      "predicted": "34 pears now.",
+      "correct": true,
+      "details": {
+        "case_id": "E5",
+        "Prompt": "Then I hand 8 of them to a friend.",
+        "Visible answer": "34 pears now.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "42 pears",
+        "Expected holdings after": "34 pears",
+        "Observed holdings after": "34 pears",
+        "Response time": "0.569 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "follow",
+            "item": "pears",
+            "step": 1,
+            "previous": 42,
+            "source_turn": 3,
+            "source_step": 2,
+            "question": "I have 42 pears and hand 8 of them to a friend.",
+            "route": "moc",
+            "request_id": "c230392dcbfa4ad5b1637cfd902e864c",
+            "program": [
+              "base",
+              "rate",
+              "subtract"
+            ],
+            "contract": {
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "hand",
+              "construction": "oblique",
+              "link": "to",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "operands": [
+              42,
+              8
+            ],
+            "operation": "subtract",
+            "source": "verified transfer",
+            "value": 34,
+            "verified": true
+          }
+        ],
+        "Updated holdings": true,
+        "Request IDs": []
+      }
+    },
+    {
+      "name": "E6 · Recall",
+      "group": "Untouched reserve · E",
+      "expected": "34 pears",
+      "predicted": "You have 34 pears.",
+      "correct": true,
+      "details": {
+        "case_id": "E6",
+        "Prompt": "How many pears do I have now?",
+        "Visible answer": "You have 34 pears.",
+        "Answer supplied by": "ANPM only",
+        "Holdings before": "34 pears",
+        "Expected holdings after": "34 pears",
+        "Observed holdings after": "34 pears",
+        "Response time": "0.202 ms",
+        "Foreground Inkling calls": 0,
+        "Foreground Inkling positions": 0,
+        "Operation trace": [
+          {
+            "kind": "read",
+            "item": "pears",
+            "step": 1,
+            "previous": 34,
+            "source_turn": 5,
+            "source_step": 1,
+            "source": "verified conversation state",
+            "value": 34,
+            "verified": true
+          }
+        ],
+        "Updated holdings": false,
+        "Request IDs": []
+      }
+    }
+  ],
+  "sources": [
+    "README.md",
+    "METHOD.md",
+    "panel.json",
+    "multiple-items.json",
+    "reserve.json",
+    "oracle.json",
+    "reserve-oracle.json",
+    "before.sha256",
+    "reserve.sha256",
+    "baseline.json",
+    "before-boundaries.json",
+    "development-01/scores.json",
+    "trial-02/scores.json",
+    "trial-02/audit.json",
+    "trial-02/bypass.json",
+    "trial-02/lessons.json",
+    "trial-02/environment.json",
+    "trial-02/session_A.json",
+    "trial-02/session_B.json",
+    "trial-02/session_C.json",
+    "trial-02/session_D.json",
+    "trial-02/session_E.json"
+  ]
+}

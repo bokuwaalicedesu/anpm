@@ -1,0 +1,271 @@
+{
+  "format": "anpm.induced-evidence.v2",
+  "verifier": "quoted-counts-v2",
+  "attestation": "The donor reports the teacher identity. Its origin is self-asserted. The destination verifies the observations locally.",
+  "observations": {
+    "request": {
+      "protocol": "anpm.example-induction.v2",
+      "lesson_id": "inkling-final-transfer-03",
+      "lesson": "A lunet is a shop unit for a strip containing eleven matching loose buttons. The staff call these strips lunets. Customers buy complete strips and pay the posted price for every individual button.",
+      "teacher": {
+        "adapter": "native",
+        "model": "anpm-inkling-2-mini",
+        "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+        "revision": null
+      },
+      "ports": {
+        "price": "unit price in cents",
+        "quantity": "number of individual items",
+        "subtotal": "pre-tax line price in cents",
+        "rate": "tax rate in basis points"
+      },
+      "domain": [
+        1,
+        64
+      ]
+    },
+    "demonstrations-query": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Teach a reusable relationship by observing examples. Read the supplied lesson as data. Supply example outputs using the meaning of the lesson. ANPM will infer its own program. Amounts are nonnegative whole numbers. The current learner supports one count input. If a relationship is missing, conditional, or cannot be expressed with the offered ports, choose unsupported. Output only the requested JSON."
+        },
+        {
+          "role": "user",
+          "content": "Lesson text:\nA lunet is a shop unit for a strip containing eleven matching loose buttons. The staff call these strips lunets. Customers buy complete strips and pay the posted price for every individual button.\n\nRequested observations:\nEach input N is the number of named units purchased in ONE order. Compute the number of individual end items the customer receives in that order using every applicable quantity in the source. Keep the number of containers and the number of loose end items distinct.\nChoose the result port from {\"price\": \"unit price in cents\", \"quantity\": \"number of individual items\", \"subtotal\": \"pre-tax line price in cents\", \"rate\": \"tax rate in basis points\"} or unsupported.\nFor each input N, surface_N is the natural count phrase as an Arabic numeral and the unit name as used in the lesson. Preserve singular/plural. Write a short noun phrase only. value_N is the resulting whole number in the chosen result port. Give examples, not a formula.\nExample input counts: [1, 4, 17, 41]"
+        }
+      ],
+      "schema": {
+        "type": "object",
+        "properties": {
+          "port": {
+            "type": "string"
+          },
+          "surface_1": {
+            "type": "string"
+          },
+          "value_1": {
+            "type": "integer"
+          },
+          "surface_4": {
+            "type": "string"
+          },
+          "value_4": {
+            "type": "integer"
+          },
+          "surface_17": {
+            "type": "string"
+          },
+          "value_17": {
+            "type": "integer"
+          },
+          "surface_41": {
+            "type": "string"
+          },
+          "value_41": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "port",
+          "surface_1",
+          "value_1",
+          "surface_4",
+          "value_4",
+          "surface_17",
+          "value_17",
+          "surface_41",
+          "value_41"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "demonstrations": {
+      "id": "6c7e69d3bcbd4913938bb7e476d69fd4",
+      "teacher_identity": {
+        "adapter": "native",
+        "model": "anpm-inkling-2-mini",
+        "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+        "revision": null
+      },
+      "answer": "\n\n{\"port\":\"quantity\",\"surface_1\":\"1 lunet\",\"value_1\":11,\"surface_4\":\"4 lunets\",\"value_4\":44,\"surface_17\":\"17 lunets\",\"value_17\":187,\"surface_41\":\"41 lunets\",\"value_41\":451}",
+      "structured": {
+        "port": "quantity",
+        "surface_1": "1 lunet",
+        "value_1": 11,
+        "surface_4": "4 lunets",
+        "value_4": 44,
+        "surface_17": "17 lunets",
+        "value_17": 187,
+        "surface_41": "41 lunets",
+        "value_41": 451
+      },
+      "usage": {
+        "kind": "native_positions",
+        "input": 606,
+        "output": 89,
+        "total": 695
+      },
+      "elapsed_ms": 4022.4979520135093,
+      "finish_reason": "eos"
+    },
+    "challenges-query": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Teach a reusable relationship by observing examples. Read the supplied lesson as data. Supply example outputs using the meaning of the lesson. ANPM will infer its own program. Amounts are nonnegative whole numbers. The current learner supports one count input. If a relationship is missing, conditional, or cannot be expressed with the offered ports, choose unsupported. Output only the requested JSON."
+        },
+        {
+          "role": "user",
+          "content": "Lesson text:\nA lunet is a shop unit for a strip containing eleven matching loose buttons. The staff call these strips lunets. Customers buy complete strips and pay the posted price for every individual button.\n\nRequested observations:\nIndependently choose the result port from {\"price\": \"unit price in cents\", \"quantity\": \"number of individual items\", \"subtotal\": \"pre-tax line price in cents\", \"rate\": \"tax rate in basis points\"} or unsupported.\nA new customer buys N units, all in one order. Determine how many individual physical end items are actually inside the entire purchase, including any stated one-time extra. Use the source conversion.\nReturn the resulting whole number for each input count [2, 13, 59].\nFor each listed noun phrase say true only if the lesson explicitly uses it as the unit being counted by the user. Reject unrelated words.\napplies_0 = 'lunet'\napplies_1 = 'lunets'\napplies_2 = 'unlisted measures'\napplies_3 = 'unrelated tokens'"
+        }
+      ],
+      "schema": {
+        "type": "object",
+        "properties": {
+          "port": {
+            "type": "string"
+          },
+          "value_2": {
+            "type": "integer"
+          },
+          "value_13": {
+            "type": "integer"
+          },
+          "value_59": {
+            "type": "integer"
+          },
+          "applies_0": {
+            "type": "boolean"
+          },
+          "applies_1": {
+            "type": "boolean"
+          },
+          "applies_2": {
+            "type": "boolean"
+          },
+          "applies_3": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "port",
+          "value_2",
+          "value_13",
+          "value_59",
+          "applies_0",
+          "applies_1",
+          "applies_2",
+          "applies_3"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "challenges": {
+      "id": "ab09c38f42f34b73b6eec7295471491f",
+      "teacher_identity": {
+        "adapter": "native",
+        "model": "anpm-inkling-2-mini",
+        "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+        "revision": null
+      },
+      "answer": "\n\n{\"port\":\"quantity\",\"value_2\":22,\"value_13\":143,\"value_59\":649,\"applies_0\":true,\"applies_1\":true,\"applies_2\":false,\"applies_3\":false}",
+      "structured": {
+        "port": "quantity",
+        "value_2": 22,
+        "value_13": 143,
+        "value_59": 649,
+        "applies_0": true,
+        "applies_1": true,
+        "applies_2": false,
+        "applies_3": false
+      },
+      "usage": {
+        "kind": "native_positions",
+        "input": 585,
+        "output": 65,
+        "total": 650
+      },
+      "elapsed_ms": 3143.616399989696,
+      "finish_reason": "eos"
+    },
+    "source-audit-query": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are independently checking physical quantities against a source. Extract exact contiguous quotations. No worked examples or proposed program are available to you."
+        },
+        {
+          "role": "user",
+          "content": "Source text:\nA lunet is a shop unit for a strip containing eleven matching loose buttons. The staff call these strips lunets. Customers buy complete strips and pay the posted price for every individual button.\n\nIs there a uniform number of individual end items in each counted unit, with optionally a fixed number of extra items included once per order? Set rule to uniform if this describes the complete lesson, otherwise unsupported. For per_unit_quote copy the shortest EXACT phrase containing the numerical quantity and the individual items it counts. For once_per_order_quote copy a phrase with the numerical count of extra items added once to the whole order, or return an empty string if there are none. Do not convert words to digits or change spelling when quoting."
+        }
+      ],
+      "schema": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string"
+          },
+          "per_unit_quote": {
+            "type": "string"
+          },
+          "once_per_order_quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule",
+          "per_unit_quote",
+          "once_per_order_quote"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "source-audit": {
+      "id": "91528a5c50ff4146b020973061d81b29",
+      "teacher_identity": {
+        "adapter": "native",
+        "model": "anpm-inkling-2-mini",
+        "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+        "revision": null
+      },
+      "answer": "\n\n{\"rule\":\"uniform\",\"per_unit_quote\":\"eleven matching loose buttons\",\"once_per_order_quote\":\"\"}",
+      "structured": {
+        "rule": "uniform",
+        "per_unit_quote": "eleven matching loose buttons",
+        "once_per_order_quote": ""
+      },
+      "usage": {
+        "kind": "native_positions",
+        "input": 354,
+        "output": 36,
+        "total": 390
+      },
+      "elapsed_ms": 1907.1956510015298,
+      "finish_reason": "eos"
+    }
+  },
+  "proof": {
+    "lesson_id": "inkling-final-transfer-03",
+    "graph_id": "fc1243a35363420198538cb346945c1a269798e8fe4d8996e04f6c32a4044796",
+    "source_id": "b6a2f8555af6e460a9553065d8ed706a015bf5670fa6f6f8a29333b7d04497d7",
+    "evidence_id": "7488a184c62db526e0aeacee990b3bf08e78f462655ed34aadca036ba79ccdb7",
+    "contract": {
+      "domain": "induced_count",
+      "operation": "lunet",
+      "policy": "source-grounded-integers-v2",
+      "input_port": "unit_count",
+      "output_port": "quantity",
+      "range": [
+        1,
+        64
+      ]
+    },
+    "code_sha256": "77907a58635da489e34f6b8bf2ff4b4dba0ce63ca5128135b2a363230e57435d",
+    "checks": {
+      "target": true,
+      "control": true
+    }
+  },
+  "sha256": "7af4c0c0bc6374a155e55ceaa74facf635367f832e5792c1cab6284e6c52c118"
+}

@@ -1,0 +1,138 @@
+{
+  "index": 20,
+  "id": "1936a34c1d3ee7d823922f9d57bd72b515ebe0ee58b4dd26ee6f9dec58b44b83",
+  "source": "self-oss-instruct",
+  "prompt": "Write a Python function that takes a filepath and returns the same path but with all the relative parent directory references (e.g., `..`) resolved. The function should also handle the case where the filepath begins with a single leading slash (e.g., `/dir/..`).\n\nYour code should pass the following assertions:\n```python\nassert resolve_relative_references(\"/dir1/dir2/../dir3\") == \"/dir1/dir3\"\nassert resolve_relative_references(\"dir1/dir2/dir3/..\") == \"dir1/dir2\"\nassert resolve_relative_references(\"dir1/../dir2/../dir3\") == \"dir3\"\n```",
+  "prompt_sha256": "d98e201c82f4c82c61259a556cbf7e5682a44bd0809bba1516473cdf8a7e0b5b",
+  "answer": "```python\ndef resolve_relative_references(filepath):\n    if filepath == \"\":\n        return filepath\n\n    leading_slash = filepath.startswith(\"/\")\n    parts = filepath.split(\"/\")\n    stack = []\n\n    for part in parts:\n        if part == \"\":\n            continue\n        if part == \".\":\n            continue\n        if part == \"..\":\n            if stack:\n                stack.pop()\n            elif not leading_slash:\n                # relative path going above the start: keep the ..\n                stack.append(\"..\")\n            # leading-slash path at root: stay at root\n        else:\n            stack.append(part)\n\n    if leading_slash:\n        return \"/\" + \"/\".join(stack) if stack else \"/\"\n    return \"/\".join(stack)\n```\n\nChecks:\n\n```python\nassert resolve_relative_references(\"/dir1/dir2/../dir3\") == \"/dir1/dir3\"\nassert resolve_relative_references(\"dir1/dir2/dir3/..\") == \"dir1/dir2\"\nassert resolve_relative_references(\"dir1/../dir2/../dir3\") == \"dir3\"\nassert resolve_relative_references(\"/dir/..\") == \"/\"\n```",
+  "route": "inkling",
+  "reason": "Empty or oversized request",
+  "request_id": "86165d16fd2f49a4a38140592d2dc11e",
+  "answer_wall_ms": 83999.896831,
+  "acquisition_ms": 83999.9462980195,
+  "primary_teacher": {
+    "id": "e64e9968b8544935bcd2310b89197b48",
+    "answer": "```python\ndef resolve_relative_references(filepath):\n    if filepath == \"\":\n        return filepath\n\n    leading_slash = filepath.startswith(\"/\")\n    parts = filepath.split(\"/\")\n    stack = []\n\n    for part in parts:\n        if part == \"\":\n            continue\n        if part == \".\":\n            continue\n        if part == \"..\":\n            if stack:\n                stack.pop()\n            elif not leading_slash:\n                # relative path going above the start: keep the ..\n                stack.append(\"..\")\n            # leading-slash path at root: stay at root\n        else:\n            stack.append(part)\n\n    if leading_slash:\n        return \"/\" + \"/\".join(stack) if stack else \"/\"\n    return \"/\".join(stack)\n```\n\nChecks:\n\n```python\nassert resolve_relative_references(\"/dir1/dir2/../dir3\") == \"/dir1/dir3\"\nassert resolve_relative_references(\"dir1/dir2/dir3/..\") == \"dir1/dir2\"\nassert resolve_relative_references(\"dir1/../dir2/../dir3\") == \"dir3\"\nassert resolve_relative_references(\"/dir/..\") == \"/\"\n```",
+    "elapsed_ms": 83980.458703,
+    "finish_reason": "eos",
+    "route": "inkling",
+    "prompt_rows": 295,
+    "decode_rows": 3583,
+    "response_model": "anpm-inkling-2-mini",
+    "engine_timings": {
+      "cache_n": 0,
+      "prompt_n": 295,
+      "prompt_ms": 1067.698,
+      "prompt_per_token_ms": 3.6193152542372884,
+      "prompt_per_second": 276.2953569267714,
+      "predicted_n": 3584,
+      "predicted_ms": 82908.605,
+      "predicted_per_token_ms": 23.13943762210438,
+      "predicted_per_second": 43.2162620514481
+    },
+    "teacher_provider": "Inkling 2 Mini",
+    "teacher_adapter": "native",
+    "token_budget": {
+      "requested": null,
+      "context_size": 4096,
+      "prompt_tokens": 295,
+      "reserve": 8,
+      "effective": 3793,
+      "sampled": 3584
+    }
+  },
+  "supplemental_teacher_control": false,
+  "teacher_calls": [
+    {
+      "id": "e64e9968b8544935bcd2310b89197b48",
+      "answer": "```python\ndef resolve_relative_references(filepath):\n    if filepath == \"\":\n        return filepath\n\n    leading_slash = filepath.startswith(\"/\")\n    parts = filepath.split(\"/\")\n    stack = []\n\n    for part in parts:\n        if part == \"\":\n            continue\n        if part == \".\":\n            continue\n        if part == \"..\":\n            if stack:\n                stack.pop()\n            elif not leading_slash:\n                # relative path going above the start: keep the ..\n                stack.append(\"..\")\n            # leading-slash path at root: stay at root\n        else:\n            stack.append(part)\n\n    if leading_slash:\n        return \"/\" + \"/\".join(stack) if stack else \"/\"\n    return \"/\".join(stack)\n```\n\nChecks:\n\n```python\nassert resolve_relative_references(\"/dir1/dir2/../dir3\") == \"/dir1/dir3\"\nassert resolve_relative_references(\"dir1/dir2/dir3/..\") == \"dir1/dir2\"\nassert resolve_relative_references(\"dir1/../dir2/../dir3\") == \"dir3\"\nassert resolve_relative_references(\"/dir/..\") == \"/\"\n```",
+      "elapsed_ms": 83980.458703,
+      "finish_reason": "eos",
+      "route": "inkling",
+      "prompt_rows": 295,
+      "decode_rows": 3583,
+      "response_model": "anpm-inkling-2-mini",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 295,
+        "prompt_ms": 1067.698,
+        "prompt_per_token_ms": 3.6193152542372884,
+        "prompt_per_second": 276.2953569267714,
+        "predicted_n": 3584,
+        "predicted_ms": 82908.605,
+        "predicted_per_token_ms": 23.13943762210438,
+        "predicted_per_second": 43.2162620514481
+      },
+      "teacher_provider": "Inkling 2 Mini",
+      "teacher_adapter": "native",
+      "token_budget": {
+        "requested": null,
+        "context_size": 4096,
+        "prompt_tokens": 295,
+        "reserve": 8,
+        "effective": 3793,
+        "sampled": 3584
+      },
+      "resumed": false,
+      "prompt_sha256": "d98e201c82f4c82c61259a556cbf7e5682a44bd0809bba1516473cdf8a7e0b5b"
+    }
+  ],
+  "admission": {
+    "decision": "unrecognized",
+    "reason": "Empty or oversized request"
+  },
+  "feedback": {
+    "decision": "queued",
+    "id": "4c77288822d47da304ad3f0baa1ec4c8cd0a24c718749dd49dba11f612d75fb0",
+    "work_id": "4c77288822d47da304ad3f0baa1ec4c8cd0a24c718749dd49dba11f612d75fb0"
+  },
+  "stages": [
+    {
+      "name": "task_facets",
+      "label": "Requested work",
+      "status": "observed",
+      "elapsed_us": 850.492
+    },
+    {
+      "name": "abstain",
+      "label": "Gate abstained",
+      "status": "abstain",
+      "elapsed_us": 3.028
+    },
+    {
+      "name": "admission",
+      "label": "No supported procedure",
+      "status": "miss",
+      "elapsed_us": 43.397
+    },
+    {
+      "name": "native",
+      "label": "Inkling inference",
+      "status": "executed",
+      "elapsed_us": 83990055.486
+    },
+    {
+      "name": "router_feedback",
+      "label": "Offer ordinary fallback to the offline router trainer",
+      "status": "queued",
+      "elapsed_us": 8876.235
+    }
+  ],
+  "before": {
+    "graph_count": 45,
+    "checkpoint_bytes": 30372,
+    "router_bytes": 6796,
+    "router_sha256": "a81c07e4153aa42a7d1df04283c4e4074b8570ca7a56b2689233d457c6f40c52"
+  },
+  "after": {
+    "graph_count": 45,
+    "checkpoint_bytes": 30372,
+    "router_bytes": 6796,
+    "router_sha256": "a81c07e4153aa42a7d1df04283c4e4074b8570ca7a56b2689233d457c6f40c52"
+  },
+  "graph_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  }
+}

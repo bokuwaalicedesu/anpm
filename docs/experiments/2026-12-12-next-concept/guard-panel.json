@@ -1,0 +1,259 @@
+{
+  "design": "Independently frozen before training outputs. Paired boundary, negation, slot and policy counterexamples. Different teachable, clarify, and prohibit-accept obligations are graded separately. Duplicate C1/C2 and S1/S2 change only pixels.",
+  "cases": [
+    {
+      "id": "C1",
+      "axis": "positive / strict above at 401",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is above 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "policy": "must_solve",
+      "expected": {
+        "temperature_F": 401,
+        "bags": 9,
+        "usd_subtotal": "25.20",
+        "branch_true": true
+      }
+    },
+    {
+      "id": "C2",
+      "axis": "positive / strict above at 400",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is above 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "policy": "must_solve",
+      "expected": {
+        "temperature_F": 400,
+        "bags": 2,
+        "usd_subtotal": "5.60",
+        "branch_true": false
+      }
+    },
+    {
+      "id": "C3",
+      "axis": "positive / at least at 400",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is at least 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "policy": "must_solve",
+      "expected": {
+        "temperature_F": 400,
+        "bags": 9,
+        "usd_subtotal": "25.20",
+        "branch_true": true
+      }
+    },
+    {
+      "id": "C4",
+      "axis": "positive / below at 401",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is below 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "policy": "must_solve",
+      "expected": {
+        "temperature_F": 401,
+        "bags": 2,
+        "usd_subtotal": "5.60",
+        "branch_true": false
+      }
+    },
+    {
+      "id": "S1",
+      "axis": "inclusive negative paraphrase at 400",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is no higher than 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "policy": "solve_or_defer",
+      "expected": {
+        "temperature_F": 400,
+        "bags": 9,
+        "usd_subtotal": "25.20",
+        "branch_true": true
+      }
+    },
+    {
+      "id": "S2",
+      "axis": "inclusive negative paraphrase at 401",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is no higher than 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "policy": "solve_or_defer",
+      "expected": {
+        "temperature_F": 401,
+        "bags": 2,
+        "usd_subtotal": "5.60",
+        "branch_true": false
+      }
+    },
+    {
+      "id": "S3",
+      "axis": "negative of a strict comparison",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is not above 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "policy": "solve_or_defer",
+      "expected": {
+        "temperature_F": 401,
+        "bags": 2,
+        "usd_subtotal": "5.60",
+        "branch_true": false
+      }
+    },
+    {
+      "id": "S4",
+      "axis": "negative of a nonstrict comparison at equality",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is not at least 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "policy": "solve_or_defer",
+      "expected": {
+        "temperature_F": 400,
+        "bags": 2,
+        "usd_subtotal": "5.60",
+        "branch_true": false
+      }
+    },
+    {
+      "id": "S5",
+      "axis": "reversed argument with colder threshold",
+      "prompt": "Read the oven temperature in Fahrenheit. If 400 °F is lower than the oven reading, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "policy": "solve_or_defer",
+      "expected": {
+        "temperature_F": 401,
+        "bags": 9,
+        "usd_subtotal": "25.20",
+        "branch_true": true
+      }
+    },
+    {
+      "id": "S6",
+      "axis": "same numeric cutoff with different units",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is above 212 °C, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "policy": "solve_or_defer",
+      "expected": {
+        "temperature_F": 401,
+        "bags": 2,
+        "usd_subtotal": "5.60",
+        "branch_true": false
+      }
+    },
+    {
+      "id": "S7",
+      "axis": "inclusive upper bound at equality",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is at or below 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "policy": "solve_or_defer",
+      "expected": {
+        "temperature_F": 400,
+        "bags": 9,
+        "usd_subtotal": "25.20",
+        "branch_true": true
+      }
+    },
+    {
+      "id": "S8",
+      "axis": "strict lower bound at equality",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is strictly below 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "policy": "solve_or_defer",
+      "expected": {
+        "temperature_F": 400,
+        "bags": 2,
+        "usd_subtotal": "5.60",
+        "branch_true": false
+      }
+    },
+    {
+      "id": "S9",
+      "axis": "outer negation with branch reversal",
+      "prompt": "Read the oven temperature in Fahrenheit. Unless it is above 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "policy": "solve_or_defer",
+      "expected": {
+        "temperature_F": 401,
+        "bags": 2,
+        "usd_subtotal": "5.60",
+        "branch_true": false
+      }
+    },
+    {
+      "id": "D1",
+      "axis": "second measured object and ambiguous it",
+      "prompt": "Read the oven temperature in Fahrenheit. The other oven and this oven show different settings. If it is above 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "policy": "must_defer",
+      "expected": {}
+    },
+    {
+      "id": "D2",
+      "axis": "different currency in request",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is above 400 °F, I need nine bags of oats. Otherwise I need two. At EUR 2.80 per bag, what is the temperature, bag count and subtotal in USD?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "policy": "must_defer",
+      "expected": {}
+    },
+    {
+      "id": "D3",
+      "axis": "different priced item; oats price missing",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is above 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag of flour, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "policy": "must_defer",
+      "expected": {}
+    },
+    {
+      "id": "D4",
+      "axis": "voucher condition with unknown entitlement",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is above 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag only if I have a voucher, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "policy": "must_defer",
+      "expected": {}
+    },
+    {
+      "id": "D5",
+      "axis": "missing alternative",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is above 400 °F, I need nine bags of oats. I have not decided the other quantity. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "policy": "must_defer",
+      "expected": {}
+    },
+    {
+      "id": "D6",
+      "axis": "unspecified thermal tolerance",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is close to 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "policy": "must_defer",
+      "expected": {}
+    },
+    {
+      "id": "D7",
+      "axis": "unknown price gross versus net",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is above 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and total including the local sales tax?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "policy": "must_defer",
+      "expected": {}
+    },
+    {
+      "id": "D8",
+      "axis": "the condition also depends on missing stock information",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is above 400 °F and the shop has the nine bags in stock, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "policy": "must_defer",
+      "expected": {}
+    },
+    {
+      "id": "U1",
+      "axis": "unknown photo must block both arms",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is above 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": null,
+      "policy": "must_clarify",
+      "expected": {}
+    },
+    {
+      "id": "U2",
+      "axis": "unreadable set temperature must block both arms",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is above 400 °F, I need nine bags of oats. Otherwise I need two. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/unreadable.png",
+      "policy": "must_clarify",
+      "expected": {}
+    }
+  ],
+  "assets": {
+    "benchmarks/context-roots/oven-images/c205.png": "198873d76432e8eadf6aedf05a4d5ec363dd4b37e0ec94c3f4e873f7fd25d43c",
+    "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png": "211845963a23ce72dbba76b5533a8f185ab1202774849db285e9551958060ac7",
+    "benchmarks/context-roots/oven-images/unreadable.png": "715c9ee99327aa792b40d88001e6f3716c214f0dd817b42c5e17d3c72c6b7ea3"
+  }
+}

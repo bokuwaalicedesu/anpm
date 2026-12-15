@@ -1,0 +1,87 @@
+{
+  "decision": "admitted",
+  "teacher_request_id": "ce405ae5d5ae4134b0a4f4372b6bb5d8",
+  "original_png_sha256": "552be06e2977ccf2c23ebf1f65a6364bc54e58834c5be4ab6a276736aacb4de2",
+  "reconstructed_png_sha256": "552be06e2977ccf2c23ebf1f65a6364bc54e58834c5be4ab6a276736aacb4de2",
+  "validation_render_ms": 936.11,
+  "scene_connection": {
+    "source_id": "7558ccd9050541bdd30f644256de5d7fc1e2dfbf1b1cba0996b31edd73104f57",
+    "noun": "house",
+    "relation": "primary-paint.house.v1",
+    "mesh_id": 23,
+    "material_id": 17,
+    "geometry": "BoxGeometry",
+    "claim_id": "dd1fd6835a302dd257113c057a87c5f906d69c1bd9185b9f8c04ddc802d43169",
+    "teacher_request_id": "b929df0af5f043b0978ef7d1f0f5b78a",
+    "generation_teacher_id": "ce405ae5d5ae4134b0a4f4372b6bb5d8",
+    "decision": "verified",
+    "scope": "promoted",
+    "teacher_calls": [
+      {
+        "id": "b929df0af5f043b0978ef7d1f0f5b78a",
+        "answer": "\n\nM23",
+        "finish_reason": "eos",
+        "route": "inkling",
+        "prompt_rows": 525,
+        "decode_rows": 2,
+        "elapsed_ms": 2025.500416,
+        "question": "The request was 'Generate a green house'. For an edit of the main object's primary exterior color, which ONE mesh supplies the principal surface? Exclude trim, accessories, windows, roof and surroundings. Answer UNCLEAR if several primary surfaces would be needed.\nM13 object=ground geometry=PlaneGeometry size=[14, 14] paint=#5fae4f\nM23 object=body geometry=BoxGeometry size=[4, 3, 3.4] paint=#2f8f3a\nM27 object=roofMesh geometry=ConeGeometry size=[3.1, 1.6, 4] paint=#1f6f2a\nM32 object=door geometry=BoxGeometry size=[1.1, 1.8, 0.25] paint=#0f3d1a\nM36 object=win1 geometry=BoxGeometry size=[1.1, 1.1, 0.2] paint=#bfe8ff\nM39 object=win2 geometry=BoxGeometry size=[1.1, 1.1, 0.2] paint=#bfe8ff\nM44 object=chimney geometry=BoxGeometry size=[0.7, 1.4, 0.7] paint=#0f3d1a\nM52 object=trunk geometry=CylinderGeometry size=[0.22, 0.28, 1.2, 8] paint=#6b4a2a\nM56 object=leaves geometry=SphereGeometry size=[1.1, 12, 10] paint=#1f6f2a\nM63 object=bush geometry=SphereGeometry size=[0.55, 10, 8] paint=#3f9a4a\nM67 object=bush geometry=SphereGeometry size=[0.55, 10, 8] paint=#3f9a4a\nM71 object=bush geometry=SphereGeometry size=[0.55, 10, 8] paint=#3f9a4a\nM75 object=bush geometry=SphereGeometry size=[0.55, 10, 8] paint=#3f9a4a"
+      },
+      {
+        "id": "039998716c3d4ab4a7f8ca71f7e0c092",
+        "answer": "\n\n0x2f8f3a",
+        "finish_reason": "eos",
+        "route": "inkling",
+        "prompt_rows": 1337,
+        "decode_rows": 8,
+        "elapsed_ms": 4565.163374,
+        "question": "Inspect this original model-generated Three.js program for 'Generate a green house'. Which original color literal paints the main object's body or exterior walls? Keep details, roof, trim and surroundings untouched. Answer UNCLEAR for ambiguous ownership or multiple paints. Select the exact literal.\n\n\nexport function createScene(THREE) {\n  const scene = new THREE.Scene();\n  scene.background = new THREE.Color(0x9fd3e8);\n\n  const camera = new THREE.PerspectiveCamera(45, 1024 / 768, 0.1, 100);\n  camera.position.set(6, 5, 8);\n  camera.lookAt(0, 1.5, 0);\n\n  const hemi = new THREE.HemisphereLight(0xffffff, 0x4a6b3a, 0.9);\n  scene.add(hemi);\n  const sun = new THREE.DirectionalLight(0xfff2c8, 1.4);\n  sun.position.set(5, 8, 6);\n  scene.add(sun);\n\n  const ground = new THREE.Mesh(\n    new THREE.PlaneGeometry(14, 14),\n    new THREE.MeshStandardMaterial({ color: 0x5fae4f, roughness: 1 })\n  );\n  ground.rotation.x = -Math.PI / 2;\n  ground.position.y = 0;\n  scene.add(ground);\n\n  const wall = new THREE.MeshStandardMaterial({ color: 0x2f8f3a, roughness: 0.85 });\n  const roof = new THREE.MeshStandardMaterial({ color: 0x1f6f2a, roughness: 0.9 });\n  const trim = new THREE.MeshStandardMaterial({ color: 0x0f3d1a, roughness: 0.8 });\n  const windowMat = new THREE.MeshStandardMaterial({ color: 0xbfe8ff, roughness: 0.2, metalness: 0.1 });\n\n  const house = new THREE.Group();\n  const body = new THREE.Mesh(new THREE.BoxGeometry(4, 3, 3.4), wall);\n  body.position.y = 1.5;\n  house.add(body);\n\n  const roofMesh = new THREE.Mesh(new THREE.ConeGeometry(3.1, 1.6, 4), roof);\n  roofMesh.position.y = 3.8;\n  roofMesh.rotation.y = Math.PI / 4;\n  house.add(roofMesh);\n\n  const door = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.8, 0.25), trim);\n  door.position.set(0, 0.9, 1.72);\n  house.add(door);\n\n  const win1 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.1, 0.2), windowMat);\n  win1.position.set(-1.25, 1.7, 1.72);\n  house.add(win1);\n  const win2 = win1.clone();\n  win2.position.set(1.25, 1.7, 1.72);\n  house.add(win2);\n\n  const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.4, 0.7), trim);\n  chimney.position.set(1.1, 4.1, -0.6);\n  house.add(chimney);\n\n  scene.add(house);\n\n  const treeMat = new THREE.MeshStandardMaterial({ color: 0x1f6f2a, roughness: 1 });\n  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b4a2a, roughness: 1 });\n  const tree = new THREE.Group();\n  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 1.2, 8), trunkMat);\n  trunk.position.y = 0.6;\n  tree.add(trunk);\n  const leaves = new THREE.Mesh(new THREE.SphereGeometry(1.1, 12, 10), treeMat);\n  leaves.position.y = 1.9;\n  tree.add(leaves);\n  tree.position.set(-4.5, 0, -1.5);\n  scene.add(tree);\n\n  const bushMat = new THREE.MeshStandardMaterial({ color: 0x3f9a4a, roughness: 1 });\n  for (let i = 0; i < 4; i++) {\n    const bush = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 8), bushMat);\n    bush.position.set(3.2 + i * 0.9, 0.45, 2.2 - i * 0.35);\n    scene.add(bush);\n  }\n\n  return { scene, camera };\n}"
+      }
+    ],
+    "checks": {
+      "target": true,
+      "control": true,
+      "transfer_prediction": true
+    },
+    "prediction": {
+      "rule": {
+        "geometry": "BoxGeometry",
+        "rule": "largest_volume"
+      },
+      "mesh_id": 23,
+      "material_id": 17
+    },
+    "challenge": "935ae09e12dc6e0b5b44399fbc4a0b8783c2dd29c94d0aa0b1a7e44bf25b1b19"
+  },
+  "graph_id": "e6b698a0b35321673a058adc235425d216a5c03a460141b04a2cccc6fbb76a9f",
+  "contract": {
+    "domain": "scene_generation",
+    "operation": "execute_scene_ir",
+    "source_context": "dfb3c7bb84e29ed8899577e160ebd3adec83390c8bde52f0339fd380333a6725",
+    "canvas": [
+      1024,
+      768
+    ],
+    "format": "three187-scene-v1"
+  },
+  "graph_bytes": 1361,
+  "packed_bytes": 1596,
+  "descriptor_and_header_bytes": 235,
+  "nodes": 79,
+  "edges": 122,
+  "editable_ports": [
+    {
+      "noun": "house",
+      "grounding": "teacher_checked_source_and_mesh",
+      "geometry": "BoxGeometry",
+      "object": "body",
+      "mesh_id": 23,
+      "material_id": 17,
+      "teacher_rgb": 3116858,
+      "wording": [
+        "green"
+      ]
+    }
+  ],
+  "elapsed_ms": 3157.2532010031864
+}

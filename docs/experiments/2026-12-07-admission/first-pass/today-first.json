@@ -1,0 +1,892 @@
+{
+  "id": "e3ef44dfd2a74f9b84226bf53ba93891",
+  "created_at": "2026-12-07T18:11:16.100+09:00",
+  "prompt": "what day is today",
+  "instant": "2026-12-31T15:30:00+00:00",
+  "clock_source": "fixture",
+  "default_zone": "Asia/Tokyo",
+  "variant": "teacher_first",
+  "artifact_sha256": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+  "graph": {
+    "primitives": {
+      "explicit_date": {
+        "input_type": "frame",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 32,
+        "example_id": "demo-049"
+      },
+      "iso": {
+        "input_type": "date",
+        "output_type": "text",
+        "provenance": "supplied calendar primitive",
+        "training_count": 64,
+        "example_id": "demo-001"
+      },
+      "local_date": {
+        "input_type": "frame",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 54,
+        "example_id": "demo-001"
+      },
+      "shift_days": {
+        "input_type": "date",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 32,
+        "example_id": "demo-017"
+      },
+      "weekday_iso": {
+        "input_type": "date",
+        "output_type": "text",
+        "provenance": "supplied calendar primitive",
+        "training_count": 22,
+        "example_id": "demo-065"
+      }
+    },
+    "training_programs": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days",
+        "iso"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ]
+    ],
+    "training_junctions": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ],
+      [
+        "shift_days",
+        "iso"
+      ]
+    ]
+  },
+  "training_junctions": [
+    [
+      "explicit_date",
+      "iso"
+    ],
+    [
+      "explicit_date",
+      "weekday_iso"
+    ],
+    [
+      "local_date",
+      "iso"
+    ],
+    [
+      "local_date",
+      "shift_days"
+    ],
+    [
+      "local_date",
+      "weekday_iso"
+    ],
+    [
+      "shift_days",
+      "iso"
+    ]
+  ],
+  "new_junctions": [],
+  "route": "inkling",
+  "accepted": false,
+  "answer": "Friday, 2027-01-01",
+  "reason": null,
+  "bindings": {
+    "reference": "today",
+    "zone": "Asia/Tokyo",
+    "offset_days": 0,
+    "format": "weekday_iso",
+    "literal_date": null
+  },
+  "router_work": {
+    "router": "linear_ngram",
+    "features": 17,
+    "score_additions": 48,
+    "softmax_exp": 8,
+    "neural_macs": 0
+  },
+  "program": [],
+  "candidate_program": [
+    "local_date",
+    "weekday_iso"
+  ],
+  "prompt_rows": 61,
+  "decode_rows": 84,
+  "stages": [
+    {
+      "name": "normalize",
+      "label": "Normalize request",
+      "status": "ok",
+      "details": {
+        "source": "what day is today",
+        "normalized": "what day is today with weekday and iso date",
+        "clock_in_router_input": false,
+        "effective_prompt": "what day is today with weekday and ISO date",
+        "format_source": "desktop default for a plain current-day question"
+      },
+      "elapsed_us": 7.651
+    },
+    {
+      "name": "route",
+      "label": "Recognize context and fields",
+      "status": "ok",
+      "details": {
+        "winners": {
+          "domain": "calendar",
+          "reference": "today",
+          "format": "weekday_iso"
+        },
+        "scores": {
+          "domain": {
+            "calendar": 0.8373364494713386,
+            "other": 0.16266355052866138
+          },
+          "format": {
+            "iso": 0.0023278398289898667,
+            "weekday_iso": 0.99767216017101
+          },
+          "reference": {
+            "today": 0.7796778318214141,
+            "tomorrow": 0.1227401842664328,
+            "yesterday": 0.07914556866651555,
+            "explicit": 0.01843641524563753
+          }
+        },
+        "margins": {
+          "domain": 0.6746728989426771,
+          "reference": 0.6569376475549813,
+          "format": 0.9953443203420201
+        },
+        "work": {
+          "router": "linear_ngram",
+          "features": 17,
+          "score_additions": 48,
+          "softmax_exp": 8,
+          "neural_macs": 0
+        },
+        "score_kind": "classifier output; uncalibrated"
+      },
+      "elapsed_us": 45.212
+    },
+    {
+      "name": "bind",
+      "label": "Validate arguments",
+      "status": "ok",
+      "details": {
+        "reference": "today",
+        "zone": "Asia/Tokyo",
+        "offset_days": 0,
+        "format": "weekday_iso",
+        "literal_date": null
+      },
+      "elapsed_us": 504.772
+    },
+    {
+      "name": "admission",
+      "label": "First encounter · teacher required",
+      "status": "miss",
+      "details": {
+        "decision": "miss",
+        "contract": {
+          "policy": "calendar-teacher-v1",
+          "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+          "domain": "calendar",
+          "reference": "today",
+          "offset_days": 0,
+          "format": "weekday_iso",
+          "arguments": [
+            "utc_instant",
+            "iana_zone"
+          ]
+        }
+      },
+      "elapsed_us": 12358.028
+    },
+    {
+      "name": "plan",
+      "label": "Propose compatible fragments",
+      "status": "candidate",
+      "details": {
+        "program": [
+          "local_date",
+          "weekday_iso"
+        ],
+        "candidate_only": true,
+        "new_junctions": [],
+        "training_junctions": [
+          [
+            "explicit_date",
+            "iso"
+          ],
+          [
+            "explicit_date",
+            "weekday_iso"
+          ],
+          [
+            "local_date",
+            "iso"
+          ],
+          [
+            "local_date",
+            "shift_days"
+          ],
+          [
+            "local_date",
+            "weekday_iso"
+          ],
+          [
+            "shift_days",
+            "iso"
+          ]
+        ],
+        "source": "typed fragment search"
+      },
+      "elapsed_us": 20.565
+    },
+    {
+      "name": "native",
+      "label": "Inkling inference",
+      "status": "executed",
+      "details": {
+        "request_id": "5f579dd09fcc43f594ea0f9739c010e4",
+        "prompt_rows": 61,
+        "decode_rows": 84,
+        "stop": "eos",
+        "llama_cpp_timings": {
+          "cache_n": 0,
+          "prompt_n": 61,
+          "prompt_ms": 683.599,
+          "prompt_per_token_ms": 11.206540983606558,
+          "prompt_per_second": 89.23360040023464,
+          "predicted_n": 85,
+          "predicted_ms": 1305.788,
+          "predicted_per_token_ms": 15.545095238095238,
+          "predicted_per_second": 64.32897223745356
+        },
+        "output": "Friday, 2027-01-01",
+        "clock_policy": "bound_local_date_and_format",
+        "max_tokens": 256
+      },
+      "elapsed_us": 1994844.057
+    },
+    {
+      "name": "local_date",
+      "label": "Check candidate · Local Date",
+      "status": "candidate",
+      "details": {
+        "primitive": "local_date",
+        "source": "supplied calendar primitive",
+        "input_type": "frame",
+        "input_value": {
+          "instant": "2026-12-31T15:30:00+00:00",
+          "zone": "Asia/Tokyo"
+        },
+        "output_type": "date",
+        "output_value": "2027-01-01",
+        "candidate_only": true
+      },
+      "elapsed_us": 3750.603
+    },
+    {
+      "name": "weekday_iso",
+      "label": "Check candidate · Weekday Iso",
+      "status": "candidate",
+      "details": {
+        "primitive": "weekday_iso",
+        "source": "supplied calendar primitive",
+        "input_type": "date",
+        "input_value": "2027-01-01",
+        "output_type": "text",
+        "output_value": "Friday, 2027-01-01",
+        "candidate_only": true
+      },
+      "elapsed_us": 6.446
+    },
+    {
+      "name": "admission",
+      "label": "Procedure admitted for future requests",
+      "status": "ok",
+      "details": {
+        "decision": "admitted",
+        "contract": {
+          "policy": "calendar-teacher-v1",
+          "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+          "domain": "calendar",
+          "reference": "today",
+          "offset_days": 0,
+          "format": "weekday_iso",
+          "arguments": [
+            "utc_instant",
+            "iana_zone"
+          ]
+        },
+        "changed_inputs": [
+          {
+            "instant": "2028-02-28T15:30:00+00:00",
+            "literal_date": null,
+            "zone": "Asia/Tokyo"
+          },
+          {
+            "instant": "2026-12-31T15:30:00+00:00",
+            "literal_date": null,
+            "zone": "America/Los_Angeles"
+          }
+        ],
+        "oracle": "GNU date, C locale",
+        "request_check": "passed",
+        "teacher_answer_sha256": "1ce42bfbee2fbb659cd0fc6d66a292333ca4d500bca7679583d5256cb18bdf63",
+        "teacher_finish": "eos",
+        "teacher_request_id": "5f579dd09fcc43f594ea0f9739c010e4",
+        "validated_at_utc": "2026-12-07T09:11:18.118802+00:00"
+      },
+      "elapsed_us": 18881.641
+    }
+  ],
+  "admission": {
+    "decision": "admitted",
+    "contract": {
+      "policy": "calendar-teacher-v1",
+      "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+      "domain": "calendar",
+      "reference": "today",
+      "offset_days": 0,
+      "format": "weekday_iso",
+      "arguments": [
+        "utc_instant",
+        "iana_zone"
+      ]
+    },
+    "changed_inputs": [
+      {
+        "instant": "2028-02-28T15:30:00+00:00",
+        "literal_date": null,
+        "zone": "Asia/Tokyo"
+      },
+      {
+        "instant": "2026-12-31T15:30:00+00:00",
+        "literal_date": null,
+        "zone": "America/Los_Angeles"
+      }
+    ],
+    "oracle": "GNU date, C locale",
+    "request_check": "passed",
+    "teacher_answer_sha256": "1ce42bfbee2fbb659cd0fc6d66a292333ca4d500bca7679583d5256cb18bdf63",
+    "teacher_finish": "eos",
+    "teacher_request_id": "5f579dd09fcc43f594ea0f9739c010e4",
+    "validated_at_utc": "2026-12-07T09:11:18.118802+00:00"
+  },
+  "candidate_new_junctions": [],
+  "native": {
+    "id": "5f579dd09fcc43f594ea0f9739c010e4",
+    "created_at": "2026-12-07T18:11:16.114+09:00",
+    "namespace": "moc-control",
+    "mode": "control",
+    "prompt": "what day is today",
+    "rendered_prompt": "<|message_system|><|content_text|>Current local calendar date in Asia/Tokyo: Friday, 2027-01-01. Answer the user's question. Reply only with English weekday, YYYY-MM-DD.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>what day is today<|end_message|>",
+    "answer": "Friday, 2027-01-01",
+    "finish_reason": "eos",
+    "route": "inkling",
+    "elapsed_ms": 1993.522984,
+    "tokens": [
+      {
+        "token_id": 200001,
+        "position": 61
+      },
+      {
+        "token_id": 200008,
+        "position": 62
+      },
+      {
+        "token_id": 371,
+        "position": 63
+      },
+      {
+        "token_id": 150409,
+        "position": 64
+      },
+      {
+        "token_id": 171960,
+        "position": 65
+      },
+      {
+        "token_id": 196980,
+        "position": 66
+      },
+      {
+        "token_id": 1420,
+        "position": 67
+      },
+      {
+        "token_id": 150580,
+        "position": 68
+      },
+      {
+        "token_id": 149884,
+        "position": 69
+      },
+      {
+        "token_id": 151841,
+        "position": 70
+      },
+      {
+        "token_id": 1,
+        "position": 71
+      },
+      {
+        "token_id": 13,
+        "position": 72
+      },
+      {
+        "token_id": 149917,
+        "position": 73
+      },
+      {
+        "token_id": 150200,
+        "position": 74
+      },
+      {
+        "token_id": 152912,
+        "position": 75
+      },
+      {
+        "token_id": 150517,
+        "position": 76
+      },
+      {
+        "token_id": 150368,
+        "position": 77
+      },
+      {
+        "token_id": 171023,
+        "position": 78
+      },
+      {
+        "token_id": 150755,
+        "position": 79
+      },
+      {
+        "token_id": 149881,
+        "position": 80
+      },
+      {
+        "token_id": 159727,
+        "position": 81
+      },
+      {
+        "token_id": 14,
+        "position": 82
+      },
+      {
+        "token_id": 34664,
+        "position": 83
+      },
+      {
+        "token_id": 25,
+        "position": 84
+      },
+      {
+        "token_id": 155628,
+        "position": 85
+      },
+      {
+        "token_id": 11,
+        "position": 86
+      },
+      {
+        "token_id": 220,
+        "position": 87
+      },
+      {
+        "token_id": 68111,
+        "position": 88
+      },
+      {
+        "token_id": 22,
+        "position": 89
+      },
+      {
+        "token_id": 12,
+        "position": 90
+      },
+      {
+        "token_id": 68340,
+        "position": 91
+      },
+      {
+        "token_id": 12,
+        "position": 92
+      },
+      {
+        "token_id": 68340,
+        "position": 93
+      },
+      {
+        "token_id": 13,
+        "position": 94
+      },
+      {
+        "token_id": 170289,
+        "position": 95
+      },
+      {
+        "token_id": 150893,
+        "position": 96
+      },
+      {
+        "token_id": 150130,
+        "position": 97
+      },
+      {
+        "token_id": 149899,
+        "position": 98
+      },
+      {
+        "token_id": 152692,
+        "position": 99
+      },
+      {
+        "token_id": 152179,
+        "position": 100
+      },
+      {
+        "token_id": 1217,
+        "position": 101
+      },
+      {
+        "token_id": 11,
+        "position": 102
+      },
+      {
+        "token_id": 220,
+        "position": 103
+      },
+      {
+        "token_id": 146517,
+        "position": 104
+      },
+      {
+        "token_id": 146517,
+        "position": 105
+      },
+      {
+        "token_id": 12,
+        "position": 106
+      },
+      {
+        "token_id": 146008,
+        "position": 107
+      },
+      {
+        "token_id": 12,
+        "position": 108
+      },
+      {
+        "token_id": 146126,
+        "position": 109
+      },
+      {
+        "token_id": 13,
+        "position": 110
+      },
+      {
+        "token_id": 150397,
+        "position": 111
+      },
+      {
+        "token_id": 150400,
+        "position": 112
+      },
+      {
+        "token_id": 150201,
+        "position": 113
+      },
+      {
+        "token_id": 149895,
+        "position": 114
+      },
+      {
+        "token_id": 196980,
+        "position": 115
+      },
+      {
+        "token_id": 55502,
+        "position": 116
+      },
+      {
+        "token_id": 11,
+        "position": 117
+      },
+      {
+        "token_id": 220,
+        "position": 118
+      },
+      {
+        "token_id": 68111,
+        "position": 119
+      },
+      {
+        "token_id": 22,
+        "position": 120
+      },
+      {
+        "token_id": 12,
+        "position": 121
+      },
+      {
+        "token_id": 68340,
+        "position": 122
+      },
+      {
+        "token_id": 12,
+        "position": 123
+      },
+      {
+        "token_id": 68340,
+        "position": 124
+      },
+      {
+        "token_id": 1,
+        "position": 125
+      },
+      {
+        "token_id": 13,
+        "position": 126
+      },
+      {
+        "token_id": 174520,
+        "position": 127
+      },
+      {
+        "token_id": 149923,
+        "position": 128
+      },
+      {
+        "token_id": 151469,
+        "position": 129
+      },
+      {
+        "token_id": 151555,
+        "position": 130
+      },
+      {
+        "token_id": 13,
+        "position": 131
+      },
+      {
+        "token_id": 200010,
+        "position": 132
+      },
+      {
+        "token_id": 200001,
+        "position": 133
+      },
+      {
+        "token_id": 200004,
+        "position": 134
+      },
+      {
+        "token_id": 55502,
+        "position": 135
+      },
+      {
+        "token_id": 11,
+        "position": 136
+      },
+      {
+        "token_id": 220,
+        "position": 137
+      },
+      {
+        "token_id": 68111,
+        "position": 138
+      },
+      {
+        "token_id": 22,
+        "position": 139
+      },
+      {
+        "token_id": 12,
+        "position": 140
+      },
+      {
+        "token_id": 68340,
+        "position": 141
+      },
+      {
+        "token_id": 12,
+        "position": 142
+      },
+      {
+        "token_id": 68340,
+        "position": 143
+      },
+      {
+        "token_id": 200010,
+        "position": 144
+      },
+      {
+        "token_id": 200006,
+        "position": 145
+      }
+    ],
+    "native": {
+      "request_id": "5f579dd09fcc43f594ea0f9739c010e4",
+      "namespace": "moc-control",
+      "route": "inkling",
+      "runtime": "inkling-observer-v1",
+      "eligible": false,
+      "recorded": false,
+      "lookup_us": 0,
+      "record_us": 0,
+      "before": {
+        "paths": 0,
+        "edges": 0,
+        "nodes": 0,
+        "file_bytes": 0,
+        "payload_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "after": {
+        "paths": 0,
+        "edges": 0,
+        "nodes": 0,
+        "file_bytes": 0,
+        "payload_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "prompt_rows": 61,
+      "decode_rows": 84,
+      "prompt_ids": [
+        200002,
+        200004,
+        36515,
+        150368,
+        171023,
+        150755,
+        149881,
+        159727,
+        14,
+        34664,
+        25,
+        155628,
+        11,
+        220,
+        68111,
+        22,
+        12,
+        68340,
+        12,
+        68340,
+        13,
+        154710,
+        149876,
+        150409,
+        6,
+        82,
+        150377,
+        13,
+        164896,
+        150130,
+        149899,
+        152692,
+        152179,
+        1217,
+        11,
+        220,
+        146517,
+        146517,
+        12,
+        146008,
+        12,
+        146126,
+        13,
+        200010,
+        200002,
+        200004,
+        34182,
+        279,
+        154554,
+        150628,
+        25,
+        220,
+        15,
+        200010,
+        200000,
+        200004,
+        1420,
+        150580,
+        149884,
+        151841,
+        200010
+      ],
+      "elapsed_us": 1989547
+    },
+    "engine_timings": {
+      "cache_n": 0,
+      "prompt_n": 61,
+      "prompt_ms": 683.599,
+      "prompt_per_token_ms": 11.206540983606558,
+      "prompt_per_second": 89.23360040023464,
+      "predicted_n": 85,
+      "predicted_ms": 1305.788,
+      "predicted_per_token_ms": 15.545095238095238,
+      "predicted_per_second": 64.32897223745356
+    },
+    "prompt_rows": 61,
+    "decode_rows": 84,
+    "before": {
+      "paths": 0,
+      "edges": 0,
+      "nodes": 0,
+      "file_bytes": 0,
+      "payload_bytes": 0,
+      "reserved_bytes": 0
+    },
+    "after": {
+      "paths": 0,
+      "edges": 0,
+      "nodes": 0,
+      "file_bytes": 0,
+      "payload_bytes": 0,
+      "reserved_bytes": 0
+    },
+    "lookup_us": 0,
+    "record_us": 0
+  },
+  "elapsed_ms": 2030.633785
+}

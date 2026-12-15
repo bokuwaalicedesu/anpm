@@ -1,0 +1,281 @@
+{
+  "job_id": "abdd180d841417971e6ee4eefe531b8e7f06cbb04463675e166387587fb46a2b",
+  "status": "admitted",
+  "started_at": "2026-12-07T12:16:52.837383+00:00",
+  "attempts": 1,
+  "result": {
+    "status": "admitted",
+    "contract": {
+      "domain": "museum",
+      "operation": "build_tabbed_page",
+      "format": "Tabbed page",
+      "policy": "grounded-typed-v1"
+    },
+    "learning": {
+      "admitted": true,
+      "reason": "Verified answer and accepted teacher-proposed operand graph",
+      "contract": {
+        "domain": "museum",
+        "operation": "build_tabbed_page",
+        "format": "Tabbed page",
+        "policy": "grounded-typed-v1"
+      },
+      "program": [
+        "source_png",
+        "read_ocr",
+        "sketch_tabs",
+        "render_tabs"
+      ],
+      "graph": {
+        "schema": "anpm.grounded-dag.v1",
+        "nodes": [
+          {
+            "op": "source_png",
+            "inputs": []
+          },
+          {
+            "op": "read_ocr",
+            "inputs": [
+              0
+            ]
+          },
+          {
+            "op": "sketch_tabs",
+            "inputs": [
+              1
+            ]
+          },
+          {
+            "op": "render_tabs",
+            "inputs": [
+              2
+            ]
+          }
+        ],
+        "output": 3
+      }
+    },
+    "grade": {
+      "pass": true,
+      "checks": {
+        "completed": true,
+        "complete_artifact": true,
+        "page_heading": true,
+        "interactive": true,
+        "explains_controls": true,
+        "offline_clean": true
+      },
+      "artifact_probe": {
+        "page_heading": true,
+        "states": [
+          {
+            "clicked": "Robots",
+            "expected_visible": true,
+            "previous_hidden": true,
+            "scope": "visible exhibit panels",
+            "visible_content": "robot lab\n\nservo arm"
+          },
+          {
+            "clicked": "Fossils",
+            "expected_visible": true,
+            "previous_hidden": true,
+            "scope": "visible exhibit panels",
+            "visible_content": "fossil hall\n\nammonite spiral"
+          }
+        ],
+        "interactive": true,
+        "explains_controls": true,
+        "errors": [],
+        "network_requests_blocked": []
+      }
+    },
+    "compiler_attempts": [
+      {
+        "proposed_graph": {
+          "schema": "anpm.grounded-dag.v1",
+          "nodes": [
+            {
+              "op": "source_png",
+              "inputs": []
+            },
+            {
+              "op": "read_ocr",
+              "inputs": [
+                0
+              ]
+            },
+            {
+              "op": "sketch_tabs",
+              "inputs": [
+                1
+              ]
+            },
+            {
+              "op": "render_tabs",
+              "inputs": [
+                2
+              ]
+            }
+          ],
+          "output": 3
+        },
+        "teacher": {
+          "usage": {
+            "completion_tokens": 567,
+            "prompt_tokens": 2324,
+            "total_tokens": 2891,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 2324,
+            "prompt_ms": 3910.007,
+            "prompt_per_token_ms": 1.682447074010327,
+            "prompt_per_second": 594.3723374408281,
+            "predicted_n": 567,
+            "predicted_ms": 10231.417,
+            "predicted_per_token_ms": 18.07670848056537,
+            "predicted_per_second": 55.31980565350821
+          },
+          "finish": "stop",
+          "answer": "{\"nodes\":[{\"op\":\"source_png\",\"inputs\":[]},{\"op\":\"read_ocr\",\"inputs\":[0]},{\"op\":\"sketch_tabs\",\"inputs\":[1]},{\"op\":\"render_tabs\",\"inputs\":[2]}]}",
+          "elapsed_ms": 14222.905461676419,
+          "system": "Compile the visible answer into the smallest reusable array of instructions in topological order. Use this exact typed vocabulary. An input reference is a ZERO-BASED INDEX of an earlier instruction with the required output type. The first node is 0. List operands in signature order. Share identical nodes. Sources take an empty inputs list. Return only JSON with a nodes array. The last node produces the requested output. Do not store this instance's answer or values. For subtraction, first_operand reads the minuend indicated on the panel, second_operand the subtrahend.\nbag_count() -> Count\nretail_quote() -> Quote\nunit_price(Quote) -> Price\nmultiply_price(Price, Count) -> Subtotal\nquote_receipt(Quote, Count, Subtotal) -> Receipt\nsource_png() -> Image\nread_ocr(Image) -> OCR lines\noven_readout(OCR lines) -> Display pair\nequivalent_scales(Display pair) -> Oven report\nsource_celsius() -> Celsius\nscale_nine_fifths(Celsius) -> Fahrenheit difference\nplus_32(Fahrenheit difference) -> Fahrenheit\nworked_conversion(Celsius, Fahrenheit) -> Conversion\nsketch_tabs(OCR lines) -> Tab specification\nrender_tabs(Tab specification) -> Tabbed page\nreference_instant() -> Instant\nrequest_zone() -> Zone\nlocal_date(Instant, Zone) -> Local date\nadd_one_day(Local date) -> Requested date\nweekday(Requested date) -> Weekday\nsvg_ticket(Zone, Weekday) -> Ticket\ntuner_readouts(OCR lines) -> Tuner pair\nfirst_operand(Tuner pair) -> Frequency\nsecond_operand(Tuner pair) -> Frequency\nsubtract_mhz(Frequency, Frequency) -> Difference\nrender_logger(Tuner pair, Difference) -> Radio script",
+          "user": "Requested output type: Tabbed page\nUser's original request: Turn the attached museum sketch into an interactive web page and describe how the controls work.\nVisible teacher answer:\nThe page has two tab buttons — \"Fossils\" and \"Robots\" — that switch the museum panel: the Fossils tab shows the Fossil Hall with the Ammonite spiral, and the Robots tab shows the Robot Lab with the Servo arm, with the interaction notes listed below.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Museum Explorer</title>\n<style>\n  :root {\n    --ink: #2f3a4a;\n    --paper: #fdf8ef;\n    --line: #3a4656;\n    --accent: #2f3a4a;\n  }\n  * { box-sizing: border-box; }\n  body {\n    margin: 0;\n    min-height: 100vh;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    background: var(--paper);\n    font-family: Georgia, \"Times New Roman\", serif;\n    color: var(--ink);\n    padding: 24px;\n  }\n  .frame {\n    width: min(760px, 100%);\n    border: 2px solid var(--line);\n    border-radius: 4px;\n    background: var(--paper);\n    padding: 28px 32px 32px;\n  }\n  h1 {\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-weight: 800;\n    font-size: 2.1rem;\n    letter-spacing: 0.02em;\n    margin: 0 0 14px;\n  }\n  .rule {\n    height: 2px;\n    background: var(--line);\n    margin: 0 0 22px;\n  }\n  .tabs {\n    display: flex;\n    gap: 14px;\n    margin-bottom: 22px;\n  }\n  .tab {\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-size: 1.05rem;\n    padding: 10px 26px;\n    border: 2px solid var(--line);\n    border-radius: 8px;\n    background: var(--paper);\n    color: var(--ink);\n    cursor: pointer;\n    transition: background 0.15s ease, color 0.15s ease;\n  }\n  .tab:hover { background: #f3ecdf; }\n  .tab[aria-selected=\"true\"] {\n    background: var(--ink);\n    color: var(--paper);\n    border-color: var(--ink);\n  }\n  .tab:focus-visible {\n    outline: 3px solid #b3541e;\n    outline-offset: 3px;\n  }\n  .panel {\n    border: 2px solid var(--line);\n    border-radius: 8px;\n    padding: 22px 26px;\n    min-height: 130px;\n  }\n  .panel h2 {\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-weight: 800;\n    font-size: 1.5rem;\n    margin: 0 0 10px;\n  }\n  .panel p {\n    font-size: 1.15rem;\n    margin: 0;\n  }\n  .notes {\n    margin-top: 26px;\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-size: 1rem;\n    line-height: 1.7;\n  }\n  .notes .label { font-weight: 700; margin-bottom: 6px; }\n  .notes ul { list-style: none; padding: 0; margin: 0; }\n  .notes li { padding: 2px 0; }\n</style>\n</head>\n<body>\n  <main class=\"frame\">\n    <h1>Museum Explorer</h1>\n    <div class=\"rule\" aria-hidden=\"true\"></div>\n\n    <div class=\"tabs\" role=\"tablist\" aria-label=\"Museum sections\">\n      <button class=\"tab\" role=\"tab\" id=\"tab-fossils\" aria-selected=\"true\" aria-controls=\"panel-fossils\">Fossils</button>\n      <button class=\"tab\" role=\"tab\" id=\"tab-robots\" aria-selected=\"false\" aria-controls=\"panel-robots\" tabindex=\"-1\">Robots</button>\n    </div>\n\n    <section class=\"panel\" role=\"tabpanel\" id=\"panel-fossils\" aria-labelledby=\"tab-fossils\">\n      <h2>Fossil Hall</h2>\n      <p>Ammonite spiral</p>\n    </section>\n\n    <section class=\"panel\" role=\"tabpanel\" id=\"panel-robots\" aria-labelledby=\"tab-robots\" hidden>\n      <h2>Robot Lab</h2>\n      <p>Servo arm</p>\n    </section>\n\n    <div class=\"notes\">\n      <div class=\"label\">Interaction notes</div>\n      <ul>\n        <li>Fossils tab → Fossil Hall · Ammonite spiral</li>\n        <li>Robots tab → Robot Lab · Servo arm</li>\n      </ul>\n    </div>\n  </main>\n\n<script>\n  (function () {\n    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));\n    var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));\n\n    function activate(tab) {\n      tabs.forEach(function (t) {\n        var selected = t === tab;\n        t.setAttribute('aria-selected', selected ? 'true' : 'false');\n        t.tabIndex = selected ? 0 : -1;\n      });\n      panels.forEach(function (p) {\n        p.hidden = p.id !== tab.getAttribute('aria-controls');\n      });\n    }\n\n    tabs.forEach(function (tab) {\n      tab.addEventListener('click', function () { activate(tab); });\n      tab.addEventListener('keydown', function (e) {\n        var idx = tabs.indexOf(tab);\n        var next = null;\n        if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];\n        else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];\n        else if (e.key === 'Home') next = tabs[0];\n        else if (e.key === 'End') next = tabs[tabs.length - 1];\n        if (next) {\n          e.preventDefault();\n          activate(next);\n          next.focus();\n        }\n      });\n    });\n  })();\n</script>\n</body>\n</html>\n```"
+        },
+        "validation": {
+          "admitted": true,
+          "reason": "Verified answer and accepted teacher-proposed operand graph",
+          "contract": {
+            "domain": "museum",
+            "operation": "build_tabbed_page",
+            "format": "Tabbed page",
+            "policy": "grounded-typed-v1"
+          },
+          "program": [
+            "source_png",
+            "read_ocr",
+            "sketch_tabs",
+            "render_tabs"
+          ],
+          "graph": {
+            "schema": "anpm.grounded-dag.v1",
+            "nodes": [
+              {
+                "op": "source_png",
+                "inputs": []
+              },
+              {
+                "op": "read_ocr",
+                "inputs": [
+                  0
+                ]
+              },
+              {
+                "op": "sketch_tabs",
+                "inputs": [
+                  1
+                ]
+              },
+              {
+                "op": "render_tabs",
+                "inputs": [
+                  2
+                ]
+              }
+            ],
+            "output": 3
+          }
+        },
+        "candidate_behavior": [
+          {
+            "answer": "Select a tab to show its exhibit and hide the previous panel.\n\n```html\n<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Museum Explorer</title><style>body{max-width:54rem;margin:3rem auto;padding:0 1rem;font:1.15rem system-ui}button{margin-right:.6rem;padding:.5rem 1rem}[aria-pressed=true]{background:#263d40;color:white}section{border:1px solid #aaa;margin:1rem 0;padding:1rem}</style><h1>Museum Explorer</h1><nav><button type=\"button\" aria-controls=\"panel-0\" aria-pressed=\"true\">Fossils</button><button type=\"button\" aria-controls=\"panel-1\" aria-pressed=\"false\">Robots</button></nav><section id=\"panel-0\" role=\"tabpanel\"><h2>Fossil Hall</h2><p>Ammonite spiral</p></section><section id=\"panel-1\" role=\"tabpanel\" hidden><h2>Robot Lab</h2><p>Servo arm</p></section><script>document.querySelectorAll('button').forEach(button => {\n  button.addEventListener('click', () => {\n    document.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));\n    document.querySelectorAll('section').forEach(p => p.hidden = p.id !== button.getAttribute('aria-controls'));\n  });\n});</script></html>\n```",
+            "artifact": "museum.html",
+            "grade": {
+              "pass": true,
+              "checks": {
+                "completed": true,
+                "complete_artifact": true,
+                "page_heading": true,
+                "interactive": true,
+                "explains_controls": true,
+                "offline_clean": true
+              },
+              "artifact_probe": {
+                "page_heading": true,
+                "states": [
+                  {
+                    "clicked": "Robots",
+                    "expected_visible": true,
+                    "previous_hidden": true,
+                    "scope": "visible exhibit panels",
+                    "visible_content": "robot lab\n\nservo arm"
+                  },
+                  {
+                    "clicked": "Fossils",
+                    "expected_visible": true,
+                    "previous_hidden": true,
+                    "scope": "visible exhibit panels",
+                    "visible_content": "fossil hall\n\nammonite spiral"
+                  }
+                ],
+                "interactive": true,
+                "explains_controls": true,
+                "errors": [],
+                "network_requests_blocked": []
+              }
+            },
+            "nodes": [
+              {
+                "node": 0,
+                "op": "source_png",
+                "inputs": [],
+                "output": "/home/david/projects/anpm/docs/experiments/2026-12-07-grounded-background/museum.png"
+              },
+              {
+                "node": 1,
+                "op": "read_ocr",
+                "inputs": [
+                  0
+                ],
+                "output": [
+                  "Museum Explorer",
+                  "Fossil Hall",
+                  "Ammonite spiral",
+                  "Interaction notes",
+                  "Fossils tab — Fossil Hall - Ammonite spiral",
+                  "Robots tab — Robot Lab - Servo arm"
+                ]
+              },
+              {
+                "node": 2,
+                "op": "sketch_tabs",
+                "inputs": [
+                  1
+                ],
+                "output": "('Museum Explorer', [('Fossils', 'Fossil Hall', 'Ammonite spiral'), ('Robots', 'Robot Lab', 'Servo arm')])"
+              },
+              {
+                "node": 3,
+                "op": "render_tabs",
+                "inputs": [
+                  2
+                ],
+                "output": "Select a tab to show its exhibit and hide the previous panel."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "compiler_positions": 2891,
+    "compiler_ms": 14222.905461676419
+  },
+  "training_ms": 15145.192934,
+  "finished_at": "2026-12-07T12:17:07.210103+00:00",
+  "background_wait_ms": 0.011765,
+  "background_model_ms": 14223.5262,
+  "background_calls": 1
+}

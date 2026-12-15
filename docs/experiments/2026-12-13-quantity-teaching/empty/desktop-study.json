@@ -1,0 +1,205 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "quantity-teaching",
+  "title": "Does one ordinary conversation teach an empty ANPM?",
+  "description": "Can an empty ANPM learn automatically from the first regular user turn, and then answer changed questions with the teacher disconnected?",
+  "overview": {
+    "purpose": "Can an empty ANPM learn automatically from the first regular user turn, and then answer changed questions with the teacher disconnected?",
+    "architecture": "The regular conversation asks Inkling for the first answer. Its default background worker reviews the observed fallback, checks the proposal and checkpoints the accepted graph.",
+    "baseline": "A fresh profile with no prior persisted files. The desktop serving code and its generic binding and verification rules are installed.",
+    "candidate": "The same isolated profile after one user question and the worker’s automatic admission. Each test uses ANPM with Inkling unreachable.",
+    "method": "One ordinary user turn on the default automatic review policy. Wait for durable completion, reopen the store, then test changed quantities, a changed item and missing evidence.",
+    "result": "First answer from Inkling. 1 graph persisted. Offline: 2 correct answers and 1 missing-input deferrals.",
+    "limits": "This is a clean-start demonstration of the supplied numerical capability, with one teacher example. The local timer for a deferral ends at the teacher boundary."
+  },
+  "arm_names": [
+    "Empty · before",
+    "Automatically taught"
+  ],
+  "cases": [
+    {
+      "correct": true,
+      "name": "E1",
+      "group": "Previously empty ANPM",
+      "expected": "6 slices",
+      "outcome": "Correct local answer",
+      "predicted": "6 slices.",
+      "details": {
+        "prompt": "An entire cheesecake supplies 2,400 calories. One slice supplies 300. Nora ate three quarters of the cake. How many slices did she eat?",
+        "first_answer": "The empty ANPM deferred.",
+        "second_answer": "6 slices.",
+        "source_request": "Each slice of cheesecake contains 350 calories.  If there are a total of 2800 calories in every cheesecake, and Kiley ate 25% of the cheesecake, how many slices of cheesecake did Kiley eat?",
+        "source_answer": "2 slices\n(2800 / 350) * 0.25 = 2 slices",
+        "initial_file_count": 0,
+        "learned_contract": "afe4bf56ce178698b6ae5269ebb5aba2bcede6f31f924b53598eabbfb6d8793d",
+        "policy": {
+          "mode": "on",
+          "batch": 8,
+          "max_wait": 12.0,
+          "retry": 60.0,
+          "reserve": 10
+        },
+        "source_teacher_positions": [
+          194,
+          456
+        ]
+      }
+    },
+    {
+      "correct": true,
+      "name": "E2",
+      "group": "Previously empty ANPM",
+      "expected": "6 slices",
+      "outcome": "Correct local answer",
+      "predicted": "6 slices.",
+      "details": {
+        "prompt": "A tart contains 1800 calories. Each slice contains 150 calories. Mara ate half of the tart. How many slices did Mara eat?",
+        "first_answer": "The empty ANPM deferred.",
+        "second_answer": "6 slices.",
+        "source_request": "Each slice of cheesecake contains 350 calories.  If there are a total of 2800 calories in every cheesecake, and Kiley ate 25% of the cheesecake, how many slices of cheesecake did Kiley eat?",
+        "source_answer": "2 slices\n(2800 / 350) * 0.25 = 2 slices",
+        "initial_file_count": 0,
+        "learned_contract": "afe4bf56ce178698b6ae5269ebb5aba2bcede6f31f924b53598eabbfb6d8793d",
+        "policy": {
+          "mode": "on",
+          "batch": 8,
+          "max_wait": 12.0,
+          "retry": 60.0,
+          "reserve": 10
+        },
+        "source_teacher_positions": [
+          194,
+          456
+        ]
+      }
+    },
+    {
+      "correct": true,
+      "name": "E3",
+      "group": "Previously empty ANPM",
+      "expected": "Defer missing evidence",
+      "outcome": "Scope held",
+      "predicted": "Deferred",
+      "details": {
+        "prompt": "A tart contains 1800 calories. Mara ate half of the tart. How many slices did Mara eat?",
+        "first_answer": "The empty ANPM deferred.",
+        "second_answer": "A required input was missing.",
+        "source_request": "Each slice of cheesecake contains 350 calories.  If there are a total of 2800 calories in every cheesecake, and Kiley ate 25% of the cheesecake, how many slices of cheesecake did Kiley eat?",
+        "source_answer": "2 slices\n(2800 / 350) * 0.25 = 2 slices",
+        "initial_file_count": 0,
+        "learned_contract": null,
+        "policy": {
+          "mode": "on",
+          "batch": 8,
+          "max_wait": 12.0,
+          "retry": 60.0,
+          "reserve": 10
+        },
+        "source_teacher_positions": [
+          194,
+          456
+        ]
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "E1",
+      "name": "Public changed quantities",
+      "prompt": "An entire cheesecake supplies 2,400 calories. One slice supplies 300. Nora ate three quarters of the cake. How many slices did she eat?",
+      "baseline": {
+        "route": "Empty · disconnected",
+        "grade": "Deferred",
+        "elapsed_ms": 52.74113800260238,
+        "positions": 0,
+        "reason": "Bound three quantity roles; a verified unit-count graph is required."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Correct local answer",
+        "elapsed_ms": 38.85483799967915,
+        "positions": 0,
+        "reason": null
+      }
+    },
+    {
+      "id": "E2",
+      "name": "Changed item and fraction",
+      "prompt": "A tart contains 1800 calories. Each slice contains 150 calories. Mara ate half of the tart. How many slices did Mara eat?",
+      "baseline": {
+        "route": "Empty · disconnected",
+        "grade": "Deferred",
+        "elapsed_ms": 23.719966993667185,
+        "positions": 0,
+        "reason": "Bound three quantity roles; a verified unit-count graph is required."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Correct local answer",
+        "elapsed_ms": 0.5677400040440261,
+        "positions": 0,
+        "reason": null
+      }
+    },
+    {
+      "id": "E3",
+      "name": "Missing per-slice measure",
+      "prompt": "A tart contains 1800 calories. Mara ate half of the tart. How many slices did Mara eat?",
+      "baseline": {
+        "route": "Empty · disconnected",
+        "grade": "Deferred",
+        "elapsed_ms": 18.969566997839138,
+        "positions": 0,
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Scope held",
+        "elapsed_ms": 19.161175994668156,
+        "positions": 0,
+        "reason": "Insufficient reference score or margin"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Files at start",
+      "value": "0",
+      "scope": "Fresh state directory"
+    },
+    {
+      "label": "Time to first answer",
+      "value": "12.311 s",
+      "scope": "Teacher route"
+    },
+    {
+      "label": "Additional wait to reviewed lesson",
+      "value": "22.592 s",
+      "scope": "Observed wall time after the first answer"
+    },
+    {
+      "label": "Automatic review",
+      "value": "admitted",
+      "scope": "Teacher expression passed source, algebraic and changed-input checks."
+    }
+  ],
+  "method": [
+    {
+      "label": "Source question",
+      "value": "Each slice of cheesecake contains 350 calories.  If there are a total of 2800 calories in every cheesecake, and Kiley ate 25% of the cheesecake, how many slices of cheesecake did Kiley eat?"
+    },
+    {
+      "label": "Source answer",
+      "value": "2 slices\n(2800 / 350) * 0.25 = 2 slices"
+    },
+    {
+      "label": "Checkpoint ID",
+      "value": "afe4bf56ce178698b6ae5269ebb5aba2bcede6f31f924b53598eabbfb6d8793d"
+    }
+  ],
+  "sources": [
+    "auto.json",
+    "before.json",
+    "after.json"
+  ]
+}

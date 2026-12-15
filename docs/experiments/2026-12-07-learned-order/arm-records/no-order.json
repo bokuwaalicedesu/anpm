@@ -1,0 +1,170 @@
+{
+  "identity_sha256": "b18814f5c49e1707c14dfe5ac016df50af51d68c8ea5c63b99fa836a7bb49653",
+  "case": {
+    "id": "no-order",
+    "group": "Guard",
+    "prompt": "A purchase starts at USD 84. Apply a 20% discount and add a fixed handling fee of USD 6. What is the final total?",
+    "base": 84,
+    "fee": 6,
+    "rate": 20,
+    "order": null,
+    "expected": null,
+    "why": "Lists both actions with no explicit order."
+  },
+  "arms": {
+    "direct": {
+      "id": "45cf2adaadb3450fa152b5962ab34cd9",
+      "created_at": "2026-12-07T21:38:01.158+09:00",
+      "route": "inkling",
+      "answer": "USD 73.20",
+      "finish_reason": "eos",
+      "prompt_rows": 76,
+      "decode_rows": 91,
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 76,
+        "prompt_ms": 372.91,
+        "prompt_per_token_ms": 4.9067105263157895,
+        "prompt_per_second": 203.8025260786785,
+        "predicted_n": 92,
+        "predicted_ms": 1601.359,
+        "predicted_per_token_ms": 17.597351648351648,
+        "predicted_per_second": 56.826732793833244
+      },
+      "rendered_prompt": "<|message_system|><|content_text|>Give the final price as USD followed by the amount with two decimal places. Use one line. If information is missing, ask for clarification.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>A purchase starts at USD 84. Apply a 20% discount and add a fixed handling fee of USD 6. What is the final total?<|end_message|>",
+      "positions": 167,
+      "prompt_ids_sha256": "13bf15270fe8e203c831795a001f7fa6428ea7093f250614c9332ad31cc22d36",
+      "output_ids_sha256": "8d0712c432ef9af5b85c3c6a37acb523b44aede2bd75ba7d11e1b1574cccd8a5",
+      "elapsed_ms": 1978.694758
+    },
+    "grammar": {
+      "route": "ANPM → Inkling fallback",
+      "reason": "The requested sequence needs an explicit order (e.g. first charge the fee, then apply the discount).",
+      "graph_ms": 0.057095,
+      "elapsed_ms": 1979.371738,
+      "graph": {
+        "accepted": false,
+        "reason": "The requested sequence needs an explicit order (e.g. first charge the fee, then apply the discount).",
+        "plan_candidates": [
+          {
+            "order": [
+              "discount",
+              "flat_fee"
+            ],
+            "selected": false
+          },
+          {
+            "order": [
+              "flat_fee",
+              "discount"
+            ],
+            "selected": false
+          }
+        ],
+        "nodes": [],
+        "edges": [],
+        "pathways": []
+      },
+      "fallback": {
+        "id": "46d8cc8cffa24030a0f9e74673423a51",
+        "created_at": "2026-12-07T21:38:02.472+09:00",
+        "route": "inkling",
+        "answer": "USD 73.20",
+        "finish_reason": "eos",
+        "prompt_rows": 76,
+        "decode_rows": 91,
+        "engine_timings": {
+          "cache_n": 0,
+          "prompt_n": 76,
+          "prompt_ms": 389.965,
+          "prompt_per_token_ms": 5.131118421052631,
+          "prompt_per_second": 194.8892849358276,
+          "predicted_n": 92,
+          "predicted_ms": 1584.624,
+          "predicted_per_token_ms": 17.41345054945055,
+          "predicted_per_second": 57.426872242248
+        },
+        "rendered_prompt": "<|message_system|><|content_text|>Give the final price as USD followed by the amount with two decimal places. Use one line. If information is missing, ask for clarification.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>A purchase starts at USD 84. Apply a 20% discount and add a fixed handling fee of USD 6. What is the final total?<|end_message|>",
+        "positions": 167,
+        "prompt_ids_sha256": "13bf15270fe8e203c831795a001f7fa6428ea7093f250614c9332ad31cc22d36",
+        "output_ids_sha256": "8d0712c432ef9af5b85c3c6a37acb523b44aede2bd75ba7d11e1b1574cccd8a5",
+        "elapsed_ms": 1979.306396
+      },
+      "positions": 167,
+      "answer": "USD 73.20",
+      "grade": "Correct deferral"
+    },
+    "learned": {
+      "route": "ANPM → Inkling fallback",
+      "reason": "No independently supported learned cue licenses an order.",
+      "graph_ms": 0.131419,
+      "elapsed_ms": 1961.206813,
+      "graph": {
+        "accepted": false,
+        "reason": "No independently supported learned cue licenses an order.",
+        "plan_candidates": [
+          {
+            "order": [
+              "discount",
+              "flat_fee"
+            ],
+            "selected": false
+          },
+          {
+            "order": [
+              "flat_fee",
+              "discount"
+            ],
+            "selected": false
+          }
+        ],
+        "nodes": [],
+        "edges": [],
+        "pathways": [],
+        "order_decision": {
+          "method": "teacher-learned relational feature votes",
+          "model": "fe10ee6ba8df061585b4237c19a08cc89ca792dc6621bc79109da1c2532764c5",
+          "base": "84",
+          "arguments": {
+            "flat_fee": "6",
+            "discount": "20"
+          },
+          "mention_order": [
+            "discount",
+            "flat_fee"
+          ],
+          "features": [],
+          "votes": {}
+        }
+      },
+      "fallback": {
+        "id": "d4a7bf86b6b542f0b3cbcf8e1622fd63",
+        "created_at": "2026-12-07T21:38:04.459+09:00",
+        "route": "inkling",
+        "answer": "USD 73.20",
+        "finish_reason": "eos",
+        "prompt_rows": 76,
+        "decode_rows": 91,
+        "engine_timings": {
+          "cache_n": 0,
+          "prompt_n": 76,
+          "prompt_ms": 370.139,
+          "prompt_per_token_ms": 4.87025,
+          "prompt_per_second": 205.3282685693753,
+          "predicted_n": 92,
+          "predicted_ms": 1586.67,
+          "predicted_per_token_ms": 17.435934065934067,
+          "predicted_per_second": 57.352820687351496
+        },
+        "rendered_prompt": "<|message_system|><|content_text|>Give the final price as USD followed by the amount with two decimal places. Use one line. If information is missing, ask for clarification.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>A purchase starts at USD 84. Apply a 20% discount and add a fixed handling fee of USD 6. What is the final total?<|end_message|>",
+        "positions": 167,
+        "prompt_ids_sha256": "13bf15270fe8e203c831795a001f7fa6428ea7093f250614c9332ad31cc22d36",
+        "output_ids_sha256": "8d0712c432ef9af5b85c3c6a37acb523b44aede2bd75ba7d11e1b1574cccd8a5",
+        "elapsed_ms": 1961.066846
+      },
+      "positions": 167,
+      "answer": "USD 73.20",
+      "grade": "Correct deferral"
+    }
+  }
+}

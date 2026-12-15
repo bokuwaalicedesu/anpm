@@ -1,0 +1,446 @@
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+index e37661a..e1c18aa 100644
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -12,6 +12,7 @@
+ #include "server-schema.h"
+ #include "server-slot-sched.h"
+ #include "server-stream.h"
++#include "server-anpm.h"
+ 
+ #include "build-info.h"
+ #include "common.h"
+@@ -265,6 +266,7 @@ struct server_batch {
+ };
+ 
+ struct server_slot {
++    std::shared_ptr<anpm_run> anpm;
+     int id;
+ 
+     llama_context * ctx_tgt = nullptr;
+@@ -439,6 +441,7 @@ struct server_slot {
+ 
+         spec_is_replay = false;
+ 
++        anpm.reset();
+         last_nl_pos    = 0;
+         generated      = {};
+         has_new_line   = false;
+@@ -1033,6 +1036,7 @@ static bool add_mtmd_chunk(const server_slot & slot, const mtmd_input_chunk * ch
+ //
+ 
+ struct server_context_impl {
++    anpm_store pathways;
+     friend struct server_context;
+ 
+ public:
+@@ -2083,6 +2087,38 @@ private:
+             send_partial_response(slot, {}, false, true);
+         }
+ 
++        // The slot owns the request and its sampler, but no prompt row has been submitted.
++        slot.anpm = pathways.take(slot.task->id);
++        if (slot.anpm) {
++            auto & run = *slot.anpm;
++            run.eligible &= !spec && slot.lora.empty() && !mctx && params_base.n_parallel == 1 &&
++                slot.task->n_tokens() + slot.n_predict_max < slot.n_ctx;
++            pathways.begin(run, vocab);
++            if (run.hit) {
++                // No invented KV entries. The next neural request sees an empty slot.
++                slot.prompt_clear();
++                slot.stats.update_prompt_start();
++                slot.stats.update_prompt_last();
++                uint32_t node = 0;
++                while (node < run.hit->edges.size()) {
++                    const auto & edge = run.hit->edges[node];
++                    common_sampler_accept(slot.smpl.get(),edge.token,true);
++                    ++slot.stats.n_gen;
++                    slot.stats.update_gen_last();
++                    completion_token_output output{};
++                    output.tok = edge.token;
++                    output.text_to_send = common_token_to_piece(ctx_tgt, edge.token, params_base.special ||
++                        slot.task->params.sampling.preserved_tokens.count(edge.token));
++                    output.prob = 1.0f;
++                    const bool more = process_token(output,slot);
++                    node = edge.next;
++                    if (!more) break;
++                }
++                send_final_response(slot);
++                slot.release();
++                return true;
++            }
++        }
+         // reset server kill-switch counter
+         n_empty_consecutive = 0;
+ 
+@@ -2095,6 +2131,16 @@ private:
+         const std::string token_str = result.text_to_send;
+         slot.sampled = result.tok;
+ 
++        if (slot.anpm && pathways.tracing()) {
++            auto & run = *slot.anpm;
++            const int index = static_cast<int>(slot.stats.n_gen) - 1;
++            json e = {{"kind","token"},{"index",index},{"token_id",result.tok},
++                {"position",slot.task->n_tokens()+index},{"from_id","n"+std::to_string(index)},
++                {"to_id","n"+std::to_string(index+1)}};
++            const std::string piece = common_token_to_piece(ctx_tgt, result.tok, true);
++            if (validate_utf8(piece) == piece.size()) e["piece"] = piece;
++            pathways.event(run, std::move(e));
++        }
+         slot.generated.append(token_str, result.tok);
+         if (slot.task->params.return_tokens) {
+             slot.generated_tokens.push_back(result.tok);
+@@ -2357,6 +2403,13 @@ private:
+     }
+ 
+     void send_final_response(server_slot & slot) {
++        if (slot.anpm) {
++            const char * reason = slot.stop == STOP_TYPE_EOS ? "eos" :
++                slot.stop == STOP_TYPE_WORD ? "word" : slot.stop == STOP_TYPE_LIMIT ? "limit" : "none";
++            const bool complete = slot.stop == STOP_TYPE_EOS && !slot.truncated &&
++                !slot.generated_tokens.empty() && llama_vocab_is_eog(vocab,slot.generated_tokens.back());
++            pathways.finish(*slot.anpm, slot.generated_tokens, complete, reason);
++        }
+         auto res = std::make_unique<server_task_result_cmpl_final>();
+ 
+         res->id      = slot.task->id;
+@@ -3611,6 +3664,16 @@ private:
+ #endif
+ 
+                 if (ok) {
++                    // Count actual successfully submitted neural rows before post_decode can release the slot.
++                    if (pathways.enabled()) {
++                        for (int row = off; row < off + n_tokens; ++row) {
++                            const auto & t = batch.tokens[row];
++                            if (auto & run = slots[t.id_slot].anpm) {
++                                if (t.is_prompt) ++run->prompt_rows;
++                                else ++run->decode_rows;
++                            }
++                        }
++                    }
+                     // move the head of the batch forward with the number of tokens we just processed
+                     off_next = off + n_tokens;
+ 
+@@ -5294,8 +5357,18 @@ std::unique_ptr<server_res_generator> server_routes::handle_completions_impl(
+     }
+ 
+     int32_t sse_ping_interval = params.sse_ping_interval;
++    std::shared_ptr<anpm_run> observed;
++    struct anpm_cleanup {
++        anpm_store & store;
++        int task = -1;
++        ~anpm_cleanup() { if (task >= 0) store.unbind(task); }
++    } binding{ctx_server.pathways};
+ 
+     try {
++        json original;
++        if (ctx_server.pathways.enabled() && res_type == TASK_RESPONSE_TYPE_OAI_CHAT && !req.body.empty()) {
++            original = json::parse(req.body);
++        }
+         std::vector<server_task> tasks;
+ 
+         const auto & prompt = data.at("prompt");
+@@ -5355,6 +5428,37 @@ std::unique_ptr<server_res_generator> server_routes::handle_completions_impl(
+                 }
+             }
+ 
++            if (original.is_object() && original.contains("anpm_mode") && !task.params.stream &&
++                    inputs.size() == 1 && task.params.n_cmpl == 1 && !task.tokens.has_mtmd) {
++                observed = std::make_shared<anpm_run>();
++                auto & r = *observed;
++                r.id = original.value("anpm_request_id", completion_id);
++                r.name_space = original.value("anpm_namespace", std::string("default"));
++                r.mode = original.value("anpm_mode", std::string(""));
++                if (r.id.size()>128 || r.name_space.size()>128 || (r.mode!="control" && r.mode!="auto")) {
++                    throw std::runtime_error("Invalid ANPM request ID, namespace or mode");
++                }
++                json options = original;
++                for (const char * k : {"messages","anpm_request_id","anpm_mode","anpm_namespace"}) options.erase(k);
++                // Only admit the measured plain-text generation contract.
++                const std::set<std::string> allowed = {"model","temperature","seed","max_tokens","max_completion_tokens",
++                    "cache_prompt","verbose","return_tokens","stream"};
++                r.eligible = true;
++                for (auto it = options.begin(); it != options.end(); ++it) r.eligible &= allowed.count(it.key()) != 0;
++                r.eligible &= task.params.sampling.temp == 0.0f && task.params.sampling.n_probs == 0 &&
++                    !task.params.cache_prompt && task.params.return_tokens && task.params.antiprompt.empty() &&
++                    task.params.t_max_predict_ms <= 0 && task.params.n_predict > 0 && !task.tokens.empty();
++                // Include startup namespace/model/config and resolved sampler/stopping options.
++                const auto identity = json::array({ctx_server.pathways.config_scope(), meta->model_path, meta->build_info,
++                    meta->slot_n_ctx, r.name_space, options, task.params.to_json()}).dump();
++                r.key.config = hash_sha256(identity.data(),identity.size());
++                r.key.prompt = task.tokens.get_text_tokens();
++                std::string key(reinterpret_cast<const char *>(r.key.config.data()),32);
++                key.append(reinterpret_cast<const char *>(r.key.prompt.data()),r.key.prompt.size()*sizeof(llama_token));
++                r.path_id = hash_sha256_hex(key.data(),key.size());
++                binding.task = task.id;
++                ctx_server.pathways.bind(task.id, observed);
++            }
+             tasks.push_back(std::move(task));
+         }
+ 
+@@ -5383,6 +5487,7 @@ std::unique_ptr<server_res_generator> server_routes::handle_completions_impl(
+             GGML_ASSERT(!arr.empty() && "empty results");
+             if (arr.size() == 1) {
+                 // if single request, return single object instead of array
++                if (observed && !observed->result.is_null()) arr[0]["anpm"] = observed->result;
+                 res->ok(arr[0]);
+             } else if (res_type == TASK_RESPONSE_TYPE_OAI_CHAT || res_type == TASK_RESPONSE_TYPE_OAI_CMPL) {
+                 // if multiple results in OAI format, we need to re-format them
+diff --git a/tools/server/server-anpm.h b/tools/server/server-anpm.h
+new file mode 100644
+index 0000000..13687f5
+--- /dev/null
++++ b/tools/server/server-anpm.h
+@@ -0,0 +1,202 @@
++// Exact greedy paths for the Linux/WSL experiment. All graph access is on the
++// inference thread. Only the handoff of request metadata crosses threads.
++#pragma once
++#include "hash/hash.h"
++#include <array>
++#include <cerrno>
++#include <cstdlib>
++#include <cstring>
++#include <filesystem>
++#include <fstream>
++#include <map>
++#include <mutex>
++#include <fcntl.h>
++#include <sys/file.h>
++#include <unistd.h>
++
++struct anpm_edge { int32_t token; uint32_t next; };
++static_assert(sizeof(anpm_edge) == 8, "unexpected edge layout");
++
++struct anpm_record {
++    std::array<uint8_t, 32> config;
++    llama_tokens prompt;
++    std::vector<anpm_edge> edges;
++};
++
++struct anpm_run {
++    std::string id, name_space, mode, path_id;
++    anpm_record key;
++    const anpm_record * hit = nullptr;
++    bool eligible = false;
++    int prompt_rows = 0, decode_rows = 0;
++    int64_t lookup_us = 0, started = 0;
++    json before, result;
++};
++
++class anpm_store {
++    static constexpr uint32_t max_bytes = 64 * 1024 * 1024;
++    std::vector<anpm_record> records;
++    std::string file, profile, trace, fault;
++    bool initialized = false;
++    int lock_fd = -1;
++    std::ofstream event_file;
++    uint64_t disk_bytes = 0;
++    std::mutex handoff_mutex;
++    std::map<int, std::weak_ptr<anpm_run>> pending;
++
++    static std::string env(const char * key) {
++        const char * value = std::getenv(key);
++        return value ? value : "";
++    }
++    static void put32(std::string & out, uint32_t value) {
++        for (int k = 0; k < 4; ++k) out.push_back(char(value >> (k * 8)));
++    }
++    static uint32_t get32(const std::string & s, size_t & off) {
++        if (off > s.size() || s.size() - off < 4) throw std::runtime_error("short ANPM input");
++        uint32_t value = 0;
++        for (int k = 0; k < 4; ++k) value |= uint32_t(uint8_t(s[off++])) << (k * 8);
++        return value;
++    }
++    void load() {
++        if (!std::filesystem::exists(file)) return;
++        disk_bytes = std::filesystem::file_size(file);
++        if (disk_bytes < 44 || disk_bytes > max_bytes) throw std::runtime_error("invalid ANPM file size");
++        std::ifstream in(file, std::ios::binary);
++        std::string s(disk_bytes, '\0');
++        if (!in.read(&s[0], s.size())) throw std::runtime_error("ANPM read failure");
++        const auto hash = hash_sha256(s.data(), s.size() - 32);
++        if (std::memcmp(s.data() + s.size() - 32, hash.data(), 32) || s.compare(0, 8, "ANPMP001")) {
++            throw std::runtime_error("ANPM checksum/version mismatch");
++        }
++        s.resize(s.size() - 32);
++        size_t off = 8;
++        const uint32_t count = get32(s, off);
++        std::vector<anpm_record> parsed;
++        for (uint32_t i = 0; i < count; ++i) {
++            anpm_record r;
++            if (s.size() - off < 32) throw std::runtime_error("short ANPM config");
++            std::memcpy(r.config.data(), s.data() + off, 32); off += 32;
++            uint32_t n = get32(s, off), m = get32(s, off);
++            if (!n || !m || uint64_t(n)*4 + uint64_t(m)*8 > s.size()-off) throw std::runtime_error("invalid ANPM lengths");
++            r.prompt.reserve(n); r.edges.reserve(m);
++            for (uint32_t j = 0; j < n; ++j) r.prompt.push_back(get32(s, off));
++            for (uint32_t j = 0; j < m; ++j) {
++                const int32_t token = static_cast<int32_t>(get32(s, off));
++                const uint32_t next = get32(s, off);
++                if (token < 0 || next != j + 1) throw std::runtime_error("invalid ANPM transition");
++                r.edges.push_back({token, next});
++            }
++            parsed.push_back(std::move(r));
++        }
++        if (off != s.size()) throw std::runtime_error("extra ANPM data");
++        records.swap(parsed);
++    }
++    void save() {
++        std::string s = "ANPMP001";
++        put32(s, records.size());
++        for (const auto & r : records) {
++            s.append(reinterpret_cast<const char *>(r.config.data()), r.config.size());
++            put32(s, r.prompt.size()); put32(s, r.edges.size());
++            for (auto t : r.prompt) put32(s,t);
++            for (auto e : r.edges) { put32(s,e.token); put32(s,e.next); }
++        }
++        auto sum = hash_sha256(s.data(),s.size());
++        s.append(reinterpret_cast<const char *>(sum.data()), sum.size());
++        if (s.size() > max_bytes) throw std::runtime_error("ANPM store limit reached");
++        const std::string tmp = file + ".tmp";
++        std::ofstream out(tmp, std::ios::binary | std::ios::trunc);
++        out.write(s.data(), s.size()); out.close();
++        if (!out) throw std::runtime_error("ANPM write failure");
++        std::filesystem::rename(tmp, file);
++        disk_bytes = s.size();
++    }
++    json stats() const {
++        size_t edges = 0, payload = 0, reserved = records.capacity()*sizeof(anpm_record);
++        for (const auto & r : records) {
++            edges += r.edges.size();
++            payload += 32 + r.prompt.size()*4 + r.edges.size()*8;
++            reserved += r.prompt.capacity()*4 + r.edges.capacity()*sizeof(anpm_edge);
++        }
++        return {{"paths",records.size()},{"edges",edges},{"nodes",edges+records.size()},
++                {"file_bytes",disk_bytes},{"payload_bytes",payload},{"reserved_bytes",reserved}};
++    }
++
++public:
++    anpm_store() : file(env("ANPM_STORE")), profile(env("ANPM_PROFILE")), trace(env("ANPM_EVENTS")) {}
++    ~anpm_store() { if (lock_fd >= 0) close(lock_fd); }
++    bool enabled() const { return !file.empty() && !profile.empty(); }
++    std::string config_scope() const { return profile; }
++    void bind(int task_id, const std::shared_ptr<anpm_run> & run) {
++        std::lock_guard<std::mutex> guard(handoff_mutex);
++        pending[task_id] = run;
++    }
++    void unbind(int task_id) {
++        std::lock_guard<std::mutex> guard(handoff_mutex);
++        pending.erase(task_id);
++    }
++    std::shared_ptr<anpm_run> take(int task_id) {
++        std::lock_guard<std::mutex> guard(handoff_mutex);
++        auto it = pending.find(task_id);
++        if (it == pending.end()) return {};
++        auto ptr = it->second.lock();
++        pending.erase(it);
++        return ptr;
++    }
++    void event(const anpm_run & run, json data) {
++        if (!event_file.is_open()) return;
++        data["request_id"] = run.id;
++        data["route"] = run.hit ? "anpm" : "inkling";
++        data["monotonic_us"] = ggml_time_us();
++        event_file << safe_json_to_str(data) << '\n' << std::flush;
++    }
++    bool tracing() const { return event_file.is_open(); }
++    void begin(anpm_run & run, const llama_vocab * vocab) {
++        run.started = ggml_time_us();
++        if (!initialized) {
++            initialized = true;
++            if (!trace.empty()) event_file.open(trace, std::ios::app);
++            try {
++                lock_fd = open((file+".lock").c_str(), O_RDWR|O_CREAT|O_CLOEXEC, 0600);
++                if (lock_fd < 0 || flock(lock_fd, LOCK_EX|LOCK_NB) < 0) throw std::runtime_error("ANPM store lock unavailable");
++                load();
++            } catch (const std::exception & e) { fault = e.what(); }
++        }
++        run.before = stats();
++        if (run.eligible && run.mode == "auto" && fault.empty()) {
++            for (const auto & r : records) {
++                if (r.config != run.key.config || r.prompt != run.key.prompt) continue;
++                if (!r.edges.empty() && llama_vocab_is_eog(vocab,r.edges.back().token) &&
++                    std::all_of(r.edges.begin(), r.edges.end(), [&](const anpm_edge & e) {
++                        return e.token >= 0 && e.token < llama_vocab_n_tokens(vocab);
++                    })) run.hit = &r;
++                break;
++            }
++        }
++        run.lookup_us = ggml_time_us() - run.started;
++        event(run, {{"kind","route"},{"prompt_tokens",run.key.prompt.size()},{"namespace",run.name_space},
++            {"reason",run.mode=="control"?"control":!run.eligible||!fault.empty()?"ineligible":run.hit?"hit":"miss"},
++            {"path_id",run.path_id}});
++    }
++    void finish(anpm_run & run, const llama_tokens & tokens, bool complete, const std::string & reason) {
++        bool recorded = false;
++        int64_t record_us = 0;
++        if (run.mode=="auto" && run.eligible && !run.hit && fault.empty() && complete && !tokens.empty()) {
++            const int64_t start = ggml_time_us();
++            anpm_record r = run.key;
++            r.edges.reserve(tokens.size());
++            for (auto t : tokens) r.edges.push_back({t, uint32_t(r.edges.size()+1)});
++            records.push_back(std::move(r));
++            try { save(); recorded = true; }
++            catch (const std::exception & e) { records.pop_back(); fault = e.what(); }
++            record_us = ggml_time_us() - start;
++        }
++        run.result = {{"request_id",run.id},{"namespace",run.name_space},{"path_id",run.path_id},
++            {"route",run.hit?"anpm":"inkling"},{"recorded",recorded},{"eligible",run.eligible && fault.empty()},
++            {"lookup_us",run.lookup_us},{"record_us",record_us},{"prompt_rows",run.prompt_rows},
++            {"decode_rows",run.decode_rows},{"before",run.before},{"after",stats()},{"prompt_ids",run.key.prompt},
++            {"elapsed_us",ggml_time_us()-run.started}};
++        if (!fault.empty()) run.result["store_error"]=fault;
++        event(run, {{"kind","finish"},{"reason",reason},{"anpm",run.result}});
++    }
++};
++
+diff --git a/tools/server/build-anpm-overlay.py b/tools/server/build-anpm-overlay.py
+new file mode 100644
+index 0000000..aad3c2a
+--- /dev/null
++++ b/tools/server/build-anpm-overlay.py
+@@ -0,0 +1,44 @@
++#!/usr/bin/env python3
++"""Build the WSL experiment from the pinned CUDA baseline's existing build manifest."""
++import argparse
++import json
++from pathlib import Path
++import shlex
++import shutil
++import subprocess
++
++def main():
++    ap = argparse.ArgumentParser(description=__doc__)
++    ap.add_argument("baseline", type=Path)
++    ap.add_argument("output", type=Path)
++    args = ap.parse_args()
++    base, out = args.baseline.resolve(), args.output.resolve()
++    if out == base or base in out.parents or out in base.parents:
++        ap.error("Choose a separate sibling output tree.")
++    out.mkdir(parents=True, exist_ok=True)
++    commands = json.loads((base / "compile_commands.json").read_text())
++    source = Path(__file__).with_name("server-context.cpp").resolve()
++    unit = next(c for c in commands if Path(c["file"]).resolve() == source)
++    obj = out / "server-context.cpp.o"
++    cmd = shlex.split(unit["command"])
++    cmd[cmd.index("-o") + 1] = str(obj)
++    subprocess.run(cmd, cwd=unit["directory"], check=True)
++    archive = out / "libserver-context.a"
++    shutil.copy2(base / "tools/server/libserver-context.a", archive)
++    subprocess.run(["ar", "r", archive, obj], check=True)
++    shutil.copytree(base / "bin", out / "bin", symlinks=True, dirs_exist_ok=True,
++                    ignore=shutil.ignore_patterns("libllama-server-impl.so"))
++    ninja = next(row.split("=", 1)[1] for row in (base / "CMakeCache.txt").read_text().splitlines()
++                 if row.startswith("CMAKE_MAKE_PROGRAM:FILEPATH="))
++    command = subprocess.check_output([ninja, "-t", "commands", "bin/libllama-server-impl.so"], cwd=base, text=True).splitlines()[-1]
++    link = shlex.split(command.removeprefix(": && ").removesuffix(" && :"))
++    link[link.index("tools/server/libserver-context.a")] = str(archive)
++    dest = out / "bin/libllama-server-impl.so"
++    temporary = dest.with_suffix(".linking")
++    link[link.index("-o") + 1] = str(temporary)
++    subprocess.run(link, cwd=base, check=True)
++    temporary.replace(dest)
++    print(out / "bin/llama-server")
++
++if __name__ == "__main__":
++    main()

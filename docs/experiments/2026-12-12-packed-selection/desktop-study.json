@@ -1,0 +1,185 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "automatic-sleep",
+  "title": "Selecting a smaller packed graph",
+  "description": "Does the smallest correct graph meet the public inference latency limit?",
+  "overview": {
+    "purpose": "Test sleep selection using complete executable graph bytes as the memory score.",
+    "architecture": "A background worker proposes shared calculations. The independent qualifier measures the same pathways and actual serving mode.",
+    "baseline": "The unshared 766-byte graph across 15 pathways, served first by the ordinary growing store and separately by a staged packed generation.",
+    "candidate": "Smaller arrangements of those same pathways. Each candidate executes against the same questions and inputs.",
+    "method": "Compare each candidate’s public p95 with both the primary benchmark limit and the paired incumbent tolerance. Memory diagnostics have zero weight.",
+    "result": "Ordinary growing store: retained incumbent, 766 → 766 B. Already serving a packed graph: retained incumbent, 766 → 766 B.",
+    "limits": "One frozen store and workload. The calibration depends on host timing. The staged incumbent represents a system already using generation leases."
+  },
+  "metrics": [
+    {
+      "label": "Ordinary growing store",
+      "value": "766 → 766 B",
+      "scope": "Retained incumbent"
+    },
+    {
+      "label": "Already serving a packed graph",
+      "value": "766 → 766 B",
+      "scope": "Retained incumbent"
+    }
+  ],
+  "cases": [
+    {
+      "name": "Nest both shared calculations",
+      "group": "Ordinary growing store",
+      "expected": "Smaller graph, equivalent behavior and p95 within both limits",
+      "predicted": "Failed tail latency",
+      "correct": null,
+      "outcome": "Failed tail latency",
+      "details": {
+        "Packed graph": "766 → 752 B",
+        "Held-out checks": "33 / 33",
+        "Serving request p95": "547.5 → 899.3 µs",
+        "Primary / serving p95 limits": "712.4 / 757.2 µs",
+        "Sleep teacher positions": 0
+      }
+    },
+    {
+      "name": "Share the percentage amount",
+      "group": "Ordinary growing store",
+      "expected": "Smaller graph, equivalent behavior and p95 within both limits",
+      "predicted": "Failed tail latency",
+      "correct": null,
+      "outcome": "Failed tail latency",
+      "details": {
+        "Packed graph": "766 → 753 B",
+        "Held-out checks": "33 / 33",
+        "Serving request p95": "646.6 → 842.7 µs",
+        "Primary / serving p95 limits": "712.4 / 894.4 µs",
+        "Sleep teacher positions": 0
+      }
+    },
+    {
+      "name": "Share both calculations",
+      "group": "Ordinary growing store",
+      "expected": "Smaller graph, equivalent behavior and p95 within both limits",
+      "predicted": "Failed tail latency",
+      "correct": null,
+      "outcome": "Failed tail latency",
+      "details": {
+        "Packed graph": "766 → 756 B",
+        "Held-out checks": "33 / 33",
+        "Serving request p95": "602.2 → 898.8 µs",
+        "Primary / serving p95 limits": "712.4 / 832.9 µs",
+        "Sleep teacher positions": 0
+      }
+    },
+    {
+      "name": "Share the rate fraction",
+      "group": "Ordinary growing store",
+      "expected": "Smaller graph, equivalent behavior and p95 within both limits",
+      "predicted": "Failed tail latency",
+      "correct": null,
+      "outcome": "Failed tail latency",
+      "details": {
+        "Packed graph": "766 → 757 B",
+        "Held-out checks": "33 / 33",
+        "Serving request p95": "587.0 → 921.8 µs",
+        "Primary / serving p95 limits": "712.4 / 811.9 µs",
+        "Sleep teacher positions": 0
+      }
+    },
+    {
+      "name": "Nest both shared calculations",
+      "group": "Already serving a packed graph",
+      "expected": "Smaller graph, equivalent behavior and p95 within both limits",
+      "predicted": "Failed tail latency",
+      "correct": null,
+      "outcome": "Failed tail latency",
+      "details": {
+        "Packed graph": "766 → 752 B",
+        "Held-out checks": "33 / 33",
+        "Serving request p95": "853.9 → 892.5 µs",
+        "Primary / serving p95 limits": "692.2 / 981.7 µs",
+        "Sleep teacher positions": 0
+      }
+    },
+    {
+      "name": "Share the percentage amount",
+      "group": "Already serving a packed graph",
+      "expected": "Smaller graph, equivalent behavior and p95 within both limits",
+      "predicted": "Failed tail latency",
+      "correct": null,
+      "outcome": "Failed tail latency",
+      "details": {
+        "Packed graph": "766 → 753 B",
+        "Held-out checks": "33 / 33",
+        "Serving request p95": "877.7 → 866.3 µs",
+        "Primary / serving p95 limits": "692.2 / 1009.0 µs",
+        "Sleep teacher positions": 0
+      }
+    },
+    {
+      "name": "Share both calculations",
+      "group": "Already serving a packed graph",
+      "expected": "Smaller graph, equivalent behavior and p95 within both limits",
+      "predicted": "Failed tail latency",
+      "correct": null,
+      "outcome": "Failed tail latency",
+      "details": {
+        "Packed graph": "766 → 756 B",
+        "Held-out checks": "33 / 33",
+        "Serving request p95": "776.8 → 736.4 µs",
+        "Primary / serving p95 limits": "692.2 / 893.0 µs",
+        "Sleep teacher positions": 0
+      }
+    },
+    {
+      "name": "Share the rate fraction",
+      "group": "Already serving a packed graph",
+      "expected": "Smaller graph, equivalent behavior and p95 within both limits",
+      "predicted": "Failed tail latency",
+      "correct": null,
+      "outcome": "Failed tail latency",
+      "details": {
+        "Packed graph": "766 → 757 B",
+        "Held-out checks": "33 / 33",
+        "Serving request p95": "779.3 → 764.4 µs",
+        "Primary / serving p95 limits": "692.2 / 895.9 µs",
+        "Sleep teacher positions": 0
+      }
+    }
+  ],
+  "method": [
+    {
+      "label": "Packed bytes",
+      "value": "Full header, directory, shared definitions, node programs and operand data."
+    },
+    {
+      "label": "Admission",
+      "value": "Checked layouts compete in ascending byte order. Keep the incumbent when no strictly smaller layout qualifies."
+    },
+    {
+      "label": "Latency",
+      "value": "Median worker p95 from three fresh untraced workers per serving arm. A separate traced process collects memory diagnostics."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "protocol.md",
+    "exercise.py",
+    "report.py",
+    "growing/before-qualification.json",
+    "growing/after-qualification.json",
+    "growing/next-cycle.json",
+    "growing/outcome.json",
+    "growing/evidence/4ff8143b8a7836b33951482a515a15e9cf8a95e57f6ce60d5c16ac3dd88a4cb8/packed-graph-bytes-v1/head-0-canonical/8dd06d592aa18851751989825484e0ebba928840cbe607292b51b37f16b014f6/results.json",
+    "growing/evidence/4ff8143b8a7836b33951482a515a15e9cf8a95e57f6ce60d5c16ac3dd88a4cb8/packed-graph-bytes-v1/head-0-canonical/8dd06d592aa18851751989825484e0ebba928840cbe607292b51b37f16b014f6/decision.json",
+    "active-flat/before-qualification.json",
+    "active-flat/after-qualification.json",
+    "active-flat/next-cycle.json",
+    "active-flat/outcome.json",
+    "active-flat/evidence/4ff8143b8a7836b33951482a515a15e9cf8a95e57f6ce60d5c16ac3dd88a4cb8/packed-graph-bytes-v1/head-1-706bcc76c2a54b07a2c266b391a9170238c02f5282420754013f7a1033799b28/8dd06d592aa18851751989825484e0ebba928840cbe607292b51b37f16b014f6/results.json",
+    "active-flat/evidence/4ff8143b8a7836b33951482a515a15e9cf8a95e57f6ce60d5c16ac3dd88a4cb8/packed-graph-bytes-v1/head-1-706bcc76c2a54b07a2c266b391a9170238c02f5282420754013f7a1033799b28/8dd06d592aa18851751989825484e0ebba928840cbe607292b51b37f16b014f6/decision.json"
+  ],
+  "arm_names": [
+    "Serving incumbent",
+    "Smaller challenger"
+  ]
+}

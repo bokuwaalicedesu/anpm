@@ -1,0 +1,301 @@
+{
+  "case": {
+    "id": "RQ4",
+    "prompt": "A whole roll of ribbon weighs 1,200 grams. Each strip weighs 30 grams. I used half the roll. How many strips did I use?",
+    "group": "Independent confirmation"
+  },
+  "response": {
+    "id": "b3c659dfd8e5493481c63605dc94fc1a",
+    "route": "inkling",
+    "variant": "part_quantity",
+    "answer": "You used **20 strips**.",
+    "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship.",
+    "admission": {
+      "decision": "miss",
+      "contract": {
+        "domain": "basic_math",
+        "operation": "count_units_in_share",
+        "policy": "grounded-part-quantity-v1"
+      },
+      "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship."
+    },
+    "bindings": {
+      "inputs": {
+        "whole": "1200",
+        "per_unit": "30",
+        "share": "1/2"
+      },
+      "count_unit": "strip",
+      "measure": "gram",
+      "entity": "roll of ribbon",
+      "per_unit_measure_source": "explicit",
+      "source_spans": {
+        "whole": [
+          30,
+          35
+        ],
+        "per_unit": [
+          61,
+          63
+        ],
+        "share": [
+          78,
+          82
+        ]
+      },
+      "scope_relation": {
+        "container": "roll",
+        "contents": "ribbon",
+        "count_unit": "strip",
+        "reference": "container"
+      }
+    },
+    "prompt_rows": 86,
+    "decode_rows": 154,
+    "foreground_teacher_calls": [
+      {
+        "request_id": "08b1c74116374c83ba98964dc5c1ceab",
+        "engine_timings": {
+          "cache_n": 0,
+          "prompt_n": 86,
+          "prompt_ms": 545.996,
+          "prompt_per_token_ms": 6.348790697674418,
+          "prompt_per_second": 157.510311430853,
+          "predicted_n": 155,
+          "predicted_ms": 2828.638,
+          "predicted_per_token_ms": 18.36777922077922,
+          "predicted_per_second": 54.44316310535318
+        },
+        "teacher_provider": "Inkling 2 Mini"
+      }
+    ],
+    "router_feedback": {
+      "decision": "queued",
+      "id": "5eec1beef41b3f6ec8d061d833000f4969160a4cc9048185c900484b00cceff1",
+      "work_id": "5eec1beef41b3f6ec8d061d833000f4969160a4cc9048185c900484b00cceff1"
+    },
+    "stages": [
+      {
+        "name": "bind",
+        "label": "Bind whole measure, measure per unit and requested share",
+        "status": "ok",
+        "details": {
+          "inputs": {
+            "whole": "1200",
+            "per_unit": "30",
+            "share": "1/2"
+          },
+          "count_unit": "strip",
+          "measure": "gram",
+          "entity": "roll of ribbon",
+          "per_unit_measure_source": "explicit",
+          "source_spans": {
+            "whole": [
+              30,
+              35
+            ],
+            "per_unit": [
+              61,
+              63
+            ],
+            "share": [
+              78,
+              82
+            ]
+          },
+          "scope_relation": {
+            "container": "roll",
+            "contents": "ribbon",
+            "count_unit": "strip",
+            "reference": "container"
+          }
+        },
+        "elapsed_us": 2494.553
+      },
+      {
+        "name": "scope",
+        "label": "Resolve the selected share to its measured whole",
+        "status": "miss",
+        "details": {
+          "contract_id": "a222f4775520530411ad94f3755f00d0b8e8cfd18f359d0535eb96e20d150c73",
+          "container": "roll",
+          "contents": "ribbon",
+          "count_unit": "strip",
+          "reference": "container",
+          "admitted": false
+        },
+        "elapsed_us": 159.813
+      },
+      {
+        "name": "admission",
+        "label": "Unit-count graph requires a teacher",
+        "status": "miss",
+        "details": {
+          "decision": "miss",
+          "contract": {
+            "domain": "basic_math",
+            "operation": "count_units_in_share",
+            "policy": "grounded-part-quantity-v1"
+          },
+          "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship."
+        },
+        "elapsed_us": 2.651
+      },
+      {
+        "name": "native",
+        "label": "Teacher answers the original quantity question",
+        "status": "executed",
+        "details": {
+          "request_id": "08b1c74116374c83ba98964dc5c1ceab",
+          "stop": "eos"
+        },
+        "elapsed_us": 3384254.933
+      },
+      {
+        "name": "router_feedback",
+        "label": "Offer ordinary fallback to the offline router trainer",
+        "status": "queued",
+        "details": {
+          "decision": "queued",
+          "id": "5eec1beef41b3f6ec8d061d833000f4969160a4cc9048185c900484b00cceff1",
+          "work_id": "5eec1beef41b3f6ec8d061d833000f4969160a4cc9048185c900484b00cceff1"
+        },
+        "elapsed_us": 9107.02
+      },
+      {
+        "name": "conversation",
+        "label": "Resolve conversation context",
+        "status": "ok",
+        "details": {
+          "id": "38a33ee0dc914b6b9d215b1fefe437bb",
+          "turn": 1,
+          "before": {},
+          "after": {},
+          "committed": false,
+          "steps": [
+            {
+              "kind": "ordinary",
+              "question": "A whole roll of ribbon weighs 1,200 grams. Each strip weighs 30 grams. I used half the roll. How many strips did I use?",
+              "route": "inkling"
+            }
+          ],
+          "clarification": null,
+          "prior_turns_sent_to_teacher": [],
+          "explanation_subject": null
+        },
+        "elapsed_us": 3396432.952
+      }
+    ],
+    "contract_id": null,
+    "program": []
+  },
+  "elapsed_ms": 3396.532071987167,
+  "returned_utc": "2026-12-13T08:11:33.119648+00:00",
+  "review": {
+    "kind": "request",
+    "execution_status": "inkling",
+    "curriculum": false,
+    "prompt": "A whole roll of ribbon weighs 1,200 grams. Each strip weighs 30 grams. I used half the roll. How many strips did I use?",
+    "reference": "2026-12-13T08:11:29.723412+00:00",
+    "default_zone": "Asia/Tokyo",
+    "image_present": false,
+    "admission": {
+      "decision": "miss",
+      "contract": {
+        "domain": "basic_math",
+        "operation": "count_units_in_share",
+        "policy": "grounded-part-quantity-v1"
+      },
+      "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship."
+    },
+    "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+    "bindings": {
+      "inputs": {
+        "whole": "1200",
+        "per_unit": "30",
+        "share": "1/2"
+      },
+      "count_unit": "strip",
+      "measure": "gram",
+      "entity": "roll of ribbon",
+      "per_unit_measure_source": "explicit",
+      "source_spans": {
+        "whole": [
+          30,
+          35
+        ],
+        "per_unit": [
+          61,
+          63
+        ],
+        "share": [
+          78,
+          82
+        ]
+      },
+      "scope_relation": {
+        "container": "roll",
+        "contents": "ribbon",
+        "count_unit": "strip",
+        "reference": "container"
+      }
+    },
+    "variant": "part_quantity",
+    "concept": {},
+    "request_id": "b3c659dfd8e5493481c63605dc94fc1a",
+    "teacher_id": "08b1c74116374c83ba98964dc5c1ceab",
+    "teacher_provider": "Inkling 2 Mini",
+    "teacher_adapter": "native",
+    "teacher_answer": "You used **20 strips**.",
+    "teacher_finish": "eos",
+    "prompt_positions": 86,
+    "decode_positions": 154,
+    "id": "5eec1beef41b3f6ec8d061d833000f4969160a4cc9048185c900484b00cceff1",
+    "created_at": 1797149493.110761,
+    "attempts": 0,
+    "decision": "withheld",
+    "proposed_domain": "inventory_count",
+    "rules": [],
+    "teaching_issue": "missing verified binding",
+    "probes": [
+      {
+        "request_id": "7a273ad93e954cda90ec4b156ee22cdd",
+        "teacher_provider": "Inkling 2 Mini",
+        "label": "inventory_count",
+        "choices": [
+          "basic_economics",
+          "basic_math",
+          "calendar",
+          "capacity_comparison",
+          "capacity_wording",
+          "clarification",
+          "explanation",
+          "explanation_boundary",
+          "induced_count",
+          "integer_expression",
+          "inventory_count",
+          "museum",
+          "oven",
+          "percentage_change",
+          "purchase_adjustment",
+          "python_coding",
+          "radio",
+          "retail",
+          "scene_generation",
+          "temperature",
+          "temperature_conversion",
+          "UNCLEAR",
+          "NEW",
+          "MULTIPLE"
+        ],
+        "prompt_positions": 218,
+        "decode_positions": 3,
+        "elapsed_ms": 883.263871,
+        "question_sha256": "70d35a3f2cb8d93445b226c50012fc9a09b0ebab60f3d2bc1cab872afd08cd26"
+      }
+    ],
+    "generation": 35,
+    "updated_at": 1797149505.53022
+  },
+  "ms_from_answer_to_review": 12410.572052001953
+}

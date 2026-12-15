@@ -1,0 +1,1058 @@
+{
+  "request": {
+    "id": "2eab0f5806b74508a9c55f2296abc022",
+    "created_at": "2026-12-14T14:10:09.359+09:00",
+    "prompt": "Nora was the runner-up and Ruben won. Who took the win?",
+    "instant": "2026-12-14T05:10:09.355815+00:00",
+    "clock_source": "live",
+    "default_zone": "Asia/Tokyo",
+    "variant": "teacher_first",
+    "artifact_sha256": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+    "graph": {
+      "primitives": {
+        "explicit_date": {
+          "input_type": "frame",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 32,
+          "example_id": "demo-049"
+        },
+        "iso": {
+          "input_type": "date",
+          "output_type": "text",
+          "provenance": "supplied calendar primitive",
+          "training_count": 64,
+          "example_id": "demo-001"
+        },
+        "local_date": {
+          "input_type": "frame",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 54,
+          "example_id": "demo-001"
+        },
+        "shift_days": {
+          "input_type": "date",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 32,
+          "example_id": "demo-017"
+        },
+        "weekday_iso": {
+          "input_type": "date",
+          "output_type": "text",
+          "provenance": "supplied calendar primitive",
+          "training_count": 22,
+          "example_id": "demo-065"
+        }
+      },
+      "training_programs": [
+        [
+          "explicit_date",
+          "iso"
+        ],
+        [
+          "explicit_date",
+          "weekday_iso"
+        ],
+        [
+          "local_date",
+          "iso"
+        ],
+        [
+          "local_date",
+          "shift_days",
+          "iso"
+        ],
+        [
+          "local_date",
+          "weekday_iso"
+        ]
+      ],
+      "training_junctions": [
+        [
+          "explicit_date",
+          "iso"
+        ],
+        [
+          "explicit_date",
+          "weekday_iso"
+        ],
+        [
+          "local_date",
+          "iso"
+        ],
+        [
+          "local_date",
+          "shift_days"
+        ],
+        [
+          "local_date",
+          "weekday_iso"
+        ],
+        [
+          "shift_days",
+          "iso"
+        ]
+      ]
+    },
+    "training_junctions": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ],
+      [
+        "shift_days",
+        "iso"
+      ]
+    ],
+    "new_junctions": [],
+    "route": "inkling",
+    "accepted": false,
+    "answer": "Ruben took the win.",
+    "reason": "Insufficient reference score or margin",
+    "bindings": {},
+    "router_work": {
+      "router": "linear_ngram",
+      "features": 20,
+      "score_additions": 14,
+      "softmax_exp": 8,
+      "neural_macs": 0
+    },
+    "program": [],
+    "candidate_program": [],
+    "prompt_rows": 89,
+    "decode_rows": 106,
+    "stages": [
+      {
+        "name": "task_facets",
+        "label": "Requested work",
+        "status": "observed",
+        "details": {
+          "facets": [],
+          "scores": {
+            "explain": 0.087639,
+            "compute": 0.179975,
+            "current_lookup": 0.093754,
+            "create_artifact": 0.115966,
+            "inspect_image": 0.156014,
+            "calendar": 0.032389
+          },
+          "threshold": 0.55,
+          "abstained": true,
+          "evidence": {},
+          "spans": [
+            {
+              "start": 0,
+              "end": 22,
+              "text": "Nora was the runner-up",
+              "facets": [],
+              "scores": {
+                "explain": 0.071451,
+                "compute": 0.179975,
+                "current_lookup": 0.093754,
+                "create_artifact": 0.092077,
+                "inspect_image": 0.117364,
+                "calendar": 0.027951
+              }
+            },
+            {
+              "start": 27,
+              "end": 36,
+              "text": "Ruben won",
+              "facets": [],
+              "scores": {
+                "explain": 0.087639,
+                "compute": 0.160117,
+                "current_lookup": 0.046481,
+                "create_artifact": 0.115966,
+                "inspect_image": 0.156014,
+                "calendar": 0.032389
+              }
+            },
+            {
+              "start": 38,
+              "end": 54,
+              "text": "Who took the win",
+              "facets": [],
+              "scores": {
+                "explain": 0.087639,
+                "compute": 0.160117,
+                "current_lookup": 0.046481,
+                "create_artifact": 0.115966,
+                "inspect_image": 0.156014,
+                "calendar": 0.032389
+              }
+            }
+          ],
+          "truncated": false,
+          "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+          "source": "offline supervised action clauses v2 · int8",
+          "scope": "Observed task requirements. Serving eligibility is decided independently."
+        },
+        "elapsed_us": 62374.295
+      },
+      {
+        "name": "normalize",
+        "label": "Normalize request",
+        "status": "ok",
+        "details": {
+          "source": "Nora was the runner-up and Ruben won. Who took the win?",
+          "normalized": "nora was the runner-up and ruben won who took the win",
+          "clock_in_router_input": false
+        },
+        "elapsed_us": 14.858
+      },
+      {
+        "name": "route",
+        "label": "Recognize context and fields",
+        "status": "ok",
+        "details": {
+          "winners": {
+            "domain": "other",
+            "reference": "tomorrow",
+            "format": "weekday_iso"
+          },
+          "scores": {
+            "domain": {
+              "calendar": 0.24697264010030057,
+              "other": 0.7530273598996994
+            },
+            "format": {
+              "iso": 0.2425275233463926,
+              "weekday_iso": 0.7574724766536074
+            },
+            "reference": {
+              "today": 0.22234086529430527,
+              "tomorrow": 0.3338900120684753,
+              "yesterday": 0.3122229867205204,
+              "explicit": 0.13154613591669906
+            }
+          },
+          "margins": {
+            "domain": 0.5060547197993988,
+            "reference": 0.021667025347954894,
+            "format": 0.5149449533072148
+          },
+          "work": {
+            "router": "linear_ngram",
+            "features": 20,
+            "score_additions": 14,
+            "softmax_exp": 8,
+            "neural_macs": 0
+          },
+          "score_kind": "classifier output; uncalibrated"
+        },
+        "elapsed_us": 52.059
+      },
+      {
+        "name": "abstain",
+        "label": "Gate abstained",
+        "status": "abstain",
+        "details": {
+          "reason": "Insufficient reference score or margin"
+        },
+        "elapsed_us": 3.535
+      },
+      {
+        "name": "admission",
+        "label": "No supported procedure",
+        "status": "miss",
+        "details": {
+          "decision": "unrecognized",
+          "reason": "Insufficient reference score or margin"
+        },
+        "elapsed_us": 779.142
+      },
+      {
+        "name": "native",
+        "label": "Inkling inference",
+        "status": "executed",
+        "details": {
+          "request_id": "644f5b7f58b9400d8b40c05ececde4fc",
+          "prompt_rows": 89,
+          "decode_rows": 106,
+          "stop": "eos",
+          "llama_cpp_timings": {
+            "cache_n": 0,
+            "prompt_n": 89,
+            "prompt_ms": 693.242,
+            "prompt_per_token_ms": 7.78923595505618,
+            "prompt_per_second": 128.38229651406002,
+            "predicted_n": 107,
+            "predicted_ms": 1901.912,
+            "predicted_per_token_ms": 17.94256603773585,
+            "predicted_per_second": 55.73338829556783
+          },
+          "output": "Ruben took the win.",
+          "clock_policy": "general_text",
+          "max_tokens": 3999
+        },
+        "elapsed_us": 2612705.252
+      },
+      {
+        "name": "router_feedback",
+        "label": "Offer ordinary fallback to the offline router trainer",
+        "status": "queued",
+        "details": {
+          "decision": "queued",
+          "id": "24563b2ca583452b43abf40cb3745bff96835cef21340e4aa67ba1e631c6437b",
+          "work_id": "24563b2ca583452b43abf40cb3745bff96835cef21340e4aa67ba1e631c6437b"
+        },
+        "elapsed_us": 30140.516
+      },
+      {
+        "name": "conversation",
+        "label": "Resolve conversation context",
+        "status": "ok",
+        "details": {
+          "id": "2f2026658ab5431e9d3898c48c088e7e",
+          "turn": 1,
+          "before": {},
+          "after": {},
+          "committed": false,
+          "steps": [
+            {
+              "kind": "ordinary",
+              "question": "Nora was the runner-up and Ruben won. Who took the win?",
+              "route": "inkling"
+            }
+          ],
+          "clarification": null,
+          "prior_turns_sent_to_teacher": [],
+          "explanation_subject": null
+        },
+        "elapsed_us": 2723148.334
+      }
+    ],
+    "foreground_teacher_calls": [
+      {
+        "request_id": "644f5b7f58b9400d8b40c05ececde4fc",
+        "engine_timings": {
+          "cache_n": 0,
+          "prompt_n": 89,
+          "prompt_ms": 693.242,
+          "prompt_per_token_ms": 7.78923595505618,
+          "prompt_per_second": 128.38229651406002,
+          "predicted_n": 107,
+          "predicted_ms": 1901.912,
+          "predicted_per_token_ms": 17.94256603773585,
+          "predicted_per_second": 55.73338829556783
+        },
+        "teacher_provider": "Inkling 2 Mini"
+      }
+    ],
+    "task_facets": {
+      "facets": [],
+      "scores": {
+        "explain": 0.087639,
+        "compute": 0.179975,
+        "current_lookup": 0.093754,
+        "create_artifact": 0.115966,
+        "inspect_image": 0.156014,
+        "calendar": 0.032389
+      },
+      "threshold": 0.55,
+      "abstained": true,
+      "evidence": {},
+      "spans": [
+        {
+          "start": 0,
+          "end": 22,
+          "text": "Nora was the runner-up",
+          "facets": [],
+          "scores": {
+            "explain": 0.071451,
+            "compute": 0.179975,
+            "current_lookup": 0.093754,
+            "create_artifact": 0.092077,
+            "inspect_image": 0.117364,
+            "calendar": 0.027951
+          }
+        },
+        {
+          "start": 27,
+          "end": 36,
+          "text": "Ruben won",
+          "facets": [],
+          "scores": {
+            "explain": 0.087639,
+            "compute": 0.160117,
+            "current_lookup": 0.046481,
+            "create_artifact": 0.115966,
+            "inspect_image": 0.156014,
+            "calendar": 0.032389
+          }
+        },
+        {
+          "start": 38,
+          "end": 54,
+          "text": "Who took the win",
+          "facets": [],
+          "scores": {
+            "explain": 0.087639,
+            "compute": 0.160117,
+            "current_lookup": 0.046481,
+            "create_artifact": 0.115966,
+            "inspect_image": 0.156014,
+            "calendar": 0.032389
+          }
+        }
+      ],
+      "truncated": false,
+      "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+      "source": "offline supervised action clauses v2 · int8",
+      "scope": "Observed task requirements. Serving eligibility is decided independently."
+    },
+    "admission": {
+      "decision": "unrecognized",
+      "reason": "Insufficient reference score or margin"
+    },
+    "teacher_provider": "Inkling 2 Mini",
+    "ordinary_wall_ms": 2610.29687,
+    "native": {
+      "id": "644f5b7f58b9400d8b40c05ececde4fc",
+      "created_at": "2026-12-14T14:10:09.425+09:00",
+      "namespace": "moc-control",
+      "mode": "control",
+      "prompt": "Nora was the runner-up and Ruben won. Who took the win?",
+      "rendered_prompt": "<|message_system|><|content_text|>Answer the user's request directly. This is a text conversation without a connected live-data tool or an image attachment. If necessary inputs are missing, identify them. If stated requirements conflict and choosing between them changes the answer, explain the conflict and ask which requirement to follow.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>Nora was the runner-up and Ruben won. Who took the win?<|end_message|>",
+      "answer": "Ruben took the win.",
+      "finish_reason": "eos",
+      "route": "inkling",
+      "elapsed_ms": 2599.952234,
+      "tokens": [
+        {
+          "token_id": 200001,
+          "position": 89
+        },
+        {
+          "token_id": 200008,
+          "position": 90
+        },
+        {
+          "token_id": 371,
+          "position": 91
+        },
+        {
+          "token_id": 150409,
+          "position": 92
+        },
+        {
+          "token_id": 171960,
+          "position": 93
+        },
+        {
+          "token_id": 25,
+          "position": 94
+        },
+        {
+          "token_id": 196980,
+          "position": 95
+        },
+        {
+          "token_id": 40646,
+          "position": 96
+        },
+        {
+          "token_id": 149933,
+          "position": 97
+        },
+        {
+          "token_id": 149876,
+          "position": 98
+        },
+        {
+          "token_id": 220,
+          "position": 99
+        },
+        {
+          "token_id": 115364,
+          "position": 100
+        },
+        {
+          "token_id": 12,
+          "position": 101
+        },
+        {
+          "token_id": 761,
+          "position": 102
+        },
+        {
+          "token_id": 149880,
+          "position": 103
+        },
+        {
+          "token_id": 220,
+          "position": 104
+        },
+        {
+          "token_id": 43121,
+          "position": 105
+        },
+        {
+          "token_id": 153609,
+          "position": 106
+        },
+        {
+          "token_id": 13,
+          "position": 107
+        },
+        {
+          "token_id": 161830,
+          "position": 108
+        },
+        {
+          "token_id": 152930,
+          "position": 109
+        },
+        {
+          "token_id": 149876,
+          "position": 110
+        },
+        {
+          "token_id": 153030,
+          "position": 111
+        },
+        {
+          "token_id": 30,
+          "position": 112
+        },
+        {
+          "token_id": 1,
+          "position": 113
+        },
+        {
+          "token_id": 170289,
+          "position": 114
+        },
+        {
+          "token_id": 150893,
+          "position": 115
+        },
+        {
+          "token_id": 150567,
+          "position": 116
+        },
+        {
+          "token_id": 149894,
+          "position": 117
+        },
+        {
+          "token_id": 150466,
+          "position": 118
+        },
+        {
+          "token_id": 152664,
+          "position": 119
+        },
+        {
+          "token_id": 13,
+          "position": 120
+        },
+        {
+          "token_id": 220,
+          "position": 121
+        },
+        {
+          "token_id": 40646,
+          "position": 122
+        },
+        {
+          "token_id": 220,
+          "position": 123
+        },
+        {
+          "token_id": 115364,
+          "position": 124
+        },
+        {
+          "token_id": 12,
+          "position": 125
+        },
+        {
+          "token_id": 761,
+          "position": 126
+        },
+        {
+          "token_id": 11,
+          "position": 127
+        },
+        {
+          "token_id": 220,
+          "position": 128
+        },
+        {
+          "token_id": 43121,
+          "position": 129
+        },
+        {
+          "token_id": 153609,
+          "position": 130
+        },
+        {
+          "token_id": 13,
+          "position": 131
+        },
+        {
+          "token_id": 155516,
+          "position": 132
+        },
+        {
+          "token_id": 1427,
+          "position": 133
+        },
+        {
+          "token_id": 149884,
+          "position": 134
+        },
+        {
+          "token_id": 220,
+          "position": 135
+        },
+        {
+          "token_id": 43121,
+          "position": 136
+        },
+        {
+          "token_id": 13,
+          "position": 137
+        },
+        {
+          "token_id": 170289,
+          "position": 138
+        },
+        {
+          "token_id": 149895,
+          "position": 139
+        },
+        {
+          "token_id": 162944,
+          "position": 140
+        },
+        {
+          "token_id": 25,
+          "position": 141
+        },
+        {
+          "token_id": 196980,
+          "position": 142
+        },
+        {
+          "token_id": 32053,
+          "position": 143
+        },
+        {
+          "token_id": 152930,
+          "position": 144
+        },
+        {
+          "token_id": 149876,
+          "position": 145
+        },
+        {
+          "token_id": 153030,
+          "position": 146
+        },
+        {
+          "token_id": 30,
+          "position": 147
+        },
+        {
+          "token_id": 1,
+          "position": 148
+        },
+        {
+          "token_id": 152482,
+          "position": 149
+        },
+        {
+          "token_id": 220,
+          "position": 150
+        },
+        {
+          "token_id": 43121,
+          "position": 151
+        },
+        {
+          "token_id": 13,
+          "position": 152
+        },
+        {
+          "token_id": 166910,
+          "position": 153
+        },
+        {
+          "token_id": 149911,
+          "position": 154
+        },
+        {
+          "token_id": 4123,
+          "position": 155
+        },
+        {
+          "token_id": 150893,
+          "position": 156
+        },
+        {
+          "token_id": 13,
+          "position": 157
+        },
+        {
+          "token_id": 150166,
+          "position": 158
+        },
+        {
+          "token_id": 150261,
+          "position": 159
+        },
+        {
+          "token_id": 149887,
+          "position": 160
+        },
+        {
+          "token_id": 150033,
+          "position": 161
+        },
+        {
+          "token_id": 13,
+          "position": 162
+        },
+        {
+          "token_id": 174520,
+          "position": 163
+        },
+        {
+          "token_id": 149935,
+          "position": 164
+        },
+        {
+          "token_id": 150053,
+          "position": 165
+        },
+        {
+          "token_id": 34416,
+          "position": 166
+        },
+        {
+          "token_id": 319,
+          "position": 167
+        },
+        {
+          "token_id": 13,
+          "position": 168
+        },
+        {
+          "token_id": 179027,
+          "position": 169
+        },
+        {
+          "token_id": 153522,
+          "position": 170
+        },
+        {
+          "token_id": 220,
+          "position": 171
+        },
+        {
+          "token_id": 40646,
+          "position": 172
+        },
+        {
+          "token_id": 149933,
+          "position": 173
+        },
+        {
+          "token_id": 220,
+          "position": 174
+        },
+        {
+          "token_id": 115364,
+          "position": 175
+        },
+        {
+          "token_id": 12,
+          "position": 176
+        },
+        {
+          "token_id": 761,
+          "position": 177
+        },
+        {
+          "token_id": 11,
+          "position": 178
+        },
+        {
+          "token_id": 149982,
+          "position": 179
+        },
+        {
+          "token_id": 220,
+          "position": 180
+        },
+        {
+          "token_id": 43121,
+          "position": 181
+        },
+        {
+          "token_id": 152930,
+          "position": 182
+        },
+        {
+          "token_id": 149876,
+          "position": 183
+        },
+        {
+          "token_id": 153030,
+          "position": 184
+        },
+        {
+          "token_id": 13,
+          "position": 185
+        },
+        {
+          "token_id": 200010,
+          "position": 186
+        },
+        {
+          "token_id": 200001,
+          "position": 187
+        },
+        {
+          "token_id": 200004,
+          "position": 188
+        },
+        {
+          "token_id": 43121,
+          "position": 189
+        },
+        {
+          "token_id": 152930,
+          "position": 190
+        },
+        {
+          "token_id": 149876,
+          "position": 191
+        },
+        {
+          "token_id": 153030,
+          "position": 192
+        },
+        {
+          "token_id": 13,
+          "position": 193
+        },
+        {
+          "token_id": 200010,
+          "position": 194
+        },
+        {
+          "token_id": 200006,
+          "position": 195
+        }
+      ],
+      "native": {
+        "request_id": "644f5b7f58b9400d8b40c05ececde4fc",
+        "namespace": "moc-control",
+        "route": "inkling",
+        "runtime": "inkling-observer-v1",
+        "eligible": false,
+        "recorded": false,
+        "lookup_us": 0,
+        "record_us": 0,
+        "before": {
+          "paths": 0,
+          "edges": 0,
+          "nodes": 0,
+          "file_bytes": 0,
+          "payload_bytes": 0,
+          "reserved_bytes": 0
+        },
+        "after": {
+          "paths": 0,
+          "edges": 0,
+          "nodes": 0,
+          "file_bytes": 0,
+          "payload_bytes": 0,
+          "reserved_bytes": 0
+        },
+        "prompt_rows": 89,
+        "decode_rows": 106,
+        "prompt_ids": [
+          200002,
+          200004,
+          3256,
+          149876,
+          150409,
+          6,
+          82,
+          151501,
+          152721,
+          13,
+          150078,
+          149884,
+          149878,
+          150311,
+          162956,
+          150471,
+          149878,
+          153457,
+          152206,
+          12,
+          822,
+          151955,
+          149918,
+          149916,
+          150641,
+          175585,
+          13,
+          150271,
+          151528,
+          161371,
+          149914,
+          154621,
+          11,
+          151967,
+          150190,
+          13,
+          150271,
+          157869,
+          152787,
+          155985,
+          149880,
+          174785,
+          150134,
+          150190,
+          151122,
+          149876,
+          150893,
+          11,
+          152198,
+          149876,
+          155985,
+          149880,
+          151974,
+          149984,
+          161191,
+          149882,
+          151736,
+          13,
+          200010,
+          200002,
+          200004,
+          34182,
+          279,
+          154554,
+          150628,
+          25,
+          220,
+          15,
+          200010,
+          200000,
+          200004,
+          40646,
+          149933,
+          149876,
+          220,
+          115364,
+          12,
+          761,
+          149880,
+          220,
+          43121,
+          153609,
+          13,
+          161830,
+          152930,
+          149876,
+          153030,
+          30,
+          200010
+        ],
+        "elapsed_us": 2596249
+      },
+      "response_model": "anpm-inkling-2-mini",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 89,
+        "prompt_ms": 693.242,
+        "prompt_per_token_ms": 7.78923595505618,
+        "prompt_per_second": 128.38229651406002,
+        "predicted_n": 107,
+        "predicted_ms": 1901.912,
+        "predicted_per_token_ms": 17.94256603773585,
+        "predicted_per_second": 55.73338829556783
+      },
+      "prompt_rows": 89,
+      "decode_rows": 106,
+      "before": {
+        "paths": 0,
+        "edges": 0,
+        "nodes": 0,
+        "file_bytes": 0,
+        "payload_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "after": {
+        "paths": 0,
+        "edges": 0,
+        "nodes": 0,
+        "file_bytes": 0,
+        "payload_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "lookup_us": 0,
+      "record_us": 0,
+      "token_budget": {
+        "requested": null,
+        "context_size": 4096,
+        "prompt_tokens": 89,
+        "reserve": 8,
+        "effective": 3999,
+        "sampled": 107
+      },
+      "teacher_provider": "Inkling 2 Mini",
+      "teacher_adapter": "native"
+    },
+    "elapsed_ms": 2723.1513,
+    "router_feedback": {
+      "decision": "queued",
+      "id": "24563b2ca583452b43abf40cb3745bff96835cef21340e4aa67ba1e631c6437b",
+      "work_id": "24563b2ca583452b43abf40cb3745bff96835cef21340e4aa67ba1e631c6437b"
+    },
+    "conversation": {
+      "id": "2f2026658ab5431e9d3898c48c088e7e",
+      "turn": 1,
+      "before": {},
+      "after": {},
+      "committed": false,
+      "steps": [
+        {
+          "kind": "ordinary",
+          "question": "Nora was the runner-up and Ruben won. Who took the win?",
+          "route": "inkling"
+        }
+      ],
+      "clarification": null,
+      "prior_turns_sent_to_teacher": [],
+      "explanation_subject": null
+    }
+  },
+  "wall_ms": 2736.1545329913497
+}

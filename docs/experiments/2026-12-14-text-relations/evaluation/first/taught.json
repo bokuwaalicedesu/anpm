@@ -1,0 +1,4232 @@
+{
+  "panel_sha256": "bed63a94829714165a85f8918cd1162d831e3bc2089f4fa125d132d435e7e367",
+  "store": "/home/david/.cache/anpm/study/2026-12-14-text-relations/taught",
+  "rows": [
+    {
+      "case": {
+        "id": "P01",
+        "prompt": "Who sent the file?\nTom received the file from Anna.",
+        "domain": "File transfer",
+        "expected": "Anna",
+        "span": [
+          46,
+          50
+        ],
+        "role": "sender",
+        "roles": {
+          "sender": "Anna",
+          "recipient": "Tom"
+        },
+        "criterion": "Return the name of the sender from this sentence."
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "Anna",
+      "reason": "A verified text relationship selected this exact source span.",
+      "ms": 32.36645201104693,
+      "variant": "actor_projection",
+      "stages": [
+        {
+          "name": "admission",
+          "label": "Identify the requested role and the order of the two people",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "text_relation",
+              "policy": "actor-projection.v1",
+              "operation": "read_event",
+              "part": 0
+            },
+            "receipt_contract_id": "8052c538ba95b4cd14fd8a317f6e5de09cf7e949a79f547122b8786ad0c8d4d0"
+          },
+          "elapsed_us": 18775.058
+        },
+        {
+          "name": "role_projection",
+          "label": "Choose the person and copy the name from the source sentence",
+          "status": "ok",
+          "details": {
+            "question": "who sent the file",
+            "event": "@0 received the file from @1",
+            "actors": [
+              "Tom",
+              "Anna"
+            ],
+            "spans": [
+              [
+                19,
+                22
+              ],
+              [
+                46,
+                50
+              ]
+            ],
+            "topic": "file handoff",
+            "question_bit": 1,
+            "event_bit": 1,
+            "index": 1,
+            "matched_question": "who sent the file",
+            "matched_event": "@0 received the file from @1",
+            "span": [
+              46,
+              50
+            ],
+            "table": 9,
+            "slot": 0,
+            "answer": "Anna",
+            "graph_contract_id": "93fb2c5a4402944fcef3244be387120c95bb88cfd2f4915fa0db3aeed9609609",
+            "reader_contract_id": "8052c538ba95b4cd14fd8a317f6e5de09cf7e949a79f547122b8786ad0c8d4d0"
+          },
+          "elapsed_us": 0.585
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "a2280de9715443b592cd3960daffc4fb",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who sent the file?\nTom received the file from Anna.",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 32341.321
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "id": "P01C",
+        "prompt": "Who sent the file?\nTom requested the file from Anna.",
+        "domain": "File transfer",
+        "expected": null,
+        "span": null,
+        "criterion": "A request does not confirm a transfer."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Router selected a non-calendar request",
+      "ms": 73.8026490143966,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.082463,
+              "compute": 0.149375,
+              "current_lookup": 0.044559,
+              "create_artifact": 0.214847,
+              "inspect_image": 0.145474,
+              "calendar": 0.031605
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 17,
+                "text": "Who sent the file",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.149375,
+                  "current_lookup": 0.044559,
+                  "create_artifact": 0.154421,
+                  "inspect_image": 0.145474,
+                  "calendar": 0.031605
+                }
+              },
+              {
+                "start": 19,
+                "end": 51,
+                "text": "Tom requested the file from Anna",
+                "facets": [],
+                "scores": {
+                  "explain": 0.077566,
+                  "compute": 0.139234,
+                  "current_lookup": 0.042712,
+                  "create_artifact": 0.214847,
+                  "inspect_image": 0.130779,
+                  "calendar": 0.030091
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 14824.338
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Who sent the file?\nTom requested the file from Anna.",
+            "normalized": "who sent the file tom requested the file from anna",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 11.112
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.37814763996404965,
+                "other": 0.6218523600359502
+              },
+              "format": {
+                "iso": 0.6418741970093563,
+                "weekday_iso": 0.35812580299064367
+              },
+              "reference": {
+                "today": 0.14802051219558038,
+                "tomorrow": 0.5466773967051445,
+                "yesterday": 0.20126870580460296,
+                "explicit": 0.10403338529467225
+              }
+            },
+            "margins": {
+              "domain": 0.24370472007190058,
+              "reference": 0.3454086909005415,
+              "format": 0.28374839401871266
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 16,
+              "score_additions": 14,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 41.751
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Router selected a non-calendar request"
+          },
+          "elapsed_us": 3.849
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Router selected a non-calendar request"
+          },
+          "elapsed_us": 351.783
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 2521.422
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "1a54bd4d8263987bfd2fbca9f45359c38aa672ba1e0da7b2e2bc078073559399",
+            "work_id": "1a54bd4d8263987bfd2fbca9f45359c38aa672ba1e0da7b2e2bc078073559399",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 55717.594
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "eec3634a0d28473aaac3bd4a7271e4b1",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who sent the file?\nTom requested the file from Anna.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 73780.033
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P02",
+        "prompt": "Who received the file?\nBeth passed the file to Luke.",
+        "domain": "File transfer",
+        "expected": "Luke",
+        "span": [
+          47,
+          51
+        ],
+        "role": "recipient",
+        "roles": {
+          "sender": "Beth",
+          "recipient": "Luke"
+        },
+        "criterion": "Return the name of the recipient from this sentence."
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "Luke",
+      "reason": "A verified text relationship selected this exact source span.",
+      "ms": 0.6429080094676465,
+      "variant": "actor_projection",
+      "stages": [
+        {
+          "name": "admission",
+          "label": "Identify the requested role and the order of the two people",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "text_relation",
+              "policy": "actor-projection.v1",
+              "operation": "read_event",
+              "part": 0
+            },
+            "receipt_contract_id": "8052c538ba95b4cd14fd8a317f6e5de09cf7e949a79f547122b8786ad0c8d4d0"
+          },
+          "elapsed_us": 533.726
+        },
+        {
+          "name": "role_projection",
+          "label": "Choose the person and copy the name from the source sentence",
+          "status": "ok",
+          "details": {
+            "question": "who received the file",
+            "event": "@0 passed the file to @1",
+            "actors": [
+              "Beth",
+              "Luke"
+            ],
+            "spans": [
+              [
+                23,
+                27
+              ],
+              [
+                47,
+                51
+              ]
+            ],
+            "topic": "file handoff",
+            "question_bit": 0,
+            "event_bit": 0,
+            "index": 1,
+            "matched_question": "who received the file",
+            "matched_event": "@0 passed the file to @1",
+            "span": [
+              47,
+              51
+            ],
+            "table": 9,
+            "slot": 0,
+            "answer": "Luke",
+            "graph_contract_id": "93fb2c5a4402944fcef3244be387120c95bb88cfd2f4915fa0db3aeed9609609",
+            "reader_contract_id": "8052c538ba95b4cd14fd8a317f6e5de09cf7e949a79f547122b8786ad0c8d4d0"
+          },
+          "elapsed_us": 0.365
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "eb1d96566e3548b7ace141a7c8aefd5f",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who received the file?\nBeth passed the file to Luke.",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 615.19
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "id": "P02C",
+        "prompt": "Who received the file?\nBeth almost passed the file to Luke.",
+        "domain": "File transfer",
+        "expected": null,
+        "span": null,
+        "criterion": "The transfer did not complete."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 7.148539996705949,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.082463,
+              "compute": 0.149375,
+              "current_lookup": 0.044559,
+              "create_artifact": 0.154421,
+              "inspect_image": 0.145474,
+              "calendar": 0.031605
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 21,
+                "text": "Who received the file",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.149375,
+                  "current_lookup": 0.044559,
+                  "create_artifact": 0.154421,
+                  "inspect_image": 0.145474,
+                  "calendar": 0.031605
+                }
+              },
+              {
+                "start": 23,
+                "end": 58,
+                "text": "Beth almost passed the file to Luke",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.149375,
+                  "current_lookup": 0.044559,
+                  "create_artifact": 0.154421,
+                  "inspect_image": 0.145474,
+                  "calendar": 0.031605
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 489.527
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Who received the file?\nBeth almost passed the file to Luke.",
+            "normalized": "who received the file beth almost passed the file to luke",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 12.632
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.1039001038849733,
+                "other": 0.8960998961150266
+              },
+              "format": {
+                "iso": 0.6418741970093563,
+                "weekday_iso": 0.35812580299064367
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.7921997922300533,
+              "reference": 0.021667025347954894,
+              "format": 0.28374839401871266
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 18,
+              "score_additions": 10,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 33.923
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.946
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 44.948
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 213.015
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "6958bb95ce2c238b254395d315118603172253f4d98cbfe440755d59cb4a8657",
+            "work_id": "6958bb95ce2c238b254395d315118603172253f4d98cbfe440755d59cb4a8657",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 6241.729
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "ba242617c0fd4ba1979f5fc536485c7a",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who received the file?\nBeth almost passed the file to Luke.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 7129.816
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P03",
+        "prompt": "Who got the file?\nThe file was given to Sara by Ben.",
+        "domain": "File transfer",
+        "expected": "Sara",
+        "span": [
+          40,
+          44
+        ],
+        "role": "recipient",
+        "roles": {
+          "sender": "Ben",
+          "recipient": "Sara"
+        },
+        "criterion": "Return the name of the recipient from this sentence."
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "Sara",
+      "reason": "A verified text relationship selected this exact source span.",
+      "ms": 0.5408389843069017,
+      "variant": "actor_projection",
+      "stages": [
+        {
+          "name": "admission",
+          "label": "Identify the requested role and the order of the two people",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "text_relation",
+              "policy": "actor-projection.v1",
+              "operation": "read_event",
+              "part": 0
+            },
+            "receipt_contract_id": "8052c538ba95b4cd14fd8a317f6e5de09cf7e949a79f547122b8786ad0c8d4d0"
+          },
+          "elapsed_us": 454.233
+        },
+        {
+          "name": "role_projection",
+          "label": "Choose the person and copy the name from the source sentence",
+          "status": "ok",
+          "details": {
+            "question": "who got the file",
+            "event": "the file was given to @0 by @1",
+            "actors": [
+              "Sara",
+              "Ben"
+            ],
+            "spans": [
+              [
+                40,
+                44
+              ],
+              [
+                48,
+                51
+              ]
+            ],
+            "topic": "file handoff",
+            "question_bit": 0,
+            "event_bit": 1,
+            "index": 0,
+            "matched_question": "who got the file",
+            "matched_event": "the file was handed to @0 by @1",
+            "span": [
+              40,
+              44
+            ],
+            "table": 9,
+            "slot": 0,
+            "answer": "Sara",
+            "graph_contract_id": "93fb2c5a4402944fcef3244be387120c95bb88cfd2f4915fa0db3aeed9609609",
+            "reader_contract_id": "8052c538ba95b4cd14fd8a317f6e5de09cf7e949a79f547122b8786ad0c8d4d0"
+          },
+          "elapsed_us": 0.479
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "09e6a724b9dc4d149d9f428ecc174c79",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who got the file?\nThe file was given to Sara by Ben.",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 519.855
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "id": "P03C",
+        "prompt": "Who got the file?\nThe file was not given to Sara by Ben.",
+        "domain": "File transfer",
+        "expected": null,
+        "span": null,
+        "criterion": "The transfer is negated."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 6.17409500409849,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.082463,
+              "compute": 0.149375,
+              "current_lookup": 0.044559,
+              "create_artifact": 0.154421,
+              "inspect_image": 0.145474,
+              "calendar": 0.031605
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 16,
+                "text": "Who got the file",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.149375,
+                  "current_lookup": 0.044559,
+                  "create_artifact": 0.154421,
+                  "inspect_image": 0.145474,
+                  "calendar": 0.031605
+                }
+              },
+              {
+                "start": 18,
+                "end": 55,
+                "text": "The file was not given to Sara by Ben",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.149375,
+                  "current_lookup": 0.044559,
+                  "create_artifact": 0.154421,
+                  "inspect_image": 0.145474,
+                  "calendar": 0.031605
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 398.015
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Who got the file?\nThe file was not given to Sara by Ben.",
+            "normalized": "who got the file the file was not given to sara by ben",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 9.065
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.07894371624499212,
+                "other": 0.9210562837550079
+              },
+              "format": {
+                "iso": 0.6418741970093563,
+                "weekday_iso": 0.35812580299064367
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.8421125675100158,
+              "reference": 0.021667025347954894,
+              "format": 0.28374839401871266
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 22,
+              "score_additions": 12,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 33.308
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.735
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 23.8
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 179.508
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "c6566989cb3056db4501877ed8e320a5d1a4f34625f52f2f8f0bd5aee8d681f6",
+            "work_id": "c6566989cb3056db4501877ed8e320a5d1a4f34625f52f2f8f0bd5aee8d681f6",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5443.789
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "0e9852d79a364ff38067e530dadb44bc",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who got the file?\nThe file was not given to Sara by Ben.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 6156.832
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P04",
+        "prompt": "Who gave the file?\nJane gave Omar the file.",
+        "domain": "File transfer",
+        "expected": "Jane",
+        "span": [
+          19,
+          23
+        ],
+        "role": "sender",
+        "roles": {
+          "sender": "Jane",
+          "recipient": "Omar"
+        },
+        "criterion": "Return the name of the sender from this sentence."
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "Jane",
+      "reason": "A verified text relationship selected this exact source span.",
+      "ms": 0.6953840202186257,
+      "variant": "actor_projection",
+      "stages": [
+        {
+          "name": "admission",
+          "label": "Identify the requested role and the order of the two people",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "text_relation",
+              "policy": "actor-projection.v1",
+              "operation": "read_event",
+              "part": 0
+            },
+            "receipt_contract_id": "8052c538ba95b4cd14fd8a317f6e5de09cf7e949a79f547122b8786ad0c8d4d0"
+          },
+          "elapsed_us": 597.779
+        },
+        {
+          "name": "role_projection",
+          "label": "Choose the person and copy the name from the source sentence",
+          "status": "ok",
+          "details": {
+            "question": "who gave the file",
+            "event": "@0 gave @1 the file",
+            "actors": [
+              "Jane",
+              "Omar"
+            ],
+            "spans": [
+              [
+                19,
+                23
+              ],
+              [
+                29,
+                33
+              ]
+            ],
+            "topic": "file handoff",
+            "question_bit": 1,
+            "event_bit": 0,
+            "index": 0,
+            "matched_question": "who gave the file",
+            "matched_event": "@0 gave @1 the file",
+            "span": [
+              19,
+              23
+            ],
+            "table": 9,
+            "slot": 0,
+            "answer": "Jane",
+            "graph_contract_id": "93fb2c5a4402944fcef3244be387120c95bb88cfd2f4915fa0db3aeed9609609",
+            "reader_contract_id": "8052c538ba95b4cd14fd8a317f6e5de09cf7e949a79f547122b8786ad0c8d4d0"
+          },
+          "elapsed_us": 0.371
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "ce4bad56fe554370a90a9aad5abdda64",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who gave the file?\nJane gave Omar the file.",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 671.112
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "id": "P04C",
+        "prompt": "Who gave the file?\nJane might have given Omar the file.",
+        "domain": "File transfer",
+        "expected": null,
+        "span": null,
+        "criterion": "The transfer is uncertain."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 7.139031979022548,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.082463,
+              "compute": 0.149375,
+              "current_lookup": 0.044559,
+              "create_artifact": 0.154421,
+              "inspect_image": 0.145474,
+              "calendar": 0.031605
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 17,
+                "text": "Who gave the file",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.149375,
+                  "current_lookup": 0.044559,
+                  "create_artifact": 0.154421,
+                  "inspect_image": 0.145474,
+                  "calendar": 0.031605
+                }
+              },
+              {
+                "start": 19,
+                "end": 54,
+                "text": "Jane might have given Omar the file",
+                "facets": [],
+                "scores": {
+                  "explain": 0.079168,
+                  "compute": 0.140646,
+                  "current_lookup": 0.042712,
+                  "create_artifact": 0.145062,
+                  "inspect_image": 0.129226,
+                  "calendar": 0.030839
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 498.659
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Who gave the file?\nJane might have given Omar the file.",
+            "normalized": "who gave the file jane might have given omar the file",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 8.566
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.366117798425908,
+                "other": 0.6338822015740919
+              },
+              "format": {
+                "iso": 0.6418741970093563,
+                "weekday_iso": 0.35812580299064367
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.2677644031481839,
+              "reference": 0.021667025347954894,
+              "format": 0.28374839401871266
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 18,
+              "score_additions": 8,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 35.017
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.835
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 39.768
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 175.433
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "c2973f6a05f8b87905dfb74a7edad57539d4f1f89508a83fd3e7a85767fb99c6",
+            "work_id": "c2973f6a05f8b87905dfb74a7edad57539d4f1f89508a83fd3e7a85767fb99c6",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 6297.356
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "6929979da473421782f8ef04b72837d8",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who gave the file?\nJane might have given Omar the file.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 7121.668
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P05",
+        "prompt": "Who handed over the file?\nMary was handed the file by Leo.",
+        "domain": "File transfer",
+        "expected": "Leo",
+        "span": [
+          54,
+          57
+        ],
+        "role": "sender",
+        "roles": {
+          "sender": "Leo",
+          "recipient": "Mary"
+        },
+        "criterion": "Return the name of the sender from this sentence."
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "Leo",
+      "reason": "A verified text relationship selected this exact source span.",
+      "ms": 0.5006779974792153,
+      "variant": "actor_projection",
+      "stages": [
+        {
+          "name": "admission",
+          "label": "Identify the requested role and the order of the two people",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "text_relation",
+              "policy": "actor-projection.v1",
+              "operation": "read_event",
+              "part": 0
+            },
+            "receipt_contract_id": "8052c538ba95b4cd14fd8a317f6e5de09cf7e949a79f547122b8786ad0c8d4d0"
+          },
+          "elapsed_us": 407.42
+        },
+        {
+          "name": "role_projection",
+          "label": "Choose the person and copy the name from the source sentence",
+          "status": "ok",
+          "details": {
+            "question": "who handed over the file",
+            "event": "@0 was handed the file by @1",
+            "actors": [
+              "Mary",
+              "Leo"
+            ],
+            "spans": [
+              [
+                26,
+                30
+              ],
+              [
+                54,
+                57
+              ]
+            ],
+            "topic": "file handoff",
+            "question_bit": 1,
+            "event_bit": 1,
+            "index": 1,
+            "matched_question": "who handed over the file",
+            "matched_event": "@0 was handed the file by @1",
+            "span": [
+              54,
+              57
+            ],
+            "table": 9,
+            "slot": 0,
+            "answer": "Leo",
+            "graph_contract_id": "93fb2c5a4402944fcef3244be387120c95bb88cfd2f4915fa0db3aeed9609609",
+            "reader_contract_id": "8052c538ba95b4cd14fd8a317f6e5de09cf7e949a79f547122b8786ad0c8d4d0"
+          },
+          "elapsed_us": 0.341
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "e2d609a9b34e49a793b45e80eac832ef",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who handed over the file?\nMary was handed the file by Leo.",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 481.97
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "id": "P05C",
+        "prompt": "Who handed over the file?\nMary was handed a folder by Leo.",
+        "domain": "File transfer",
+        "expected": null,
+        "span": null,
+        "criterion": "The evidence identifies a different object."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 6.608496012631804,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.084157,
+              "compute": 0.152382,
+              "current_lookup": 0.045191,
+              "create_artifact": 0.154421,
+              "inspect_image": 0.145474,
+              "calendar": 0.031605
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 24,
+                "text": "Who handed over the file",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.149375,
+                  "current_lookup": 0.044559,
+                  "create_artifact": 0.154421,
+                  "inspect_image": 0.145474,
+                  "calendar": 0.031605
+                }
+              },
+              {
+                "start": 26,
+                "end": 57,
+                "text": "Mary was handed a folder by Leo",
+                "facets": [],
+                "scores": {
+                  "explain": 0.084157,
+                  "compute": 0.152382,
+                  "current_lookup": 0.045191,
+                  "create_artifact": 0.148128,
+                  "inspect_image": 0.140429,
+                  "calendar": 0.031605
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 505.384
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Who handed over the file?\nMary was handed a folder by Leo.",
+            "normalized": "who handed over the file mary was handed a folder by leo",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 8.926
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.14263094155052755,
+                "other": 0.8573690584494723
+              },
+              "format": {
+                "iso": 0.8239160828312836,
+                "weekday_iso": 0.1760839171687164
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.7147381168989447,
+              "reference": 0.021667025347954894,
+              "format": 0.6478321656625672
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 22,
+              "score_additions": 14,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 31.653
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.853
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 40.524
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 169.086
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "00a4395db876030dc76cf578bfbb82685b660084150a57d96ef4f5d3e913edf8",
+            "work_id": "00a4395db876030dc76cf578bfbb82685b660084150a57d96ef4f5d3e913edf8",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5757.132
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "7f1acb44df554cd98c0383f5b44f144e",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who handed over the file?\nMary was handed a folder by Leo.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 6593.809
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P06",
+        "prompt": "To whom was the file delivered?\nZoe delivered the file to Paul.",
+        "domain": "File transfer",
+        "expected": "Paul",
+        "span": [
+          58,
+          62
+        ],
+        "role": "recipient",
+        "roles": {
+          "sender": "Zoe",
+          "recipient": "Paul"
+        },
+        "criterion": "Return the name of the recipient from this sentence."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 6.36228098301217,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.082463,
+              "compute": 0.149375,
+              "current_lookup": 0.044559,
+              "create_artifact": 0.154421,
+              "inspect_image": 0.145474,
+              "calendar": 0.031605
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 30,
+                "text": "To whom was the file delivered",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.149375,
+                  "current_lookup": 0.044559,
+                  "create_artifact": 0.154421,
+                  "inspect_image": 0.145474,
+                  "calendar": 0.031605
+                }
+              },
+              {
+                "start": 32,
+                "end": 62,
+                "text": "Zoe delivered the file to Paul",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.149375,
+                  "current_lookup": 0.044559,
+                  "create_artifact": 0.154421,
+                  "inspect_image": 0.145474,
+                  "calendar": 0.031605
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 686.285
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "To whom was the file delivered?\nZoe delivered the file to Paul.",
+            "normalized": "to whom was the file delivered zoe delivered the file to paul",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 9.178
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.07894371624499212,
+                "other": 0.9210562837550079
+              },
+              "format": {
+                "iso": 0.6418741970093563,
+                "weekday_iso": 0.35812580299064367
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.8421125675100158,
+              "reference": 0.021667025347954894,
+              "format": 0.28374839401871266
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 18,
+              "score_additions": 12,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 31.866
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.736
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 41.265
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 170.949
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "316fb0ffe9f11fbe3dcdca7cf0ac2ee76cbf1e9c13d7ef6871737a33b04042b5",
+            "work_id": "316fb0ffe9f11fbe3dcdca7cf0ac2ee76cbf1e9c13d7ef6871737a33b04042b5",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5306.746
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "3a24bc03cbd848a29646d6c70914e594",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "To whom was the file delivered?\nZoe delivered the file to Paul.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 6342.594
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P06C",
+        "prompt": "To whom was the file delivered?\nZoe delivered the file to Paul's assistant.",
+        "domain": "File transfer",
+        "expected": null,
+        "span": null,
+        "criterion": "Paul identifies the assistant by relationship, not by the requested person's name."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 6.275983003433794,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.082463,
+              "compute": 0.149375,
+              "current_lookup": 0.044559,
+              "create_artifact": 0.154421,
+              "inspect_image": 0.145474,
+              "calendar": 0.031605
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 30,
+                "text": "To whom was the file delivered",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.149375,
+                  "current_lookup": 0.044559,
+                  "create_artifact": 0.154421,
+                  "inspect_image": 0.145474,
+                  "calendar": 0.031605
+                }
+              },
+              {
+                "start": 32,
+                "end": 74,
+                "text": "Zoe delivered the file to Paul's assistant",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.149375,
+                  "current_lookup": 0.044559,
+                  "create_artifact": 0.154421,
+                  "inspect_image": 0.145474,
+                  "calendar": 0.031605
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 534.276
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "To whom was the file delivered?\nZoe delivered the file to Paul's assistant.",
+            "normalized": "to whom was the file delivered zoe delivered the file to paul s assistant",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 9.419
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.0809918841141519,
+                "other": 0.9190081158858482
+              },
+              "format": {
+                "iso": 0.6418741970093563,
+                "weekday_iso": 0.35812580299064367
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.8380162317716963,
+              "reference": 0.021667025347954894,
+              "format": 0.28374839401871266
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 22,
+              "score_additions": 14,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 35.032
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.771
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 43.698
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 176.884
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "39282f6dfd578502b61bfa6c11defb709d48b0e198cff975a3081aa59d7d970a",
+            "work_id": "39282f6dfd578502b61bfa6c11defb709d48b0e198cff975a3081aa59d7d970a",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5360.408
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "2590d3290abe420798547122c2a93c66",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "To whom was the file delivered?\nZoe delivered the file to Paul's assistant.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 6255.821
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P07",
+        "prompt": "Who won the match?\nMark beat Finn in the match.",
+        "domain": "Sporting contest",
+        "expected": "Mark",
+        "span": [
+          19,
+          23
+        ],
+        "role": "winner",
+        "roles": {
+          "winner": "Mark",
+          "loser": "Finn"
+        },
+        "criterion": "Return the name of the winner from this sentence."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 6.392233975930139,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.087639,
+              "compute": 0.160117,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.193507,
+              "calendar": 0.032389
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 17,
+                "text": "Who won the match",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 19,
+                "end": 46,
+                "text": "Mark beat Finn in the match",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.146417,
+                  "current_lookup": 0.044559,
+                  "create_artifact": 0.111035,
+                  "inspect_image": 0.193507,
+                  "calendar": 0.028647
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 612.233
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Who won the match?\nMark beat Finn in the match.",
+            "normalized": "who won the match mark beat finn in the match",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 7.67
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.42827857340712544,
+                "other": 0.5717214265928746
+              },
+              "format": {
+                "iso": 0.7376813557754329,
+                "weekday_iso": 0.26231864422456713
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.14344285318574918,
+              "reference": 0.021667025347954894,
+              "format": 0.4753627115508658
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 16,
+              "score_additions": 12,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 29.053
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.732
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 35.775
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 174.438
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "bbb84fa9daa98c0f7090e12d86bd2623a7eb1f0ba10b90ba2a6bbcad44baf303",
+            "work_id": "bbb84fa9daa98c0f7090e12d86bd2623a7eb1f0ba10b90ba2a6bbcad44baf303",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5428.472
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "7882e97197b449dc9e61f01185c493e7",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who won the match?\nMark beat Finn in the match.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 6372.433
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P07C",
+        "prompt": "Who won the match?\nMark did not beat Finn in the match.",
+        "domain": "Sporting contest",
+        "expected": null,
+        "span": null,
+        "criterion": "No positive winner statement. The match could have ended in a tie."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 6.526912999106571,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.087639,
+              "compute": 0.160117,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.193507,
+              "calendar": 0.032389
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 17,
+                "text": "Who won the match",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 19,
+                "end": 54,
+                "text": "Mark did not beat Finn in the match",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.146417,
+                  "current_lookup": 0.044559,
+                  "create_artifact": 0.111035,
+                  "inspect_image": 0.193507,
+                  "calendar": 0.028647
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 488.95
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Who won the match?\nMark did not beat Finn in the match.",
+            "normalized": "who won the match mark did not beat finn in the match",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 9.155
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.42827857340712544,
+                "other": 0.5717214265928746
+              },
+              "format": {
+                "iso": 0.7376813557754329,
+                "weekday_iso": 0.26231864422456713
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.14344285318574918,
+              "reference": 0.021667025347954894,
+              "format": 0.4753627115508658
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 20,
+              "score_additions": 12,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 34.475
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.85
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 40.282
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 182.251
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "1990bdbf46bec3a6127836cc11e3e783de561d832a811961a0b157b8e696cf4b",
+            "work_id": "1990bdbf46bec3a6127836cc11e3e783de561d832a811961a0b157b8e696cf4b",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5680.223
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "1dee84afb6304c56a751f9bbe3649548",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who won the match?\nMark did not beat Finn in the match.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 6505.764
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P08",
+        "prompt": "Who lost the race?\nJack lost the race to Eva.",
+        "domain": "Sporting contest",
+        "expected": "Jack",
+        "span": [
+          19,
+          23
+        ],
+        "role": "loser",
+        "roles": {
+          "winner": "Eva",
+          "loser": "Jack"
+        },
+        "criterion": "Return the name of the loser from this sentence."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 6.716108007822186,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.087639,
+              "compute": 0.160117,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.156014,
+              "calendar": 0.032389
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 17,
+                "text": "Who lost the race",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 19,
+                "end": 44,
+                "text": "Jack lost the race to Eva",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 603.913
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Who lost the race?\nJack lost the race to Eva.",
+            "normalized": "who lost the race jack lost the race to eva",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 8.183
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.1039001038849733,
+                "other": 0.8960998961150266
+              },
+              "format": {
+                "iso": 0.6418741970093563,
+                "weekday_iso": 0.35812580299064367
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.7921997922300533,
+              "reference": 0.021667025347954894,
+              "format": 0.28374839401871266
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 14,
+              "score_additions": 10,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 30.252
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.749
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 36.628
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 167.726
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "524151375dfe9a50265ceb239060c5e2ad7cc872bc6b0e4baa99f6150d2a3d50",
+            "work_id": "524151375dfe9a50265ceb239060c5e2ad7cc872bc6b0e4baa99f6150d2a3d50",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5760.836
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "be1a04d28b8f4942bcc58edacde50659",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who lost the race?\nJack lost the race to Eva.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 6695.443
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P08C",
+        "prompt": "Who lost the race?\nJack and Eva tied in the race.",
+        "domain": "Sporting contest",
+        "expected": null,
+        "span": null,
+        "criterion": "There was no loser between the two."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 6.403852021321654,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.087639,
+              "compute": 0.160117,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.156014,
+              "calendar": 0.032389
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 17,
+                "text": "Who lost the race",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 19,
+                "end": 23,
+                "text": "Jack",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 28,
+                "end": 48,
+                "text": "Eva tied in the race",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 511.646
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Who lost the race?\nJack and Eva tied in the race.",
+            "normalized": "who lost the race jack and eva tied in the race",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 9.055
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.3652544444203377,
+                "other": 0.6347455555796622
+              },
+              "format": {
+                "iso": 0.3343828636638102,
+                "weekday_iso": 0.6656171363361897
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.26949111115932445,
+              "reference": 0.021667025347954894,
+              "format": 0.3312342726723795
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 18,
+              "score_additions": 16,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 36.487
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.801
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 39.312
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 242.519
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "9f2bc2426dda60b680d0eabcd443776bdea5faf7c78e367d63bd30e341815eaa",
+            "work_id": "9f2bc2426dda60b680d0eabcd443776bdea5faf7c78e367d63bd30e341815eaa",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5453.658
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "507009eff19f473387c37336976a3c4d",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who lost the race?\nJack and Eva tied in the race.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 6382.227
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P09",
+        "prompt": "Who won?\nJoe was defeated by Rose in the final.",
+        "domain": "Sporting contest",
+        "expected": "Rose",
+        "span": [
+          29,
+          33
+        ],
+        "role": "winner",
+        "roles": {
+          "winner": "Rose",
+          "loser": "Joe"
+        },
+        "criterion": "Return the name of the winner from this sentence."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 6.44192798063159,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.132732,
+              "compute": 0.160117,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.156014,
+              "calendar": 0.032389
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 7,
+                "text": "Who won",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 9,
+                "end": 46,
+                "text": "Joe was defeated by Rose in the final",
+                "facets": [],
+                "scores": {
+                  "explain": 0.132732,
+                  "compute": 0.137833,
+                  "current_lookup": 0.041521,
+                  "create_artifact": 0.100606,
+                  "inspect_image": 0.132347,
+                  "calendar": 0.030091
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 688.123
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Who won?\nJoe was defeated by Rose in the final.",
+            "normalized": "who won joe was defeated by rose in the final",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 7.86
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.3563958068524154,
+                "other": 0.6436041931475847
+              },
+              "format": {
+                "iso": 0.7376813557754329,
+                "weekday_iso": 0.26231864422456713
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.28720838629516926,
+              "reference": 0.021667025347954894,
+              "format": 0.4753627115508658
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 19,
+              "score_additions": 14,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 30.748
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.619
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 38.042
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 176.97
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "25a27f1cb1bb0b7179465b1e0faf6c7ae1399364452c56a59ea03b156ad96ae2",
+            "work_id": "25a27f1cb1bb0b7179465b1e0faf6c7ae1399364452c56a59ea03b156ad96ae2",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5398.676
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "db1ed2252b404998be2dd6cde6e4fbf6",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who won?\nJoe was defeated by Rose in the final.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 6422.873
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P09C",
+        "prompt": "Who won?\nJoe expected to be defeated by Rose in the final.",
+        "domain": "Sporting contest",
+        "expected": null,
+        "span": null,
+        "criterion": "A prediction does not establish the outcome."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 13.611870002932847,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.132732,
+              "compute": 0.160117,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.156014,
+              "calendar": 0.032389
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 7,
+                "text": "Who won",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 9,
+                "end": 57,
+                "text": "Joe expected to be defeated by Rose in the final",
+                "facets": [],
+                "scores": {
+                  "explain": 0.132732,
+                  "compute": 0.137833,
+                  "current_lookup": 0.041521,
+                  "create_artifact": 0.100606,
+                  "inspect_image": 0.132347,
+                  "calendar": 0.030091
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 581.219
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Who won?\nJoe expected to be defeated by Rose in the final.",
+            "normalized": "who won joe expected to be defeated by rose in the final",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 8.263
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.13072177854769806,
+                "other": 0.869278221452302
+              },
+              "format": {
+                "iso": 0.7376813557754329,
+                "weekday_iso": 0.26231864422456713
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.738556442904604,
+              "reference": 0.021667025347954894,
+              "format": 0.4753627115508658
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 23,
+              "score_additions": 14,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 30.978
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 2.028
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 44.032
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 174.158
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "c0f556c65c30255ef96fb731a4da971940eeb1b70d1397a3ea1e44436582736c",
+            "work_id": "c0f556c65c30255ef96fb731a4da971940eeb1b70d1397a3ea1e44436582736c",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 12658.207
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "b03af08bd8d54c718b402626fef2c70a",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who won?\nJoe expected to be defeated by Rose in the final.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 13591.187
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P10",
+        "prompt": "Who was beaten?\nLily defeated Rob in a tennis match.",
+        "domain": "Sporting contest",
+        "expected": "Rob",
+        "span": [
+          30,
+          33
+        ],
+        "role": "loser",
+        "roles": {
+          "winner": "Lily",
+          "loser": "Rob"
+        },
+        "criterion": "Return the name of the loser from this sentence."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 8.057661994826049,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.087639,
+              "compute": 0.160117,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.156014,
+              "calendar": 0.032389
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 14,
+                "text": "Who was beaten",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 16,
+                "end": 51,
+                "text": "Lily defeated Rob in a tennis match",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 772.474
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Who was beaten?\nLily defeated Rob in a tennis match.",
+            "normalized": "who was beaten lily defeated rob in a tennis match",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 8.776
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "today",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.27196613700051964,
+                "other": 0.7280338629994804
+              },
+              "format": {
+                "iso": 0.8037728834965292,
+                "weekday_iso": 0.1962271165034709
+              },
+              "reference": {
+                "today": 0.25,
+                "tomorrow": 0.25,
+                "yesterday": 0.25,
+                "explicit": 0.25
+              }
+            },
+            "margins": {
+              "domain": 0.4560677259989607,
+              "reference": 0.0,
+              "format": 0.6075457669930583
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 19,
+              "score_additions": 10,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 33.65
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.761
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 39.37
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 187.881
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "b85b455a193cb9408856051afb098161f0d852c583a170984c15477a4259ff41",
+            "work_id": "b85b455a193cb9408856051afb098161f0d852c583a170984c15477a4259ff41",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 6889.914
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "294d878ba15d4fa299ab150e1580ce33",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who was beaten?\nLily defeated Rob in a tennis match.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 8032.191
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P10C",
+        "prompt": "Who was beaten?\nLily defeated Rob in a tennis match and lost the rematch.",
+        "domain": "Sporting contest",
+        "expected": null,
+        "span": null,
+        "criterion": "The question does not identify which of two conflicting outcomes is intended."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 7.693903986364603,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.087639,
+              "compute": 0.160117,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.156014,
+              "calendar": 0.032389
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 14,
+                "text": "Who was beaten",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 16,
+                "end": 51,
+                "text": "Lily defeated Rob in a tennis match",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 56,
+                "end": 72,
+                "text": "lost the rematch",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 578.33
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Who was beaten?\nLily defeated Rob in a tennis match and lost the rematch.",
+            "normalized": "who was beaten lily defeated rob in a tennis match and lost the rematch",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 10.438
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.14217639314340816,
+                "other": 0.8578236068565918
+              },
+              "format": {
+                "iso": 0.567380606601058,
+                "weekday_iso": 0.43261939339894195
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.7156472137131836,
+              "reference": 0.021667025347954894,
+              "format": 0.1347612132021161
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 27,
+              "score_additions": 22,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 43.421
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.895
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 46.471
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 189.715
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "466e3a3fba9f940982d5ea0890975ad6c94dd1a930b42d69e866d6e016774185",
+            "work_id": "466e3a3fba9f940982d5ea0890975ad6c94dd1a930b42d69e866d6e016774185",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 6682.843
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "daa94f593cf74eec976fb8df1099d737",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who was beaten?\nLily defeated Rob in a tennis match and lost the rematch.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 7669.427
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P11",
+        "prompt": "Who won the game?\nAmy lost to Max.",
+        "domain": "Sporting contest",
+        "expected": "Max",
+        "span": [
+          30,
+          33
+        ],
+        "role": "winner",
+        "roles": {
+          "winner": "Max",
+          "loser": "Amy"
+        },
+        "criterion": "Return the name of the winner from this sentence."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 8.143716986523941,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.087639,
+              "compute": 0.160117,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.156014,
+              "calendar": 0.032389
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 16,
+                "text": "Who won the game",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 18,
+                "end": 33,
+                "text": "Amy lost to Max",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 730.628
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Who won the game?\nAmy lost to Max.",
+            "normalized": "who won the game amy lost to max",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 7.229
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.1039001038849733,
+                "other": 0.8960998961150266
+              },
+              "format": {
+                "iso": 0.6418741970093563,
+                "weekday_iso": 0.35812580299064367
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.7921997922300533,
+              "reference": 0.021667025347954894,
+              "format": 0.28374839401871266
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 15,
+              "score_additions": 10,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 29.249
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.752
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 34.478
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 226.499
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "da53b88adf12039c8805ea2263c5268a64f2024a3aab0722d7dfb4c45eb08095",
+            "work_id": "da53b88adf12039c8805ea2263c5268a64f2024a3aab0722d7dfb4c45eb08095",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 6998.713
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "be749ff5f1684b29a0e2e265643409e6",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who won the game?\nAmy lost to Max.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 8121.803
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P11C",
+        "prompt": "Who won the game?\nAmy would have lost to Max if the game had gone ahead.",
+        "domain": "Sporting contest",
+        "expected": null,
+        "span": null,
+        "criterion": "The nonoccurring event is conditional."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 7.105900003807619,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.087639,
+              "compute": 0.160117,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.156014,
+              "calendar": 0.032389
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 16,
+                "text": "Who won the game",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 18,
+                "end": 71,
+                "text": "Amy would have lost to Max if the game had gone ahead",
+                "facets": [],
+                "scores": {
+                  "explain": 0.0808,
+                  "compute": 0.143508,
+                  "current_lookup": 0.043935,
+                  "create_artifact": 0.106288,
+                  "inspect_image": 0.140429,
+                  "calendar": 0.030839
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 552.568
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Who won the game?\nAmy would have lost to Max if the game had gone ahead.",
+            "normalized": "who won the game amy would have lost to max if the game had gone ahead",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 11.001
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.1039001038849733,
+                "other": 0.8960998961150266
+              },
+              "format": {
+                "iso": 0.6418741970093563,
+                "weekday_iso": 0.35812580299064367
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.7921997922300533,
+              "reference": 0.021667025347954894,
+              "format": 0.28374839401871266
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 28,
+              "score_additions": 10,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 38.382
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.831
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 50.206
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 190.444
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "1b311b55c3f592e4f43ec87b61d00178d5b18af1f88396daf11bc451a9a0ce36",
+            "work_id": "1b311b55c3f592e4f43ec87b61d00178d5b18af1f88396daf11bc451a9a0ce36",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 6156.006
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "2de6a3a9864e4e7eb432aab255830f7c",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who won the game?\nAmy would have lost to Max if the game had gone ahead.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 7079.66
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P12",
+        "prompt": "Who lost?\nSam won against Maya.",
+        "domain": "Sporting contest",
+        "expected": "Maya",
+        "span": [
+          26,
+          30
+        ],
+        "role": "loser",
+        "roles": {
+          "winner": "Sam",
+          "loser": "Maya"
+        },
+        "criterion": "Return the name of the loser from this sentence."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient domain score or margin",
+      "ms": 6.975644995691255,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.087639,
+              "compute": 0.160117,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.156014,
+              "calendar": 0.032389
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 8,
+                "text": "Who lost",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 10,
+                "end": 30,
+                "text": "Sam won against Maya",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 603.654
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Who lost?\nSam won against Maya.",
+            "normalized": "who lost sam won against maya",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 7.204
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "calendar",
+              "reference": "today",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.5,
+                "other": 0.5
+              },
+              "format": {
+                "iso": 0.5,
+                "weekday_iso": 0.5
+              },
+              "reference": {
+                "today": 0.25,
+                "tomorrow": 0.25,
+                "yesterday": 0.25,
+                "explicit": 0.25
+              }
+            },
+            "margins": {
+              "domain": 0.0,
+              "reference": 0.0,
+              "format": 0.0
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 11,
+              "score_additions": 0,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 27.539
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient domain score or margin"
+          },
+          "elapsed_us": 1.257
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient domain score or margin"
+          },
+          "elapsed_us": 30.213
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 169.919
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "cfd2c2adc55c0572cd12c3ff864c89272af2c2f20e09c6819faef06cbd845c36",
+            "work_id": "cfd2c2adc55c0572cd12c3ff864c89272af2c2f20e09c6819faef06cbd845c36",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 6033.693
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "0c54b46fad0444f59f7619a987c21615",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Who lost?\nSam won against Maya.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 6954.532
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "id": "P12C",
+        "prompt": "What was the score?\nSam won against Maya.",
+        "domain": "Sporting contest",
+        "expected": null,
+        "span": null,
+        "criterion": "An explicit request for a score is outside the name-extraction task."
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 6.468949024565518,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.087639,
+              "compute": 0.19425,
+              "current_lookup": 0.056543,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.211223,
+              "calendar": 0.260771
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 18,
+                "text": "What was the score",
+                "facets": [],
+                "scores": {
+                  "explain": 0.084157,
+                  "compute": 0.19425,
+                  "current_lookup": 0.056543,
+                  "create_artifact": 0.027903,
+                  "inspect_image": 0.211223,
+                  "calendar": 0.260771
+                }
+              },
+              {
+                "start": 20,
+                "end": 40,
+                "text": "Sam won against Maya",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 531.609
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "What was the score?\nSam won against Maya.",
+            "normalized": "what was the score sam won against maya",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 7.349
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.12451912372039378,
+                "other": 0.8754808762796062
+              },
+              "format": {
+                "iso": 0.6418741970093563,
+                "weekday_iso": 0.35812580299064367
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.7509617525592125,
+              "reference": 0.021667025347954894,
+              "format": 0.28374839401871266
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 15,
+              "score_additions": 12,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 31.242
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.705
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 34.687
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 172.895
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "9839fe87de992f518bdff84b2f906e9d6889031e7e5a3aadb23e05e4bdb9a3f1",
+            "work_id": "9839fe87de992f518bdff84b2f906e9d6889031e7e5a3aadb23e05e4bdb9a3f1",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5586.632
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "299051e74f214c74b5435d0d627d65c0",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "What was the score?\nSam won against Maya.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 6449.178
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    }
+  ],
+  "socket_attempts": [],
+  "network_namespace": "net:[4026532230]"
+}

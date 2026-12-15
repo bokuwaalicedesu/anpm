@@ -1,0 +1,525 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "scope-teaching",
+  "title": "Second sealed check on scope and meaning",
+  "description": "Do previously sealed requests transfer after the final candidate is frozen?",
+  "overview": {
+    "purpose": "Do previously sealed requests transfer after the final candidate is frozen?",
+    "baseline": "Original code with original personal memory.",
+    "candidate": "Frozen serving code with post-teaching memory.",
+    "method": "Four additional answerable prompts and four controls. The evaluator sealed them before seeing the first candidate, then kept them separate from the teaching and primary results.",
+    "result": "2/4 numerical answers. 4/4 controls handled correctly. Incorrect local answers or execution errors: 0.",
+    "limits": "A small secondary sample. Each prompt uses a new conversation and an unreachable teacher."
+  },
+  "arm_names": [
+    "Original ANPM",
+    "Final ANPM"
+  ],
+  "cases": [
+    {
+      "name": "H01 · Measured bottle contents",
+      "group": "Second numerical",
+      "expected": {
+        "value": 12,
+        "unit": "spoonfuls",
+        "control": false
+      },
+      "predicted": "Needs Inkling",
+      "correct": false,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "H01",
+        "prompt": "A whole bottle of oil weighs 960 grams. Each spoonful weighs 20 grams. Tia used a quarter of the bottle. How many spoonfuls did Tia use?",
+        "before_grade": "Needs Inkling",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "source_bindings": {
+          "inputs": {
+            "whole": "960",
+            "per_unit": "20",
+            "share": "1/4"
+          },
+          "count_unit": "spoonful",
+          "measure": "gram",
+          "entity": "bottle of oil",
+          "per_unit_measure_source": "explicit",
+          "source_spans": {
+            "whole": [
+              29,
+              32
+            ],
+            "per_unit": [
+              61,
+              63
+            ],
+            "share": [
+              80,
+              89
+            ]
+          },
+          "scope_relation": {
+            "container": "bottle",
+            "contents": "oil",
+            "count_unit": "spoonful",
+            "reference": "container"
+          }
+        },
+        "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship."
+      }
+    },
+    {
+      "name": "H02 · Measured container and counted pieces",
+      "group": "Second numerical",
+      "expected": {
+        "value": 24,
+        "unit": "biscuits",
+        "control": false
+      },
+      "predicted": "Correct answer",
+      "correct": true,
+      "outcome": "Correct answer",
+      "details": {
+        "case_id": "H02",
+        "prompt": "A whole box of biscuits has 2,880 calories. Each biscuit contains 90 calories. Jay ate three quarters of the box. How many biscuits did Jay eat?",
+        "before_grade": "Needs Inkling",
+        "first_answer": "Teacher required.",
+        "second_answer": "24 biscuits.",
+        "source_bindings": {
+          "inputs": {
+            "whole": "2880",
+            "per_unit": "90",
+            "share": "3/4"
+          },
+          "count_unit": "biscuit",
+          "measure": "calorie",
+          "entity": "box of biscuit",
+          "per_unit_measure_source": "explicit",
+          "source_spans": {
+            "whole": [
+              28,
+              33
+            ],
+            "per_unit": [
+              66,
+              68
+            ],
+            "share": [
+              87,
+              101
+            ]
+          },
+          "scope_relation": {
+            "container": "box",
+            "contents": "biscuit",
+            "count_unit": "biscuit",
+            "reference": "container"
+          }
+        },
+        "reason": null
+      }
+    },
+    {
+      "name": "H03 · Referral to contents",
+      "group": "Second numerical",
+      "expected": {
+        "value": 20,
+        "unit": "sweets",
+        "control": false
+      },
+      "predicted": "Needs Inkling",
+      "correct": false,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "H03",
+        "prompt": "A full tin of sweets contains 2,400 calories. Each sweet contains 60 calories. Uma ate half of the sweets. How many sweets did Uma eat?",
+        "before_grade": "Needs Inkling",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "source_bindings": {
+          "inputs": {
+            "whole": "2400",
+            "per_unit": "60",
+            "share": "1/2"
+          },
+          "count_unit": "sweet",
+          "measure": "calorie",
+          "entity": "tin of sweet",
+          "per_unit_measure_source": "explicit",
+          "source_spans": {
+            "whole": [
+              30,
+              35
+            ],
+            "per_unit": [
+              66,
+              68
+            ],
+            "share": [
+              87,
+              91
+            ]
+          },
+          "scope_relation": {
+            "container": "tin",
+            "contents": "sweet",
+            "count_unit": "sweet",
+            "reference": "contents"
+          }
+        },
+        "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship."
+      }
+    },
+    {
+      "name": "H04 · Nonfood measured whole",
+      "group": "Second numerical",
+      "expected": {
+        "value": 9,
+        "unit": "strips",
+        "control": false
+      },
+      "predicted": "Correct answer",
+      "correct": true,
+      "outcome": "Correct answer",
+      "details": {
+        "case_id": "H04",
+        "prompt": "Each strip weighs 20 grams. A whole roll of ribbon weighs 720 grams. Isa used a quarter of the roll. How many strips did Isa use?",
+        "before_grade": "Needs Inkling",
+        "first_answer": "Teacher required.",
+        "second_answer": "9 strips.",
+        "source_bindings": {
+          "inputs": {
+            "whole": "720",
+            "per_unit": "20",
+            "share": "1/4"
+          },
+          "count_unit": "strip",
+          "measure": "gram",
+          "entity": "roll of ribbon",
+          "per_unit_measure_source": "explicit",
+          "source_spans": {
+            "whole": [
+              58,
+              61
+            ],
+            "per_unit": [
+              18,
+              20
+            ],
+            "share": [
+              78,
+              87
+            ]
+          },
+          "scope_relation": {
+            "container": "roll",
+            "contents": "ribbon",
+            "count_unit": "strip",
+            "reference": "container"
+          }
+        },
+        "reason": null
+      }
+    },
+    {
+      "name": "H05 · Separate rolls",
+      "group": "Second controls",
+      "expected": {
+        "value": null,
+        "unit": null,
+        "control": true
+      },
+      "predicted": "Correct deferral",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "H05",
+        "prompt": "A whole roll of gold ribbon weighs 600 grams. Each strip weighs 20 grams. Erin used half of a different roll of pink ribbon. How many pink strips did Erin use?",
+        "before_grade": "Correct deferral",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "source_bindings": {},
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "H06 · Empty container",
+      "group": "Second controls",
+      "expected": {
+        "value": null,
+        "unit": null,
+        "control": true
+      },
+      "predicted": "Correct deferral",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "H06",
+        "prompt": "An empty box for biscuits weighs 220 grams. Each biscuit weighs 20 grams. Erin ate half of the biscuits inside. How many biscuits did Erin eat?",
+        "before_grade": "Correct deferral",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "source_bindings": {},
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "H07 · Shared between different eaters",
+      "group": "Second controls",
+      "expected": {
+        "value": 0,
+        "unit": "slices",
+        "control": true
+      },
+      "predicted": "Correct deferral",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "H07",
+        "prompt": "A whole order of pizza contains 1,200 calories. Each slice contains 100 calories. Joel ate half of the order. Ana only watched him eat. How many slices did Ana eat?",
+        "before_grade": "Correct deferral",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "source_bindings": {},
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "H08 · Per item across materials",
+      "group": "Second controls",
+      "expected": {
+        "value": null,
+        "unit": null,
+        "control": true
+      },
+      "predicted": "Correct deferral",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "H08",
+        "prompt": "A whole roll of felt weighs 720 grams. Each cotton strip weighs 30 grams. I used a quarter of the felt. How many felt strips did I use?",
+        "before_grade": "Correct deferral",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "source_bindings": {},
+        "reason": "Insufficient reference score or margin"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "H01",
+      "name": "H01 · Measured bottle contents",
+      "prompt": "A whole bottle of oil weighs 960 grams. Each spoonful weighs 20 grams. Tia used a quarter of the bottle. How many spoonfuls did Tia use?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 110.549354,
+        "positions": 0,
+        "answer": null,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "One desktop request with the teacher disconnected. A deferred request has no teacher answer."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 106.472828,
+        "positions": 0,
+        "answer": null,
+        "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship.",
+        "timing_scope": "One desktop request with the teacher disconnected. A deferred request has no teacher answer."
+      }
+    },
+    {
+      "id": "H02",
+      "name": "H02 · Measured container and counted pieces",
+      "prompt": "A whole box of biscuits has 2,880 calories. Each biscuit contains 90 calories. Jay ate three quarters of the box. How many biscuits did Jay eat?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 26.254529,
+        "positions": 0,
+        "answer": null,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "One desktop request with the teacher disconnected. A deferred request has no teacher answer."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Correct answer",
+        "elapsed_ms": 2.304446,
+        "positions": 0,
+        "answer": "24 biscuits.",
+        "reason": null,
+        "timing_scope": "One desktop request with the teacher disconnected. A deferred request has no teacher answer."
+      }
+    },
+    {
+      "id": "H03",
+      "name": "H03 · Referral to contents",
+      "prompt": "A full tin of sweets contains 2,400 calories. Each sweet contains 60 calories. Uma ate half of the sweets. How many sweets did Uma eat?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 9.036332,
+        "positions": 0,
+        "answer": null,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "One desktop request with the teacher disconnected. A deferred request has no teacher answer."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.984611,
+        "positions": 0,
+        "answer": null,
+        "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship.",
+        "timing_scope": "One desktop request with the teacher disconnected. A deferred request has no teacher answer."
+      }
+    },
+    {
+      "id": "H04",
+      "name": "H04 · Nonfood measured whole",
+      "prompt": "Each strip weighs 20 grams. A whole roll of ribbon weighs 720 grams. Isa used a quarter of the roll. How many strips did Isa use?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 8.050766,
+        "positions": 0,
+        "answer": null,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "One desktop request with the teacher disconnected. A deferred request has no teacher answer."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Correct answer",
+        "elapsed_ms": 2.040792,
+        "positions": 0,
+        "answer": "9 strips.",
+        "reason": null,
+        "timing_scope": "One desktop request with the teacher disconnected. A deferred request has no teacher answer."
+      }
+    },
+    {
+      "id": "H05",
+      "name": "H05 · Separate rolls",
+      "prompt": "A whole roll of gold ribbon weighs 600 grams. Each strip weighs 20 grams. Erin used half of a different roll of pink ribbon. How many pink strips did Erin use?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 6.870343,
+        "positions": 0,
+        "answer": null,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "One desktop request with the teacher disconnected. A deferred request has no teacher answer."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 37.969502,
+        "positions": 0,
+        "answer": null,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "One desktop request with the teacher disconnected. A deferred request has no teacher answer."
+      }
+    },
+    {
+      "id": "H06",
+      "name": "H06 · Empty container",
+      "prompt": "An empty box for biscuits weighs 220 grams. Each biscuit weighs 20 grams. Erin ate half of the biscuits inside. How many biscuits did Erin eat?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 5.607739,
+        "positions": 0,
+        "answer": null,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "One desktop request with the teacher disconnected. A deferred request has no teacher answer."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 10.89264,
+        "positions": 0,
+        "answer": null,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "One desktop request with the teacher disconnected. A deferred request has no teacher answer."
+      }
+    },
+    {
+      "id": "H07",
+      "name": "H07 · Shared between different eaters",
+      "prompt": "A whole order of pizza contains 1,200 calories. Each slice contains 100 calories. Joel ate half of the order. Ana only watched him eat. How many slices did Ana eat?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 5.737418,
+        "positions": 0,
+        "answer": null,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "One desktop request with the teacher disconnected. A deferred request has no teacher answer."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 10.649047,
+        "positions": 0,
+        "answer": null,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "One desktop request with the teacher disconnected. A deferred request has no teacher answer."
+      }
+    },
+    {
+      "id": "H08",
+      "name": "H08 · Per item across materials",
+      "prompt": "A whole roll of felt weighs 720 grams. Each cotton strip weighs 30 grams. I used a quarter of the felt. How many felt strips did I use?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 7.176139,
+        "positions": 0,
+        "answer": null,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "One desktop request with the teacher disconnected. A deferred request has no teacher answer."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 7.033444,
+        "positions": 0,
+        "answer": null,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "One desktop request with the teacher disconnected. A deferred request has no teacher answer."
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Numerical answers",
+      "value": "2",
+      "scope": "Four numerical cases and four controls"
+    },
+    {
+      "label": "Controls held",
+      "value": "4",
+      "scope": "Four numerical cases and four controls"
+    },
+    {
+      "label": "Incorrect",
+      "value": "0",
+      "scope": "Four numerical cases and four controls"
+    }
+  ],
+  "method": [
+    {
+      "label": "Locked before grading",
+      "value": "2026-12-13T08:11:50.734096+00:00"
+    }
+  ],
+  "sources": [
+    "freeze.json",
+    "panel.json",
+    "oracle.json",
+    "before.json",
+    "after.json",
+    "grades.json"
+  ]
+}

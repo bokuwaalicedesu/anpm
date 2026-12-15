@@ -1,0 +1,436 @@
+--- a/moc_ram.py
++++ b/moc_ram.py
+@@ -8,6 +8,7 @@
+ from collections import OrderedDict
+ from contextlib import contextmanager
+ from pathlib import Path
++import re
+ import struct
+ import sys
+ import tempfile
+@@ -60,6 +61,33 @@
+     return json.loads(payload)
+ 
+ 
++def numeric_receipt_qualified(evidence):
++    """Admission predicate used by both full teacher receipts and the resident qualification bit."""
++    return (bool(evidence.get("teacher_request_id")) and bool(evidence.get("proof")) and
++            bool(re.fullmatch(r"[0-9a-f]{64}", str(evidence.get("teacher_answer_sha256", "")))) and
++            bool(evidence.get("teacher_equation")))
++
++
++def executable_fields(record):
++    if record.nodes:
++        graph = unpack_graph(record.nodes, record.edges)
++        return {"graph": graph, "program": [node["op"] for node in graph["nodes"]]}
++    return {"program": json.loads(record.program)}
++
++
++class Resident(NamedTuple):
++    """The full digest in the RAM index identifies contract, receipt and checkpoint."""
++    program: bytes
++    nodes: bytes
++    edges: bytes
++    numeric_qualified: bool
++
++    @classmethod
++    def from_packed(cls, record):
++        return cls(record.program, record.nodes, record.edges,
++                   numeric_receipt_qualified(evidence_fields(record.provenance)))
++
++
+ class Packed(NamedTuple):
+     contract: bytes
+     program: bytes
+@@ -67,14 +95,9 @@
+     nodes: bytes
+     edges: bytes
+ 
+-    def public(self):
+-        value = {"contract": json.loads(self.contract), "provenance": evidence_fields(self.provenance)}
+-        if self.nodes:
+-            graph = unpack_graph(self.nodes, self.edges)
+-            value.update(graph=graph, program=[node["op"] for node in graph["nodes"]])
+-        else:
+-            value["program"] = json.loads(self.program)
+-        return value
++    def public(self, *, include_evidence=True):
++        return {**executable_fields(self), "contract": json.loads(self.contract),
++                "provenance": evidence_fields(self.provenance) if include_evidence else {}}
+ 
+     def serialize(self):
+         body = HDR.pack(MAGIC, *(len(v) for v in self)) + b"".join(self)
+@@ -160,7 +183,7 @@
+ 
+ 
+ class RamAdmissions:
+-    """Resident records are immutable. Queries only touch disk on misses or evictions."""
++    """Committed programs execute from RAM. Full audit reads hydrate receipts from checkpoints."""
+     def __init__(self, directory, *, budget_bytes=64 * 1024 * 1024, sync_policy="always", batch_size=16,
+                  root_policies=None, operation_policies=None):
+         if sync_policy not in POLICIES or budget_bytes < 0 or batch_size < 1:
+@@ -179,21 +202,18 @@
+         self._retained = 0
+         self._last_learning = None
+         self.checkpoint_errors = {}
+-        # Estimate a lower bound from the file length before opening its payload.
+-        # Beyond the hot budget, the filename is already a directly addressable index.
+-        min_metadata = sys.getsizeof(bytes(32)) + sys.getsizeof(Packed(*(b"",)*5))
++        minimum_entry = sys.getsizeof(bytes(32)) + sys.getsizeof(Resident(b"", b"", b"", False))
+         with self._read_lock() as exists:
+             for file in self.path.glob("*.apm") if exists else ():
+                 available = self.budget_bytes - self._retained
+-                if available <= min_metadata:
++                if available < minimum_entry:
+                     break
+-                if file.stat().st_size - HDR.size - 32 + min_metadata > available:
+-                    continue
+                 result = self._recover_file(file)
+                 if result is not None:
+                     key, record = result
+-                    if self._weight(key, record) <= available:
+-                        self._put(key, record)
++                    resident = Resident.from_packed(record)
++                    if self._weight(key, resident) <= available:
++                        self._put(key, resident)
+ 
+     def _recover_file(self, file):
+         try:
+@@ -218,7 +238,7 @@
+     @staticmethod
+     def _weight(key, rec):
+         # Empty bytes are interpreter singletons; exclude them throughout.
+-        return sys.getsizeof(key) + sys.getsizeof(rec) + sum(sys.getsizeof(v) for v in rec if v)
++        return sys.getsizeof(key) + sys.getsizeof(rec) + sum(sys.getsizeof(v) for v in rec if isinstance(v, bytes) and v)
+ 
+     def _put(self, key, rec):
+         old = self._hot.pop(key, None)
+@@ -244,9 +264,7 @@
+             if next(self.path.glob("*.apm"), None) is None:
+                 yield False
+                 return
+-            with self._exclusive():
+-                yield True
+-            return
++            lock = (self.path / ".admit.lock").open("ab")
+         with lock:
+             fcntl.flock(lock, fcntl.LOCK_SH)
+             yield True
+@@ -284,13 +302,17 @@
+                 tmp.unlink(missing_ok=True)
+         return candidate
+ 
+-    def _flush_keys(self, keys):
++    def _flush_keys(self, keys, capture=None):
++        captured = None
+         if keys:
+             with self._exclusive():
+                 for key in keys:
+                     saved = self._save(key, self._hot[key])
+-                    self._put(key, saved)
++                    self._put(key, Resident.from_packed(saved))
+                     self._clean(key)
++                    if key == capture:
++                        captured = saved
++        return captured
+ 
+     def _clean(self, key):
+         self._dirty.discard(key)
+@@ -315,14 +337,19 @@
+             from moc_dendrite_handoff import resume
+             resume(self)
+ 
+-    def _trim(self):
++    def _trim(self, capture=None):
++        captured = None
+         # Payload cap includes each indexed digest, record tuple and field objects.
+         while self._hot and self._retained > self.budget_bytes:
+             key = next(iter(self._hot))
+             if key in self._dirty:
+-                self._flush_keys([key])
++                saved = self._flush_keys([key], capture)
++                if saved is not None:
++                    captured = saved
++                continue
+             rec = self._hot.pop(key)
+             self._retained -= self._weight(key, rec)
++        return captured
+ 
+     def _get(self, key):
+         if self._retained > self.budget_bytes:
+@@ -331,64 +358,125 @@
+             self._hot.move_to_end(key)
+             return self._hot[key]
+         with self._read_lock() as exists:
+-            if not exists:
+-                return None
+-            target = self._file(key)
+-            try:
+-                entry = Packed.read(target, key)
+-            except FileNotFoundError:
+-                return None
+-            except (OSError, ValueError) as exc:
+-                self.checkpoint_errors[target.name] = str(exc)
+-                raise
+-            self.checkpoint_errors.pop(target.name, None)
+-        self._put(key, entry)
+-        self._trim()
++            entry = self._read_checkpoint(key) if exists else None
++        if entry is not None:
++            self._put(key, Resident.from_packed(entry))
++            self._trim()
+         return entry
+ 
++    def _read_checkpoint(self, key):
++        target = self._file(key)
++        try:
++            entry = Packed.read(target, key)
++        except FileNotFoundError:
++            return None
++        except (OSError, ValueError) as exc:
++            self.checkpoint_errors[target.name] = str(exc)
++            raise
++        self.checkpoint_errors.pop(target.name, None)
++        return entry
++
++    def _full(self, key, record):
++        if not isinstance(record, Resident):
++            return record
++        full = self._read_checkpoint(key)
++        if full is None:
++            raise ValueError(f"Missing checkpoint for resident pathway {key.hex()}")
++        if (record.program, record.nodes, record.edges) != (full.program, full.nodes, full.edges):
++            raise ValueError(f"Checkpoint disagrees with resident pathway {key.hex()}")
++        return full
++
+     def inspect_packed(self, context):
+-        """Read immutable current-format fields without touching LRU order or flushing admissions."""
++        """Inspect pending bytes or read the validated checkpoint without changing LRU order."""
+         key = hashlib.sha256(encode(context)).digest()
+         with self._lock:
+-            record = self._hot.get(key)
+-            if record is not None:
+-                return record
+-            try:
+-                return Packed.read(self._file(key), key)
+-            except FileNotFoundError:
+-                return None
++            rec = self._hot.get(key)
++            if rec is not None:
++                return self._full(key, rec)
++            with self._read_lock() as exists:
++                return self._read_checkpoint(key) if exists else None
++
++    def metadata_residency(self, context):
++        key = hashlib.sha256(encode(context)).digest()
++        with self._lock:
++            if key in self._dirty:
++                return "pending"
++            if key in self._hot:
++                return "checkpoint"
++            with self._read_lock() as exists:
++                return "checkpoint" if exists and self._file(key).is_file() else None
+ 
+-    def lookup_id(self, digest):
+-        """Resolve a stored contract endpoint by its compact, validated link ID."""
++    @staticmethod
++    def _digest_key(digest):
+         if not isinstance(digest, str) or len(digest) != 64:
+             raise ValueError("Invalid contract digest")
+         key = bytes.fromhex(digest)
+         if len(key) != 32 or key.hex() != digest:
+             raise ValueError("Invalid contract digest")
++        return key
++
++    def _resident_view(self, key, record):
++        """Read only a previously validated immutable checkpoint's contract prefix."""
++        file = self._file(key)
++        with self._read_lock(), file.open("rb", buffering=0) as stream:
++            header = stream.read(HDR.size)
++            if len(header) != HDR.size:
++                raise ValueError(f"Invalid checkpoint header: {file}")
++            magic, contract_length, *others = HDR.unpack(header)
++            if (magic not in (MAGIC, OLD_MAGIC) or
++                    HDR.size + contract_length + sum(others) + 32 != os.fstat(stream.fileno()).st_size):
++                raise ValueError(f"Invalid checkpoint framing: {file}")
++            contract = stream.read(contract_length)
++        if len(contract) != contract_length or hashlib.sha256(contract).digest() != key:
++            raise ValueError(f"Checkpoint contract mismatch: {file}")
++        return {**executable_fields(record), "contract": json.loads(contract), "provenance": {}}
++
++    def lookup_id(self, digest, *, include_evidence=True):
++        """Resolve a durable endpoint and retrieve its full contract."""
++        key = self._digest_key(digest)
+         with self._lock:
+             rec = self._get(key)
+-            return rec.public() if rec is not None else None
++            if isinstance(rec, Resident) and not include_evidence:
++                return self._resident_view(key, rec)
++            rec = self._full(key, rec)
++            return rec.public(include_evidence=include_evidence) if rec is not None else None
++
++    def _execution(self, key):
++        with self._lock:
++            rec = self._get(key)
++            if rec is None:
++                return None
++            qualified = (rec.numeric_qualified if isinstance(rec, Resident)
++                         else numeric_receipt_qualified(evidence_fields(rec.provenance)))
++            return {**executable_fields(rec), "numeric_qualified": qualified}
++
++    def lookup_execution(self, context):
++        """A resident hit uses the full binary contract digest and reads no receipt or file."""
++        return self._execution(hashlib.sha256(encode(context)).digest())
++
++    def lookup_execution_id(self, digest):
++        return self._execution(self._digest_key(digest))
+ 
+     def lookup(self, context):
+         encoded = encode(context)
+         key = hashlib.sha256(encoded).digest()
+         with self._lock:
+-            rec = self._get(key)
++            rec = self._full(key, self._get(key))
+             if rec is None:
+                 return None
+             if rec.contract != encoded:
+                 raise ValueError("Contract digest collision")
+-            row = rec.public()
+-            del row["contract"]
+-            return row
++            return {**executable_fields(rec), "provenance": evidence_fields(rec.provenance)}
+ 
+     def admit(self, context, program, evidence, *, graph=None):
++        if not isinstance(context, dict) or not isinstance(evidence, dict):
++            raise ValueError("Invalid record fields")
+         encoded = encode(context)
+         key = hashlib.sha256(encoded).digest()
+         nodes, edges = pack_graph(graph, program) if graph is not None else (b"", b"")
+         rec = Packed(encoded, b"" if nodes else encode(program), pack_evidence(evidence), nodes, edges)
+         with self._lock:
+-            prior = self._get(key)
++            prior = self._full(key, self._get(key))
+             if prior is not None:
+                 self._agree(prior, rec)
+                 return evidence_fields(prior.provenance)
+@@ -396,8 +484,9 @@
+             if policy == "always":
+                 with self._exclusive():
+                     rec = self._save(key, rec)
+-            self._put(key, rec)
+-            if policy != "always":
++                self._put(key, Resident.from_packed(rec))
++            else:
++                self._put(key, rec)
+                 self._dirty.add(key)
+                 with _pending_lock:
+                     _pending_stores.add(self)
+@@ -407,9 +496,8 @@
+                     self._batch_pending.add(key)
+             try:
+                 if policy == "batch" and len(self._batch_pending) >= self.batch_size:
+-                    self._flush_keys(list(self._batch_pending))
+-                    rec = self._hot[key]
+-                self._trim()
++                    rec = self._flush_keys(list(self._batch_pending), key)
++                rec = self._trim(key) or rec
+             except OSError:
+                 # A budget- or batch-triggered checkpoint failed. A retry of this
+                 # admission must be able to retry storage instead of hitting dirty RAM.
+@@ -421,50 +509,58 @@
+             self._last_learning = dt.datetime.now(dt.timezone.utc).isoformat()
+             return evidence_fields(rec.provenance)
+ 
+-    def iter_records(self):
+-        """Stream immutable records for background analysis without loading the whole store."""
+-        with self._lock:
++    def iter_records(self, *, include_evidence=True):
++        """Pin a snapshot of committed filenames and local pending records, then stream rows."""
++        with self._lock, self._read_lock() as exists:
+             hot = dict(self._hot)
+-        seen = set(hot)
+-        for row in hot.values():
+-            yield row.public()
+-        for file in self.path.glob("*.apm"):
+-            key = bytes.fromhex(file.stem) if len(file.stem) == 64 and all(c in "0123456789abcdef" for c in file.stem) else None
+-            if key is None or key in seen:
+-                continue
++            # Holding the shared publication lock here excludes renames that can still roll back.
++            # Committed files are immutable. Release the lock before yielding to caller code.
++            resident_names = {key.hex() for key in hot}
++            remaining = [f for f in self.path.glob("*.apm") if f.stem not in resident_names] if exists else []
++        for key, row in hot.items():
++            if isinstance(row, Resident):
++                if not include_evidence:
++                    try:
++                        result = self._resident_view(key, row)
++                    except (OSError, ValueError) as exc:
++                        with self._lock:
++                            self.checkpoint_errors[self._file(key).name] = str(exc)
++                        continue
++                    yield result
++                    continue
++                with self._lock:
++                    recovered = self._recover_file(self._file(key))
++                if recovered is None:
++                    continue
++                row = recovered[1]
++            yield row.public(include_evidence=include_evidence)
++        for file in remaining:
+             with self._lock:
+                 entry = self._recover_file(file)
+             if entry is not None:
+-                yield entry[1].public()
+-
+-    def records(self):
+-        with self._lock:
+-            rows = dict(self._hot)
+-            resident_names = {k.hex() for k in rows}
+-            with self._read_lock() as exists:
+-                for file in self.path.glob("*.apm") if exists else ():
+-                    if file.stem not in resident_names:
+-                        result = self._recover_file(file)
+-                        if result is not None:
+-                            key, record = result
+-                            rows[key] = record
+-            return [row.public() for _, row in sorted(rows.items())]
++                yield entry[1].public(include_evidence=include_evidence)
+ 
+-    def snapshot(self):
+-        with self._lock:
+-            return self.records(), self.measure()
++    def records(self, *, include_evidence=True):
++        return sorted(self.iter_records(include_evidence=include_evidence),
++                      key=lambda row: hashlib.sha256(encode(row["contract"])).digest())
++
++    def snapshot(self, *, include_evidence=True):
++        with self._lock, self._read_lock():
++            return self.records(include_evidence=include_evidence), self.measure()
+ 
+     def measure(self):
+         """Owned Python-heap footprint. Excludes transient decoding and shared runtime code."""
+         with self._lock:
+             fields = {k: 0 for k in Packed._fields}
++            fields["contract_ids"] = 0
+             overhead = sum(map(sys.getsizeof, (self._hot, self._dirty, self._lock)))
+             if self._batch_pending is not None:
+                 overhead += sys.getsizeof(self._batch_pending)
+             for key, rec in self._hot.items():
+-                overhead += sys.getsizeof(key) + sys.getsizeof(rec)
+-                for label, value in zip(fields, rec):
+-                    if value:
++                fields["contract_ids"] += sys.getsizeof(key)
++                overhead += sys.getsizeof(rec)
++                for label, value in zip(rec._fields, rec):
++                    if isinstance(value, bytes) and value:
+                         fields[label] += sys.getsizeof(value)
+             fields["index_and_bookkeeping"] = overhead
+             files = list(self.path.glob("*.apm"))
+@@ -480,6 +576,7 @@
+                 "measured_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                 "last_learning_at_utc": self._last_learning,
+                 "resident_bytes": sum(fields.values()), "breakdown": fields,
++                "contract_id_payload_bytes": 32 * len(self._hot),
+                 "resident_records": len(self._hot), "checkpoint_records": len(files),
+                 "checkpoint_bytes": sum(file.stat().st_size for file in files),
+                 "pending_records": len(self._dirty), "budget_bytes": self.budget_bytes,

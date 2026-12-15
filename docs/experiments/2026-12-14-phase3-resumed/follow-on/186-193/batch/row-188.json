@@ -1,0 +1,119 @@
+{
+  "ordinal": 188,
+  "source_id": "cc2d2ecc2b09ba8da5adc53c8b9d14dbf3116129e3cd4e57985def5bbf61861b",
+  "source": "self-oss-instruct",
+  "prompt": "Create a Python function called `get_type` that takes a schema as input and returns the data type of each column. The schema is a list of dictionaries, where each dictionary represents a column and its type. Here's an example schema:\n\n```python\nschema = [\n    {\"name\": \"id\", \"type\": \"int\"},\n    {\"name\": \"first_name\", \"type\": \"str\"},\n    {\"name\": \"last_name\", \"type\": \"str\"},\n    {\"name\": \"email\", \"type\": \"str\"},\n    {\"name\": \"is_active\", \"type\": \"bool\"},\n    {\"name\": \"score\", \"type\": \"float\"},\n    {\"name\": \"creation_date\", \"type\": \"datetime\"},\n]\n```\n\nThe function should return a list of data types in the same order as the input schema. For example, `get_type(schema)` would return `['int', 'str', 'str', 'str', 'bool', 'float', 'datetime']`.\n\nYour function should handle cases where the schema is empty, has missing or invalid types, and has an invalid format.",
+  "id": "9199d7a295864936b6f6da94346207e2",
+  "answer": "Here’s a robust version. It returns `[]` for an empty schema, uses `None` for missing/invalid column types, and raises `ValueError` for a completely invalid schema format.\n\n```python\ndef get_type(schema):\n    if schema is None:\n        return []\n\n    if not isinstance(schema, list):\n        raise ValueError(\"schema must be a list of dictionaries\")\n\n    valid_types = {\"int\", \"str\", \"bool\", \"float\", \"datetime\"}\n    result = []\n\n    for column in schema:\n        if not isinstance(column, dict):\n            result.append(None)\n            continue\n\n        # Require a name, but only return the type\n        if \"name\" not in column or not isinstance(column[\"name\"], str):\n            result.append(None)\n            continue\n\n        col_type = column.get(\"type\")\n\n        if not isinstance(col_type, str) or col_type not in valid_types:\n            result.append(None)\n        else:\n            result.append(col_type)\n\n    return result\n```\n\nExample:\n\n```python\nschema = [\n    {\"name\": \"id\", \"type\": \"int\"},\n    {\"name\": \"first_name\", \"type\": \"str\"},\n    {\"name\": \"is_active\", \"type\": \"bool\"},\n    {\"name\": \"score\", \"type\": \"float\"},\n    {\"name\": \"creation_date\", \"type\": \"datetime\"},\n]\n\nprint(get_type(schema))\n# ['int', 'str', 'bool', 'float', 'datetime']\n```\n\nHandling:\n\n```python\nget_type([])\n# []\n\nget_type([{\"name\": \"id\"}])\n# [None]\n\nget_type([{\"name\": \"id\", \"type\": \"unknown\"}])\n# [None]\n\nget_type(\"not-a-list\")\n# ValueError: schema must be a list of dictionaries\n```\n\nIf you want strict validation instead of `None` placeholders, the same logic can be changed to raise `ValueError` for missing/invalid types as well.",
+  "route": "inkling",
+  "variant": "teacher_first",
+  "answer_ms": 39962.99911499955,
+  "returned_utc": "2026-12-14T01:09:45.693671+00:00",
+  "finish": "eos",
+  "admission": {
+    "decision": "unrecognized",
+    "reason": "Insufficient domain score or margin"
+  },
+  "reason": "Insufficient domain score or margin",
+  "prompt_rows": 370,
+  "decode_rows": 1730,
+  "native_request": "b0856aac02864d6ca9141adb0bc19d4d",
+  "foreground_teacher_calls": [
+    {
+      "request_id": "b0856aac02864d6ca9141adb0bc19d4d",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 370,
+        "prompt_ms": 1503.81,
+        "prompt_per_token_ms": 4.064351351351351,
+        "prompt_per_second": 246.0417206960986,
+        "predicted_n": 1731,
+        "predicted_ms": 35609.934,
+        "predicted_per_token_ms": 20.583776878612717,
+        "predicted_per_second": 48.581949070728406
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    }
+  ],
+  "router_feedback": {
+    "decision": "queued",
+    "id": "2398316ad501a02ea678ac27f72c859d2042538f7835fa938a97e93f1093409c",
+    "work_id": "2398316ad501a02ea678ac27f72c859d2042538f7835fa938a97e93f1093409c"
+  },
+  "review": {
+    "kind": "request",
+    "execution_status": "inkling",
+    "curriculum": false,
+    "prompt": "Create a Python function called `get_type` that takes a schema as input and returns the data type of each column. The schema is a list of dictionaries, where each dictionary represents a column and its type. Here's an example schema:\n\n```python\nschema = [\n    {\"name\": \"id\", \"type\": \"int\"},\n    {\"name\": \"first_name\", \"type\": \"str\"},\n    {\"name\": \"last_name\", \"type\": \"str\"},\n    {\"name\": \"email\", \"type\": \"str\"},\n    {\"name\": \"is_active\", \"type\": \"bool\"},\n    {\"name\": \"score\", \"type\": \"float\"},\n    {\"name\": \"creation_date\", \"type\": \"datetime\"},\n]\n```\n\nThe function should return a list of data types in the same order as the input schema. For example, `get_type(schema)` would return `['int', 'str', 'str', 'str', 'bool', 'float', 'datetime']`.\n\nYour function should handle cases where the schema is empty, has missing or invalid types, and has an invalid format.",
+    "reference": "2026-12-14T01:09:06.966772+00:00",
+    "default_zone": "Asia/Tokyo",
+    "image_present": false,
+    "admission": {
+      "decision": "unrecognized",
+      "reason": "Insufficient domain score or margin"
+    },
+    "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+    "bindings": {},
+    "variant": "teacher_first",
+    "count_scope_nomination": null,
+    "concept": {},
+    "request_id": "9199d7a295864936b6f6da94346207e2",
+    "teacher_id": "b0856aac02864d6ca9141adb0bc19d4d",
+    "teacher_provider": "Inkling 2 Mini",
+    "teacher_adapter": "native",
+    "teacher_answer": "Here’s a robust version. It returns `[]` for an empty schema, uses `None` for missing/invalid column types, and raises `ValueError` for a completely invalid schema format.\n\n```python\ndef get_type(schema):\n    if schema is None:\n        return []\n\n    if not isinstance(schema, list):\n        raise ValueError(\"schema must be a list of dictionaries\")\n\n    valid_types = {\"int\", \"str\", \"bool\", \"float\", \"datetime\"}\n    result = []\n\n    for column in schema:\n        if not isinstance(column, dict):\n            result.append(None)\n            continue\n\n        # Require a name, but only return the type\n        if \"name\" not in column or not isinstance(column[\"name\"], str):\n            result.append(None)\n            continue\n\n        col_type = column.get(\"type\")\n\n        if not isinstance(col_type, str) or col_type not in valid_types:\n            result.append(None)\n        else:\n            result.append(col_type)\n\n    return result\n```\n\nExample:\n\n```python\nschema = [\n    {\"name\": \"id\", \"type\": \"int\"},\n    {\"name\": \"first_name\", \"type\": \"str\"},\n    {\"name\": \"is_active\", \"type\": \"bool\"},\n    {\"name\": \"score\", \"type\": \"float\"},\n    {\"name\": \"creation_date\", \"type\": \"datetime\"},\n]\n\nprint(get_type(schema))\n# ['int', 'str', 'bool', 'float', 'datetime']\n```\n\nHandling:\n\n```python\nget_type([])\n# []\n\nget_type([{\"name\": \"id\"}])\n# [None]\n\nget_type([{\"name\": \"id\", \"type\": \"unknown\"}])\n# [None]\n\nget_type(\"not-a-list\")\n# ValueError: schema must be a list of dictionaries\n```\n\nIf you want strict validation instead of `None` placeholders, the same logic can be changed to raise `ValueError` for missing/invalid types as well.",
+    "teacher_finish": "eos",
+    "prompt_positions": 370,
+    "decode_positions": 1730,
+    "id": "2398316ad501a02ea678ac27f72c859d2042538f7835fa938a97e93f1093409c",
+    "created_at": 1797210585.683488,
+    "attempts": 0,
+    "decision": "withheld",
+    "proposed_domain": "python_coding",
+    "rules": [],
+    "teaching_issue": "missing verified binding",
+    "probes": [
+      {
+        "request_id": "e1f43a857b7c4d8abf2bc8de3dc7051c",
+        "teacher_provider": "Inkling 2 Mini",
+        "label": "python_coding",
+        "choices": [
+          "basic_economics",
+          "basic_math",
+          "calendar",
+          "capacity_comparison",
+          "capacity_wording",
+          "clarification",
+          "counting_clarification",
+          "explanation",
+          "explanation_boundary",
+          "induced_count",
+          "integer_expression",
+          "inventory_count",
+          "museum",
+          "oven",
+          "percentage_change",
+          "purchase_adjustment",
+          "purchase_clarification",
+          "python_coding",
+          "quantity_reference",
+          "radio",
+          "retail",
+          "scene_generation",
+          "temperature",
+          "temperature_conversion",
+          "UNCLEAR",
+          "NEW",
+          "MULTIPLE"
+        ],
+        "prompt_positions": 569,
+        "decode_positions": 3,
+        "elapsed_ms": 3120.777542,
+        "question_sha256": "07aad319bca8616bd096e2806be92184b5816dbfe2ca1e1e72ab394bbaefd925"
+      }
+    ],
+    "generation": 41,
+    "updated_at": 1797210589.3422246
+  },
+  "review_wait_ms": 3648.5536098480225
+}

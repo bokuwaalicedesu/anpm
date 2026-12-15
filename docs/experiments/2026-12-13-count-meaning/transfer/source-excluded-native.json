@@ -1,0 +1,519 @@
+{
+  "fixture": "Historical H-coached snapshot, only APM records, no J/V receipts in learning",
+  "request": "A game accepts a sequence of three moves. For each move there are five buttons to choose from. You can press the same button several times. How many distinct sequences can the player enter?",
+  "cold_ms": 31.396465987199917,
+  "repeat_ms": [
+    5.426988005638123,
+    5.499595979927108,
+    5.3661860001739115,
+    5.336880014510825,
+    5.417615990154445,
+    5.306334991473705,
+    5.290161003358662,
+    5.435889004729688,
+    5.38792199222371,
+    5.304130987497047,
+    5.478419014252722,
+    5.597623996436596,
+    5.387582001276314,
+    5.207398993661627,
+    5.298695003148168
+  ],
+  "median_ms": 5.387582001276314,
+  "p95_ms": 5.617229599738494,
+  "teacher_calls": 0,
+  "result": {
+    "id": "b83a47c5925040d590eeb80b4cb979da",
+    "created_at": "2026-12-13T23:07:31.788+09:00",
+    "prompt": "A game accepts a sequence of three moves. For each move there are five buttons to choose from. You can press the same button several times. How many distinct sequences can the player enter?",
+    "instant": "2026-12-13T14:07:31.785857+00:00",
+    "clock_source": "live",
+    "default_zone": "Asia/Tokyo",
+    "variant": "ordered_independent_choices",
+    "artifact_sha256": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+    "graph": {
+      "primitives": {
+        "explicit_date": {
+          "input_type": "frame",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 32,
+          "example_id": "demo-049"
+        },
+        "iso": {
+          "input_type": "date",
+          "output_type": "text",
+          "provenance": "supplied calendar primitive",
+          "training_count": 64,
+          "example_id": "demo-001"
+        },
+        "local_date": {
+          "input_type": "frame",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 54,
+          "example_id": "demo-001"
+        },
+        "shift_days": {
+          "input_type": "date",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 32,
+          "example_id": "demo-017"
+        },
+        "weekday_iso": {
+          "input_type": "date",
+          "output_type": "text",
+          "provenance": "supplied calendar primitive",
+          "training_count": 22,
+          "example_id": "demo-065"
+        }
+      },
+      "training_programs": [
+        [
+          "explicit_date",
+          "iso"
+        ],
+        [
+          "explicit_date",
+          "weekday_iso"
+        ],
+        [
+          "local_date",
+          "iso"
+        ],
+        [
+          "local_date",
+          "shift_days",
+          "iso"
+        ],
+        [
+          "local_date",
+          "weekday_iso"
+        ]
+      ],
+      "training_junctions": [
+        [
+          "explicit_date",
+          "iso"
+        ],
+        [
+          "explicit_date",
+          "weekday_iso"
+        ],
+        [
+          "local_date",
+          "iso"
+        ],
+        [
+          "local_date",
+          "shift_days"
+        ],
+        [
+          "local_date",
+          "weekday_iso"
+        ],
+        [
+          "shift_days",
+          "iso"
+        ]
+      ]
+    },
+    "training_junctions": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ],
+      [
+        "shift_days",
+        "iso"
+      ]
+    ],
+    "new_junctions": [],
+    "route": "moc",
+    "accepted": true,
+    "answer": "125",
+    "reason": null,
+    "bindings": {
+      "choices": 5,
+      "slots": 3,
+      "repetition": true,
+      "ordered": true,
+      "empty_slots": false
+    },
+    "router_work": {},
+    "program": [
+      "choices_per_position",
+      "ordered_position_count",
+      "integer_power"
+    ],
+    "candidate_program": [],
+    "prompt_rows": 0,
+    "decode_rows": 0,
+    "stages": [
+      {
+        "name": "learned_choice_roles",
+        "label": "Teacher-verified wording · choices and slots",
+        "status": "ok",
+        "details": {
+          "kind": "learned_count_relations",
+          "verified_guards": {
+            "ordered": {
+              "teacher_record": "8acb6e430c244a8aa079e6fffd0af8a1",
+              "proof": "teacher-verified operator",
+              "pattern": [
+                "sequence"
+              ]
+            },
+            "filled": {
+              "teacher_record": "371bfc23f1c9432e9ef2c3274f292f72",
+              "proof": "universal assignment",
+              "pattern": [
+                "choose"
+              ]
+            },
+            "independent_reuse": {
+              "teacher_record": "9f2872b4d12d4694906ae5daa5c362d4",
+              "proof": "permitted multiple entries of the same alternative",
+              "pattern": [
+                "press",
+                "button"
+              ]
+            },
+            "total_count": {
+              "teacher_record": "teacher-grounded goal syntax",
+              "proof": "output cardinality",
+              "pattern": [
+                "sequence"
+              ]
+            }
+          },
+          "clauses": [
+            {
+              "span": [
+                0,
+                40
+              ],
+              "roles": [
+                "slots"
+              ],
+              "guards": [
+                "filled",
+                "ordered"
+              ]
+            },
+            {
+              "span": [
+                42,
+                93
+              ],
+              "roles": [
+                "choices"
+              ],
+              "guards": [
+                "filled"
+              ]
+            },
+            {
+              "span": [
+                95,
+                138
+              ],
+              "roles": [],
+              "guards": [
+                "independent_reuse"
+              ]
+            },
+            {
+              "span": [
+                140,
+                188
+              ],
+              "roles": [],
+              "guards": [
+                "ordered",
+                "total_count"
+              ]
+            }
+          ],
+          "choices": {
+            "start": 66,
+            "end": 70,
+            "text": "five",
+            "value": 5
+          },
+          "slots": {
+            "start": 29,
+            "end": 34,
+            "text": "three",
+            "value": 3
+          },
+          "rule_id": "c726aee5a1d92af5d58443d6663ae846ea29961d1a12d8652c48d812d8e3b5b2",
+          "target_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37",
+          "generation": 0
+        },
+        "elapsed_us": 29905.13
+      },
+      {
+        "name": "bind",
+        "label": "Bind ordered, filled positions and repeatable choices",
+        "status": "ok",
+        "details": {
+          "choices": 5,
+          "slots": 3,
+          "repetition": true,
+          "ordered": true,
+          "empty_slots": false
+        },
+        "elapsed_us": 0.962
+      },
+      {
+        "name": "admission",
+        "label": "Load the qualified finite-choice graph",
+        "status": "ok",
+        "details": {
+          "decision": "hit",
+          "contract": {
+            "domain": "basic_math",
+            "operation": "count_ordered_independent_choices",
+            "policy": "nonempty-positions-with-replacement-v1"
+          },
+          "receipt_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37"
+        },
+        "elapsed_us": 5.695
+      },
+      {
+        "name": "choice_node_0",
+        "label": "choices_per_position",
+        "status": "ok",
+        "details": {
+          "node": 0,
+          "operation": "choices_per_position",
+          "operand_nodes": [],
+          "input_value": [],
+          "output_value": 5
+        },
+        "elapsed_us": 3.093
+      },
+      {
+        "name": "choice_node_1",
+        "label": "ordered_position_count",
+        "status": "ok",
+        "details": {
+          "node": 1,
+          "operation": "ordered_position_count",
+          "operand_nodes": [],
+          "input_value": [],
+          "output_value": 3
+        },
+        "elapsed_us": 1.434
+      },
+      {
+        "name": "choice_node_2",
+        "label": "integer_power",
+        "status": "ok",
+        "details": {
+          "node": 2,
+          "operation": "integer_power",
+          "operand_nodes": [
+            0,
+            1
+          ],
+          "input_value": [
+            5,
+            3
+          ],
+          "output_value": 125
+        },
+        "elapsed_us": 1.572
+      },
+      {
+        "name": "finish",
+        "label": "Return the number of possible ordered outcomes",
+        "status": "ok",
+        "details": {
+          "answer": "125"
+        },
+        "elapsed_us": 2.582
+      }
+    ],
+    "foreground_teacher_calls": [],
+    "router_binding": {
+      "kind": "learned_count_relations",
+      "verified_guards": {
+        "ordered": {
+          "teacher_record": "8acb6e430c244a8aa079e6fffd0af8a1",
+          "proof": "teacher-verified operator",
+          "pattern": [
+            "sequence"
+          ]
+        },
+        "filled": {
+          "teacher_record": "371bfc23f1c9432e9ef2c3274f292f72",
+          "proof": "universal assignment",
+          "pattern": [
+            "choose"
+          ]
+        },
+        "independent_reuse": {
+          "teacher_record": "9f2872b4d12d4694906ae5daa5c362d4",
+          "proof": "permitted multiple entries of the same alternative",
+          "pattern": [
+            "press",
+            "button"
+          ]
+        },
+        "total_count": {
+          "teacher_record": "teacher-grounded goal syntax",
+          "proof": "output cardinality",
+          "pattern": [
+            "sequence"
+          ]
+        }
+      },
+      "clauses": [
+        {
+          "span": [
+            0,
+            40
+          ],
+          "roles": [
+            "slots"
+          ],
+          "guards": [
+            "filled",
+            "ordered"
+          ]
+        },
+        {
+          "span": [
+            42,
+            93
+          ],
+          "roles": [
+            "choices"
+          ],
+          "guards": [
+            "filled"
+          ]
+        },
+        {
+          "span": [
+            95,
+            138
+          ],
+          "roles": [],
+          "guards": [
+            "independent_reuse"
+          ]
+        },
+        {
+          "span": [
+            140,
+            188
+          ],
+          "roles": [],
+          "guards": [
+            "ordered",
+            "total_count"
+          ]
+        }
+      ],
+      "choices": {
+        "start": 66,
+        "end": 70,
+        "text": "five",
+        "value": 5
+      },
+      "slots": {
+        "start": 29,
+        "end": 34,
+        "text": "three",
+        "value": 3
+      },
+      "rule_id": "c726aee5a1d92af5d58443d6663ae846ea29961d1a12d8652c48d812d8e3b5b2",
+      "target_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37",
+      "generation": 0
+    },
+    "admission": {
+      "decision": "hit",
+      "contract": {
+        "domain": "basic_math",
+        "operation": "count_ordered_independent_choices",
+        "policy": "nonempty-positions-with-replacement-v1"
+      },
+      "receipt_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37"
+    },
+    "compiled_graph": {
+      "schema": "anpm.grounded-dag.v1",
+      "output": 2,
+      "nodes": [
+        {
+          "op": "choices_per_position",
+          "inputs": []
+        },
+        {
+          "op": "ordered_position_count",
+          "inputs": []
+        },
+        {
+          "op": "integer_power",
+          "inputs": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37",
+    "elapsed_ms": 29.931288
+  },
+  "state": {
+    "decision": "admitted",
+    "generation": 0,
+    "bytes": 25461,
+    "qualification": {
+      "accepted": [
+        "7e4116afcafb4515965aadd9360390e9",
+        "f818a5585b4248daa7882b8778de0b07",
+        "e8902f91b0dd4967b18f8aa4b06c8a6e",
+        "f261490c08d541cbb38d7cd8e7caa61d",
+        "6b9c79a0cb4c4fa1930fd9c2784b0082",
+        "cbb8d2d80c234a018516cd3103b49ee6",
+        "290e599a3e5b493d8d326ba1e6d61804",
+        "7a435761f1b54d549f844dd0a3387049",
+        "85408b399d10418087f7931b891dccb8",
+        "7254d44259d14a28bb6f52f27d631c37",
+        "268768d1626549b5a2632f85bbceaf6b",
+        "3e14d9a866654566802cc56b784d2a83",
+        "727dc0a0441b4e5ea84d9b4cac12549f",
+        "791b17246a0544f8bbd3dff08b7310bb",
+        "18fdf060ed994ce8b3ed53b1e1f46c44",
+        "ce59c9a7a6af4740b602934cecbb695b",
+        "55ed64162eab4ea3929fcc1dff05865c"
+      ],
+      "unsafe": [],
+      "held_out": [
+        "18fdf060ed994ce8b3ed53b1e1f46c44"
+      ],
+      "held_out_errors": [],
+      "source_groups": 42
+    }
+  }
+}

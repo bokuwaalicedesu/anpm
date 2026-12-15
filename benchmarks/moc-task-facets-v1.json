@@ -1,0 +1,942 @@
+{
+  "schema": "moc-task-facets-corpus-v1",
+  "label_source": "Authored annotations for this experiment. Each label marks work needed to satisfy the current request. No teacher answers, article prompts, or timestamps are used in fitting.",
+  "facets": {
+    "explain": "Give a causal explanation, mechanism or justification.",
+    "compute": "Determine a numerical result for this request.",
+    "current_lookup": "Obtain an external observation or price that can change.",
+    "create_artifact": "Deliver executable code or a reusable structured artifact such as a page or template.",
+    "inspect_image": "Extract information from an image or sketch needed for this request.",
+    "calendar": "Resolve or format the civil date or weekday for a given reference."
+  },
+  "negative_policy": "An empty annotation means no in-scope requirement is specified. Mentioning an operation, quoting text and instructing generated software to perform a future operation do not request that operation now.",
+  "design": "Train on single tasks and other/underspecified prompts only. Hold out wording families, compound facet sets, polarity/use-mention contrasts and parameter values. All rows are synthetic English with shared vocabulary across families.",
+  "protocol": {
+    "features": "binary lowercase words and adjacent word pairs; number normalization; capped 4096 characters",
+    "algorithm": "six independent L2 logistic heads, class-balanced loss and unregularized bias; batch gradient descent; int8 weights per head",
+    "threshold": 0.6,
+    "steps": 180,
+    "rate": 0.7,
+    "l2": 0.01,
+    "primary": "exact match of full six-label set on the 30 held-out requests; no threshold selection on evaluation",
+    "baseline": "select the single highest-scoring positive from the same frozen classifier, or abstain below threshold"
+  },
+  "train": [
+    {
+      "id": "train-001",
+      "family": "mechanisms",
+      "prompt": "Explain why metal expands in the sun.",
+      "labels": [
+        "explain"
+      ]
+    },
+    {
+      "id": "train-002",
+      "family": "mechanisms",
+      "prompt": "How do noise cancelling headphones work?",
+      "labels": [
+        "explain"
+      ]
+    },
+    {
+      "id": "train-003",
+      "family": "mechanisms",
+      "prompt": "Why does bending a ruler store energy?",
+      "labels": [
+        "explain"
+      ]
+    },
+    {
+      "id": "train-004",
+      "family": "mechanisms",
+      "prompt": "Explain the reason a spinning wheel slows down.",
+      "labels": [
+        "explain"
+      ]
+    },
+    {
+      "id": "train-005",
+      "family": "mechanisms",
+      "prompt": "How does a kettle switch itself off?",
+      "labels": [
+        "explain"
+      ]
+    },
+    {
+      "id": "train-006",
+      "family": "mechanisms",
+      "prompt": "Why are leaves green?",
+      "labels": [
+        "explain"
+      ]
+    },
+    {
+      "id": "train-007",
+      "family": "teach",
+      "prompt": "Help me understand how batteries store energy.",
+      "labels": [
+        "explain"
+      ]
+    },
+    {
+      "id": "train-008",
+      "family": "teach",
+      "prompt": "Describe the cause of a woodpecker's loud knock.",
+      "labels": [
+        "explain"
+      ]
+    },
+    {
+      "id": "train-009",
+      "family": "teach",
+      "prompt": "Teach a beginner why soap removes grease.",
+      "labels": [
+        "explain"
+      ]
+    },
+    {
+      "id": "train-010",
+      "family": "teach",
+      "prompt": "Explain what a compiler does in simple language.",
+      "labels": [
+        "explain"
+      ]
+    },
+    {
+      "id": "train-011",
+      "family": "teach",
+      "prompt": "Describe how a thermometer measures temperature.",
+      "labels": [
+        "explain"
+      ]
+    },
+    {
+      "id": "train-012",
+      "family": "teach",
+      "prompt": "Help me understand why interest compounds.",
+      "labels": [
+        "explain"
+      ]
+    },
+    {
+      "id": "train-013",
+      "family": "numerical_operations",
+      "prompt": "Calculate the total of 12 and 18.",
+      "labels": [
+        "compute"
+      ]
+    },
+    {
+      "id": "train-014",
+      "family": "numerical_operations",
+      "prompt": "Multiply 21 by 3.",
+      "labels": [
+        "compute"
+      ]
+    },
+    {
+      "id": "train-015",
+      "family": "numerical_operations",
+      "prompt": "What is 26 times 9?",
+      "labels": [
+        "compute"
+      ]
+    },
+    {
+      "id": "train-016",
+      "family": "numerical_operations",
+      "prompt": "Convert 32 miles to kilometres.",
+      "labels": [
+        "compute"
+      ]
+    },
+    {
+      "id": "train-017",
+      "family": "numerical_operations",
+      "prompt": "How much is 126 divided by 7?",
+      "labels": [
+        "compute"
+      ]
+    },
+    {
+      "id": "train-018",
+      "family": "numerical_operations",
+      "prompt": "Calculate the difference between 47 and 15.",
+      "labels": [
+        "compute"
+      ]
+    },
+    {
+      "id": "train-019",
+      "family": "quantity_scenarios",
+      "prompt": "Add the three invoice amounts 12, 26 and 5.",
+      "labels": [
+        "compute"
+      ]
+    },
+    {
+      "id": "train-020",
+      "family": "quantity_scenarios",
+      "prompt": "What is the average of 4 and 10?",
+      "labels": [
+        "compute"
+      ]
+    },
+    {
+      "id": "train-021",
+      "family": "quantity_scenarios",
+      "prompt": "Convert 27 Celsius to Fahrenheit.",
+      "labels": [
+        "compute"
+      ]
+    },
+    {
+      "id": "train-022",
+      "family": "quantity_scenarios",
+      "prompt": "Split 48 euros equally between 6 guests.",
+      "labels": [
+        "compute"
+      ]
+    },
+    {
+      "id": "train-023",
+      "family": "quantity_scenarios",
+      "prompt": "Calculate the area of a circle of radius 3.",
+      "labels": [
+        "compute"
+      ]
+    },
+    {
+      "id": "train-024",
+      "family": "quantity_scenarios",
+      "prompt": "Compute the percentage increase from 20 to 25.",
+      "labels": [
+        "compute"
+      ]
+    },
+    {
+      "id": "train-025",
+      "family": "request_reading",
+      "prompt": "Look up the current wind speed in Montreal.",
+      "labels": [
+        "current_lookup"
+      ]
+    },
+    {
+      "id": "train-026",
+      "family": "request_reading",
+      "prompt": "What's the temperature in Dublin right now?",
+      "labels": [
+        "current_lookup"
+      ]
+    },
+    {
+      "id": "train-027",
+      "family": "request_reading",
+      "prompt": "Get the latest price of silver.",
+      "labels": [
+        "current_lookup"
+      ]
+    },
+    {
+      "id": "train-028",
+      "family": "request_reading",
+      "prompt": "Check the live train departure board for Bristol.",
+      "labels": [
+        "current_lookup"
+      ]
+    },
+    {
+      "id": "train-029",
+      "family": "request_reading",
+      "prompt": "Find the current exchange rate for the euro.",
+      "labels": [
+        "current_lookup"
+      ]
+    },
+    {
+      "id": "train-030",
+      "family": "request_reading",
+      "prompt": "What's the latest water level in the reservoir?",
+      "labels": [
+        "current_lookup"
+      ]
+    },
+    {
+      "id": "train-031",
+      "family": "obtain_live",
+      "prompt": "Fetch the live measurement from our stream gauge.",
+      "labels": [
+        "current_lookup"
+      ]
+    },
+    {
+      "id": "train-032",
+      "family": "obtain_live",
+      "prompt": "Get today's temperature reading for the harbour.",
+      "labels": [
+        "current_lookup"
+      ]
+    },
+    {
+      "id": "train-033",
+      "family": "obtain_live",
+      "prompt": "Look up the most recent platform assignment.",
+      "labels": [
+        "current_lookup"
+      ]
+    },
+    {
+      "id": "train-034",
+      "family": "obtain_live",
+      "prompt": "Check which flights are delayed right now.",
+      "labels": [
+        "current_lookup"
+      ]
+    },
+    {
+      "id": "train-035",
+      "family": "obtain_live",
+      "prompt": "Find the latest quoted price for this share.",
+      "labels": [
+        "current_lookup"
+      ]
+    },
+    {
+      "id": "train-036",
+      "family": "obtain_live",
+      "prompt": "Get the current air pressure at the weather station.",
+      "labels": [
+        "current_lookup"
+      ]
+    },
+    {
+      "id": "train-037",
+      "family": "make_artifact",
+      "prompt": "Build a single HTML inventory form.",
+      "labels": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "train-038",
+      "family": "make_artifact",
+      "prompt": "Write a script that renames a folder of photos.",
+      "labels": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "train-039",
+      "family": "make_artifact",
+      "prompt": "Create a website for a library.",
+      "labels": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "train-040",
+      "family": "make_artifact",
+      "prompt": "Generate a shader for a planet's rings.",
+      "labels": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "train-041",
+      "family": "make_artifact",
+      "prompt": "Implement a function that sorts this list.",
+      "labels": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "train-042",
+      "family": "make_artifact",
+      "prompt": "Create a spreadsheet template for tracking purchases.",
+      "labels": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "train-043",
+      "family": "deliver_artifact",
+      "prompt": "Produce a standalone dashboard of shipments.",
+      "labels": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "train-044",
+      "family": "deliver_artifact",
+      "prompt": "Make an interactive web page for a charity.",
+      "labels": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "train-045",
+      "family": "deliver_artifact",
+      "prompt": "Deliver an SVG map of our factory floor.",
+      "labels": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "train-046",
+      "family": "deliver_artifact",
+      "prompt": "Implement a unit converter in Python.",
+      "labels": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "train-047",
+      "family": "deliver_artifact",
+      "prompt": "Write a reusable SQL query to filter records.",
+      "labels": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "train-048",
+      "family": "deliver_artifact",
+      "prompt": "Build a program that tracks club memberships.",
+      "labels": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "train-049",
+      "family": "image_contents",
+      "prompt": "Identify the object in the attached photograph.",
+      "labels": [
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "train-050",
+      "family": "image_contents",
+      "prompt": "Describe the markings in this image.",
+      "labels": [
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "train-051",
+      "family": "image_contents",
+      "prompt": "Read the serial number in the photo.",
+      "labels": [
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "train-052",
+      "family": "image_contents",
+      "prompt": "What is visible in this screenshot?",
+      "labels": [
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "train-053",
+      "family": "image_contents",
+      "prompt": "Inspect the drawing and list the labels.",
+      "labels": [
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "train-054",
+      "family": "image_contents",
+      "prompt": "Identify the animal in this picture.",
+      "labels": [
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "train-055",
+      "family": "read_visual",
+      "prompt": "Read the price printed on the attached menu.",
+      "labels": [
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "train-056",
+      "family": "read_visual",
+      "prompt": "Inspect this diagram for missing connections.",
+      "labels": [
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "train-057",
+      "family": "read_visual",
+      "prompt": "Which lines cross in the sketch?",
+      "labels": [
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "train-058",
+      "family": "read_visual",
+      "prompt": "What does the photograph show?",
+      "labels": [
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "train-059",
+      "family": "read_visual",
+      "prompt": "Read the two numbers from the instrument photo.",
+      "labels": [
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "train-060",
+      "family": "read_visual",
+      "prompt": "Identify the symbol on this scanned page.",
+      "labels": [
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "train-061",
+      "family": "date_resolution",
+      "prompt": "What day is today?",
+      "labels": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "train-062",
+      "family": "date_resolution",
+      "prompt": "Give me tomorrow's date in Taipei.",
+      "labels": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "train-063",
+      "family": "date_resolution",
+      "prompt": "What weekday was January 1, 2000?",
+      "labels": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "train-064",
+      "family": "date_resolution",
+      "prompt": "What date will it be next Thursday?",
+      "labels": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "train-065",
+      "family": "date_resolution",
+      "prompt": "Give the local calendar date in Oslo.",
+      "labels": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "train-066",
+      "family": "date_resolution",
+      "prompt": "What was yesterday's weekday?",
+      "labels": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "train-067",
+      "family": "date_render",
+      "prompt": "Return the ISO date for tomorrow.",
+      "labels": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "train-068",
+      "family": "date_render",
+      "prompt": "Which day of the week is it today?",
+      "labels": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "train-069",
+      "family": "date_render",
+      "prompt": "Format 2028-11-14 as weekday and date.",
+      "labels": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "train-070",
+      "family": "date_render",
+      "prompt": "Write out the date for the day after tomorrow.",
+      "labels": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "train-071",
+      "family": "date_render",
+      "prompt": "Tell me the date today in the London timezone.",
+      "labels": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "train-072",
+      "family": "date_render",
+      "prompt": "Give me the weekday of my birthday on 2002-10-05.",
+      "labels": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "train-073",
+      "family": "other_and_quotes",
+      "prompt": "Translate this sentence about a diagram into Spanish.",
+      "labels": []
+    },
+    {
+      "id": "train-074",
+      "family": "other_and_quotes",
+      "prompt": "Repeat the word weather.",
+      "labels": []
+    },
+    {
+      "id": "train-075",
+      "family": "other_and_quotes",
+      "prompt": "Tell a joke about a computer.",
+      "labels": []
+    },
+    {
+      "id": "train-076",
+      "family": "other_and_quotes",
+      "prompt": "Write a short poem about the moon.",
+      "labels": []
+    },
+    {
+      "id": "train-077",
+      "family": "other_and_quotes",
+      "prompt": "Change this sentence to past tense.",
+      "labels": []
+    },
+    {
+      "id": "train-078",
+      "family": "other_and_quotes",
+      "prompt": "Spell the word calendar.",
+      "labels": []
+    },
+    {
+      "id": "train-079",
+      "family": "other_and_quotes",
+      "prompt": "Make a rhyme for the word screenshot.",
+      "labels": []
+    },
+    {
+      "id": "train-080",
+      "family": "other_and_quotes",
+      "prompt": "Return the literal words temperature reading.",
+      "labels": []
+    },
+    {
+      "id": "train-081",
+      "family": "ambiguous",
+      "prompt": "Take care of it.",
+      "labels": []
+    },
+    {
+      "id": "train-082",
+      "family": "ambiguous",
+      "prompt": "That one.",
+      "labels": []
+    },
+    {
+      "id": "train-083",
+      "family": "ambiguous",
+      "prompt": "Sounds good.",
+      "labels": []
+    },
+    {
+      "id": "train-084",
+      "family": "ambiguous",
+      "prompt": "Try again.",
+      "labels": []
+    },
+    {
+      "id": "train-085",
+      "family": "ambiguous",
+      "prompt": "Which of those?",
+      "labels": []
+    },
+    {
+      "id": "train-086",
+      "family": "ambiguous",
+      "prompt": "Please go ahead.",
+      "labels": []
+    },
+    {
+      "id": "train-087",
+      "family": "ambiguous",
+      "prompt": "Do what we discussed.",
+      "labels": []
+    },
+    {
+      "id": "train-088",
+      "family": "ambiguous",
+      "prompt": "Can you help?",
+      "labels": []
+    }
+  ],
+  "test": [
+    {
+      "id": "test-01",
+      "family": "station_pair",
+      "prompt": "Pull the latest temperature from the hill station.",
+      "labels": [
+        "current_lookup"
+      ]
+    },
+    {
+      "id": "test-02",
+      "family": "station_pair",
+      "prompt": "Explain why the temperature at the hill station changes.",
+      "labels": [
+        "explain"
+      ]
+    },
+    {
+      "id": "test-03",
+      "family": "station_pair",
+      "prompt": "The hill station reports 19 Celsius. Convert the reading to Fahrenheit.",
+      "labels": [
+        "compute"
+      ]
+    },
+    {
+      "id": "test-04",
+      "family": "meter_pair",
+      "prompt": "From the photo of the meter, read the two dial readings.",
+      "labels": [
+        "inspect_image"
+      ]
+    },
+    {
+      "id": "test-05",
+      "family": "meter_pair",
+      "prompt": "From the photo of the meter, read the two dial readings and compute their difference.",
+      "labels": [
+        "inspect_image",
+        "compute"
+      ]
+    },
+    {
+      "id": "test-06",
+      "family": "meter_pair",
+      "prompt": "Repeat the phrase 'read the two dial readings from the photo'.",
+      "labels": []
+    },
+    {
+      "id": "test-07",
+      "family": "fare_pair",
+      "prompt": "Implement a spreadsheet for booking ferry tickets.",
+      "labels": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "test-08",
+      "family": "fare_pair",
+      "prompt": "Explain how a spreadsheet for booking ferry tickets works.",
+      "labels": [
+        "explain"
+      ]
+    },
+    {
+      "id": "test-09",
+      "family": "fare_pair",
+      "prompt": "Find the latest ferry fare and calculate the cost for six passengers.",
+      "labels": [
+        "current_lookup",
+        "compute"
+      ]
+    },
+    {
+      "id": "test-10",
+      "family": "print_pair",
+      "prompt": "Evaluate the product of 36 and 7.",
+      "labels": [
+        "compute"
+      ]
+    },
+    {
+      "id": "test-11",
+      "family": "print_pair",
+      "prompt": "Provide Python code that evaluates the product of any two integers.",
+      "labels": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "test-12",
+      "family": "print_pair",
+      "prompt": "Translate the sentence 'calculate the product of 36 and 7'.",
+      "labels": []
+    },
+    {
+      "id": "test-13",
+      "family": "midnight_pair",
+      "prompt": "At midnight in Lisbon which date begins after today?",
+      "labels": [
+        "calendar"
+      ]
+    },
+    {
+      "id": "test-14",
+      "family": "midnight_pair",
+      "prompt": "At midnight in Lisbon which date begins after today, and explain why it can differ in Sydney?",
+      "labels": [
+        "calendar",
+        "explain"
+      ]
+    },
+    {
+      "id": "test-15",
+      "family": "midnight_pair",
+      "prompt": "Correct the punctuation in 'what is the date today'.",
+      "labels": []
+    },
+    {
+      "id": "test-16",
+      "family": "brief_visual",
+      "prompt": "Use the layout in this photograph as the specification and build the corresponding address book.",
+      "labels": [
+        "inspect_image",
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "test-17",
+      "family": "brief_visual",
+      "prompt": "Use the layout in the following text as the specification and build the corresponding address book.",
+      "labels": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "test-18",
+      "family": "brief_visual",
+      "prompt": "Use this drawing to create an SVG map and explain how you matched the labels.",
+      "labels": [
+        "inspect_image",
+        "create_artifact",
+        "explain"
+      ]
+    },
+    {
+      "id": "test-19",
+      "family": "count_visual",
+      "prompt": "On the attached plate photo, how many blue dots are there altogether?",
+      "labels": [
+        "inspect_image",
+        "compute"
+      ]
+    },
+    {
+      "id": "test-20",
+      "family": "count_visual",
+      "prompt": "On the attached plate photo, count the blue dots, then explain your counting method.",
+      "labels": [
+        "inspect_image",
+        "compute",
+        "explain"
+      ]
+    },
+    {
+      "id": "test-21",
+      "family": "survey",
+      "prompt": "Check the current level of the lake, subtract 2 metres, and explain what the difference means.",
+      "labels": [
+        "current_lookup",
+        "compute",
+        "explain"
+      ]
+    },
+    {
+      "id": "test-22",
+      "family": "survey",
+      "prompt": "The lake level is 7 metres. Subtract 2 metres and explain what the difference means.",
+      "labels": [
+        "compute",
+        "explain"
+      ]
+    },
+    {
+      "id": "test-23",
+      "family": "inventory",
+      "prompt": "Calculate the subtotal for 4 items at 9 euros and create a receipt template containing that subtotal.",
+      "labels": [
+        "create_artifact",
+        "compute"
+      ]
+    },
+    {
+      "id": "test-24",
+      "family": "inventory",
+      "prompt": "Create a receipt template that calculates subtotals when someone enters their purchases.",
+      "labels": [
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "test-25",
+      "family": "handoff",
+      "prompt": "Just do the usual one for me.",
+      "labels": []
+    },
+    {
+      "id": "test-26",
+      "family": "handoff",
+      "prompt": "The image or the table, I have not decided.",
+      "labels": []
+    },
+    {
+      "id": "test-27",
+      "family": "citation",
+      "prompt": "Quote the words 'why does a lamp glow' exactly.",
+      "labels": []
+    },
+    {
+      "id": "test-28",
+      "family": "citation",
+      "prompt": "A lamp glows after it is plugged in. Why does that happen?",
+      "labels": [
+        "explain"
+      ]
+    },
+    {
+      "id": "test-29",
+      "family": "calendar_report",
+      "prompt": "Get the weekday for 2030-03-05 and make an SVG badge displaying it.",
+      "labels": [
+        "calendar",
+        "create_artifact"
+      ]
+    },
+    {
+      "id": "test-30",
+      "family": "calendar_report",
+      "prompt": "Make an SVG badge that has an empty calendar date field.",
+      "labels": [
+        "create_artifact"
+      ]
+    }
+  ]
+}

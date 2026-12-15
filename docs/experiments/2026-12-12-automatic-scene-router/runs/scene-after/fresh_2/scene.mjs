@@ -1,0 +1,30 @@
+export function createScene(THREE) {
+  const n0=new THREE.Scene();
+  const n1=new THREE.Color(1710638);
+  n0.background=n1;
+  const n3=new THREE.PerspectiveCamera(45,1.3333333333333333,0.1,100);
+  n3.position.set(0,2,6);
+  n3.lookAt(0,0,0);
+  const n6=new THREE.AmbientLight(16777215,0.5);
+  n0.add(n6);
+  const n8=new THREE.DirectionalLight(16777215,1.2);
+  n8.position.set(5,8,5);
+  n0.add(n8);
+  const n11=new THREE.BoxGeometry(1.5,1.5,1.5);
+  const n12=new THREE.MeshStandardMaterial({"color":255,"roughness":0.6,"metalness":0.2});
+  const n13=new THREE.Mesh(n11,n12);
+  n13.position.set(1.2,0.75,0);
+  n0.add(n13);
+  const n16=new THREE.ConeGeometry(0.8,2.2,32);
+  const n17=new THREE.MeshStandardMaterial({"color":16711680,"roughness":0.5,"metalness":0.3});
+  const n18=new THREE.Mesh(n16,n17);
+  n18.position.set(-1.4,1.1,0);
+  n0.add(n18);
+  const n21=new THREE.PlaneGeometry(8,8);
+  const n22=new THREE.MeshStandardMaterial({"color":2763322,"roughness":0.9});
+  const n23=new THREE.Mesh(n21,n22);
+  n23.rotation.x=-1.5707963267948966;
+  n23.position.y=0;
+  n0.add(n23);
+  return {scene:n0,camera:n3};
+}

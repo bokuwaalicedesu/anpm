@@ -1,0 +1,5 @@
+# Prospective change to the native output budget
+
+Made before corpus prompts 33–40 were sent to Inkling or any batch policy ran. The initial 32 exposed truncation with the 1,024-token limit. On instruction from the study lead, use the ordinary harness’s corrected automatic output allowance in all subsequent arms, including ordinary worker routing and review. Retain the frozen input identities, working memory, personal-store review procedure, block order and decision criterion. Record every observed output budget and finish reason available from the native receipt. The resulting absolute durations apply to the corrected runtime.
+
+A separate transfer check uses eight fresh task variants and two missing-input controls. Its frozen SHA-256 is `12f457e2e26115210c5d73c8eae950550f907329501bbe5317d8059ce56d3135`. Evaluate before and after the eight new inputs on isolated copies with the connected teacher unreachable. Inspect any accepted answers against their written rubrics. There is no training on this panel.

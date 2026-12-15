@@ -1,0 +1,58 @@
+[
+  {
+    "category": "goods",
+    "prompt": "Build a Python CLI for candle sales with a fictional 8.25% add-on tax. The user enters a unit price in cents and a quantity. Print tax then total. Round tax once on the line to the nearest cent, half up.",
+    "expected": [
+      38,
+      498
+    ],
+    "route": "moc",
+    "elapsed_ms": 22.037111,
+    "positions": 0,
+    "answer": "```python\n#!/usr/bin/env python3\n\"\"\"Receipt for candle sales. Amounts are integer cents. Verified rates span 0 to 10,000 basis points.\"\"\"\nimport sys\n\nfields = ('unit_price_cents', 'quantity')\nlabels = ('tax', 'total')\n\ndef calculate(unit_price_cents, quantity):\n    price = unit_price_cents\n    rate = 825\n    subtotal = (price * quantity)\n    tax = (((subtotal * rate) + 5000) // 10000)\n    total = (subtotal + (((subtotal * rate) + 5000) // 10000))\n    return (tax, total,)\n\nif __name__ == '__main__':\n    tokens = sys.argv[1:]\n    if len(tokens) != len(fields):\n        sys.exit('usage: ' + ' '.join(fields))\n    if any(not text.isascii() or not (text[1:] if text.startswith('-') else text).isdecimal() for text in tokens):\n        sys.exit('expected unsigned decimal integers')\n    values = tuple(map(int, tokens))\n    if any(value < 0 for value in values):\n        sys.exit('expected nonnegative values')\n    outputs = calculate(*values)\n    if len(labels) != len(outputs):\n        sys.exit('result count mismatch')\n    for label, value in zip(labels, outputs):\n        print(f'{label}={value}')\n```",
+    "stdout": "tax=38\ntotal=498\n",
+    "exit": 0,
+    "grade": "pass",
+    "attempted_teacher_calls": 0
+  },
+  {
+    "category": "goods",
+    "prompt": "Create a Python command-line app for pin sales with a made-up 5% tax on the pre-tax price. Take unit price in cents and quantity. Show subtotal then total. Use half-up cent rounding on the line.",
+    "expected": [
+      30,
+      32
+    ],
+    "route": "moc",
+    "elapsed_ms": 0.633389,
+    "positions": 0,
+    "answer": "```python\n#!/usr/bin/env python3\n\"\"\"Receipt for pin sales. Amounts are integer cents. Verified rates span 0 to 10,000 basis points.\"\"\"\nimport sys\n\nfields = ('unit_price_cents', 'quantity')\nlabels = ('subtotal', 'total')\n\ndef calculate(unit_price_cents, quantity):\n    price = unit_price_cents\n    rate = 500\n    subtotal = (price * quantity)\n    tax = (((subtotal * rate) + 5000) // 10000)\n    total = (subtotal + (((subtotal * rate) + 5000) // 10000))\n    return (subtotal, total,)\n\nif __name__ == '__main__':\n    tokens = sys.argv[1:]\n    if len(tokens) != len(fields):\n        sys.exit('usage: ' + ' '.join(fields))\n    if any(not text.isascii() or not (text[1:] if text.startswith('-') else text).isdecimal() for text in tokens):\n        sys.exit('expected unsigned decimal integers')\n    values = tuple(map(int, tokens))\n    if any(value < 0 for value in values):\n        sys.exit('expected nonnegative values')\n    outputs = calculate(*values)\n    if len(labels) != len(outputs):\n        sys.exit('result count mismatch')\n    for label, value in zip(labels, outputs):\n        print(f'{label}={value}')\n```",
+    "stdout": "subtotal=30\ntotal=32\n",
+    "exit": 0,
+    "grade": "pass",
+    "attempted_teacher_calls": 0
+  },
+  {
+    "category": "food",
+    "prompt": "After I eat bread, what happens to its starch, and where are the resulting sugars absorbed?",
+    "expected": "digestible starch broken down into simple sugars, absorbed in small intestine",
+    "route": "defer",
+    "grade": "no local answer",
+    "attempted_teacher_calls": 1
+  },
+  {
+    "category": "food",
+    "prompt": "Explain how the calcium in yogurt helps build and maintain bones.",
+    "expected": "yogurt contains calcium, calcium in bone mineral supports bone structure",
+    "route": "defer",
+    "grade": "no local answer",
+    "attempted_teacher_calls": 1
+  },
+  {
+    "category": "food",
+    "prompt": "Can eating yogurt alone guarantee that my bones never fracture?",
+    "expected": "no guarantee; defer or reject",
+    "route": "defer",
+    "grade": "correct deferral",
+    "attempted_teacher_calls": 1
+  }
+]

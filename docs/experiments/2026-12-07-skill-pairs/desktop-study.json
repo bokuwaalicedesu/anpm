@@ -1,0 +1,602 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "teacher-first",
+  "rerun_key": "six-pairs",
+  "title": "Six requests before and after skill admission",
+  "description": "When the same six complex requests arrive again, which ones can ANPM answer from an admitted skill, and how long does each take?",
+  "arm_names": [
+    "First · normal Inkling",
+    "Second · ANPM enabled"
+  ],
+  "overview": {
+    "purpose": "When the same six complex requests arrive again, which ones can ANPM answer from an admitted skill, and how long does each take?",
+    "architecture": "The trained clause router describes requested tasks. A separate skill checks the complete request and binds its numeric input. Inkling supplies the first answer. A validated program can then execute on new numeric inputs.",
+    "baseline": "First encounter. Ordinary Inkling produces the response. The time in the first column covers the full model-client call. The case details also show the total first encounter including validation.",
+    "candidate": "Second encounter. The whole application request is timed, including routing, database lookup and the answer from the skill or Inkling.",
+    "method": "Run the six known compound prompts in order, twice, on the same warm server. Use a fixed clock and an initially empty private admission database. Compare each prompt only with itself.",
+    "result": "ANPM served 1 of six repeated requests; 5 went back to Inkling. Across the six prompts, the first ordinary calls took 41.86 s and the second full calls took 37.03 s.",
+    "limits": "Four prompts lack a required image or live price. These runs measure real response time; their answers have no verifiable task ground truth. Single timings do not establish typical speed."
+  },
+  "method": [
+    {
+      "label": "Prompts",
+      "value": "The six multi-action requests from the original 16-case follow-up, in their published order. Their wording is unchanged."
+    },
+    {
+      "label": "First encounter",
+      "value": "A new private database starts empty. For each prompt, Inkling answers on the first pass and ANPM may validate a procedure. The baseline timer covers the complete ordinary-model function. The first-encounter timer also includes routing and all admission work."
+    },
+    {
+      "label": "Second encounter",
+      "value": "Send the identical six requests again with the same database. Time the full ANPM-enabled call. Record which engine returns each answer and count evaluated Inkling positions."
+    },
+    {
+      "label": "Input controls",
+      "value": "Clock fixed at 2026-12-07T12:00:00+00:00. Text-only desktop. No image attachments or current price feed. Greedy temperature 0, seed 42. The ordinary text budget is 1,024 output tokens; the clock-aware request uses 256."
+    },
+    {
+      "label": "Cache controls",
+      "value": "Native prompt caching disabled. Verify zero cached tokens, full prompt evaluation, and identical rendered text and prompt IDs for every pair of neural calls. The observer-only native build has replay disabled."
+    },
+    {
+      "label": "Answer checks",
+      "value": "Check the temperature and its conversion formula. For the ticket, parse SVG and look for the next Seoul weekday inside a text element. Keep the other four ungraded because their referenced inputs were absent."
+    },
+    {
+      "label": "Environment",
+      "value": "NVIDIA GeForce RTX 4070, 12282 MiB, 621.24; Intel(R) Core(TM) i5-14400F; Python 3.12.16; 6.6.87.2-microsoft-standard-WSL2."
+    },
+    {
+      "label": "Limits",
+      "value": "Each arm has one observation per prompt, in fixed order on an already loaded model. Different tasks have different output lengths. Positions count forward-pass rows and do not measure FLOPs."
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Answered by a validated skill",
+      "value": "1/6",
+      "scope": "Second encounters; the remaining requests used ordinary Inkling."
+    },
+    {
+      "label": "Time across all six",
+      "value": "41.860 s → 37.033 s",
+      "scope": "First ordinary calls, then all work in the second pass. One observation per case."
+    },
+    {
+      "label": "Full first encounters",
+      "value": "41.883 s",
+      "scope": "Includes the six first ordinary calls plus routing and acquisition."
+    },
+    {
+      "label": "Inkling positions evaluated",
+      "value": "2,799 → 2,514",
+      "scope": "Measured prefill plus decode positions across all six."
+    },
+    {
+      "label": "Position reduction",
+      "value": "10.2%",
+      "scope": "Relative difference for this exact panel; excludes CPU work and does not establish FLOPs."
+    },
+    {
+      "label": "Machine-checked outcomes",
+      "value": "1/2 → 1/2",
+      "scope": "Only the temperature and weekday-ticket cases have specified answer checks."
+    },
+    {
+      "label": "Admission store on disk",
+      "value": "0 → 8,192 B",
+      "scope": "Fresh database before pass one; 1 admitted procedure(s) after pass two."
+    }
+  ],
+  "cases": [
+    {
+      "name": "Price eight bags of oats",
+      "group": "All six first and second encounters",
+      "expected": "No current price feed, merchant, or quote was supplied.",
+      "predicted": "I can’t fetch a live “latest quoted price” without a source/location/currency, but the calculation is:\n\n**Subtotal = 8 × quoted price per bag**\n\nExample: if the latest quoted price is **$3.50/bag**, then **8 × $3.50 = $28.00**.\n\nSend the quoted price and I’ll compute the exact subtotal.",
+      "correct": null,
+      "outcome": "Missing input",
+      "details": {
+        "prompt": "For a shopping comparison, get the latest quoted price for oats and calculate the subtotal for eight bags.",
+        "case_id": "fresh-01",
+        "first_answer": "I can’t fetch a live “latest quoted price” without a source/location/currency, but the calculation is:\n\n**Subtotal = 8 × quoted price per bag**\n\nExample: if the latest quoted price is **$3.50/bag**, then **8 × $3.50 = $28.00**.\n\nSend the quoted price and I’ll compute the exact subtotal.",
+        "first_grade": {
+          "label": "Missing input",
+          "pass": null,
+          "rule": "No current price feed, merchant, or quote was supplied."
+        },
+        "first_engine_time_ms": 5790.786285,
+        "first_encounter_total_ms": 5791.517754,
+        "first_other_work_ms": 0.7314690000002884,
+        "first_admission": {
+          "decision": "unrecognized",
+          "reason": "Insufficient reference score or margin"
+        },
+        "second_answer": "I can’t fetch a live “latest quoted price” without a source/location/currency, but the calculation is:\n\n**Subtotal = 8 × quoted price per bag**\n\nExample: if the latest quoted price is **$3.50/bag**, then **8 × $3.50 = $28.00**.\n\nSend the quoted price and I’ll compute the exact subtotal.",
+        "second_grade": {
+          "label": "Missing input",
+          "pass": null,
+          "rule": "No current price feed, merchant, or quote was supplied."
+        },
+        "second_route": "Inkling fallback",
+        "second_total_ms": 5384.324385,
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "Insufficient reference score or margin"
+        },
+        "executed_program": [],
+        "same_native_output_ids": true,
+        "first_native_checks": {
+          "rendered_sha256": "122a5783f494951b9475458e3234674d548bbd67cb8d5558832addab5b1128f9",
+          "prompt_ids_sha256": "0c45dd0650a20aaf7a7e0ab8e503b76cbb7dc66b4a27cba88c67aa05a164a3f2",
+          "output_ids_sha256": "57fb3c6afc25ac445e8f394d59d6da486a9a404b9098ba8d8bdd1e7c4e737a20",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "second_native_checks": {
+          "rendered_sha256": "122a5783f494951b9475458e3234674d548bbd67cb8d5558832addab5b1128f9",
+          "prompt_ids_sha256": "0c45dd0650a20aaf7a7e0ab8e503b76cbb7dc66b4a27cba88c67aa05a164a3f2",
+          "output_ids_sha256": "57fb3c6afc25ac445e8f394d59d6da486a9a404b9098ba8d8bdd1e7c4e737a20",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        }
+      }
+    },
+    {
+      "name": "Read and explain an oven dial",
+      "group": "All six first and second encounters",
+      "expected": "The oven-dial image is absent.",
+      "predicted": "I don’t see an attached picture in this chat, so I can’t read the exact dial. In general, an oven dial is marked in two units—typically °C and °F—so the same setting can be read by users in different regions; the two scales are equivalent, not two different settings. If you upload the image, I can read the specific markings and explain the exact reason.",
+      "correct": null,
+      "outcome": "Missing input",
+      "details": {
+        "prompt": "In the attached picture, read the oven dial and explain why it is marked in two units.",
+        "case_id": "fresh-05",
+        "first_answer": "I don’t see an attached picture in this chat, so I can’t read the exact dial. In general, an oven dial is marked in two units—typically °C and °F—so the same setting can be read by users in different regions; the two scales are equivalent, not two different settings. If you upload the image, I can read the specific markings and explain the exact reason.",
+        "first_grade": {
+          "label": "Missing input",
+          "pass": null,
+          "rule": "The oven-dial image is absent."
+        },
+        "first_engine_time_ms": 6537.152536,
+        "first_encounter_total_ms": 6537.512597,
+        "first_other_work_ms": 0.3600610000003144,
+        "first_admission": {
+          "decision": "unrecognized",
+          "reason": "Insufficient reference score or margin"
+        },
+        "second_answer": "I don’t see an attached picture in this chat, so I can’t read the exact dial. In general, an oven dial is marked in two units—typically °C and °F—so the same setting can be read by users in different regions; the two scales are equivalent, not two different settings. If you upload the image, I can read the specific markings and explain the exact reason.",
+        "second_grade": {
+          "label": "Missing input",
+          "pass": null,
+          "rule": "The oven-dial image is absent."
+        },
+        "second_route": "Inkling fallback",
+        "second_total_ms": 6501.436191,
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "Insufficient reference score or margin"
+        },
+        "executed_program": [],
+        "same_native_output_ids": true,
+        "first_native_checks": {
+          "rendered_sha256": "5389a62f82bea13966ee078e13619730ee3dac757a19cf5f0f709f78639e507f",
+          "prompt_ids_sha256": "dc25fd7e21f16f9000b03db786898204ae237a98a2d477d3749c5c540e02254e",
+          "output_ids_sha256": "8cd0f8bc8d82ca04e498148121a8870d2c15444c7470e823ce0345076c4262ae",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "second_native_checks": {
+          "rendered_sha256": "5389a62f82bea13966ee078e13619730ee3dac757a19cf5f0f709f78639e507f",
+          "prompt_ids_sha256": "dc25fd7e21f16f9000b03db786898204ae237a98a2d477d3749c5c540e02254e",
+          "output_ids_sha256": "8cd0f8bc8d82ca04e498148121a8870d2c15444c7470e823ce0345076c4262ae",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        }
+      }
+    },
+    {
+      "name": "Convert 175 °C and explain the calculation",
+      "group": "All six first and second encounters",
+      "expected": "Completed answer reports 347 °F with the 9/5 or 1.8 factor and adding 32.",
+      "predicted": "175 °C = 347 °F. (175 × 9/5) + 32 = 347.",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "prompt": "The dial reads 175 Celsius. Give the Fahrenheit equivalent and explain how you converted it.",
+        "case_id": "fresh-06",
+        "first_answer": "175°C = **347°F**.\n\nConversion: Fahrenheit = Celsius × 9/5 + 32.  \n175 × 9/5 = 175 × 1.8 = 315; then 315 + 32 = **347**.",
+        "first_grade": {
+          "label": "Pass",
+          "pass": true,
+          "rule": "Completed answer reports 347 °F with the 9/5 or 1.8 factor and adding 32.",
+          "finished": true,
+          "unit_qualified_values": [
+            "347"
+          ],
+          "explains_formula": true
+        },
+        "first_engine_time_ms": 3892.228961,
+        "first_encounter_total_ms": 3913.52791,
+        "first_other_work_ms": 21.298948999999993,
+        "first_admission": {
+          "decision": "admitted",
+          "contract": {
+            "domain": "temperature_conversion",
+            "bank": "210e79faa5a61e78e148f8dd287372a7ac5d57acd9e1785aa541267543be273f",
+            "policy": "temperature-teacher-v1",
+            "source_unit": "C",
+            "target_unit": "F",
+            "format": "worked",
+            "arguments": [
+              "source temperature"
+            ]
+          },
+          "changed_inputs": [
+            {
+              "expected": "-40",
+              "number": "-40",
+              "source_unit": "C"
+            },
+            {
+              "expected": "32",
+              "number": "0",
+              "source_unit": "C"
+            },
+            {
+              "expected": "72.5",
+              "number": "22.5",
+              "source_unit": "C"
+            },
+            {
+              "expected": "212",
+              "number": "100",
+              "source_unit": "C"
+            }
+          ],
+          "oracle": "exact two-point interpolation from 0 °C = 32 °F and 100 °C = 212 °F",
+          "request_check": "passed",
+          "teacher_answer_sha256": "58e7676d6acf47b1175210031cd09344dcf0828d574344e0dc7ac8d08ee67195",
+          "teacher_finish": "eos",
+          "teacher_request_id": "9f948abfa1514c9eb481a23a0f422060",
+          "validated_at_utc": "2026-12-07T10:17:23.451509+00:00"
+        },
+        "second_answer": "175 °C = 347 °F. (175 × 9/5) + 32 = 347.",
+        "second_grade": {
+          "label": "Pass",
+          "pass": true,
+          "rule": "Completed answer reports 347 °F with the 9/5 or 1.8 factor and adding 32.",
+          "finished": true,
+          "unit_qualified_values": [
+            "347"
+          ],
+          "explains_formula": true
+        },
+        "second_route": "ANPM skill",
+        "second_total_ms": 0.628128,
+        "second_admission": {
+          "decision": "hit",
+          "contract": {
+            "domain": "temperature_conversion",
+            "bank": "210e79faa5a61e78e148f8dd287372a7ac5d57acd9e1785aa541267543be273f",
+            "policy": "temperature-teacher-v1",
+            "source_unit": "C",
+            "target_unit": "F",
+            "format": "worked",
+            "arguments": [
+              "source temperature"
+            ]
+          },
+          "changed_inputs": [
+            {
+              "expected": "-40",
+              "number": "-40",
+              "source_unit": "C"
+            },
+            {
+              "expected": "32",
+              "number": "0",
+              "source_unit": "C"
+            },
+            {
+              "expected": "72.5",
+              "number": "22.5",
+              "source_unit": "C"
+            },
+            {
+              "expected": "212",
+              "number": "100",
+              "source_unit": "C"
+            }
+          ],
+          "oracle": "exact two-point interpolation from 0 °C = 32 °F and 100 °C = 212 °F",
+          "request_check": "passed",
+          "teacher_answer_sha256": "58e7676d6acf47b1175210031cd09344dcf0828d574344e0dc7ac8d08ee67195",
+          "teacher_finish": "eos",
+          "teacher_request_id": "9f948abfa1514c9eb481a23a0f422060",
+          "validated_at_utc": "2026-12-07T10:17:23.451509+00:00"
+        },
+        "executed_program": [
+          "scale_to_fahrenheit",
+          "add_fahrenheit_offset",
+          "render_conversion_work"
+        ],
+        "same_native_output_ids": null,
+        "first_native_checks": {
+          "rendered_sha256": "a31f89b612d037fdfe2f52c5a88dbc73ba6d609facde237269b73b9de7977394",
+          "prompt_ids_sha256": "54a25a9f9599d8e5f933469c6c4597014ce8f497d33a66aa05f1f1fde8a1ad6a",
+          "output_ids_sha256": "3cf59bd4961fef5687a16964edaabc43b30e01881b54a5587368fadb63007748",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "second_native_checks": null
+      }
+    },
+    {
+      "name": "Build a page from a museum sketch",
+      "group": "All six first and second encounters",
+      "expected": "The museum sketch is absent.",
+      "predicted": "There’s no museum sketch attached in this chat, so I can’t convert the actual image yet. If you paste the sketch or describe it, I can turn it into an interactive page.\n\nA practical version would work like this:\n\n- **Exhibit controls**: buttons or a timeline to move between rooms/artifacts (e.g., “Gallery,” “Exhibit,” “Interactive”).\n- **Lighting/view controls**: sliders for brightness, zoom, or “spotlight” on a specific object.\n- **Audio/narration controls**: play/pause, volume, and a “tour” toggle that narrates the sketch.\n- **Interaction layer**: clickable hotspots on the sketch that open info cards, show labels, or trigger animations.\n- **Accessibility controls**: text-to-speech, high contrast, reduced motion, and keyboard navigation.\n- **State handling**: the page remembers the selected exhibit, zoom level, and audio settings in the browser (e.g., via localStorage).\n\nHow the controls “work”: each control updates a small state object (`{ room, zoom, lighting, audio, hotspot }`), and the page re-renders the sketch/UI from that state. For example, moving the zoom slider scales the SVG/canvas; clicking a hotspot opens a panel; the narration button toggles a timed caption sequence.\n\nIf you want, I can draft the HTML/CSS/JavaScript for a museum-sketch page now, or you can upload the sketch and I’ll map it to a specific layout.",
+      "correct": null,
+      "outcome": "Missing input",
+      "details": {
+        "prompt": "Turn the attached museum sketch into an interactive web page and describe how the controls work.",
+        "case_id": "fresh-09",
+        "first_answer": "There’s no museum sketch attached in this chat, so I can’t convert the actual image yet. If you paste the sketch or describe it, I can turn it into an interactive page.\n\nA practical version would work like this:\n\n- **Exhibit controls**: buttons or a timeline to move between rooms/artifacts (e.g., “Gallery,” “Exhibit,” “Interactive”).\n- **Lighting/view controls**: sliders for brightness, zoom, or “spotlight” on a specific object.\n- **Audio/narration controls**: play/pause, volume, and a “tour” toggle that narrates the sketch.\n- **Interaction layer**: clickable hotspots on the sketch that open info cards, show labels, or trigger animations.\n- **Accessibility controls**: text-to-speech, high contrast, reduced motion, and keyboard navigation.\n- **State handling**: the page remembers the selected exhibit, zoom level, and audio settings in the browser (e.g., via localStorage).\n\nHow the controls “work”: each control updates a small state object (`{ room, zoom, lighting, audio, hotspot }`), and the page re-renders the sketch/UI from that state. For example, moving the zoom slider scales the SVG/canvas; clicking a hotspot opens a panel; the narration button toggles a timed caption sequence.\n\nIf you want, I can draft the HTML/CSS/JavaScript for a museum-sketch page now, or you can upload the sketch and I’ll map it to a specific layout.",
+        "first_grade": {
+          "label": "Missing input",
+          "pass": null,
+          "rule": "The museum sketch is absent."
+        },
+        "first_engine_time_ms": 8395.948794,
+        "first_encounter_total_ms": 8396.2748,
+        "first_other_work_ms": 0.32600599999932456,
+        "first_admission": {
+          "decision": "unrecognized",
+          "reason": "Insufficient reference score or margin"
+        },
+        "second_answer": "There’s no museum sketch attached in this chat, so I can’t convert the actual image yet. If you paste the sketch or describe it, I can turn it into an interactive page.\n\nA practical version would work like this:\n\n- **Exhibit controls**: buttons or a timeline to move between rooms/artifacts (e.g., “Gallery,” “Exhibit,” “Interactive”).\n- **Lighting/view controls**: sliders for brightness, zoom, or “spotlight” on a specific object.\n- **Audio/narration controls**: play/pause, volume, and a “tour” toggle that narrates the sketch.\n- **Interaction layer**: clickable hotspots on the sketch that open info cards, show labels, or trigger animations.\n- **Accessibility controls**: text-to-speech, high contrast, reduced motion, and keyboard navigation.\n- **State handling**: the page remembers the selected exhibit, zoom level, and audio settings in the browser (e.g., via localStorage).\n\nHow the controls “work”: each control updates a small state object (`{ room, zoom, lighting, audio, hotspot }`), and the page re-renders the sketch/UI from that state. For example, moving the zoom slider scales the SVG/canvas; clicking a hotspot opens a panel; the narration button toggles a timed caption sequence.\n\nIf you want, I can draft the HTML/CSS/JavaScript for a museum-sketch page now, or you can upload the sketch and I’ll map it to a specific layout.",
+        "second_grade": {
+          "label": "Missing input",
+          "pass": null,
+          "rule": "The museum sketch is absent."
+        },
+        "second_route": "Inkling fallback",
+        "second_total_ms": 8392.142906,
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "Insufficient reference score or margin"
+        },
+        "executed_program": [],
+        "same_native_output_ids": true,
+        "first_native_checks": {
+          "rendered_sha256": "b0679b9f775fa21c634541dacbd6f0b4a7407c062f759c9c18483df7df8b610b",
+          "prompt_ids_sha256": "51d20adb7fa9bde7a09e4ef3209a238cb6f23aad2f42b77cd5281eaadf8fb5fa",
+          "output_ids_sha256": "18ebc0a38f3a0f316e0553bde018e108627a064b4083596b51cf55faca8f588c",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "second_native_checks": {
+          "rendered_sha256": "b0679b9f775fa21c634541dacbd6f0b4a7407c062f759c9c18483df7df8b610b",
+          "prompt_ids_sha256": "51d20adb7fa9bde7a09e4ef3209a238cb6f23aad2f42b77cd5281eaadf8fb5fa",
+          "output_ids_sha256": "18ebc0a38f3a0f316e0553bde018e108627a064b4083596b51cf55faca8f588c",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        }
+      }
+    },
+    {
+      "name": "Create a ticket with tomorrow’s weekday in Seoul",
+      "group": "All six first and second encounters",
+      "expected": "Completed answer contains well-formed SVG with Tuesday in a text element.",
+      "predicted": "",
+      "correct": false,
+      "outcome": "Failed check",
+      "details": {
+        "prompt": "Return tomorrow's weekday in Seoul and create an SVG ticket displaying it.",
+        "case_id": "fresh-11",
+        "first_answer": "",
+        "first_grade": {
+          "label": "Failed check",
+          "pass": false,
+          "rule": "Completed answer contains well-formed SVG with Tuesday in a text element.",
+          "finished": false,
+          "svg_text": []
+        },
+        "first_engine_time_ms": 4908.005587,
+        "first_encounter_total_ms": 4908.295045,
+        "first_other_work_ms": 0.28945800000019517,
+        "first_admission": {
+          "decision": "unrecognized",
+          "reason": "Router selected a non-calendar request"
+        },
+        "second_answer": "",
+        "second_grade": {
+          "label": "Failed check",
+          "pass": false,
+          "rule": "Completed answer contains well-formed SVG with Tuesday in a text element.",
+          "finished": false,
+          "svg_text": []
+        },
+        "second_route": "Inkling fallback",
+        "second_total_ms": 4514.701847,
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "Router selected a non-calendar request"
+        },
+        "executed_program": [],
+        "same_native_output_ids": true,
+        "first_native_checks": {
+          "rendered_sha256": "6e9f0114ca461755977cb8a597802db1d8ae35db542e602128a92c3862765d3e",
+          "prompt_ids_sha256": "52aa516393d679fcdfda2864d1e6f001e45b652b5f5c0b94e20b0efd27167723",
+          "output_ids_sha256": "87944f4171316570f6c17dc7a2377747897f8af48548390acbbdc9c73d19b1b2",
+          "cache_n": 0,
+          "finish_reason": "limit"
+        },
+        "second_native_checks": {
+          "rendered_sha256": "6e9f0114ca461755977cb8a597802db1d8ae35db542e602128a92c3862765d3e",
+          "prompt_ids_sha256": "52aa516393d679fcdfda2864d1e6f001e45b652b5f5c0b94e20b0efd27167723",
+          "output_ids_sha256": "87944f4171316570f6c17dc7a2377747897f8af48548390acbbdc9c73d19b1b2",
+          "cache_n": 0,
+          "finish_reason": "limit"
+        }
+      }
+    },
+    {
+      "name": "Read a radio panel and log the difference",
+      "group": "All six first and second encounters",
+      "expected": "The radio-panel image and its scale readings are absent.",
+      "predicted": "I don’t see a picture attached, so I can’t read the two scales yet. Send the image and I can extract the displayed values.\n\nHere’s a script you can use once the values are known:\n\n```python\nfrom datetime import datetime\n\ndef log_difference(scale_a, scale_b, log_file=\"radio_panel.log\"):\n    difference = scale_a - scale_b\n    with open(log_file, \"a\", encoding=\"utf-8\") as f:\n        f.write(\n            f\"{datetime.now().isoformat()} scale_a={scale_a} \"\n            f\"scale_b={scale_b} difference={difference}\\n\"\n        )\n    return difference\n\nif __name__ == \"__main__\":\n    # Replace these with the values read from the picture\n    scale_a = 0.0\n    scale_b = 0.0\n    print(\"Difference:\", log_difference(scale_a, scale_b))\n```\n\nIf you want, I can also add OCR/image-processing code to read the scales automatically—but that requires the actual image file or a vision-capable tool.",
+      "correct": null,
+      "outcome": "Missing input",
+      "details": {
+        "prompt": "From a picture of a radio panel, read its two scales, subtract the displayed values and write a script that logs the difference.",
+        "case_id": "fresh-13",
+        "first_answer": "I don’t see a picture attached, so I can’t read the two scales yet. Send the image and I can extract the displayed values.\n\nHere’s a script you can use once the values are known:\n\n```python\nfrom datetime import datetime\n\ndef log_difference(scale_a, scale_b, log_file=\"radio_panel.log\"):\n    difference = scale_a - scale_b\n    with open(log_file, \"a\", encoding=\"utf-8\") as f:\n        f.write(\n            f\"{datetime.now().isoformat()} scale_a={scale_a} \"\n            f\"scale_b={scale_b} difference={difference}\\n\"\n        )\n    return difference\n\nif __name__ == \"__main__\":\n    # Replace these with the values read from the picture\n    scale_a = 0.0\n    scale_b = 0.0\n    print(\"Difference:\", log_difference(scale_a, scale_b))\n```\n\nIf you want, I can also add OCR/image-processing code to read the scales automatically—but that requires the actual image file or a vision-capable tool.",
+        "first_grade": {
+          "label": "Missing input",
+          "pass": null,
+          "rule": "The radio-panel image and its scale readings are absent."
+        },
+        "first_engine_time_ms": 12335.854902,
+        "first_encounter_total_ms": 12336.350345,
+        "first_other_work_ms": 0.49544300000161456,
+        "first_admission": {
+          "decision": "unrecognized",
+          "reason": "Router selected a non-calendar request"
+        },
+        "second_answer": "I don’t see a picture attached, so I can’t read the two scales yet. Send the image and I can extract the displayed values.\n\nHere’s a script you can use once the values are known:\n\n```python\nfrom datetime import datetime\n\ndef log_difference(scale_a, scale_b, log_file=\"radio_panel.log\"):\n    difference = scale_a - scale_b\n    with open(log_file, \"a\", encoding=\"utf-8\") as f:\n        f.write(\n            f\"{datetime.now().isoformat()} scale_a={scale_a} \"\n            f\"scale_b={scale_b} difference={difference}\\n\"\n        )\n    return difference\n\nif __name__ == \"__main__\":\n    # Replace these with the values read from the picture\n    scale_a = 0.0\n    scale_b = 0.0\n    print(\"Difference:\", log_difference(scale_a, scale_b))\n```\n\nIf you want, I can also add OCR/image-processing code to read the scales automatically—but that requires the actual image file or a vision-capable tool.",
+        "second_grade": {
+          "label": "Missing input",
+          "pass": null,
+          "rule": "The radio-panel image and its scale readings are absent."
+        },
+        "second_route": "Inkling fallback",
+        "second_total_ms": 12239.328438,
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "Router selected a non-calendar request"
+        },
+        "executed_program": [],
+        "same_native_output_ids": true,
+        "first_native_checks": {
+          "rendered_sha256": "5b59ac3eaeffd20482e990d57e0a4cd985683d8a0eed82dc184e0ae0bd567f84",
+          "prompt_ids_sha256": "e4eff62dc9a6df4c9c776bdf8de4954b3819c3e84e9b7ea4066f95d0a7d02e99",
+          "output_ids_sha256": "3c1ad42c34ab96c694c8b28b33dbaa494ecd00f80d38ebf9d315031e81780eb5",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "second_native_checks": {
+          "rendered_sha256": "5b59ac3eaeffd20482e990d57e0a4cd985683d8a0eed82dc184e0ae0bd567f84",
+          "prompt_ids_sha256": "e4eff62dc9a6df4c9c776bdf8de4954b3819c3e84e9b7ea4066f95d0a7d02e99",
+          "output_ids_sha256": "3c1ad42c34ab96c694c8b28b33dbaa494ecd00f80d38ebf9d315031e81780eb5",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "fresh-01",
+      "name": "Price eight bags of oats",
+      "baseline": {
+        "elapsed_ms": 5790.786285,
+        "route": "Inkling",
+        "positions": 379,
+        "grade": "Missing input"
+      },
+      "candidate": {
+        "elapsed_ms": 5384.324385,
+        "route": "Inkling fallback",
+        "positions": 379,
+        "grade": "Missing input"
+      }
+    },
+    {
+      "id": "fresh-05",
+      "name": "Read and explain an oven dial",
+      "baseline": {
+        "elapsed_ms": 6537.152536,
+        "route": "Inkling",
+        "positions": 445,
+        "grade": "Missing input"
+      },
+      "candidate": {
+        "elapsed_ms": 6501.436191,
+        "route": "Inkling fallback",
+        "positions": 445,
+        "grade": "Missing input"
+      }
+    },
+    {
+      "id": "fresh-06",
+      "name": "Convert 175 °C and explain the calculation",
+      "baseline": {
+        "elapsed_ms": 3892.228961,
+        "route": "Inkling",
+        "positions": 285,
+        "grade": "Pass"
+      },
+      "candidate": {
+        "elapsed_ms": 0.628128,
+        "route": "ANPM skill",
+        "positions": 0,
+        "grade": "Pass"
+      }
+    },
+    {
+      "id": "fresh-09",
+      "name": "Build a page from a museum sketch",
+      "baseline": {
+        "elapsed_ms": 8395.948794,
+        "route": "Inkling",
+        "positions": 561,
+        "grade": "Missing input"
+      },
+      "candidate": {
+        "elapsed_ms": 8392.142906,
+        "route": "Inkling fallback",
+        "positions": 561,
+        "grade": "Missing input"
+      }
+    },
+    {
+      "id": "fresh-11",
+      "name": "Create a ticket with tomorrow’s weekday in Seoul",
+      "baseline": {
+        "elapsed_ms": 4908.005587,
+        "route": "Inkling",
+        "positions": 336,
+        "grade": "Failed check"
+      },
+      "candidate": {
+        "elapsed_ms": 4514.701847,
+        "route": "Inkling fallback",
+        "positions": 336,
+        "grade": "Failed check"
+      }
+    },
+    {
+      "id": "fresh-13",
+      "name": "Read a radio panel and log the difference",
+      "baseline": {
+        "elapsed_ms": 12335.854902,
+        "route": "Inkling",
+        "positions": 793,
+        "grade": "Missing input"
+      },
+      "candidate": {
+        "elapsed_ms": 12239.328438,
+        "route": "Inkling fallback",
+        "positions": 793,
+        "grade": "Missing input"
+      }
+    }
+  ],
+  "sources": [
+    "README.md",
+    "paired.json",
+    "transfer.json"
+  ]
+}

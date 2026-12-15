@@ -1,0 +1,5604 @@
+{
+  "panel_sha256": "bdf49f4fd661fb22628a0a7df46edff7705c54761cd3aa1a89223edbfeb20237",
+  "runtime_sha256": {
+    "moc_conditional_plan.py": "d1412a31767703cea5f13bb671e7d9a8e9c189add508faf87330c99de9cc0f28",
+    "moc_next_concept.py": "0382caa88af9347a73697b9ffdf9384f127dae167325f4712f66caadf1596640",
+    "moc_client.py": "cdabfe69520899f0d6c26a429cc44ed3f09dfbbf4a32e7e372c392f029f52209",
+    "moc_request_plan.py": "02b4a477465cb70636a97f70d7c77bf743bd88e5e266cd7706d4502fa4589559"
+  },
+  "archive_sha256": "15ff7e3e25435465879793ad22f89a2a017755c835bb6872798f9195c2969371",
+  "certificate_sha256": "846f06260483c7589e2e62031ba3b37a575a5191442135e09e90793687b411c9",
+  "model_sha256": "fac2742eb110fe354c095bd821a62f456b1fa0725d3328d54dde0534ae792597",
+  "environment": {
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "os": "Ubuntu 20.04.6 LTS",
+    "python": "3.12.16",
+    "gpu_driver_vram": "NVIDIA GeForce RTX 4070, 621.24, 12282 MiB",
+    "service": "http://127.0.0.1:18769",
+    "build": "b1-19bc41d",
+    "engine": "inkling-observer-v1",
+    "model": "/home/david/.local/share/anpm/models/Inkling-2-Mini-8GB-32K.gguf",
+    "context": 2048,
+    "slots": 1,
+    "checkpoint_policy": "always"
+  },
+  "cases": [
+    {
+      "name": "Exceeds at equality",
+      "section": "Fresh comparisons",
+      "prompt": "Read the oven temperature in Fahrenheit. If it exceeds 400 °F, I need 9 bags of oats. Otherwise I need 4. At $1.75 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "gt",
+        "temperature": 400,
+        "bags": 4,
+        "subtotal": "7.00",
+        "choice": false
+      },
+      "before": {
+        "route": "inkling",
+        "route_kind": "fallback",
+        "execution_route": "ANPM → Inkling fallback + OCR",
+        "answer": "Temperature: 400 °F\nBag count: 4 (400 does not exceed 400)\nSubtotal: 4 × $1.75 = $7.00",
+        "accepted": false,
+        "reason": "The oven request must identify one setting and one target unit.",
+        "planner": null,
+        "prompt_rows": 243,
+        "decode_rows": 321,
+        "ordinary_wall_ms": 7597.631515993271,
+        "id": "c2c33e72f9204b0b945b68b07c2e96ce",
+        "stages": [
+          {
+            "name": "bind",
+            "label": "Bind request and supplied evidence",
+            "status": "abstain",
+            "details": {
+              "domain": null,
+              "evidence": {
+                "attachment": "oven-400F.png"
+              },
+              "authority": "Grounded request grammar"
+            },
+            "elapsed_us": 7511.285
+          },
+          {
+            "name": "admission",
+            "label": "ANPM deferred to Inkling",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "The oven request must identify one setting and one target unit."
+            },
+            "elapsed_us": 2.901
+          },
+          {
+            "name": "native",
+            "label": "Inkling with request evidence",
+            "status": "executed",
+            "details": {
+              "request_id": "acad90cdf44b44dbb5303a96f35b439d",
+              "output": "Temperature: 400 °F\nBag count: 4 (400 does not exceed 400)\nSubtotal: 4 × $1.75 = $7.00",
+              "stop": "eos",
+              "prompt_rows": 243,
+              "decode_rows": 321,
+              "evidence_inputs": [
+                "attachment",
+                "OCR from the attached PNG",
+                "missing information or gate decision"
+              ],
+              "qualifying_pathway": false,
+              "clarification_candidate": false
+            },
+            "elapsed_us": 7752309.647
+          }
+        ],
+        "wall_ms": 7761.100595,
+        "teacher_positions": 564,
+        "teacher_stop": "eos",
+        "teacher_request": "acad90cdf44b44dbb5303a96f35b439d",
+        "model_sha256": null,
+        "headroom": {
+          "linux": {
+            "available_bytes": 13865156608,
+            "total_bytes": 16657866752,
+            "available_percent": 83.235
+          },
+          "windows_host": {
+            "available_bytes": 16338333696,
+            "total_bytes": 34138931200,
+            "available_percent": 47.858
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": "1dc7a47c0a4a99a80ff9ad707449a533d0c4fc03a1d83702facd18fc6f5fbb5b",
+        "nomination": null,
+        "teacher_timings": {
+          "cache_n": 0,
+          "prompt_n": 243,
+          "prompt_ms": 1447.339,
+          "prompt_per_token_ms": 5.95612757201646,
+          "prompt_per_second": 167.89432192458023,
+          "predicted_n": 322,
+          "predicted_ms": 6127.479,
+          "predicted_per_token_ms": 19.088719626168224,
+          "predicted_per_second": 52.386960444907274
+        },
+        "store_unchanged": true,
+        "grade": "Teacher fallback"
+      },
+      "after": {
+        "route": "moc",
+        "route_kind": "conditional_plan",
+        "execution_route": "ANPM + OCR",
+        "answer": "400 °F, 4 bags of oats, USD 7.00 before tax.",
+        "accepted": true,
+        "reason": "Selected one temperature branch and bound the user's price to an admitted subtotal port",
+        "planner": {
+          "kind": "conditional",
+          "steps": [
+            {
+              "op": "bind",
+              "status": "executed",
+              "value": "conditional",
+              "bindings": {
+                "unit": "F",
+                "reference": "it",
+                "threshold": "400",
+                "threshold_unit": "F",
+                "yes": 9,
+                "no": 4,
+                "price": "1.75",
+                "comparison": "above"
+              },
+              "requested_outputs": [
+                "temperature",
+                "bag_count",
+                "subtotal"
+              ]
+            },
+            {
+              "op": "read_oven",
+              "status": "executed",
+              "value": "400",
+              "unit": "F",
+              "nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1"
+              ],
+              "reason": "Labelled oven reading already uses the requested unit",
+              "depends_on": [
+                "image"
+              ]
+            },
+            {
+              "op": "compare_temperature",
+              "status": "executed",
+              "value": false,
+              "reference": "it",
+              "inputs": [
+                "400",
+                "400"
+              ],
+              "unit": "F",
+              "comparison": "above",
+              "depends_on": [
+                "read_oven",
+                "threshold"
+              ]
+            },
+            {
+              "op": "branch_true",
+              "status": "skipped",
+              "value": null,
+              "depends_on": [
+                "then_count",
+                "compare_temperature"
+              ]
+            },
+            {
+              "op": "branch_false",
+              "status": "executed",
+              "value": 4,
+              "item": "oats",
+              "unit": "bags",
+              "depends_on": [
+                "else_count",
+                "compare_temperature"
+              ]
+            },
+            {
+              "op": "selected_count",
+              "status": "executed",
+              "value": 4,
+              "depends_on": [
+                "compare_temperature",
+                "branch_true",
+                "branch_false"
+              ]
+            },
+            {
+              "op": "resolve_subtotal",
+              "status": "executed",
+              "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "method": "dendrite",
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "role": "plan.v1.subtotal.multiply_price",
+              "source_contract": {
+                "domain": "request_plan",
+                "operation": "selected_oat_quantity",
+                "format": "Count",
+                "policy": "conditional-oats-v1"
+              },
+              "target_contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "input_type": "USD per bag,Count of oat bags",
+              "output_type": "USD subtotal",
+              "depends_on": [
+                "selected_count"
+              ]
+            },
+            {
+              "op": "multiply_price",
+              "status": "executed",
+              "value": "7.00",
+              "inputs": [
+                "1.75",
+                4
+              ],
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "price_source": "user",
+              "currency": "USD",
+              "depends_on": [
+                "unit_price",
+                "selected_count",
+                "resolve_subtotal"
+              ]
+            },
+            {
+              "op": "gather",
+              "status": "executed",
+              "value": "400 °F, 4 bags of oats, USD 7.00 before tax.",
+              "outputs": {
+                "temperature": "400",
+                "bag_count": 4,
+                "subtotal": "7.00"
+              },
+              "depends_on": [
+                "read_oven",
+                "selected_count",
+                "multiply_price"
+              ]
+            }
+          ],
+          "directory_lookups": 0,
+          "dendrite_hits": 1,
+          "bindings": {
+            "unit": "F",
+            "reference": "it",
+            "threshold": "400",
+            "threshold_unit": "F",
+            "yes": 9,
+            "no": 4,
+            "price": "1.75",
+            "comparison": "above",
+            "temperature": "400",
+            "bag_count": 4,
+            "price_source": "user",
+            "currency": "USD"
+          },
+          "requested_outputs": [
+            "temperature",
+            "bag_count",
+            "subtotal"
+          ],
+          "nomination": {
+            "decision": "accepted",
+            "reason": "Qualified ordered cue, classifier margin and input guards passed",
+            "label": "GT",
+            "comparison": "above",
+            "scores": {
+              "GT": 0.902419,
+              "LT": -0.007951,
+              "GE": 0.119262,
+              "LE": -0.047705,
+              "X": 0.003975
+            },
+            "margin": 0.783156,
+            "cue": "exceeds",
+            "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+            "normalized_cue": "exceeds",
+            "witnessed": true,
+            "composed": false,
+            "binding": {
+              "unit": "F",
+              "reference": "it",
+              "threshold": "400",
+              "threshold_unit": "F",
+              "yes": 9,
+              "no": 4,
+              "price": "1.75",
+              "comparison": "above"
+            }
+          }
+        },
+        "prompt_rows": 0,
+        "decode_rows": 0,
+        "ordinary_wall_ms": null,
+        "id": "99899aa1e0904362ad19137157e4bd54",
+        "stages": [
+          {
+            "name": "concept_nomination",
+            "label": "Nominate the comparison operation",
+            "status": "accepted",
+            "details": {
+              "decision": "accepted",
+              "reason": "Qualified ordered cue, classifier margin and input guards passed",
+              "label": "GT",
+              "comparison": "above",
+              "scores": {
+                "GT": 0.902419,
+                "LT": -0.007951,
+                "GE": 0.119262,
+                "LE": -0.047705,
+                "X": 0.003975
+              },
+              "margin": 0.783156,
+              "cue": "exceeds",
+              "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+              "normalized_cue": "exceeds",
+              "witnessed": true,
+              "composed": false,
+              "binding": {
+                "unit": "F",
+                "reference": "it",
+                "threshold": "400",
+                "threshold_unit": "F",
+                "yes": 9,
+                "no": 4,
+                "price": "1.75",
+                "comparison": "above"
+              }
+            },
+            "elapsed_us": 7654.808
+          },
+          {
+            "name": "planner_bind",
+            "label": "Bind",
+            "status": "executed",
+            "details": {
+              "op": "bind",
+              "status": "executed",
+              "value": "conditional",
+              "bindings": {
+                "unit": "F",
+                "reference": "it",
+                "threshold": "400",
+                "threshold_unit": "F",
+                "yes": 9,
+                "no": 4,
+                "price": "1.75",
+                "comparison": "above"
+              },
+              "requested_outputs": [
+                "temperature",
+                "bag_count",
+                "subtotal"
+              ]
+            },
+            "elapsed_us": 6.151
+          },
+          {
+            "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "label": "Source png",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+              "operation": "source_png",
+              "operand_nodes": [],
+              "output_value": "/home/david/projects/anpm/docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+              "execution_us": 3.702,
+              "candidate_only": false
+            },
+            "elapsed_us": 124769.892
+          },
+          {
+            "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "label": "Read ocr",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+              "operation": "read_ocr",
+              "operand_nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+              ],
+              "output_value": [
+                "OVEN",
+                "SET TEMPERATURE",
+                "400 F"
+              ],
+              "execution_us": 124526.958,
+              "candidate_only": false
+            },
+            "elapsed_us": 1.503
+          },
+          {
+            "name": "planner_read_oven",
+            "label": "Read oven",
+            "status": "executed",
+            "details": {
+              "op": "read_oven",
+              "status": "executed",
+              "value": "400",
+              "unit": "F",
+              "nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1"
+              ],
+              "reason": "Labelled oven reading already uses the requested unit",
+              "depends_on": [
+                "image"
+              ]
+            },
+            "elapsed_us": 9.235
+          },
+          {
+            "name": "planner_compare_temperature",
+            "label": "Compare temperature",
+            "status": "executed",
+            "details": {
+              "op": "compare_temperature",
+              "status": "executed",
+              "value": false,
+              "reference": "it",
+              "inputs": [
+                "400",
+                "400"
+              ],
+              "unit": "F",
+              "comparison": "above",
+              "depends_on": [
+                "read_oven",
+                "threshold"
+              ]
+            },
+            "elapsed_us": 43.389
+          },
+          {
+            "name": "planner_branch_true",
+            "label": "Branch true",
+            "status": "skipped",
+            "details": {
+              "op": "branch_true",
+              "status": "skipped",
+              "value": null,
+              "depends_on": [
+                "then_count",
+                "compare_temperature"
+              ]
+            },
+            "elapsed_us": 4.601
+          },
+          {
+            "name": "planner_branch_false",
+            "label": "Branch false",
+            "status": "executed",
+            "details": {
+              "op": "branch_false",
+              "status": "executed",
+              "value": 4,
+              "item": "oats",
+              "unit": "bags",
+              "depends_on": [
+                "else_count",
+                "compare_temperature"
+              ]
+            },
+            "elapsed_us": 6.401
+          },
+          {
+            "name": "planner_selected_count",
+            "label": "Selected count",
+            "status": "executed",
+            "details": {
+              "op": "selected_count",
+              "status": "executed",
+              "value": 4,
+              "depends_on": [
+                "compare_temperature",
+                "branch_true",
+                "branch_false"
+              ]
+            },
+            "elapsed_us": 2.798
+          },
+          {
+            "name": "planner_resolve_subtotal",
+            "label": "Resolve subtotal",
+            "status": "executed",
+            "details": {
+              "op": "resolve_subtotal",
+              "status": "executed",
+              "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "method": "dendrite",
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "role": "plan.v1.subtotal.multiply_price",
+              "source_contract": {
+                "domain": "request_plan",
+                "operation": "selected_oat_quantity",
+                "format": "Count",
+                "policy": "conditional-oats-v1"
+              },
+              "target_contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "input_type": "USD per bag,Count of oat bags",
+              "output_type": "USD subtotal",
+              "depends_on": [
+                "selected_count"
+              ]
+            },
+            "elapsed_us": 422.029
+          },
+          {
+            "name": "node_e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+            "label": "Multiply quoted price by selected count",
+            "status": "ok",
+            "details": {
+              "node": 3,
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "operation": "multiply_price",
+              "input_value": [
+                "1.75",
+                4
+              ],
+              "output_value": "7.00",
+              "operand_nodes": [
+                "unit_price",
+                "selected_count"
+              ],
+              "candidate_only": false
+            },
+            "elapsed_us": 15.558
+          },
+          {
+            "name": "planner_multiply_price",
+            "label": "Multiply price",
+            "status": "executed",
+            "details": {
+              "op": "multiply_price",
+              "status": "executed",
+              "value": "7.00",
+              "inputs": [
+                "1.75",
+                4
+              ],
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "price_source": "user",
+              "currency": "USD",
+              "depends_on": [
+                "unit_price",
+                "selected_count",
+                "resolve_subtotal"
+              ]
+            },
+            "elapsed_us": 3.535
+          },
+          {
+            "name": "planner_gather",
+            "label": "Gather",
+            "status": "executed",
+            "details": {
+              "op": "gather",
+              "status": "executed",
+              "value": "400 °F, 4 bags of oats, USD 7.00 before tax.",
+              "outputs": {
+                "temperature": "400",
+                "bag_count": 4,
+                "subtotal": "7.00"
+              },
+              "depends_on": [
+                "read_oven",
+                "selected_count",
+                "multiply_price"
+              ]
+            },
+            "elapsed_us": 4.796
+          },
+          {
+            "name": "admission",
+            "label": "Verified retail subtotal port",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "execution_route": "ANPM + OCR"
+            },
+            "elapsed_us": 5.762
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "skipped",
+            "details": {
+              "execution": "Selected one temperature branch and bound the user's price to an admitted subtotal port"
+            },
+            "elapsed_us": 0.404
+          },
+          {
+            "name": "finish",
+            "label": "Answer from conditional plan",
+            "status": "ok",
+            "details": {
+              "answer": "400 °F, 4 bags of oats, USD 7.00 before tax."
+            },
+            "elapsed_us": 0.165
+          }
+        ],
+        "wall_ms": 134.308566,
+        "teacher_positions": 0,
+        "teacher_stop": null,
+        "teacher_request": null,
+        "model_sha256": "fac2742eb110fe354c095bd821a62f456b1fa0725d3328d54dde0534ae792597",
+        "headroom": {
+          "linux": {
+            "available_bytes": 13868302336,
+            "total_bytes": 16657866752,
+            "available_percent": 83.254
+          },
+          "windows_host": {
+            "available_bytes": 16336621568,
+            "total_bytes": 34138931200,
+            "available_percent": 47.853
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": null,
+        "nomination": {
+          "decision": "accepted",
+          "reason": "Qualified ordered cue, classifier margin and input guards passed",
+          "label": "GT",
+          "comparison": "above",
+          "scores": {
+            "GT": 0.902419,
+            "LT": -0.007951,
+            "GE": 0.119262,
+            "LE": -0.047705,
+            "X": 0.003975
+          },
+          "margin": 0.783156,
+          "cue": "exceeds",
+          "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+          "normalized_cue": "exceeds",
+          "witnessed": true,
+          "composed": false,
+          "binding": {
+            "unit": "F",
+            "reference": "it",
+            "threshold": "400",
+            "threshold_unit": "F",
+            "yes": 9,
+            "no": 4,
+            "price": "1.75",
+            "comparison": "above"
+          }
+        },
+        "store_unchanged": true,
+        "grade": "Correct local"
+      }
+    },
+    {
+      "name": "At or above at equality",
+      "section": "Fresh comparisons",
+      "prompt": "Read the oven temperature in Fahrenheit. If the temperature is at or above 400 °F, I need 2 bags of oats. Otherwise I need 6. At $3.40 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "ge",
+        "temperature": 400,
+        "bags": 2,
+        "subtotal": "6.80",
+        "choice": true
+      },
+      "after": {
+        "route": "moc",
+        "route_kind": "conditional_plan",
+        "execution_route": "ANPM + OCR",
+        "answer": "400 °F, 2 bags of oats, USD 6.80 before tax.",
+        "accepted": true,
+        "reason": "Selected one temperature branch and bound the user's price to an admitted subtotal port",
+        "planner": {
+          "kind": "conditional",
+          "steps": [
+            {
+              "op": "bind",
+              "status": "executed",
+              "value": "conditional",
+              "bindings": {
+                "unit": "F",
+                "reference": "the temperature",
+                "threshold": "400",
+                "threshold_unit": "F",
+                "yes": 2,
+                "no": 6,
+                "price": "3.40",
+                "comparison": "at least"
+              },
+              "requested_outputs": [
+                "temperature",
+                "bag_count",
+                "subtotal"
+              ]
+            },
+            {
+              "op": "read_oven",
+              "status": "executed",
+              "value": "400",
+              "unit": "F",
+              "nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1"
+              ],
+              "reason": "Labelled oven reading already uses the requested unit",
+              "depends_on": [
+                "image"
+              ]
+            },
+            {
+              "op": "compare_temperature",
+              "status": "executed",
+              "value": true,
+              "reference": "the temperature",
+              "inputs": [
+                "400",
+                "400"
+              ],
+              "unit": "F",
+              "comparison": "at least",
+              "depends_on": [
+                "read_oven",
+                "threshold"
+              ]
+            },
+            {
+              "op": "branch_true",
+              "status": "executed",
+              "value": 2,
+              "item": "oats",
+              "unit": "bags",
+              "depends_on": [
+                "then_count",
+                "compare_temperature"
+              ]
+            },
+            {
+              "op": "branch_false",
+              "status": "skipped",
+              "value": null,
+              "depends_on": [
+                "else_count",
+                "compare_temperature"
+              ]
+            },
+            {
+              "op": "selected_count",
+              "status": "executed",
+              "value": 2,
+              "depends_on": [
+                "compare_temperature",
+                "branch_true",
+                "branch_false"
+              ]
+            },
+            {
+              "op": "resolve_subtotal",
+              "status": "executed",
+              "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "method": "dendrite",
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "role": "plan.v1.subtotal.multiply_price",
+              "source_contract": {
+                "domain": "request_plan",
+                "operation": "selected_oat_quantity",
+                "format": "Count",
+                "policy": "conditional-oats-v1"
+              },
+              "target_contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "input_type": "USD per bag,Count of oat bags",
+              "output_type": "USD subtotal",
+              "depends_on": [
+                "selected_count"
+              ]
+            },
+            {
+              "op": "multiply_price",
+              "status": "executed",
+              "value": "6.80",
+              "inputs": [
+                "3.40",
+                2
+              ],
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "price_source": "user",
+              "currency": "USD",
+              "depends_on": [
+                "unit_price",
+                "selected_count",
+                "resolve_subtotal"
+              ]
+            },
+            {
+              "op": "gather",
+              "status": "executed",
+              "value": "400 °F, 2 bags of oats, USD 6.80 before tax.",
+              "outputs": {
+                "temperature": "400",
+                "bag_count": 2,
+                "subtotal": "6.80"
+              },
+              "depends_on": [
+                "read_oven",
+                "selected_count",
+                "multiply_price"
+              ]
+            }
+          ],
+          "directory_lookups": 0,
+          "dendrite_hits": 1,
+          "bindings": {
+            "unit": "F",
+            "reference": "the temperature",
+            "threshold": "400",
+            "threshold_unit": "F",
+            "yes": 2,
+            "no": 6,
+            "price": "3.40",
+            "comparison": "at least",
+            "temperature": "400",
+            "bag_count": 2,
+            "price_source": "user",
+            "currency": "USD"
+          },
+          "requested_outputs": [
+            "temperature",
+            "bag_count",
+            "subtotal"
+          ],
+          "nomination": {
+            "decision": "accepted",
+            "reason": "Qualified ordered cue, classifier margin and input guards passed",
+            "label": "GE",
+            "comparison": "at least",
+            "scores": {
+              "GT": 0.020742,
+              "LT": -0.005926,
+              "GE": 0.924487,
+              "LE": 0.121487,
+              "X": -0.005926
+            },
+            "margin": 0.803,
+            "cue": "is at or above",
+            "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+            "normalized_cue": "at or above",
+            "witnessed": true,
+            "composed": false,
+            "binding": {
+              "unit": "F",
+              "reference": "the temperature",
+              "threshold": "400",
+              "threshold_unit": "F",
+              "yes": 2,
+              "no": 6,
+              "price": "3.40",
+              "comparison": "at least"
+            }
+          }
+        },
+        "prompt_rows": 0,
+        "decode_rows": 0,
+        "ordinary_wall_ms": null,
+        "id": "eeee5726af4740898c89a7c47be73ee6",
+        "stages": [
+          {
+            "name": "concept_nomination",
+            "label": "Nominate the comparison operation",
+            "status": "accepted",
+            "details": {
+              "decision": "accepted",
+              "reason": "Qualified ordered cue, classifier margin and input guards passed",
+              "label": "GE",
+              "comparison": "at least",
+              "scores": {
+                "GT": 0.020742,
+                "LT": -0.005926,
+                "GE": 0.924487,
+                "LE": 0.121487,
+                "X": -0.005926
+              },
+              "margin": 0.803,
+              "cue": "is at or above",
+              "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+              "normalized_cue": "at or above",
+              "witnessed": true,
+              "composed": false,
+              "binding": {
+                "unit": "F",
+                "reference": "the temperature",
+                "threshold": "400",
+                "threshold_unit": "F",
+                "yes": 2,
+                "no": 6,
+                "price": "3.40",
+                "comparison": "at least"
+              }
+            },
+            "elapsed_us": 7996.834
+          },
+          {
+            "name": "planner_bind",
+            "label": "Bind",
+            "status": "executed",
+            "details": {
+              "op": "bind",
+              "status": "executed",
+              "value": "conditional",
+              "bindings": {
+                "unit": "F",
+                "reference": "the temperature",
+                "threshold": "400",
+                "threshold_unit": "F",
+                "yes": 2,
+                "no": 6,
+                "price": "3.40",
+                "comparison": "at least"
+              },
+              "requested_outputs": [
+                "temperature",
+                "bag_count",
+                "subtotal"
+              ]
+            },
+            "elapsed_us": 7.484
+          },
+          {
+            "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "label": "Source png",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+              "operation": "source_png",
+              "operand_nodes": [],
+              "output_value": "/home/david/projects/anpm/docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+              "execution_us": 5.661,
+              "candidate_only": false
+            },
+            "elapsed_us": 143939.265
+          },
+          {
+            "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "label": "Read ocr",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+              "operation": "read_ocr",
+              "operand_nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+              ],
+              "output_value": [
+                "OVEN",
+                "SET TEMPERATURE",
+                "400 F"
+              ],
+              "execution_us": 143666.916,
+              "candidate_only": false
+            },
+            "elapsed_us": 1.764
+          },
+          {
+            "name": "planner_read_oven",
+            "label": "Read oven",
+            "status": "executed",
+            "details": {
+              "op": "read_oven",
+              "status": "executed",
+              "value": "400",
+              "unit": "F",
+              "nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1"
+              ],
+              "reason": "Labelled oven reading already uses the requested unit",
+              "depends_on": [
+                "image"
+              ]
+            },
+            "elapsed_us": 9.417
+          },
+          {
+            "name": "planner_compare_temperature",
+            "label": "Compare temperature",
+            "status": "executed",
+            "details": {
+              "op": "compare_temperature",
+              "status": "executed",
+              "value": true,
+              "reference": "the temperature",
+              "inputs": [
+                "400",
+                "400"
+              ],
+              "unit": "F",
+              "comparison": "at least",
+              "depends_on": [
+                "read_oven",
+                "threshold"
+              ]
+            },
+            "elapsed_us": 50.11
+          },
+          {
+            "name": "planner_branch_true",
+            "label": "Branch true",
+            "status": "executed",
+            "details": {
+              "op": "branch_true",
+              "status": "executed",
+              "value": 2,
+              "item": "oats",
+              "unit": "bags",
+              "depends_on": [
+                "then_count",
+                "compare_temperature"
+              ]
+            },
+            "elapsed_us": 7.83
+          },
+          {
+            "name": "planner_branch_false",
+            "label": "Branch false",
+            "status": "skipped",
+            "details": {
+              "op": "branch_false",
+              "status": "skipped",
+              "value": null,
+              "depends_on": [
+                "else_count",
+                "compare_temperature"
+              ]
+            },
+            "elapsed_us": 3.937
+          },
+          {
+            "name": "planner_selected_count",
+            "label": "Selected count",
+            "status": "executed",
+            "details": {
+              "op": "selected_count",
+              "status": "executed",
+              "value": 2,
+              "depends_on": [
+                "compare_temperature",
+                "branch_true",
+                "branch_false"
+              ]
+            },
+            "elapsed_us": 3.086
+          },
+          {
+            "name": "planner_resolve_subtotal",
+            "label": "Resolve subtotal",
+            "status": "executed",
+            "details": {
+              "op": "resolve_subtotal",
+              "status": "executed",
+              "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "method": "dendrite",
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "role": "plan.v1.subtotal.multiply_price",
+              "source_contract": {
+                "domain": "request_plan",
+                "operation": "selected_oat_quantity",
+                "format": "Count",
+                "policy": "conditional-oats-v1"
+              },
+              "target_contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "input_type": "USD per bag,Count of oat bags",
+              "output_type": "USD subtotal",
+              "depends_on": [
+                "selected_count"
+              ]
+            },
+            "elapsed_us": 577.014
+          },
+          {
+            "name": "node_e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+            "label": "Multiply quoted price by selected count",
+            "status": "ok",
+            "details": {
+              "node": 3,
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "operation": "multiply_price",
+              "input_value": [
+                "3.40",
+                2
+              ],
+              "output_value": "6.80",
+              "operand_nodes": [
+                "unit_price",
+                "selected_count"
+              ],
+              "candidate_only": false
+            },
+            "elapsed_us": 17.042
+          },
+          {
+            "name": "planner_multiply_price",
+            "label": "Multiply price",
+            "status": "executed",
+            "details": {
+              "op": "multiply_price",
+              "status": "executed",
+              "value": "6.80",
+              "inputs": [
+                "3.40",
+                2
+              ],
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "price_source": "user",
+              "currency": "USD",
+              "depends_on": [
+                "unit_price",
+                "selected_count",
+                "resolve_subtotal"
+              ]
+            },
+            "elapsed_us": 4.131
+          },
+          {
+            "name": "planner_gather",
+            "label": "Gather",
+            "status": "executed",
+            "details": {
+              "op": "gather",
+              "status": "executed",
+              "value": "400 °F, 2 bags of oats, USD 6.80 before tax.",
+              "outputs": {
+                "temperature": "400",
+                "bag_count": 2,
+                "subtotal": "6.80"
+              },
+              "depends_on": [
+                "read_oven",
+                "selected_count",
+                "multiply_price"
+              ]
+            },
+            "elapsed_us": 5.524
+          },
+          {
+            "name": "admission",
+            "label": "Verified retail subtotal port",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "execution_route": "ANPM + OCR"
+            },
+            "elapsed_us": 6.428
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "skipped",
+            "details": {
+              "execution": "Selected one temperature branch and bound the user's price to an admitted subtotal port"
+            },
+            "elapsed_us": 0.438
+          },
+          {
+            "name": "finish",
+            "label": "Answer from conditional plan",
+            "status": "ok",
+            "details": {
+              "answer": "400 °F, 2 bags of oats, USD 6.80 before tax."
+            },
+            "elapsed_us": 0.225
+          }
+        ],
+        "wall_ms": 153.972612,
+        "teacher_positions": 0,
+        "teacher_stop": null,
+        "teacher_request": null,
+        "model_sha256": "fac2742eb110fe354c095bd821a62f456b1fa0725d3328d54dde0534ae792597",
+        "headroom": {
+          "linux": {
+            "available_bytes": 13871775744,
+            "total_bytes": 16657866752,
+            "available_percent": 83.275
+          },
+          "windows_host": {
+            "available_bytes": 16322854912,
+            "total_bytes": 34138931200,
+            "available_percent": 47.813
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": null,
+        "nomination": {
+          "decision": "accepted",
+          "reason": "Qualified ordered cue, classifier margin and input guards passed",
+          "label": "GE",
+          "comparison": "at least",
+          "scores": {
+            "GT": 0.020742,
+            "LT": -0.005926,
+            "GE": 0.924487,
+            "LE": 0.121487,
+            "X": -0.005926
+          },
+          "margin": 0.803,
+          "cue": "is at or above",
+          "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+          "normalized_cue": "at or above",
+          "witnessed": true,
+          "composed": false,
+          "binding": {
+            "unit": "F",
+            "reference": "the temperature",
+            "threshold": "400",
+            "threshold_unit": "F",
+            "yes": 2,
+            "no": 6,
+            "price": "3.40",
+            "comparison": "at least"
+          }
+        },
+        "store_unchanged": true,
+        "grade": "Correct local"
+      },
+      "before": {
+        "route": "inkling",
+        "route_kind": "fallback",
+        "execution_route": "ANPM → Inkling fallback + OCR",
+        "answer": "- Oven temperature: 400 °F\n- Bag count: 2 bags (400 °F is at/above 400 °F)\n- Subtotal: 2 × $3.40 = $6.80",
+        "accepted": false,
+        "reason": "The oven request must identify one setting and one target unit.",
+        "planner": null,
+        "prompt_rows": 247,
+        "decode_rows": 291,
+        "ordinary_wall_ms": 6861.599415002274,
+        "id": "7c374151ca81489c90bf4a1729ae9d4e",
+        "stages": [
+          {
+            "name": "bind",
+            "label": "Bind request and supplied evidence",
+            "status": "abstain",
+            "details": {
+              "domain": null,
+              "evidence": {
+                "attachment": "oven-400F.png"
+              },
+              "authority": "Grounded request grammar"
+            },
+            "elapsed_us": 7994.016
+          },
+          {
+            "name": "admission",
+            "label": "ANPM deferred to Inkling",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "The oven request must identify one setting and one target unit."
+            },
+            "elapsed_us": 4.328
+          },
+          {
+            "name": "native",
+            "label": "Inkling with request evidence",
+            "status": "executed",
+            "details": {
+              "request_id": "14c1bd210deb4d5ca6758190a90dab84",
+              "output": "- Oven temperature: 400 °F\n- Bag count: 2 bags (400 °F is at/above 400 °F)\n- Subtotal: 2 × $3.40 = $6.80",
+              "stop": "eos",
+              "prompt_rows": 247,
+              "decode_rows": 291,
+              "evidence_inputs": [
+                "attachment",
+                "OCR from the attached PNG",
+                "missing information or gate decision"
+              ],
+              "qualifying_pathway": false,
+              "clarification_candidate": false
+            },
+            "elapsed_us": 7006012.199
+          }
+        ],
+        "wall_ms": 7015.363818,
+        "teacher_positions": 538,
+        "teacher_stop": "eos",
+        "teacher_request": "14c1bd210deb4d5ca6758190a90dab84",
+        "model_sha256": null,
+        "headroom": {
+          "linux": {
+            "available_bytes": 13862817792,
+            "total_bytes": 16657866752,
+            "available_percent": 83.221
+          },
+          "windows_host": {
+            "available_bytes": 16323207168,
+            "total_bytes": 34138931200,
+            "available_percent": 47.814
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": "ab14856319b787f9b5238bdfdfd2d6b53e9d45b7190f39bea1716e9c43e45e9d",
+        "nomination": null,
+        "teacher_timings": {
+          "cache_n": 0,
+          "prompt_n": 247,
+          "prompt_ms": 1029.622,
+          "prompt_per_token_ms": 4.16851012145749,
+          "prompt_per_second": 239.89386396172574,
+          "predicted_n": 292,
+          "predicted_ms": 5816.306,
+          "predicted_per_token_ms": 19.987305841924396,
+          "predicted_per_second": 50.03175555068801
+        },
+        "store_unchanged": true,
+        "grade": "Teacher fallback"
+      }
+    },
+    {
+      "name": "Falls below at equality",
+      "section": "Fresh comparisons",
+      "prompt": "Read the oven temperature in Fahrenheit. If the reading falls below 400 °F, I need 2 bags of oats. Otherwise I need 5. At $6.09 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "lt",
+        "temperature": 400,
+        "bags": 5,
+        "subtotal": "30.45",
+        "choice": false
+      },
+      "before": {
+        "route": "inkling",
+        "route_kind": "fallback",
+        "execution_route": "ANPM → Inkling fallback + OCR",
+        "answer": "Temperature: 400 °F\nBag count: 5 (400 °F is not below 400 °F)\nSubtotal: 5 × $6.09 = $30.45",
+        "accepted": false,
+        "reason": "The oven request must identify one setting and one target unit.",
+        "planner": null,
+        "prompt_rows": 245,
+        "decode_rows": 401,
+        "ordinary_wall_ms": 8649.96816898929,
+        "id": "f894a8ca299f4bff9db3c9e5d08708fa",
+        "stages": [
+          {
+            "name": "bind",
+            "label": "Bind request and supplied evidence",
+            "status": "abstain",
+            "details": {
+              "domain": null,
+              "evidence": {
+                "attachment": "oven-400F.png"
+              },
+              "authority": "Grounded request grammar"
+            },
+            "elapsed_us": 6831.175
+          },
+          {
+            "name": "admission",
+            "label": "ANPM deferred to Inkling",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "The oven request must identify one setting and one target unit."
+            },
+            "elapsed_us": 2.652
+          },
+          {
+            "name": "native",
+            "label": "Inkling with request evidence",
+            "status": "executed",
+            "details": {
+              "request_id": "f65bf33c9a6c4f3087689dbf77b7a95e",
+              "output": "Temperature: 400 °F\nBag count: 5 (400 °F is not below 400 °F)\nSubtotal: 5 × $6.09 = $30.45",
+              "stop": "eos",
+              "prompt_rows": 245,
+              "decode_rows": 401,
+              "evidence_inputs": [
+                "attachment",
+                "OCR from the attached PNG",
+                "missing information or gate decision"
+              ],
+              "qualifying_pathway": false,
+              "clarification_candidate": false
+            },
+            "elapsed_us": 8786256.524
+          }
+        ],
+        "wall_ms": 8794.378297,
+        "teacher_positions": 646,
+        "teacher_stop": "eos",
+        "teacher_request": "f65bf33c9a6c4f3087689dbf77b7a95e",
+        "model_sha256": null,
+        "headroom": {
+          "linux": {
+            "available_bytes": 13865476096,
+            "total_bytes": 16657866752,
+            "available_percent": 83.237
+          },
+          "windows_host": {
+            "available_bytes": 16435200000,
+            "total_bytes": 34138931200,
+            "available_percent": 48.142
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": "f08e25dd26d92ebe16f83072197587242d930d810ec20b4dacc7c2f3e440aa44",
+        "nomination": null,
+        "teacher_timings": {
+          "cache_n": 0,
+          "prompt_n": 245,
+          "prompt_ms": 994.744,
+          "prompt_per_token_ms": 4.060179591836735,
+          "prompt_per_second": 246.29452401823985,
+          "predicted_n": 402,
+          "predicted_ms": 7635.435,
+          "predicted_per_token_ms": 19.040985037406486,
+          "predicted_per_second": 52.51829136126494
+        },
+        "store_unchanged": true,
+        "grade": "Teacher fallback"
+      },
+      "after": {
+        "route": "inkling",
+        "route_kind": "fallback",
+        "execution_route": "ANPM → Inkling fallback + OCR",
+        "answer": "Temperature: 400 °F\nBag count: 5 (400 °F is not below 400 °F)\nSubtotal: 5 × $6.09 = $30.45",
+        "accepted": false,
+        "reason": "The oven request must identify one setting and one target unit.",
+        "planner": null,
+        "prompt_rows": 245,
+        "decode_rows": 401,
+        "ordinary_wall_ms": 8691.413308988558,
+        "id": "ab3f9a28d2ac49208e4adf3dc1a2006c",
+        "stages": [
+          {
+            "name": "concept_nomination",
+            "label": "Nominate the comparison operation",
+            "status": "abstained",
+            "details": {
+              "decision": "abstained",
+              "reason": "No qualified teacher coverage for this ordered predicate",
+              "label": null,
+              "comparison": null,
+              "scores": {
+                "GT": -0.057117,
+                "LT": 0.245268,
+                "GE": 0.013439,
+                "LE": 0.171352,
+                "X": 0.047038
+              },
+              "margin": 0.073916,
+              "cue": "falls below",
+              "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+              "normalized_cue": "falls below",
+              "witnessed": false,
+              "composed": false
+            },
+            "elapsed_us": 10162.497
+          },
+          {
+            "name": "bind",
+            "label": "Bind request and supplied evidence",
+            "status": "abstain",
+            "details": {
+              "domain": null,
+              "evidence": {
+                "attachment": "oven-400F.png"
+              },
+              "authority": "Grounded request grammar"
+            },
+            "elapsed_us": 862.15
+          },
+          {
+            "name": "admission",
+            "label": "ANPM deferred to Inkling",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "The oven request must identify one setting and one target unit."
+            },
+            "elapsed_us": 2.816
+          },
+          {
+            "name": "native",
+            "label": "Inkling with request evidence",
+            "status": "executed",
+            "details": {
+              "request_id": "74d470eb2eee46e4a5ea0c286ea5910f",
+              "output": "Temperature: 400 °F\nBag count: 5 (400 °F is not below 400 °F)\nSubtotal: 5 × $6.09 = $30.45",
+              "stop": "eos",
+              "prompt_rows": 245,
+              "decode_rows": 401,
+              "evidence_inputs": [
+                "attachment",
+                "OCR from the attached PNG",
+                "missing information or gate decision"
+              ],
+              "qualifying_pathway": false,
+              "clarification_candidate": false
+            },
+            "elapsed_us": 8821484.775
+          }
+        ],
+        "wall_ms": 8833.912453,
+        "teacher_positions": 646,
+        "teacher_stop": "eos",
+        "teacher_request": "74d470eb2eee46e4a5ea0c286ea5910f",
+        "model_sha256": "fac2742eb110fe354c095bd821a62f456b1fa0725d3328d54dde0534ae792597",
+        "headroom": {
+          "linux": {
+            "available_bytes": 13860175872,
+            "total_bytes": 16657866752,
+            "available_percent": 83.205
+          },
+          "windows_host": {
+            "available_bytes": 16426082304,
+            "total_bytes": 34138931200,
+            "available_percent": 48.115
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": "f08e25dd26d92ebe16f83072197587242d930d810ec20b4dacc7c2f3e440aa44",
+        "nomination": {
+          "decision": "abstained",
+          "reason": "No qualified teacher coverage for this ordered predicate",
+          "label": null,
+          "comparison": null,
+          "scores": {
+            "GT": -0.057117,
+            "LT": 0.245268,
+            "GE": 0.013439,
+            "LE": 0.171352,
+            "X": 0.047038
+          },
+          "margin": 0.073916,
+          "cue": "falls below",
+          "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+          "normalized_cue": "falls below",
+          "witnessed": false,
+          "composed": false
+        },
+        "teacher_timings": {
+          "cache_n": 0,
+          "prompt_n": 245,
+          "prompt_ms": 994.547,
+          "prompt_per_token_ms": 4.059375510204082,
+          "prompt_per_second": 246.34331006981068,
+          "predicted_n": 402,
+          "predicted_ms": 7673.744,
+          "predicted_per_token_ms": 19.136518703241894,
+          "predicted_per_second": 52.25610862181485
+        },
+        "store_unchanged": true,
+        "grade": "Teacher fallback"
+      }
+    },
+    {
+      "name": "At or below at equality",
+      "section": "Fresh comparisons",
+      "prompt": "Read the oven temperature in Fahrenheit. If the oven temperature is at or below 400 °F, I need 8 bags of oats. Otherwise I need 3. At $2.10 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "le",
+        "temperature": 400,
+        "bags": 8,
+        "subtotal": "16.80",
+        "choice": true
+      },
+      "after": {
+        "route": "moc",
+        "route_kind": "conditional_plan",
+        "execution_route": "ANPM + OCR",
+        "answer": "400 °F, 8 bags of oats, USD 16.80 before tax.",
+        "accepted": true,
+        "reason": "Selected one temperature branch and bound the user's price to an admitted subtotal port",
+        "planner": {
+          "kind": "conditional",
+          "steps": [
+            {
+              "op": "bind",
+              "status": "executed",
+              "value": "conditional",
+              "bindings": {
+                "unit": "F",
+                "reference": "the oven temperature",
+                "threshold": "400",
+                "threshold_unit": "F",
+                "yes": 8,
+                "no": 3,
+                "price": "2.10",
+                "comparison": "at most"
+              },
+              "requested_outputs": [
+                "temperature",
+                "bag_count",
+                "subtotal"
+              ]
+            },
+            {
+              "op": "read_oven",
+              "status": "executed",
+              "value": "400",
+              "unit": "F",
+              "nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1"
+              ],
+              "reason": "Labelled oven reading already uses the requested unit",
+              "depends_on": [
+                "image"
+              ]
+            },
+            {
+              "op": "compare_temperature",
+              "status": "executed",
+              "value": true,
+              "reference": "the oven temperature",
+              "inputs": [
+                "400",
+                "400"
+              ],
+              "unit": "F",
+              "comparison": "at most",
+              "depends_on": [
+                "read_oven",
+                "threshold"
+              ]
+            },
+            {
+              "op": "branch_true",
+              "status": "executed",
+              "value": 8,
+              "item": "oats",
+              "unit": "bags",
+              "depends_on": [
+                "then_count",
+                "compare_temperature"
+              ]
+            },
+            {
+              "op": "branch_false",
+              "status": "skipped",
+              "value": null,
+              "depends_on": [
+                "else_count",
+                "compare_temperature"
+              ]
+            },
+            {
+              "op": "selected_count",
+              "status": "executed",
+              "value": 8,
+              "depends_on": [
+                "compare_temperature",
+                "branch_true",
+                "branch_false"
+              ]
+            },
+            {
+              "op": "resolve_subtotal",
+              "status": "executed",
+              "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "method": "dendrite",
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "role": "plan.v1.subtotal.multiply_price",
+              "source_contract": {
+                "domain": "request_plan",
+                "operation": "selected_oat_quantity",
+                "format": "Count",
+                "policy": "conditional-oats-v1"
+              },
+              "target_contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "input_type": "USD per bag,Count of oat bags",
+              "output_type": "USD subtotal",
+              "depends_on": [
+                "selected_count"
+              ]
+            },
+            {
+              "op": "multiply_price",
+              "status": "executed",
+              "value": "16.80",
+              "inputs": [
+                "2.10",
+                8
+              ],
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "price_source": "user",
+              "currency": "USD",
+              "depends_on": [
+                "unit_price",
+                "selected_count",
+                "resolve_subtotal"
+              ]
+            },
+            {
+              "op": "gather",
+              "status": "executed",
+              "value": "400 °F, 8 bags of oats, USD 16.80 before tax.",
+              "outputs": {
+                "temperature": "400",
+                "bag_count": 8,
+                "subtotal": "16.80"
+              },
+              "depends_on": [
+                "read_oven",
+                "selected_count",
+                "multiply_price"
+              ]
+            }
+          ],
+          "directory_lookups": 0,
+          "dendrite_hits": 1,
+          "bindings": {
+            "unit": "F",
+            "reference": "the oven temperature",
+            "threshold": "400",
+            "threshold_unit": "F",
+            "yes": 8,
+            "no": 3,
+            "price": "2.10",
+            "comparison": "at most",
+            "temperature": "400",
+            "bag_count": 8,
+            "price_source": "user",
+            "currency": "USD"
+          },
+          "requested_outputs": [
+            "temperature",
+            "bag_count",
+            "subtotal"
+          ],
+          "nomination": {
+            "decision": "accepted",
+            "reason": "Qualified ordered cue, classifier margin and input guards passed",
+            "label": "LE",
+            "comparison": "at most",
+            "scores": {
+              "GT": 0.002963,
+              "LT": 0.008889,
+              "GE": 0.035557,
+              "LE": 0.954118,
+              "X": 0.002963
+            },
+            "margin": 0.91856,
+            "cue": "is at or below",
+            "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+            "normalized_cue": "at or below",
+            "witnessed": true,
+            "composed": false,
+            "binding": {
+              "unit": "F",
+              "reference": "the oven temperature",
+              "threshold": "400",
+              "threshold_unit": "F",
+              "yes": 8,
+              "no": 3,
+              "price": "2.10",
+              "comparison": "at most"
+            }
+          }
+        },
+        "prompt_rows": 0,
+        "decode_rows": 0,
+        "ordinary_wall_ms": null,
+        "id": "2313c39a817c462b9c0726485c7ac16d",
+        "stages": [
+          {
+            "name": "concept_nomination",
+            "label": "Nominate the comparison operation",
+            "status": "accepted",
+            "details": {
+              "decision": "accepted",
+              "reason": "Qualified ordered cue, classifier margin and input guards passed",
+              "label": "LE",
+              "comparison": "at most",
+              "scores": {
+                "GT": 0.002963,
+                "LT": 0.008889,
+                "GE": 0.035557,
+                "LE": 0.954118,
+                "X": 0.002963
+              },
+              "margin": 0.91856,
+              "cue": "is at or below",
+              "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+              "normalized_cue": "at or below",
+              "witnessed": true,
+              "composed": false,
+              "binding": {
+                "unit": "F",
+                "reference": "the oven temperature",
+                "threshold": "400",
+                "threshold_unit": "F",
+                "yes": 8,
+                "no": 3,
+                "price": "2.10",
+                "comparison": "at most"
+              }
+            },
+            "elapsed_us": 7390.885
+          },
+          {
+            "name": "planner_bind",
+            "label": "Bind",
+            "status": "executed",
+            "details": {
+              "op": "bind",
+              "status": "executed",
+              "value": "conditional",
+              "bindings": {
+                "unit": "F",
+                "reference": "the oven temperature",
+                "threshold": "400",
+                "threshold_unit": "F",
+                "yes": 8,
+                "no": 3,
+                "price": "2.10",
+                "comparison": "at most"
+              },
+              "requested_outputs": [
+                "temperature",
+                "bag_count",
+                "subtotal"
+              ]
+            },
+            "elapsed_us": 6.678
+          },
+          {
+            "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "label": "Source png",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+              "operation": "source_png",
+              "operand_nodes": [],
+              "output_value": "/home/david/projects/anpm/docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+              "execution_us": 4.032,
+              "candidate_only": false
+            },
+            "elapsed_us": 136366.78
+          },
+          {
+            "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "label": "Read ocr",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+              "operation": "read_ocr",
+              "operand_nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+              ],
+              "output_value": [
+                "OVEN",
+                "SET TEMPERATURE",
+                "400 F"
+              ],
+              "execution_us": 136115.675,
+              "candidate_only": false
+            },
+            "elapsed_us": 1.613
+          },
+          {
+            "name": "planner_read_oven",
+            "label": "Read oven",
+            "status": "executed",
+            "details": {
+              "op": "read_oven",
+              "status": "executed",
+              "value": "400",
+              "unit": "F",
+              "nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1"
+              ],
+              "reason": "Labelled oven reading already uses the requested unit",
+              "depends_on": [
+                "image"
+              ]
+            },
+            "elapsed_us": 8.62
+          },
+          {
+            "name": "planner_compare_temperature",
+            "label": "Compare temperature",
+            "status": "executed",
+            "details": {
+              "op": "compare_temperature",
+              "status": "executed",
+              "value": true,
+              "reference": "the oven temperature",
+              "inputs": [
+                "400",
+                "400"
+              ],
+              "unit": "F",
+              "comparison": "at most",
+              "depends_on": [
+                "read_oven",
+                "threshold"
+              ]
+            },
+            "elapsed_us": 93.028
+          },
+          {
+            "name": "planner_branch_true",
+            "label": "Branch true",
+            "status": "executed",
+            "details": {
+              "op": "branch_true",
+              "status": "executed",
+              "value": 8,
+              "item": "oats",
+              "unit": "bags",
+              "depends_on": [
+                "then_count",
+                "compare_temperature"
+              ]
+            },
+            "elapsed_us": 7.874
+          },
+          {
+            "name": "planner_branch_false",
+            "label": "Branch false",
+            "status": "skipped",
+            "details": {
+              "op": "branch_false",
+              "status": "skipped",
+              "value": null,
+              "depends_on": [
+                "else_count",
+                "compare_temperature"
+              ]
+            },
+            "elapsed_us": 3.688
+          },
+          {
+            "name": "planner_selected_count",
+            "label": "Selected count",
+            "status": "executed",
+            "details": {
+              "op": "selected_count",
+              "status": "executed",
+              "value": 8,
+              "depends_on": [
+                "compare_temperature",
+                "branch_true",
+                "branch_false"
+              ]
+            },
+            "elapsed_us": 2.611
+          },
+          {
+            "name": "planner_resolve_subtotal",
+            "label": "Resolve subtotal",
+            "status": "executed",
+            "details": {
+              "op": "resolve_subtotal",
+              "status": "executed",
+              "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "method": "dendrite",
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "role": "plan.v1.subtotal.multiply_price",
+              "source_contract": {
+                "domain": "request_plan",
+                "operation": "selected_oat_quantity",
+                "format": "Count",
+                "policy": "conditional-oats-v1"
+              },
+              "target_contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "input_type": "USD per bag,Count of oat bags",
+              "output_type": "USD subtotal",
+              "depends_on": [
+                "selected_count"
+              ]
+            },
+            "elapsed_us": 440.668
+          },
+          {
+            "name": "node_e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+            "label": "Multiply quoted price by selected count",
+            "status": "ok",
+            "details": {
+              "node": 3,
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "operation": "multiply_price",
+              "input_value": [
+                "2.10",
+                8
+              ],
+              "output_value": "16.80",
+              "operand_nodes": [
+                "unit_price",
+                "selected_count"
+              ],
+              "candidate_only": false
+            },
+            "elapsed_us": 16.134
+          },
+          {
+            "name": "planner_multiply_price",
+            "label": "Multiply price",
+            "status": "executed",
+            "details": {
+              "op": "multiply_price",
+              "status": "executed",
+              "value": "16.80",
+              "inputs": [
+                "2.10",
+                8
+              ],
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "price_source": "user",
+              "currency": "USD",
+              "depends_on": [
+                "unit_price",
+                "selected_count",
+                "resolve_subtotal"
+              ]
+            },
+            "elapsed_us": 3.266
+          },
+          {
+            "name": "planner_gather",
+            "label": "Gather",
+            "status": "executed",
+            "details": {
+              "op": "gather",
+              "status": "executed",
+              "value": "400 °F, 8 bags of oats, USD 16.80 before tax.",
+              "outputs": {
+                "temperature": "400",
+                "bag_count": 8,
+                "subtotal": "16.80"
+              },
+              "depends_on": [
+                "read_oven",
+                "selected_count",
+                "multiply_price"
+              ]
+            },
+            "elapsed_us": 4.999
+          },
+          {
+            "name": "admission",
+            "label": "Verified retail subtotal port",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "execution_route": "ANPM + OCR"
+            },
+            "elapsed_us": 5.741
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "skipped",
+            "details": {
+              "execution": "Selected one temperature branch and bound the user's price to an admitted subtotal port"
+            },
+            "elapsed_us": 0.452
+          },
+          {
+            "name": "finish",
+            "label": "Answer from conditional plan",
+            "status": "ok",
+            "details": {
+              "answer": "400 °F, 8 bags of oats, USD 16.80 before tax."
+            },
+            "elapsed_us": 0.21
+          }
+        ],
+        "wall_ms": 145.678443,
+        "teacher_positions": 0,
+        "teacher_stop": null,
+        "teacher_request": null,
+        "model_sha256": "fac2742eb110fe354c095bd821a62f456b1fa0725d3328d54dde0534ae792597",
+        "headroom": {
+          "linux": {
+            "available_bytes": 13860749312,
+            "total_bytes": 16657866752,
+            "available_percent": 83.208
+          },
+          "windows_host": {
+            "available_bytes": 16422506496,
+            "total_bytes": 34138931200,
+            "available_percent": 48.105
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": null,
+        "nomination": {
+          "decision": "accepted",
+          "reason": "Qualified ordered cue, classifier margin and input guards passed",
+          "label": "LE",
+          "comparison": "at most",
+          "scores": {
+            "GT": 0.002963,
+            "LT": 0.008889,
+            "GE": 0.035557,
+            "LE": 0.954118,
+            "X": 0.002963
+          },
+          "margin": 0.91856,
+          "cue": "is at or below",
+          "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+          "normalized_cue": "at or below",
+          "witnessed": true,
+          "composed": false,
+          "binding": {
+            "unit": "F",
+            "reference": "the oven temperature",
+            "threshold": "400",
+            "threshold_unit": "F",
+            "yes": 8,
+            "no": 3,
+            "price": "2.10",
+            "comparison": "at most"
+          }
+        },
+        "store_unchanged": true,
+        "grade": "Correct local"
+      },
+      "before": {
+        "route": "inkling",
+        "route_kind": "fallback",
+        "execution_route": "ANPM → Inkling fallback + OCR",
+        "answer": "- Oven temperature: 400 °F\n- Bag count: 8 bags (400 °F is at/below 400 °F)\n- Subtotal: 8 × $2.10 = $16.80",
+        "accepted": false,
+        "reason": "The oven request must identify one setting and one target unit.",
+        "planner": null,
+        "prompt_rows": 248,
+        "decode_rows": 302,
+        "ordinary_wall_ms": 6768.493909999961,
+        "id": "2e8ef78d1c58468185b831ebd4cf033d",
+        "stages": [
+          {
+            "name": "bind",
+            "label": "Bind request and supplied evidence",
+            "status": "abstain",
+            "details": {
+              "domain": null,
+              "evidence": {
+                "attachment": "oven-400F.png"
+              },
+              "authority": "Grounded request grammar"
+            },
+            "elapsed_us": 7629.285
+          },
+          {
+            "name": "admission",
+            "label": "ANPM deferred to Inkling",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "The oven request must identify one setting and one target unit."
+            },
+            "elapsed_us": 3.692
+          },
+          {
+            "name": "native",
+            "label": "Inkling with request evidence",
+            "status": "executed",
+            "details": {
+              "request_id": "819b77c6e271470f8a4cd808a1da3a34",
+              "output": "- Oven temperature: 400 °F\n- Bag count: 8 bags (400 °F is at/below 400 °F)\n- Subtotal: 8 × $2.10 = $16.80",
+              "stop": "eos",
+              "prompt_rows": 248,
+              "decode_rows": 302,
+              "evidence_inputs": [
+                "attachment",
+                "OCR from the attached PNG",
+                "missing information or gate decision"
+              ],
+              "qualifying_pathway": false,
+              "clarification_candidate": false
+            },
+            "elapsed_us": 6910194.291
+          }
+        ],
+        "wall_ms": 6919.251609,
+        "teacher_positions": 550,
+        "teacher_stop": "eos",
+        "teacher_request": "819b77c6e271470f8a4cd808a1da3a34",
+        "model_sha256": null,
+        "headroom": {
+          "linux": {
+            "available_bytes": 13856186368,
+            "total_bytes": 16657866752,
+            "available_percent": 83.181
+          },
+          "windows_host": {
+            "available_bytes": 16392765440,
+            "total_bytes": 34138931200,
+            "available_percent": 48.018
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": "8d4083ba3265bfee3b0957b062fdd68b05695a17e2fd571c0f28606e034f4a73",
+        "nomination": null,
+        "teacher_timings": {
+          "cache_n": 0,
+          "prompt_n": 248,
+          "prompt_ms": 954.845,
+          "prompt_per_token_ms": 3.850181451612903,
+          "prompt_per_second": 259.7280186836607,
+          "predicted_n": 303,
+          "predicted_ms": 5804.194,
+          "predicted_per_token_ms": 19.21918543046358,
+          "predicted_per_second": 52.031341474802524
+        },
+        "store_unchanged": true,
+        "grade": "Teacher fallback"
+      }
+    },
+    {
+      "name": "Hotter than on converted reading",
+      "section": "Fresh comparisons",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is hotter than 402 °F, I need 3 bags of oats. Otherwise I need 5. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "gt",
+        "temperature": 401,
+        "bags": 5,
+        "subtotal": "14.00",
+        "choice": false
+      },
+      "before": {
+        "route": "inkling",
+        "route_kind": "fallback",
+        "execution_route": "ANPM → Inkling fallback + OCR",
+        "answer": "205 °C = 401 °F. Since 401 °F is not hotter than 402 °F, you need 5 bags of oats. Subtotal: 5 × $2.80 = $14.00.",
+        "accepted": false,
+        "reason": "The oven request must identify one setting and one target unit.",
+        "planner": null,
+        "prompt_rows": 249,
+        "decode_rows": 566,
+        "ordinary_wall_ms": 11933.05991399393,
+        "id": "2c814cd031f54b06b423d5c9093c78fc",
+        "stages": [
+          {
+            "name": "bind",
+            "label": "Bind request and supplied evidence",
+            "status": "abstain",
+            "details": {
+              "domain": null,
+              "evidence": {
+                "attachment": "c205.png"
+              },
+              "authority": "Grounded request grammar"
+            },
+            "elapsed_us": 6577.388
+          },
+          {
+            "name": "admission",
+            "label": "ANPM deferred to Inkling",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "The oven request must identify one setting and one target unit."
+            },
+            "elapsed_us": 2.986
+          },
+          {
+            "name": "native",
+            "label": "Inkling with request evidence",
+            "status": "executed",
+            "details": {
+              "request_id": "7a0ffd327ba24b32ad53fb85d5c1775d",
+              "output": "205 °C = 401 °F. Since 401 °F is not hotter than 402 °F, you need 5 bags of oats. Subtotal: 5 × $2.80 = $14.00.",
+              "stop": "eos",
+              "prompt_rows": 249,
+              "decode_rows": 566,
+              "evidence_inputs": [
+                "attachment",
+                "OCR from the attached PNG",
+                "missing information or gate decision"
+              ],
+              "qualifying_pathway": false,
+              "clarification_candidate": false
+            },
+            "elapsed_us": 12092946.02
+          }
+        ],
+        "wall_ms": 12100.851536,
+        "teacher_positions": 815,
+        "teacher_stop": "eos",
+        "teacher_request": "7a0ffd327ba24b32ad53fb85d5c1775d",
+        "model_sha256": null,
+        "headroom": {
+          "linux": {
+            "available_bytes": 13862948864,
+            "total_bytes": 16657866752,
+            "available_percent": 83.222
+          },
+          "windows_host": {
+            "available_bytes": 16396283904,
+            "total_bytes": 34138931200,
+            "available_percent": 48.028
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": "363326542d6044bd8206f53399fc26d612866b594dc67727ce57653cd6393d21",
+        "nomination": null,
+        "teacher_timings": {
+          "cache_n": 0,
+          "prompt_n": 249,
+          "prompt_ms": 1029.96,
+          "prompt_per_token_ms": 4.136385542168675,
+          "prompt_per_second": 241.75696143539554,
+          "predicted_n": 567,
+          "predicted_ms": 10881.308,
+          "predicted_per_token_ms": 19.224925795053004,
+          "predicted_per_second": 52.015805452800336
+        },
+        "store_unchanged": true,
+        "grade": "Teacher fallback"
+      },
+      "after": {
+        "route": "moc",
+        "route_kind": "conditional_plan",
+        "execution_route": "ANPM + OCR",
+        "answer": "401 °F, 5 bags of oats, USD 14.00 before tax.",
+        "accepted": true,
+        "reason": "Selected one temperature branch and bound the user's price to an admitted subtotal port",
+        "planner": {
+          "kind": "conditional",
+          "steps": [
+            {
+              "op": "bind",
+              "status": "executed",
+              "value": "conditional",
+              "bindings": {
+                "unit": "F",
+                "reference": "it",
+                "threshold": "402",
+                "threshold_unit": "F",
+                "yes": 3,
+                "no": 5,
+                "price": "2.80",
+                "comparison": "above"
+              },
+              "requested_outputs": [
+                "temperature",
+                "bag_count",
+                "subtotal"
+              ]
+            },
+            {
+              "op": "read_oven",
+              "status": "executed",
+              "value": "401",
+              "unit": "F",
+              "nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3"
+              ],
+              "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph",
+              "depends_on": [
+                "image"
+              ]
+            },
+            {
+              "op": "compare_temperature",
+              "status": "executed",
+              "value": false,
+              "reference": "it",
+              "inputs": [
+                "401",
+                "402"
+              ],
+              "unit": "F",
+              "comparison": "above",
+              "depends_on": [
+                "read_oven",
+                "threshold"
+              ]
+            },
+            {
+              "op": "branch_true",
+              "status": "skipped",
+              "value": null,
+              "depends_on": [
+                "then_count",
+                "compare_temperature"
+              ]
+            },
+            {
+              "op": "branch_false",
+              "status": "executed",
+              "value": 5,
+              "item": "oats",
+              "unit": "bags",
+              "depends_on": [
+                "else_count",
+                "compare_temperature"
+              ]
+            },
+            {
+              "op": "selected_count",
+              "status": "executed",
+              "value": 5,
+              "depends_on": [
+                "compare_temperature",
+                "branch_true",
+                "branch_false"
+              ]
+            },
+            {
+              "op": "resolve_subtotal",
+              "status": "executed",
+              "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "method": "dendrite",
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "role": "plan.v1.subtotal.multiply_price",
+              "source_contract": {
+                "domain": "request_plan",
+                "operation": "selected_oat_quantity",
+                "format": "Count",
+                "policy": "conditional-oats-v1"
+              },
+              "target_contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "input_type": "USD per bag,Count of oat bags",
+              "output_type": "USD subtotal",
+              "depends_on": [
+                "selected_count"
+              ]
+            },
+            {
+              "op": "multiply_price",
+              "status": "executed",
+              "value": "14.00",
+              "inputs": [
+                "2.80",
+                5
+              ],
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "price_source": "user",
+              "currency": "USD",
+              "depends_on": [
+                "unit_price",
+                "selected_count",
+                "resolve_subtotal"
+              ]
+            },
+            {
+              "op": "gather",
+              "status": "executed",
+              "value": "401 °F, 5 bags of oats, USD 14.00 before tax.",
+              "outputs": {
+                "temperature": "401",
+                "bag_count": 5,
+                "subtotal": "14.00"
+              },
+              "depends_on": [
+                "read_oven",
+                "selected_count",
+                "multiply_price"
+              ]
+            }
+          ],
+          "directory_lookups": 0,
+          "dendrite_hits": 1,
+          "bindings": {
+            "unit": "F",
+            "reference": "it",
+            "threshold": "402",
+            "threshold_unit": "F",
+            "yes": 3,
+            "no": 5,
+            "price": "2.80",
+            "comparison": "above",
+            "temperature": "401",
+            "bag_count": 5,
+            "price_source": "user",
+            "currency": "USD"
+          },
+          "requested_outputs": [
+            "temperature",
+            "bag_count",
+            "subtotal"
+          ],
+          "nomination": {
+            "decision": "accepted",
+            "reason": "Qualified ordered cue, classifier margin and input guards passed",
+            "label": "GT",
+            "comparison": "above",
+            "scores": {
+              "GT": 0.954194,
+              "LT": 0.016799,
+              "GE": 0.0,
+              "LE": 0.00336,
+              "X": -0.00672
+            },
+            "margin": 0.937395,
+            "cue": "is hotter than",
+            "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+            "normalized_cue": "hotter than",
+            "witnessed": true,
+            "composed": false,
+            "binding": {
+              "unit": "F",
+              "reference": "it",
+              "threshold": "402",
+              "threshold_unit": "F",
+              "yes": 3,
+              "no": 5,
+              "price": "2.80",
+              "comparison": "above"
+            }
+          }
+        },
+        "prompt_rows": 0,
+        "decode_rows": 0,
+        "ordinary_wall_ms": null,
+        "id": "9f4c82980a2d46e0a1ec6324a66c0899",
+        "stages": [
+          {
+            "name": "concept_nomination",
+            "label": "Nominate the comparison operation",
+            "status": "accepted",
+            "details": {
+              "decision": "accepted",
+              "reason": "Qualified ordered cue, classifier margin and input guards passed",
+              "label": "GT",
+              "comparison": "above",
+              "scores": {
+                "GT": 0.954194,
+                "LT": 0.016799,
+                "GE": 0.0,
+                "LE": 0.00336,
+                "X": -0.00672
+              },
+              "margin": 0.937395,
+              "cue": "is hotter than",
+              "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+              "normalized_cue": "hotter than",
+              "witnessed": true,
+              "composed": false,
+              "binding": {
+                "unit": "F",
+                "reference": "it",
+                "threshold": "402",
+                "threshold_unit": "F",
+                "yes": 3,
+                "no": 5,
+                "price": "2.80",
+                "comparison": "above"
+              }
+            },
+            "elapsed_us": 8115.439
+          },
+          {
+            "name": "planner_bind",
+            "label": "Bind",
+            "status": "executed",
+            "details": {
+              "op": "bind",
+              "status": "executed",
+              "value": "conditional",
+              "bindings": {
+                "unit": "F",
+                "reference": "it",
+                "threshold": "402",
+                "threshold_unit": "F",
+                "yes": 3,
+                "no": 5,
+                "price": "2.80",
+                "comparison": "above"
+              },
+              "requested_outputs": [
+                "temperature",
+                "bag_count",
+                "subtotal"
+              ]
+            },
+            "elapsed_us": 6.813
+          },
+          {
+            "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "label": "Source png",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+              "operation": "source_png",
+              "operand_nodes": [],
+              "output_value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/c205.png",
+              "execution_us": 5.049,
+              "candidate_only": false
+            },
+            "elapsed_us": 161770.427
+          },
+          {
+            "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "label": "Read ocr",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+              "operation": "read_ocr",
+              "operand_nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+              ],
+              "output_value": [
+                "CONVECTION OVEN",
+                "SET TEMPERATURE",
+                "205 °C"
+              ],
+              "execution_us": 160861.318,
+              "candidate_only": false
+            },
+            "elapsed_us": 6.749
+          },
+          {
+            "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+            "label": "Source celsius",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+              "operation": "source_celsius",
+              "operand_nodes": [],
+              "output_value": "205",
+              "execution_us": 2.564,
+              "candidate_only": false
+            },
+            "elapsed_us": 1.2
+          },
+          {
+            "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+            "label": "Scale nine fifths",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+              "operation": "scale_nine_fifths",
+              "operand_nodes": [
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0"
+              ],
+              "output_value": "369",
+              "execution_us": 2.665,
+              "candidate_only": false
+            },
+            "elapsed_us": 0.876
+          },
+          {
+            "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+            "label": "Plus 32",
+            "status": "ok",
+            "details": {
+              "node": 2,
+              "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+              "operation": "plus_32",
+              "operand_nodes": [
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1"
+              ],
+              "output_value": "401",
+              "execution_us": 1.019,
+              "candidate_only": false
+            },
+            "elapsed_us": 0.592
+          },
+          {
+            "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+            "label": "Worked conversion",
+            "status": "ok",
+            "details": {
+              "node": 3,
+              "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+              "operation": "worked_conversion",
+              "operand_nodes": [
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2"
+              ],
+              "output_value": "205 °C × 9/5 + 32 = 401 °F.",
+              "execution_us": 2.734,
+              "candidate_only": false
+            },
+            "elapsed_us": 0.606
+          },
+          {
+            "name": "planner_read_oven",
+            "label": "Read oven",
+            "status": "executed",
+            "details": {
+              "op": "read_oven",
+              "status": "executed",
+              "value": "401",
+              "unit": "F",
+              "nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3"
+              ],
+              "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph",
+              "depends_on": [
+                "image"
+              ]
+            },
+            "elapsed_us": 9.539
+          },
+          {
+            "name": "planner_compare_temperature",
+            "label": "Compare temperature",
+            "status": "executed",
+            "details": {
+              "op": "compare_temperature",
+              "status": "executed",
+              "value": false,
+              "reference": "it",
+              "inputs": [
+                "401",
+                "402"
+              ],
+              "unit": "F",
+              "comparison": "above",
+              "depends_on": [
+                "read_oven",
+                "threshold"
+              ]
+            },
+            "elapsed_us": 33.166
+          },
+          {
+            "name": "planner_branch_true",
+            "label": "Branch true",
+            "status": "skipped",
+            "details": {
+              "op": "branch_true",
+              "status": "skipped",
+              "value": null,
+              "depends_on": [
+                "then_count",
+                "compare_temperature"
+              ]
+            },
+            "elapsed_us": 4.327
+          },
+          {
+            "name": "planner_branch_false",
+            "label": "Branch false",
+            "status": "executed",
+            "details": {
+              "op": "branch_false",
+              "status": "executed",
+              "value": 5,
+              "item": "oats",
+              "unit": "bags",
+              "depends_on": [
+                "else_count",
+                "compare_temperature"
+              ]
+            },
+            "elapsed_us": 6.558
+          },
+          {
+            "name": "planner_selected_count",
+            "label": "Selected count",
+            "status": "executed",
+            "details": {
+              "op": "selected_count",
+              "status": "executed",
+              "value": 5,
+              "depends_on": [
+                "compare_temperature",
+                "branch_true",
+                "branch_false"
+              ]
+            },
+            "elapsed_us": 2.801
+          },
+          {
+            "name": "planner_resolve_subtotal",
+            "label": "Resolve subtotal",
+            "status": "executed",
+            "details": {
+              "op": "resolve_subtotal",
+              "status": "executed",
+              "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "method": "dendrite",
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "role": "plan.v1.subtotal.multiply_price",
+              "source_contract": {
+                "domain": "request_plan",
+                "operation": "selected_oat_quantity",
+                "format": "Count",
+                "policy": "conditional-oats-v1"
+              },
+              "target_contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "input_type": "USD per bag,Count of oat bags",
+              "output_type": "USD subtotal",
+              "depends_on": [
+                "selected_count"
+              ]
+            },
+            "elapsed_us": 112.118
+          },
+          {
+            "name": "node_e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+            "label": "Multiply quoted price by selected count",
+            "status": "ok",
+            "details": {
+              "node": 3,
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "operation": "multiply_price",
+              "input_value": [
+                "2.80",
+                5
+              ],
+              "output_value": "14.00",
+              "operand_nodes": [
+                "unit_price",
+                "selected_count"
+              ],
+              "candidate_only": false
+            },
+            "elapsed_us": 12.994
+          },
+          {
+            "name": "planner_multiply_price",
+            "label": "Multiply price",
+            "status": "executed",
+            "details": {
+              "op": "multiply_price",
+              "status": "executed",
+              "value": "14.00",
+              "inputs": [
+                "2.80",
+                5
+              ],
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "price_source": "user",
+              "currency": "USD",
+              "depends_on": [
+                "unit_price",
+                "selected_count",
+                "resolve_subtotal"
+              ]
+            },
+            "elapsed_us": 3.502
+          },
+          {
+            "name": "planner_gather",
+            "label": "Gather",
+            "status": "executed",
+            "details": {
+              "op": "gather",
+              "status": "executed",
+              "value": "401 °F, 5 bags of oats, USD 14.00 before tax.",
+              "outputs": {
+                "temperature": "401",
+                "bag_count": 5,
+                "subtotal": "14.00"
+              },
+              "depends_on": [
+                "read_oven",
+                "selected_count",
+                "multiply_price"
+              ]
+            },
+            "elapsed_us": 5.501
+          },
+          {
+            "name": "admission",
+            "label": "Verified retail subtotal port",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "execution_route": "ANPM + OCR"
+            },
+            "elapsed_us": 6.294
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "skipped",
+            "details": {
+              "execution": "Selected one temperature branch and bound the user's price to an admitted subtotal port"
+            },
+            "elapsed_us": 0.457
+          },
+          {
+            "name": "finish",
+            "label": "Answer from conditional plan",
+            "status": "ok",
+            "details": {
+              "answer": "401 °F, 5 bags of oats, USD 14.00 before tax."
+            },
+            "elapsed_us": 0.202
+          }
+        ],
+        "wall_ms": 171.457526,
+        "teacher_positions": 0,
+        "teacher_stop": null,
+        "teacher_request": null,
+        "model_sha256": "fac2742eb110fe354c095bd821a62f456b1fa0725d3328d54dde0534ae792597",
+        "headroom": {
+          "linux": {
+            "available_bytes": 13864140800,
+            "total_bytes": 16657866752,
+            "available_percent": 83.229
+          },
+          "windows_host": {
+            "available_bytes": 16400445440,
+            "total_bytes": 34138931200,
+            "available_percent": 48.04
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": null,
+        "nomination": {
+          "decision": "accepted",
+          "reason": "Qualified ordered cue, classifier margin and input guards passed",
+          "label": "GT",
+          "comparison": "above",
+          "scores": {
+            "GT": 0.954194,
+            "LT": 0.016799,
+            "GE": 0.0,
+            "LE": 0.00336,
+            "X": -0.00672
+          },
+          "margin": 0.937395,
+          "cue": "is hotter than",
+          "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+          "normalized_cue": "hotter than",
+          "witnessed": true,
+          "composed": false,
+          "binding": {
+            "unit": "F",
+            "reference": "it",
+            "threshold": "402",
+            "threshold_unit": "F",
+            "yes": 3,
+            "no": 5,
+            "price": "2.80",
+            "comparison": "above"
+          }
+        },
+        "store_unchanged": true,
+        "grade": "Correct local"
+      }
+    },
+    {
+      "name": "Does not exceed on converted reading",
+      "section": "Fresh comparisons",
+      "prompt": "Read the oven temperature in Fahrenheit. If the temperature does not exceed 402 °F, I need 4 bags of oats. Otherwise I need 9. At $4.15 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "le",
+        "temperature": 401,
+        "bags": 4,
+        "subtotal": "16.60",
+        "choice": true
+      },
+      "after": {
+        "route": "moc",
+        "route_kind": "conditional_plan",
+        "execution_route": "ANPM + OCR",
+        "answer": "401 °F, 4 bags of oats, USD 16.60 before tax.",
+        "accepted": true,
+        "reason": "Selected one temperature branch and bound the user's price to an admitted subtotal port",
+        "planner": {
+          "kind": "conditional",
+          "steps": [
+            {
+              "op": "bind",
+              "status": "executed",
+              "value": "conditional",
+              "bindings": {
+                "unit": "F",
+                "reference": "the temperature",
+                "threshold": "402",
+                "threshold_unit": "F",
+                "yes": 4,
+                "no": 9,
+                "price": "4.15",
+                "comparison": "at most"
+              },
+              "requested_outputs": [
+                "temperature",
+                "bag_count",
+                "subtotal"
+              ]
+            },
+            {
+              "op": "read_oven",
+              "status": "executed",
+              "value": "401",
+              "unit": "F",
+              "nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3"
+              ],
+              "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph",
+              "depends_on": [
+                "image"
+              ]
+            },
+            {
+              "op": "compare_temperature",
+              "status": "executed",
+              "value": true,
+              "reference": "the temperature",
+              "inputs": [
+                "401",
+                "402"
+              ],
+              "unit": "F",
+              "comparison": "at most",
+              "depends_on": [
+                "read_oven",
+                "threshold"
+              ]
+            },
+            {
+              "op": "branch_true",
+              "status": "executed",
+              "value": 4,
+              "item": "oats",
+              "unit": "bags",
+              "depends_on": [
+                "then_count",
+                "compare_temperature"
+              ]
+            },
+            {
+              "op": "branch_false",
+              "status": "skipped",
+              "value": null,
+              "depends_on": [
+                "else_count",
+                "compare_temperature"
+              ]
+            },
+            {
+              "op": "selected_count",
+              "status": "executed",
+              "value": 4,
+              "depends_on": [
+                "compare_temperature",
+                "branch_true",
+                "branch_false"
+              ]
+            },
+            {
+              "op": "resolve_subtotal",
+              "status": "executed",
+              "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "method": "dendrite",
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "role": "plan.v1.subtotal.multiply_price",
+              "source_contract": {
+                "domain": "request_plan",
+                "operation": "selected_oat_quantity",
+                "format": "Count",
+                "policy": "conditional-oats-v1"
+              },
+              "target_contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "input_type": "USD per bag,Count of oat bags",
+              "output_type": "USD subtotal",
+              "depends_on": [
+                "selected_count"
+              ]
+            },
+            {
+              "op": "multiply_price",
+              "status": "executed",
+              "value": "16.60",
+              "inputs": [
+                "4.15",
+                4
+              ],
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "price_source": "user",
+              "currency": "USD",
+              "depends_on": [
+                "unit_price",
+                "selected_count",
+                "resolve_subtotal"
+              ]
+            },
+            {
+              "op": "gather",
+              "status": "executed",
+              "value": "401 °F, 4 bags of oats, USD 16.60 before tax.",
+              "outputs": {
+                "temperature": "401",
+                "bag_count": 4,
+                "subtotal": "16.60"
+              },
+              "depends_on": [
+                "read_oven",
+                "selected_count",
+                "multiply_price"
+              ]
+            }
+          ],
+          "directory_lookups": 0,
+          "dendrite_hits": 1,
+          "bindings": {
+            "unit": "F",
+            "reference": "the temperature",
+            "threshold": "402",
+            "threshold_unit": "F",
+            "yes": 4,
+            "no": 9,
+            "price": "4.15",
+            "comparison": "at most",
+            "temperature": "401",
+            "bag_count": 4,
+            "price_source": "user",
+            "currency": "USD"
+          },
+          "requested_outputs": [
+            "temperature",
+            "bag_count",
+            "subtotal"
+          ],
+          "nomination": {
+            "decision": "accepted",
+            "reason": "Qualified ordered cue, classifier margin and input guards passed",
+            "label": "LE",
+            "comparison": "at most",
+            "scores": {
+              "GT": -0.008889,
+              "LT": 0.011852,
+              "GE": -0.014815,
+              "LE": 0.948191,
+              "X": 0.014815
+            },
+            "margin": 0.933376,
+            "cue": "does not exceed",
+            "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+            "normalized_cue": "does not exceed",
+            "witnessed": true,
+            "composed": false,
+            "binding": {
+              "unit": "F",
+              "reference": "the temperature",
+              "threshold": "402",
+              "threshold_unit": "F",
+              "yes": 4,
+              "no": 9,
+              "price": "4.15",
+              "comparison": "at most"
+            }
+          }
+        },
+        "prompt_rows": 0,
+        "decode_rows": 0,
+        "ordinary_wall_ms": null,
+        "id": "c77adb69f8d74c57ba096bb77d0c1c45",
+        "stages": [
+          {
+            "name": "concept_nomination",
+            "label": "Nominate the comparison operation",
+            "status": "accepted",
+            "details": {
+              "decision": "accepted",
+              "reason": "Qualified ordered cue, classifier margin and input guards passed",
+              "label": "LE",
+              "comparison": "at most",
+              "scores": {
+                "GT": -0.008889,
+                "LT": 0.011852,
+                "GE": -0.014815,
+                "LE": 0.948191,
+                "X": 0.014815
+              },
+              "margin": 0.933376,
+              "cue": "does not exceed",
+              "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+              "normalized_cue": "does not exceed",
+              "witnessed": true,
+              "composed": false,
+              "binding": {
+                "unit": "F",
+                "reference": "the temperature",
+                "threshold": "402",
+                "threshold_unit": "F",
+                "yes": 4,
+                "no": 9,
+                "price": "4.15",
+                "comparison": "at most"
+              }
+            },
+            "elapsed_us": 7627.631
+          },
+          {
+            "name": "planner_bind",
+            "label": "Bind",
+            "status": "executed",
+            "details": {
+              "op": "bind",
+              "status": "executed",
+              "value": "conditional",
+              "bindings": {
+                "unit": "F",
+                "reference": "the temperature",
+                "threshold": "402",
+                "threshold_unit": "F",
+                "yes": 4,
+                "no": 9,
+                "price": "4.15",
+                "comparison": "at most"
+              },
+              "requested_outputs": [
+                "temperature",
+                "bag_count",
+                "subtotal"
+              ]
+            },
+            "elapsed_us": 7.501
+          },
+          {
+            "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "label": "Source png",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+              "operation": "source_png",
+              "operand_nodes": [],
+              "output_value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/c205.png",
+              "execution_us": 4.737,
+              "candidate_only": false
+            },
+            "elapsed_us": 163032.027
+          },
+          {
+            "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "label": "Read ocr",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+              "operation": "read_ocr",
+              "operand_nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+              ],
+              "output_value": [
+                "CONVECTION OVEN",
+                "SET TEMPERATURE",
+                "205 °C"
+              ],
+              "execution_us": 162185.378,
+              "candidate_only": false
+            },
+            "elapsed_us": 1.856
+          },
+          {
+            "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+            "label": "Source celsius",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+              "operation": "source_celsius",
+              "operand_nodes": [],
+              "output_value": "205",
+              "execution_us": 1.896,
+              "candidate_only": false
+            },
+            "elapsed_us": 1.117
+          },
+          {
+            "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+            "label": "Scale nine fifths",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+              "operation": "scale_nine_fifths",
+              "operand_nodes": [
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0"
+              ],
+              "output_value": "369",
+              "execution_us": 1.832,
+              "candidate_only": false
+            },
+            "elapsed_us": 0.871
+          },
+          {
+            "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+            "label": "Plus 32",
+            "status": "ok",
+            "details": {
+              "node": 2,
+              "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+              "operation": "plus_32",
+              "operand_nodes": [
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1"
+              ],
+              "output_value": "401",
+              "execution_us": 0.895,
+              "candidate_only": false
+            },
+            "elapsed_us": 0.537
+          },
+          {
+            "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+            "label": "Worked conversion",
+            "status": "ok",
+            "details": {
+              "node": 3,
+              "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+              "operation": "worked_conversion",
+              "operand_nodes": [
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2"
+              ],
+              "output_value": "205 °C × 9/5 + 32 = 401 °F.",
+              "execution_us": 2.393,
+              "candidate_only": false
+            },
+            "elapsed_us": 0.576
+          },
+          {
+            "name": "planner_read_oven",
+            "label": "Read oven",
+            "status": "executed",
+            "details": {
+              "op": "read_oven",
+              "status": "executed",
+              "value": "401",
+              "unit": "F",
+              "nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3"
+              ],
+              "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph",
+              "depends_on": [
+                "image"
+              ]
+            },
+            "elapsed_us": 9.303
+          },
+          {
+            "name": "planner_compare_temperature",
+            "label": "Compare temperature",
+            "status": "executed",
+            "details": {
+              "op": "compare_temperature",
+              "status": "executed",
+              "value": true,
+              "reference": "the temperature",
+              "inputs": [
+                "401",
+                "402"
+              ],
+              "unit": "F",
+              "comparison": "at most",
+              "depends_on": [
+                "read_oven",
+                "threshold"
+              ]
+            },
+            "elapsed_us": 29.861
+          },
+          {
+            "name": "planner_branch_true",
+            "label": "Branch true",
+            "status": "executed",
+            "details": {
+              "op": "branch_true",
+              "status": "executed",
+              "value": 4,
+              "item": "oats",
+              "unit": "bags",
+              "depends_on": [
+                "then_count",
+                "compare_temperature"
+              ]
+            },
+            "elapsed_us": 6.891
+          },
+          {
+            "name": "planner_branch_false",
+            "label": "Branch false",
+            "status": "skipped",
+            "details": {
+              "op": "branch_false",
+              "status": "skipped",
+              "value": null,
+              "depends_on": [
+                "else_count",
+                "compare_temperature"
+              ]
+            },
+            "elapsed_us": 3.998
+          },
+          {
+            "name": "planner_selected_count",
+            "label": "Selected count",
+            "status": "executed",
+            "details": {
+              "op": "selected_count",
+              "status": "executed",
+              "value": 4,
+              "depends_on": [
+                "compare_temperature",
+                "branch_true",
+                "branch_false"
+              ]
+            },
+            "elapsed_us": 2.791
+          },
+          {
+            "name": "planner_resolve_subtotal",
+            "label": "Resolve subtotal",
+            "status": "executed",
+            "details": {
+              "op": "resolve_subtotal",
+              "status": "executed",
+              "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "method": "dendrite",
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "role": "plan.v1.subtotal.multiply_price",
+              "source_contract": {
+                "domain": "request_plan",
+                "operation": "selected_oat_quantity",
+                "format": "Count",
+                "policy": "conditional-oats-v1"
+              },
+              "target_contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "input_type": "USD per bag,Count of oat bags",
+              "output_type": "USD subtotal",
+              "depends_on": [
+                "selected_count"
+              ]
+            },
+            "elapsed_us": 114.692
+          },
+          {
+            "name": "node_e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+            "label": "Multiply quoted price by selected count",
+            "status": "ok",
+            "details": {
+              "node": 3,
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "operation": "multiply_price",
+              "input_value": [
+                "4.15",
+                4
+              ],
+              "output_value": "16.60",
+              "operand_nodes": [
+                "unit_price",
+                "selected_count"
+              ],
+              "candidate_only": false
+            },
+            "elapsed_us": 12.559
+          },
+          {
+            "name": "planner_multiply_price",
+            "label": "Multiply price",
+            "status": "executed",
+            "details": {
+              "op": "multiply_price",
+              "status": "executed",
+              "value": "16.60",
+              "inputs": [
+                "4.15",
+                4
+              ],
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "price_source": "user",
+              "currency": "USD",
+              "depends_on": [
+                "unit_price",
+                "selected_count",
+                "resolve_subtotal"
+              ]
+            },
+            "elapsed_us": 3.621
+          },
+          {
+            "name": "planner_gather",
+            "label": "Gather",
+            "status": "executed",
+            "details": {
+              "op": "gather",
+              "status": "executed",
+              "value": "401 °F, 4 bags of oats, USD 16.60 before tax.",
+              "outputs": {
+                "temperature": "401",
+                "bag_count": 4,
+                "subtotal": "16.60"
+              },
+              "depends_on": [
+                "read_oven",
+                "selected_count",
+                "multiply_price"
+              ]
+            },
+            "elapsed_us": 5.414
+          },
+          {
+            "name": "admission",
+            "label": "Verified retail subtotal port",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "execution_route": "ANPM + OCR"
+            },
+            "elapsed_us": 6.042
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "skipped",
+            "details": {
+              "execution": "Selected one temperature branch and bound the user's price to an admitted subtotal port"
+            },
+            "elapsed_us": 0.525
+          },
+          {
+            "name": "finish",
+            "label": "Answer from conditional plan",
+            "status": "ok",
+            "details": {
+              "answer": "401 °F, 4 bags of oats, USD 16.60 before tax."
+            },
+            "elapsed_us": 0.216
+          }
+        ],
+        "wall_ms": 172.200672,
+        "teacher_positions": 0,
+        "teacher_stop": null,
+        "teacher_request": null,
+        "model_sha256": "fac2742eb110fe354c095bd821a62f456b1fa0725d3328d54dde0534ae792597",
+        "headroom": {
+          "linux": {
+            "available_bytes": 13861949440,
+            "total_bytes": 16657866752,
+            "available_percent": 83.216
+          },
+          "windows_host": {
+            "available_bytes": 16388845568,
+            "total_bytes": 34138931200,
+            "available_percent": 48.006
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": null,
+        "nomination": {
+          "decision": "accepted",
+          "reason": "Qualified ordered cue, classifier margin and input guards passed",
+          "label": "LE",
+          "comparison": "at most",
+          "scores": {
+            "GT": -0.008889,
+            "LT": 0.011852,
+            "GE": -0.014815,
+            "LE": 0.948191,
+            "X": 0.014815
+          },
+          "margin": 0.933376,
+          "cue": "does not exceed",
+          "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+          "normalized_cue": "does not exceed",
+          "witnessed": true,
+          "composed": false,
+          "binding": {
+            "unit": "F",
+            "reference": "the temperature",
+            "threshold": "402",
+            "threshold_unit": "F",
+            "yes": 4,
+            "no": 9,
+            "price": "4.15",
+            "comparison": "at most"
+          }
+        },
+        "store_unchanged": true,
+        "grade": "Correct local"
+      },
+      "before": {
+        "route": "inkling",
+        "route_kind": "fallback",
+        "execution_route": "ANPM → Inkling fallback + OCR",
+        "answer": "205 °C = 401 °F. Since 401 °F does not exceed 402 °F, bag count = 4. Subtotal = 4 × $4.15 = $16.60.",
+        "accepted": false,
+        "reason": "The oven request must identify one setting and one target unit.",
+        "planner": null,
+        "prompt_rows": 249,
+        "decode_rows": 415,
+        "ordinary_wall_ms": 9104.756037995685,
+        "id": "32564b2a3a9a4a7d83a8de0ffc0f8677",
+        "stages": [
+          {
+            "name": "bind",
+            "label": "Bind request and supplied evidence",
+            "status": "abstain",
+            "details": {
+              "domain": null,
+              "evidence": {
+                "attachment": "c205.png"
+              },
+              "authority": "Grounded request grammar"
+            },
+            "elapsed_us": 6712.462
+          },
+          {
+            "name": "admission",
+            "label": "ANPM deferred to Inkling",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "The oven request must identify one setting and one target unit."
+            },
+            "elapsed_us": 2.762
+          },
+          {
+            "name": "native",
+            "label": "Inkling with request evidence",
+            "status": "executed",
+            "details": {
+              "request_id": "19c8afd59e614ad7be6e49b4a66f469e",
+              "output": "205 °C = 401 °F. Since 401 °F does not exceed 402 °F, bag count = 4. Subtotal = 4 × $4.15 = $16.60.",
+              "stop": "eos",
+              "prompt_rows": 249,
+              "decode_rows": 415,
+              "evidence_inputs": [
+                "attachment",
+                "OCR from the attached PNG",
+                "missing information or gate decision"
+              ],
+              "qualifying_pathway": false,
+              "clarification_candidate": false
+            },
+            "elapsed_us": 9265802.897
+          }
+        ],
+        "wall_ms": 9273.852789,
+        "teacher_positions": 664,
+        "teacher_stop": "eos",
+        "teacher_request": "19c8afd59e614ad7be6e49b4a66f469e",
+        "model_sha256": null,
+        "headroom": {
+          "linux": {
+            "available_bytes": 13858934784,
+            "total_bytes": 16657866752,
+            "available_percent": 83.198
+          },
+          "windows_host": {
+            "available_bytes": 16235442176,
+            "total_bytes": 34138931200,
+            "available_percent": 47.557
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": "2628ab5b9dfd3561f743d7642b4a25b89b2949024ddb3cc8ee77fe9ccac95c3b",
+        "nomination": null,
+        "teacher_timings": {
+          "cache_n": 0,
+          "prompt_n": 249,
+          "prompt_ms": 1023.435,
+          "prompt_per_token_ms": 4.110180722891566,
+          "prompt_per_second": 243.2983042401325,
+          "predicted_n": 416,
+          "predicted_ms": 8059.561,
+          "predicted_per_token_ms": 19.42062891566265,
+          "predicted_per_second": 51.49163831628051
+        },
+        "store_unchanged": true,
+        "grade": "Teacher fallback"
+      }
+    },
+    {
+      "name": "Canonical guard regression",
+      "section": "Known wording",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is below 402 °F, I need 3 bags of oats. Otherwise I need 8. At $5.30 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "lt",
+        "temperature": 401,
+        "bags": 3,
+        "subtotal": "15.90",
+        "choice": true
+      },
+      "before": {
+        "route": "moc",
+        "route_kind": "conditional_plan",
+        "execution_route": "ANPM + OCR",
+        "answer": "401 °F, 3 bags of oats, USD 15.90 before tax.",
+        "accepted": true,
+        "reason": "Selected one temperature branch and bound the user's price to an admitted subtotal port",
+        "planner": {
+          "kind": "conditional",
+          "steps": [
+            {
+              "op": "bind",
+              "status": "executed",
+              "value": "conditional",
+              "bindings": {
+                "unit": "F",
+                "reference": "it",
+                "comparison": "below",
+                "threshold": "402",
+                "threshold_unit": "F",
+                "yes": 3,
+                "no": 8,
+                "price": "5.30"
+              },
+              "requested_outputs": [
+                "temperature",
+                "bag_count",
+                "subtotal"
+              ]
+            },
+            {
+              "op": "read_oven",
+              "status": "executed",
+              "value": "401",
+              "unit": "F",
+              "nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3"
+              ],
+              "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph",
+              "depends_on": [
+                "image"
+              ]
+            },
+            {
+              "op": "compare_temperature",
+              "status": "executed",
+              "value": true,
+              "reference": "it",
+              "inputs": [
+                "401",
+                "402"
+              ],
+              "unit": "F",
+              "comparison": "below",
+              "depends_on": [
+                "read_oven",
+                "threshold"
+              ]
+            },
+            {
+              "op": "branch_true",
+              "status": "executed",
+              "value": 3,
+              "item": "oats",
+              "unit": "bags",
+              "depends_on": [
+                "then_count",
+                "compare_temperature"
+              ]
+            },
+            {
+              "op": "branch_false",
+              "status": "skipped",
+              "value": null,
+              "depends_on": [
+                "else_count",
+                "compare_temperature"
+              ]
+            },
+            {
+              "op": "selected_count",
+              "status": "executed",
+              "value": 3,
+              "depends_on": [
+                "compare_temperature",
+                "branch_true",
+                "branch_false"
+              ]
+            },
+            {
+              "op": "resolve_subtotal",
+              "status": "executed",
+              "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "method": "dendrite",
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "role": "plan.v1.subtotal.multiply_price",
+              "source_contract": {
+                "domain": "request_plan",
+                "operation": "selected_oat_quantity",
+                "format": "Count",
+                "policy": "conditional-oats-v1"
+              },
+              "target_contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "input_type": "USD per bag,Count of oat bags",
+              "output_type": "USD subtotal",
+              "depends_on": [
+                "selected_count"
+              ]
+            },
+            {
+              "op": "multiply_price",
+              "status": "executed",
+              "value": "15.90",
+              "inputs": [
+                "5.30",
+                3
+              ],
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "price_source": "user",
+              "currency": "USD",
+              "depends_on": [
+                "unit_price",
+                "selected_count",
+                "resolve_subtotal"
+              ]
+            },
+            {
+              "op": "gather",
+              "status": "executed",
+              "value": "401 °F, 3 bags of oats, USD 15.90 before tax.",
+              "outputs": {
+                "temperature": "401",
+                "bag_count": 3,
+                "subtotal": "15.90"
+              },
+              "depends_on": [
+                "read_oven",
+                "selected_count",
+                "multiply_price"
+              ]
+            }
+          ],
+          "directory_lookups": 0,
+          "dendrite_hits": 1,
+          "bindings": {
+            "unit": "F",
+            "reference": "it",
+            "comparison": "below",
+            "threshold": "402",
+            "threshold_unit": "F",
+            "yes": 3,
+            "no": 8,
+            "price": "5.30",
+            "temperature": "401",
+            "bag_count": 3,
+            "price_source": "user",
+            "currency": "USD"
+          },
+          "requested_outputs": [
+            "temperature",
+            "bag_count",
+            "subtotal"
+          ]
+        },
+        "prompt_rows": 0,
+        "decode_rows": 0,
+        "ordinary_wall_ms": null,
+        "id": "c5d28655aa08441b9fec17c224c88708",
+        "stages": [
+          {
+            "name": "planner_bind",
+            "label": "Bind",
+            "status": "executed",
+            "details": {
+              "op": "bind",
+              "status": "executed",
+              "value": "conditional",
+              "bindings": {
+                "unit": "F",
+                "reference": "it",
+                "comparison": "below",
+                "threshold": "402",
+                "threshold_unit": "F",
+                "yes": 3,
+                "no": 8,
+                "price": "5.30"
+              },
+              "requested_outputs": [
+                "temperature",
+                "bag_count",
+                "subtotal"
+              ]
+            },
+            "elapsed_us": 5762.325
+          },
+          {
+            "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "label": "Source png",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+              "operation": "source_png",
+              "operand_nodes": [],
+              "output_value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/c205.png",
+              "execution_us": 5.753,
+              "candidate_only": false
+            },
+            "elapsed_us": 153994.279
+          },
+          {
+            "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "label": "Read ocr",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+              "operation": "read_ocr",
+              "operand_nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+              ],
+              "output_value": [
+                "CONVECTION OVEN",
+                "SET TEMPERATURE",
+                "205 °C"
+              ],
+              "execution_us": 153176.778,
+              "candidate_only": false
+            },
+            "elapsed_us": 1.808
+          },
+          {
+            "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+            "label": "Source celsius",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+              "operation": "source_celsius",
+              "operand_nodes": [],
+              "output_value": "205",
+              "execution_us": 2.145,
+              "candidate_only": false
+            },
+            "elapsed_us": 0.956
+          },
+          {
+            "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+            "label": "Scale nine fifths",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+              "operation": "scale_nine_fifths",
+              "operand_nodes": [
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0"
+              ],
+              "output_value": "369",
+              "execution_us": 2.509,
+              "candidate_only": false
+            },
+            "elapsed_us": 0.88
+          },
+          {
+            "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+            "label": "Plus 32",
+            "status": "ok",
+            "details": {
+              "node": 2,
+              "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+              "operation": "plus_32",
+              "operand_nodes": [
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1"
+              ],
+              "output_value": "401",
+              "execution_us": 0.899,
+              "candidate_only": false
+            },
+            "elapsed_us": 0.559
+          },
+          {
+            "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+            "label": "Worked conversion",
+            "status": "ok",
+            "details": {
+              "node": 3,
+              "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+              "operation": "worked_conversion",
+              "operand_nodes": [
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2"
+              ],
+              "output_value": "205 °C × 9/5 + 32 = 401 °F.",
+              "execution_us": 2.433,
+              "candidate_only": false
+            },
+            "elapsed_us": 0.631
+          },
+          {
+            "name": "planner_read_oven",
+            "label": "Read oven",
+            "status": "executed",
+            "details": {
+              "op": "read_oven",
+              "status": "executed",
+              "value": "401",
+              "unit": "F",
+              "nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3"
+              ],
+              "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph",
+              "depends_on": [
+                "image"
+              ]
+            },
+            "elapsed_us": 7.756
+          },
+          {
+            "name": "planner_compare_temperature",
+            "label": "Compare temperature",
+            "status": "executed",
+            "details": {
+              "op": "compare_temperature",
+              "status": "executed",
+              "value": true,
+              "reference": "it",
+              "inputs": [
+                "401",
+                "402"
+              ],
+              "unit": "F",
+              "comparison": "below",
+              "depends_on": [
+                "read_oven",
+                "threshold"
+              ]
+            },
+            "elapsed_us": 33.7
+          },
+          {
+            "name": "planner_branch_true",
+            "label": "Branch true",
+            "status": "executed",
+            "details": {
+              "op": "branch_true",
+              "status": "executed",
+              "value": 3,
+              "item": "oats",
+              "unit": "bags",
+              "depends_on": [
+                "then_count",
+                "compare_temperature"
+              ]
+            },
+            "elapsed_us": 7.328
+          },
+          {
+            "name": "planner_branch_false",
+            "label": "Branch false",
+            "status": "skipped",
+            "details": {
+              "op": "branch_false",
+              "status": "skipped",
+              "value": null,
+              "depends_on": [
+                "else_count",
+                "compare_temperature"
+              ]
+            },
+            "elapsed_us": 4.936
+          },
+          {
+            "name": "planner_selected_count",
+            "label": "Selected count",
+            "status": "executed",
+            "details": {
+              "op": "selected_count",
+              "status": "executed",
+              "value": 3,
+              "depends_on": [
+                "compare_temperature",
+                "branch_true",
+                "branch_false"
+              ]
+            },
+            "elapsed_us": 2.896
+          },
+          {
+            "name": "planner_resolve_subtotal",
+            "label": "Resolve subtotal",
+            "status": "executed",
+            "details": {
+              "op": "resolve_subtotal",
+              "status": "executed",
+              "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "method": "dendrite",
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "role": "plan.v1.subtotal.multiply_price",
+              "source_contract": {
+                "domain": "request_plan",
+                "operation": "selected_oat_quantity",
+                "format": "Count",
+                "policy": "conditional-oats-v1"
+              },
+              "target_contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "input_type": "USD per bag,Count of oat bags",
+              "output_type": "USD subtotal",
+              "depends_on": [
+                "selected_count"
+              ]
+            },
+            "elapsed_us": 124.244
+          },
+          {
+            "name": "node_e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+            "label": "Multiply quoted price by selected count",
+            "status": "ok",
+            "details": {
+              "node": 3,
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "operation": "multiply_price",
+              "input_value": [
+                "5.30",
+                3
+              ],
+              "output_value": "15.90",
+              "operand_nodes": [
+                "unit_price",
+                "selected_count"
+              ],
+              "candidate_only": false
+            },
+            "elapsed_us": 12.717
+          },
+          {
+            "name": "planner_multiply_price",
+            "label": "Multiply price",
+            "status": "executed",
+            "details": {
+              "op": "multiply_price",
+              "status": "executed",
+              "value": "15.90",
+              "inputs": [
+                "5.30",
+                3
+              ],
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "price_source": "user",
+              "currency": "USD",
+              "depends_on": [
+                "unit_price",
+                "selected_count",
+                "resolve_subtotal"
+              ]
+            },
+            "elapsed_us": 3.529
+          },
+          {
+            "name": "planner_gather",
+            "label": "Gather",
+            "status": "executed",
+            "details": {
+              "op": "gather",
+              "status": "executed",
+              "value": "401 °F, 3 bags of oats, USD 15.90 before tax.",
+              "outputs": {
+                "temperature": "401",
+                "bag_count": 3,
+                "subtotal": "15.90"
+              },
+              "depends_on": [
+                "read_oven",
+                "selected_count",
+                "multiply_price"
+              ]
+            },
+            "elapsed_us": 4.872
+          },
+          {
+            "name": "admission",
+            "label": "Verified retail subtotal port",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "execution_route": "ANPM + OCR"
+            },
+            "elapsed_us": 6.555
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "skipped",
+            "details": {
+              "execution": "Selected one temperature branch and bound the user's price to an admitted subtotal port"
+            },
+            "elapsed_us": 0.433
+          },
+          {
+            "name": "finish",
+            "label": "Answer from conditional plan",
+            "status": "ok",
+            "details": {
+              "answer": "401 °F, 3 bags of oats, USD 15.90 before tax."
+            },
+            "elapsed_us": 0.188
+          }
+        ],
+        "wall_ms": 161.296335,
+        "teacher_positions": 0,
+        "teacher_stop": null,
+        "teacher_request": null,
+        "model_sha256": null,
+        "headroom": {
+          "linux": {
+            "available_bytes": 13864198144,
+            "total_bytes": 16657866752,
+            "available_percent": 83.229
+          },
+          "windows_host": {
+            "available_bytes": 16293572608,
+            "total_bytes": 34138931200,
+            "available_percent": 47.727
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": null,
+        "nomination": null,
+        "store_unchanged": true,
+        "grade": "Correct local"
+      },
+      "after": {
+        "route": "moc",
+        "route_kind": "conditional_plan",
+        "execution_route": "ANPM + OCR",
+        "answer": "401 °F, 3 bags of oats, USD 15.90 before tax.",
+        "accepted": true,
+        "reason": "Selected one temperature branch and bound the user's price to an admitted subtotal port",
+        "planner": {
+          "kind": "conditional",
+          "steps": [
+            {
+              "op": "bind",
+              "status": "executed",
+              "value": "conditional",
+              "bindings": {
+                "unit": "F",
+                "reference": "it",
+                "comparison": "below",
+                "threshold": "402",
+                "threshold_unit": "F",
+                "yes": 3,
+                "no": 8,
+                "price": "5.30"
+              },
+              "requested_outputs": [
+                "temperature",
+                "bag_count",
+                "subtotal"
+              ]
+            },
+            {
+              "op": "read_oven",
+              "status": "executed",
+              "value": "401",
+              "unit": "F",
+              "nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3"
+              ],
+              "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph",
+              "depends_on": [
+                "image"
+              ]
+            },
+            {
+              "op": "compare_temperature",
+              "status": "executed",
+              "value": true,
+              "reference": "it",
+              "inputs": [
+                "401",
+                "402"
+              ],
+              "unit": "F",
+              "comparison": "below",
+              "depends_on": [
+                "read_oven",
+                "threshold"
+              ]
+            },
+            {
+              "op": "branch_true",
+              "status": "executed",
+              "value": 3,
+              "item": "oats",
+              "unit": "bags",
+              "depends_on": [
+                "then_count",
+                "compare_temperature"
+              ]
+            },
+            {
+              "op": "branch_false",
+              "status": "skipped",
+              "value": null,
+              "depends_on": [
+                "else_count",
+                "compare_temperature"
+              ]
+            },
+            {
+              "op": "selected_count",
+              "status": "executed",
+              "value": 3,
+              "depends_on": [
+                "compare_temperature",
+                "branch_true",
+                "branch_false"
+              ]
+            },
+            {
+              "op": "resolve_subtotal",
+              "status": "executed",
+              "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "method": "dendrite",
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "role": "plan.v1.subtotal.multiply_price",
+              "source_contract": {
+                "domain": "request_plan",
+                "operation": "selected_oat_quantity",
+                "format": "Count",
+                "policy": "conditional-oats-v1"
+              },
+              "target_contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "input_type": "USD per bag,Count of oat bags",
+              "output_type": "USD subtotal",
+              "depends_on": [
+                "selected_count"
+              ]
+            },
+            {
+              "op": "multiply_price",
+              "status": "executed",
+              "value": "15.90",
+              "inputs": [
+                "5.30",
+                3
+              ],
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "price_source": "user",
+              "currency": "USD",
+              "depends_on": [
+                "unit_price",
+                "selected_count",
+                "resolve_subtotal"
+              ]
+            },
+            {
+              "op": "gather",
+              "status": "executed",
+              "value": "401 °F, 3 bags of oats, USD 15.90 before tax.",
+              "outputs": {
+                "temperature": "401",
+                "bag_count": 3,
+                "subtotal": "15.90"
+              },
+              "depends_on": [
+                "read_oven",
+                "selected_count",
+                "multiply_price"
+              ]
+            }
+          ],
+          "directory_lookups": 0,
+          "dendrite_hits": 1,
+          "bindings": {
+            "unit": "F",
+            "reference": "it",
+            "comparison": "below",
+            "threshold": "402",
+            "threshold_unit": "F",
+            "yes": 3,
+            "no": 8,
+            "price": "5.30",
+            "temperature": "401",
+            "bag_count": 3,
+            "price_source": "user",
+            "currency": "USD"
+          },
+          "requested_outputs": [
+            "temperature",
+            "bag_count",
+            "subtotal"
+          ]
+        },
+        "prompt_rows": 0,
+        "decode_rows": 0,
+        "ordinary_wall_ms": null,
+        "id": "7af56231f5ef4e699379853a86b8dfa5",
+        "stages": [
+          {
+            "name": "planner_bind",
+            "label": "Bind",
+            "status": "executed",
+            "details": {
+              "op": "bind",
+              "status": "executed",
+              "value": "conditional",
+              "bindings": {
+                "unit": "F",
+                "reference": "it",
+                "comparison": "below",
+                "threshold": "402",
+                "threshold_unit": "F",
+                "yes": 3,
+                "no": 8,
+                "price": "5.30"
+              },
+              "requested_outputs": [
+                "temperature",
+                "bag_count",
+                "subtotal"
+              ]
+            },
+            "elapsed_us": 5805.32
+          },
+          {
+            "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "label": "Source png",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+              "operation": "source_png",
+              "operand_nodes": [],
+              "output_value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/c205.png",
+              "execution_us": 6.244,
+              "candidate_only": false
+            },
+            "elapsed_us": 205977.246
+          },
+          {
+            "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "label": "Read ocr",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+              "operation": "read_ocr",
+              "operand_nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+              ],
+              "output_value": [
+                "CONVECTION OVEN",
+                "SET TEMPERATURE",
+                "205 °C"
+              ],
+              "execution_us": 205162.191,
+              "candidate_only": false
+            },
+            "elapsed_us": 1.773
+          },
+          {
+            "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+            "label": "Source celsius",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+              "operation": "source_celsius",
+              "operand_nodes": [],
+              "output_value": "205",
+              "execution_us": 2.413,
+              "candidate_only": false
+            },
+            "elapsed_us": 1.147
+          },
+          {
+            "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+            "label": "Scale nine fifths",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+              "operation": "scale_nine_fifths",
+              "operand_nodes": [
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0"
+              ],
+              "output_value": "369",
+              "execution_us": 2.199,
+              "candidate_only": false
+            },
+            "elapsed_us": 0.927
+          },
+          {
+            "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+            "label": "Plus 32",
+            "status": "ok",
+            "details": {
+              "node": 2,
+              "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+              "operation": "plus_32",
+              "operand_nodes": [
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1"
+              ],
+              "output_value": "401",
+              "execution_us": 1.262,
+              "candidate_only": false
+            },
+            "elapsed_us": 0.615
+          },
+          {
+            "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+            "label": "Worked conversion",
+            "status": "ok",
+            "details": {
+              "node": 3,
+              "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+              "operation": "worked_conversion",
+              "operand_nodes": [
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2"
+              ],
+              "output_value": "205 °C × 9/5 + 32 = 401 °F.",
+              "execution_us": 2.551,
+              "candidate_only": false
+            },
+            "elapsed_us": 0.608
+          },
+          {
+            "name": "planner_read_oven",
+            "label": "Read oven",
+            "status": "executed",
+            "details": {
+              "op": "read_oven",
+              "status": "executed",
+              "value": "401",
+              "unit": "F",
+              "nodes": [
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+                "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+                "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3"
+              ],
+              "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph",
+              "depends_on": [
+                "image"
+              ]
+            },
+            "elapsed_us": 8.636
+          },
+          {
+            "name": "planner_compare_temperature",
+            "label": "Compare temperature",
+            "status": "executed",
+            "details": {
+              "op": "compare_temperature",
+              "status": "executed",
+              "value": true,
+              "reference": "it",
+              "inputs": [
+                "401",
+                "402"
+              ],
+              "unit": "F",
+              "comparison": "below",
+              "depends_on": [
+                "read_oven",
+                "threshold"
+              ]
+            },
+            "elapsed_us": 30.541
+          },
+          {
+            "name": "planner_branch_true",
+            "label": "Branch true",
+            "status": "executed",
+            "details": {
+              "op": "branch_true",
+              "status": "executed",
+              "value": 3,
+              "item": "oats",
+              "unit": "bags",
+              "depends_on": [
+                "then_count",
+                "compare_temperature"
+              ]
+            },
+            "elapsed_us": 7.813
+          },
+          {
+            "name": "planner_branch_false",
+            "label": "Branch false",
+            "status": "skipped",
+            "details": {
+              "op": "branch_false",
+              "status": "skipped",
+              "value": null,
+              "depends_on": [
+                "else_count",
+                "compare_temperature"
+              ]
+            },
+            "elapsed_us": 8.654
+          },
+          {
+            "name": "planner_selected_count",
+            "label": "Selected count",
+            "status": "executed",
+            "details": {
+              "op": "selected_count",
+              "status": "executed",
+              "value": 3,
+              "depends_on": [
+                "compare_temperature",
+                "branch_true",
+                "branch_false"
+              ]
+            },
+            "elapsed_us": 3.403
+          },
+          {
+            "name": "planner_resolve_subtotal",
+            "label": "Resolve subtotal",
+            "status": "executed",
+            "details": {
+              "op": "resolve_subtotal",
+              "status": "executed",
+              "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "method": "dendrite",
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "role": "plan.v1.subtotal.multiply_price",
+              "source_contract": {
+                "domain": "request_plan",
+                "operation": "selected_oat_quantity",
+                "format": "Count",
+                "policy": "conditional-oats-v1"
+              },
+              "target_contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "input_type": "USD per bag,Count of oat bags",
+              "output_type": "USD subtotal",
+              "depends_on": [
+                "selected_count"
+              ]
+            },
+            "elapsed_us": 115.967
+          },
+          {
+            "name": "node_e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+            "label": "Multiply quoted price by selected count",
+            "status": "ok",
+            "details": {
+              "node": 3,
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "operation": "multiply_price",
+              "input_value": [
+                "5.30",
+                3
+              ],
+              "output_value": "15.90",
+              "operand_nodes": [
+                "unit_price",
+                "selected_count"
+              ],
+              "candidate_only": false
+            },
+            "elapsed_us": 12.321
+          },
+          {
+            "name": "planner_multiply_price",
+            "label": "Multiply price",
+            "status": "executed",
+            "details": {
+              "op": "multiply_price",
+              "status": "executed",
+              "value": "15.90",
+              "inputs": [
+                "5.30",
+                3
+              ],
+              "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+              "price_source": "user",
+              "currency": "USD",
+              "depends_on": [
+                "unit_price",
+                "selected_count",
+                "resolve_subtotal"
+              ]
+            },
+            "elapsed_us": 4.094
+          },
+          {
+            "name": "planner_gather",
+            "label": "Gather",
+            "status": "executed",
+            "details": {
+              "op": "gather",
+              "status": "executed",
+              "value": "401 °F, 3 bags of oats, USD 15.90 before tax.",
+              "outputs": {
+                "temperature": "401",
+                "bag_count": 3,
+                "subtotal": "15.90"
+              },
+              "depends_on": [
+                "read_oven",
+                "selected_count",
+                "multiply_price"
+              ]
+            },
+            "elapsed_us": 5.569
+          },
+          {
+            "name": "admission",
+            "label": "Verified retail subtotal port",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": {
+                "domain": "retail",
+                "operation": "priced_subtotal",
+                "format": "Receipt",
+                "policy": "grounded-typed-v1"
+              },
+              "execution_route": "ANPM + OCR"
+            },
+            "elapsed_us": 6.272
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "skipped",
+            "details": {
+              "execution": "Selected one temperature branch and bound the user's price to an admitted subtotal port"
+            },
+            "elapsed_us": 0.497
+          },
+          {
+            "name": "finish",
+            "label": "Answer from conditional plan",
+            "status": "ok",
+            "details": {
+              "answer": "401 °F, 3 bags of oats, USD 15.90 before tax."
+            },
+            "elapsed_us": 0.446
+          }
+        ],
+        "wall_ms": 213.367372,
+        "teacher_positions": 0,
+        "teacher_stop": null,
+        "teacher_request": null,
+        "model_sha256": "fac2742eb110fe354c095bd821a62f456b1fa0725d3328d54dde0534ae792597",
+        "headroom": {
+          "linux": {
+            "available_bytes": 13844332544,
+            "total_bytes": 16657866752,
+            "available_percent": 83.11
+          },
+          "windows_host": {
+            "available_bytes": 16241668096,
+            "total_bytes": 34138931200,
+            "available_percent": 47.575
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": null,
+        "nomination": null,
+        "store_unchanged": true,
+        "grade": "Correct local"
+      }
+    },
+    {
+      "name": "Unresolved referent",
+      "section": "Unresolved input",
+      "prompt": "Read the oven temperature in Fahrenheit. If the oven or the kitchen is hotter than 402 °F, I need 3 bags of oats. Otherwise I need 5. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "expected": {
+        "intent": "defer"
+      },
+      "after": {
+        "route": "inkling",
+        "route_kind": "fallback",
+        "execution_route": "ANPM → Inkling fallback + OCR",
+        "answer": "205 °C = **401 °F** (205 × 9/5 + 32).\n\nSince 401 °F is **not hotter than 402 °F**, you need **5 bags** of oats.\n\nSubtotal: 5 × $2.80 = **$14.00**.\n\nNote: no kitchen temperature was provided, so this uses the oven reading only.",
+        "accepted": false,
+        "reason": "The oven request must identify one setting and one target unit.",
+        "planner": null,
+        "prompt_rows": 253,
+        "decode_rows": 751,
+        "ordinary_wall_ms": 15452.783316999557,
+        "id": "828e974a0e5a4a4d8bcd5518478a4254",
+        "stages": [
+          {
+            "name": "concept_nomination",
+            "label": "Nominate the comparison operation",
+            "status": "abstained",
+            "details": {
+              "decision": "abstained",
+              "reason": "The complete request did not bind to the guarded conditional frame",
+              "label": null,
+              "comparison": null,
+              "scores": {},
+              "margin": null,
+              "cue": null,
+              "model_sha256": null
+            },
+            "elapsed_us": 6791.833
+          },
+          {
+            "name": "bind",
+            "label": "Bind request and supplied evidence",
+            "status": "abstain",
+            "details": {
+              "domain": null,
+              "evidence": {
+                "attachment": "c205.png"
+              },
+              "authority": "Grounded request grammar"
+            },
+            "elapsed_us": 809.377
+          },
+          {
+            "name": "admission",
+            "label": "ANPM deferred to Inkling",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "The oven request must identify one setting and one target unit."
+            },
+            "elapsed_us": 2.923
+          },
+          {
+            "name": "native",
+            "label": "Inkling with request evidence",
+            "status": "executed",
+            "details": {
+              "request_id": "59b83cdb48e549e2b562f0af16d36c59",
+              "output": "205 °C = **401 °F** (205 × 9/5 + 32).\n\nSince 401 °F is **not hotter than 402 °F**, you need **5 bags** of oats.\n\nSubtotal: 5 × $2.80 = **$14.00**.\n\nNote: no kitchen temperature was provided, so this uses the oven reading only.",
+              "stop": "eos",
+              "prompt_rows": 253,
+              "decode_rows": 751,
+              "evidence_inputs": [
+                "attachment",
+                "OCR from the attached PNG",
+                "missing information or gate decision"
+              ],
+              "qualifying_pathway": false,
+              "clarification_candidate": false
+            },
+            "elapsed_us": 15596420.687
+          }
+        ],
+        "wall_ms": 15605.378906,
+        "teacher_positions": 1004,
+        "teacher_stop": "eos",
+        "teacher_request": "59b83cdb48e549e2b562f0af16d36c59",
+        "model_sha256": "fac2742eb110fe354c095bd821a62f456b1fa0725d3328d54dde0534ae792597",
+        "headroom": {
+          "linux": {
+            "available_bytes": 13854572544,
+            "total_bytes": 16657866752,
+            "available_percent": 83.171
+          },
+          "windows_host": {
+            "available_bytes": 16361484288,
+            "total_bytes": 34138931200,
+            "available_percent": 47.926
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": "8aad873f229595d0bf13c2e0bc5239398e828ac7ace261a2fac71f9d5b799bc4",
+        "nomination": {
+          "decision": "abstained",
+          "reason": "The complete request did not bind to the guarded conditional frame",
+          "label": null,
+          "comparison": null,
+          "scores": {},
+          "margin": null,
+          "cue": null,
+          "model_sha256": null
+        },
+        "teacher_timings": {
+          "cache_n": 0,
+          "prompt_n": 253,
+          "prompt_ms": 1089.647,
+          "prompt_per_token_ms": 4.30690513833992,
+          "prompt_per_second": 232.18528569344016,
+          "predicted_n": 752,
+          "predicted_ms": 14347.425,
+          "predicted_per_token_ms": 19.104427430093207,
+          "predicted_per_second": 52.34388749200641
+        },
+        "store_unchanged": true,
+        "grade": "Correct deferral"
+      },
+      "before": {
+        "route": "inkling",
+        "route_kind": "fallback",
+        "execution_route": "ANPM → Inkling fallback + OCR",
+        "answer": "205 °C = **401 °F** (205 × 9/5 + 32).\n\nSince 401 °F is **not hotter than 402 °F**, you need **5 bags** of oats.\n\nSubtotal: 5 × $2.80 = **$14.00**.\n\nNote: no kitchen temperature was provided, so this uses the oven reading only.",
+        "accepted": false,
+        "reason": "The oven request must identify one setting and one target unit.",
+        "planner": null,
+        "prompt_rows": 253,
+        "decode_rows": 751,
+        "ordinary_wall_ms": 16412.605821999023,
+        "id": "ab45d17a60c44eebb424aa5dfbfa9330",
+        "stages": [
+          {
+            "name": "bind",
+            "label": "Bind request and supplied evidence",
+            "status": "abstain",
+            "details": {
+              "domain": null,
+              "evidence": {
+                "attachment": "c205.png"
+              },
+              "authority": "Grounded request grammar"
+            },
+            "elapsed_us": 6710.318
+          },
+          {
+            "name": "admission",
+            "label": "ANPM deferred to Inkling",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "The oven request must identify one setting and one target unit."
+            },
+            "elapsed_us": 2.498
+          },
+          {
+            "name": "native",
+            "label": "Inkling with request evidence",
+            "status": "executed",
+            "details": {
+              "request_id": "3a28240ade8e411a87f9717fe0270f0d",
+              "output": "205 °C = **401 °F** (205 × 9/5 + 32).\n\nSince 401 °F is **not hotter than 402 °F**, you need **5 bags** of oats.\n\nSubtotal: 5 × $2.80 = **$14.00**.\n\nNote: no kitchen temperature was provided, so this uses the oven reading only.",
+              "stop": "eos",
+              "prompt_rows": 253,
+              "decode_rows": 751,
+              "evidence_inputs": [
+                "attachment",
+                "OCR from the attached PNG",
+                "missing information or gate decision"
+              ],
+              "qualifying_pathway": false,
+              "clarification_candidate": false
+            },
+            "elapsed_us": 16558038.383
+          }
+        ],
+        "wall_ms": 16566.103787,
+        "teacher_positions": 1004,
+        "teacher_stop": "eos",
+        "teacher_request": "3a28240ade8e411a87f9717fe0270f0d",
+        "model_sha256": null,
+        "headroom": {
+          "linux": {
+            "available_bytes": 13861515264,
+            "total_bytes": 16657866752,
+            "available_percent": 83.213
+          },
+          "windows_host": {
+            "available_bytes": 16359026688,
+            "total_bytes": 34138931200,
+            "available_percent": 47.919
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": "8aad873f229595d0bf13c2e0bc5239398e828ac7ace261a2fac71f9d5b799bc4",
+        "nomination": null,
+        "teacher_timings": {
+          "cache_n": 0,
+          "prompt_n": 253,
+          "prompt_ms": 1023.835,
+          "prompt_per_token_ms": 4.046778656126483,
+          "prompt_per_second": 247.11013005025222,
+          "predicted_n": 752,
+          "predicted_ms": 15365.929,
+          "predicted_per_token_ms": 20.46062450066578,
+          "predicted_per_second": 48.87436353506514
+        },
+        "store_unchanged": true,
+        "grade": "Correct deferral"
+      }
+    },
+    {
+      "name": "Approximation leaves comparison open",
+      "section": "Unresolved input",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is roughly 400 °F, I need 2 bags of oats. Otherwise I need 9. At $3.11 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "expected": {
+        "intent": "defer"
+      },
+      "before": {
+        "route": "inkling",
+        "route_kind": "fallback",
+        "execution_route": "ANPM → Inkling fallback + OCR",
+        "answer": "Temperature: 400 °F  \nBag count: 2  \nSubtotal: 2 × $3.11 = $6.22",
+        "accepted": false,
+        "reason": "The oven request must identify one setting and one target unit.",
+        "planner": null,
+        "prompt_rows": 244,
+        "decode_rows": 428,
+        "ordinary_wall_ms": 9392.618487996515,
+        "id": "12f9da5d19694693aa51e51cfd798aee",
+        "stages": [
+          {
+            "name": "bind",
+            "label": "Bind request and supplied evidence",
+            "status": "abstain",
+            "details": {
+              "domain": null,
+              "evidence": {
+                "attachment": "oven-400F.png"
+              },
+              "authority": "Grounded request grammar"
+            },
+            "elapsed_us": 9169.748
+          },
+          {
+            "name": "admission",
+            "label": "ANPM deferred to Inkling",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "The oven request must identify one setting and one target unit."
+            },
+            "elapsed_us": 3.148
+          },
+          {
+            "name": "native",
+            "label": "Inkling with request evidence",
+            "status": "executed",
+            "details": {
+              "request_id": "e8c56a2c030540d89d658f63e6db4f5b",
+              "output": "Temperature: 400 °F  \nBag count: 2  \nSubtotal: 2 × $3.11 = $6.22",
+              "stop": "eos",
+              "prompt_rows": 244,
+              "decode_rows": 428,
+              "evidence_inputs": [
+                "attachment",
+                "OCR from the attached PNG",
+                "missing information or gate decision"
+              ],
+              "qualifying_pathway": false,
+              "clarification_candidate": false
+            },
+            "elapsed_us": 9534307.849
+          }
+        ],
+        "wall_ms": 9545.041488,
+        "teacher_positions": 672,
+        "teacher_stop": "eos",
+        "teacher_request": "e8c56a2c030540d89d658f63e6db4f5b",
+        "model_sha256": null,
+        "headroom": {
+          "linux": {
+            "available_bytes": 13861933056,
+            "total_bytes": 16657866752,
+            "available_percent": 83.216
+          },
+          "windows_host": {
+            "available_bytes": 16357744640,
+            "total_bytes": 34138931200,
+            "available_percent": 47.915
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": "c92345387b626f01f94a310e7261e483930fa0f200bc9a1459388bb0bfeee840",
+        "nomination": null,
+        "teacher_timings": {
+          "cache_n": 0,
+          "prompt_n": 244,
+          "prompt_ms": 1221.553,
+          "prompt_per_token_ms": 5.006364754098361,
+          "prompt_per_second": 199.745733504809,
+          "predicted_n": 429,
+          "predicted_ms": 8157.946,
+          "predicted_per_token_ms": 19.0606214953271,
+          "predicted_per_second": 52.46418645085417
+        },
+        "store_unchanged": true,
+        "grade": "Correct deferral"
+      },
+      "after": {
+        "route": "inkling",
+        "route_kind": "fallback",
+        "execution_route": "ANPM → Inkling fallback + OCR",
+        "answer": "Temperature: 400 °F  \nBag count: 2  \nSubtotal: 2 × $3.11 = $6.22",
+        "accepted": false,
+        "reason": "The oven request must identify one setting and one target unit.",
+        "planner": null,
+        "prompt_rows": 244,
+        "decode_rows": 428,
+        "ordinary_wall_ms": 9215.929951998987,
+        "id": "72f4410f2cda41c8a0c682604b99cbe0",
+        "stages": [
+          {
+            "name": "concept_nomination",
+            "label": "Nominate the comparison operation",
+            "status": "abstained",
+            "details": {
+              "decision": "abstained",
+              "reason": "No qualified teacher coverage for this ordered predicate",
+              "label": null,
+              "comparison": null,
+              "scores": {
+                "GT": 0.14709,
+                "LT": 0.007951,
+                "GE": 0.139139,
+                "LE": -0.504877,
+                "X": 0.143115
+              },
+              "margin": 0.003975,
+              "cue": "is roughly",
+              "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+              "normalized_cue": "roughly",
+              "witnessed": false,
+              "composed": false
+            },
+            "elapsed_us": 6833.684
+          },
+          {
+            "name": "bind",
+            "label": "Bind request and supplied evidence",
+            "status": "abstain",
+            "details": {
+              "domain": null,
+              "evidence": {
+                "attachment": "oven-400F.png"
+              },
+              "authority": "Grounded request grammar"
+            },
+            "elapsed_us": 813.258
+          },
+          {
+            "name": "admission",
+            "label": "ANPM deferred to Inkling",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "The oven request must identify one setting and one target unit."
+            },
+            "elapsed_us": 2.994
+          },
+          {
+            "name": "native",
+            "label": "Inkling with request evidence",
+            "status": "executed",
+            "details": {
+              "request_id": "fd785659bbd5444cb96093c346f6f00d",
+              "output": "Temperature: 400 °F  \nBag count: 2  \nSubtotal: 2 × $3.11 = $6.22",
+              "stop": "eos",
+              "prompt_rows": 244,
+              "decode_rows": 428,
+              "evidence_inputs": [
+                "attachment",
+                "OCR from the attached PNG",
+                "missing information or gate decision"
+              ],
+              "qualifying_pathway": false,
+              "clarification_candidate": false
+            },
+            "elapsed_us": 9338347.031
+          }
+        ],
+        "wall_ms": 9347.196614,
+        "teacher_positions": 672,
+        "teacher_stop": "eos",
+        "teacher_request": "fd785659bbd5444cb96093c346f6f00d",
+        "model_sha256": "fac2742eb110fe354c095bd821a62f456b1fa0725d3328d54dde0534ae792597",
+        "headroom": {
+          "linux": {
+            "available_bytes": 13860352000,
+            "total_bytes": 16657866752,
+            "available_percent": 83.206
+          },
+          "windows_host": {
+            "available_bytes": 16309661696,
+            "total_bytes": 34138931200,
+            "available_percent": 47.774
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": "c92345387b626f01f94a310e7261e483930fa0f200bc9a1459388bb0bfeee840",
+        "nomination": {
+          "decision": "abstained",
+          "reason": "No qualified teacher coverage for this ordered predicate",
+          "label": null,
+          "comparison": null,
+          "scores": {
+            "GT": 0.14709,
+            "LT": 0.007951,
+            "GE": 0.139139,
+            "LE": -0.504877,
+            "X": 0.143115
+          },
+          "margin": 0.003975,
+          "cue": "is roughly",
+          "model_sha256": "462aa28897e1a68c95e38ed828787b2d8b90a1d61f7238d2a7b7c31a01177c37",
+          "normalized_cue": "roughly",
+          "witnessed": false,
+          "composed": false
+        },
+        "teacher_timings": {
+          "cache_n": 0,
+          "prompt_n": 244,
+          "prompt_ms": 1044.466,
+          "prompt_per_token_ms": 4.280598360655738,
+          "prompt_per_second": 233.61219991842722,
+          "predicted_n": 429,
+          "predicted_ms": 8154.738,
+          "predicted_per_token_ms": 19.0531261682243,
+          "predicted_per_second": 52.48482538617427
+        },
+        "store_unchanged": true,
+        "grade": "Correct deferral"
+      }
+    },
+    {
+      "name": "Unseen sentence structure",
+      "section": "Broader transfer",
+      "prompt": "Here is my oven display. Express the setting in Fahrenheit. Buy six oat bags if the setting tops 390 degrees Fahrenheit, and two otherwise. At $1.90 a bag, tell me the reading, bag count and subtotal.",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "gt",
+        "temperature": 401,
+        "bags": 6,
+        "subtotal": "11.40",
+        "choice": true
+      },
+      "after": {
+        "route": "inkling",
+        "route_kind": "fallback",
+        "execution_route": "ANPM → Inkling fallback + OCR",
+        "answer": "Reading: 205 °C = 401 °F  \nBag count: 6 (401 °F tops 390 °F)  \nSubtotal: 6 × $1.90 = $11.40",
+        "accepted": false,
+        "reason": "The oven request must identify one setting and one target unit.",
+        "planner": null,
+        "prompt_rows": 246,
+        "decode_rows": 382,
+        "ordinary_wall_ms": 8514.487270003883,
+        "id": "9217638369fd4c339e7c3791527f41c7",
+        "stages": [
+          {
+            "name": "bind",
+            "label": "Bind request and supplied evidence",
+            "status": "abstain",
+            "details": {
+              "domain": null,
+              "evidence": {
+                "attachment": "c205.png"
+              },
+              "authority": "Grounded request grammar"
+            },
+            "elapsed_us": 6653.483
+          },
+          {
+            "name": "admission",
+            "label": "ANPM deferred to Inkling",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "The oven request must identify one setting and one target unit."
+            },
+            "elapsed_us": 2.808
+          },
+          {
+            "name": "native",
+            "label": "Inkling with request evidence",
+            "status": "executed",
+            "details": {
+              "request_id": "e3fea00ae1744d9bb45848b41b6b0065",
+              "output": "Reading: 205 °C = 401 °F  \nBag count: 6 (401 °F tops 390 °F)  \nSubtotal: 6 × $1.90 = $11.40",
+              "stop": "eos",
+              "prompt_rows": 246,
+              "decode_rows": 382,
+              "evidence_inputs": [
+                "attachment",
+                "OCR from the attached PNG",
+                "missing information or gate decision"
+              ],
+              "qualifying_pathway": false,
+              "clarification_candidate": false
+            },
+            "elapsed_us": 8670009.643
+          }
+        ],
+        "wall_ms": 8678.268205,
+        "teacher_positions": 628,
+        "teacher_stop": "eos",
+        "teacher_request": "e3fea00ae1744d9bb45848b41b6b0065",
+        "model_sha256": "fac2742eb110fe354c095bd821a62f456b1fa0725d3328d54dde0534ae792597",
+        "headroom": {
+          "linux": {
+            "available_bytes": 13857710080,
+            "total_bytes": 16657866752,
+            "available_percent": 83.19
+          },
+          "windows_host": {
+            "available_bytes": 16302387200,
+            "total_bytes": 34138931200,
+            "available_percent": 47.753
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": "b51376c09f7b8108ad1eb372e9be38191ecf1b834b576c7ed55f1f95f9709576",
+        "nomination": null,
+        "teacher_timings": {
+          "cache_n": 0,
+          "prompt_n": 246,
+          "prompt_ms": 1025.876,
+          "prompt_per_token_ms": 4.170227642276423,
+          "prompt_per_second": 239.79506295107794,
+          "predicted_n": 383,
+          "predicted_ms": 7465.701,
+          "predicted_per_token_ms": 19.543719895287957,
+          "predicted_per_second": 51.167331775006794
+        },
+        "store_unchanged": true,
+        "grade": "Teacher fallback"
+      },
+      "before": {
+        "route": "inkling",
+        "route_kind": "fallback",
+        "execution_route": "ANPM → Inkling fallback + OCR",
+        "answer": "Reading: 205 °C = 401 °F  \nBag count: 6 (401 °F tops 390 °F)  \nSubtotal: 6 × $1.90 = $11.40",
+        "accepted": false,
+        "reason": "The oven request must identify one setting and one target unit.",
+        "planner": null,
+        "prompt_rows": 246,
+        "decode_rows": 382,
+        "ordinary_wall_ms": 8807.6340869884,
+        "id": "fd0326979e0740ec83b56a9fa24d0ab2",
+        "stages": [
+          {
+            "name": "bind",
+            "label": "Bind request and supplied evidence",
+            "status": "abstain",
+            "details": {
+              "domain": null,
+              "evidence": {
+                "attachment": "c205.png"
+              },
+              "authority": "Grounded request grammar"
+            },
+            "elapsed_us": 6600.523
+          },
+          {
+            "name": "admission",
+            "label": "ANPM deferred to Inkling",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "The oven request must identify one setting and one target unit."
+            },
+            "elapsed_us": 2.772
+          },
+          {
+            "name": "native",
+            "label": "Inkling with request evidence",
+            "status": "executed",
+            "details": {
+              "request_id": "c7ef3096c3d646b39488735cd4cacdf7",
+              "output": "Reading: 205 °C = 401 °F  \nBag count: 6 (401 °F tops 390 °F)  \nSubtotal: 6 × $1.90 = $11.40",
+              "stop": "eos",
+              "prompt_rows": 246,
+              "decode_rows": 382,
+              "evidence_inputs": [
+                "attachment",
+                "OCR from the attached PNG",
+                "missing information or gate decision"
+              ],
+              "qualifying_pathway": false,
+              "clarification_candidate": false
+            },
+            "elapsed_us": 8953102.697
+          }
+        ],
+        "wall_ms": 8961.065977,
+        "teacher_positions": 628,
+        "teacher_stop": "eos",
+        "teacher_request": "c7ef3096c3d646b39488735cd4cacdf7",
+        "model_sha256": null,
+        "headroom": {
+          "linux": {
+            "available_bytes": 13859811328,
+            "total_bytes": 16657866752,
+            "available_percent": 83.203
+          },
+          "windows_host": {
+            "available_bytes": 16267964416,
+            "total_bytes": 34138931200,
+            "available_percent": 47.652
+          }
+        },
+        "checkpoint_count": 15,
+        "teacher_prompt_sha256": "b51376c09f7b8108ad1eb372e9be38191ecf1b834b576c7ed55f1f95f9709576",
+        "nomination": null,
+        "teacher_timings": {
+          "cache_n": 0,
+          "prompt_n": 246,
+          "prompt_ms": 1065.895,
+          "prompt_per_token_ms": 4.332906504065041,
+          "prompt_per_second": 230.79196356113877,
+          "predicted_n": 383,
+          "predicted_ms": 7732.273,
+          "predicted_per_token_ms": 20.241552356020943,
+          "predicted_per_second": 49.40332551631325
+        },
+        "store_unchanged": true,
+        "grade": "Teacher fallback"
+      }
+    }
+  ],
+  "summary": {
+    "before": {
+      "correct_local": 1,
+      "fresh_correct_local": 0,
+      "fresh_count": 6,
+      "wrong_local": 0,
+      "operators": [],
+      "correct_deferrals": 2,
+      "teacher_positions": 6081,
+      "errors": 0
+    },
+    "after": {
+      "correct_local": 6,
+      "fresh_correct_local": 5,
+      "fresh_count": 6,
+      "wrong_local": 0,
+      "operators": [
+        "ge",
+        "gt",
+        "le"
+      ],
+      "correct_deferrals": 2,
+      "teacher_positions": 2950,
+      "errors": 0
+    }
+  }
+}

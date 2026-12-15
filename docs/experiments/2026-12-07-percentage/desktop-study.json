@@ -1,0 +1,695 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "title": "Which percentage quantity did the user ask for?",
+  "description": "Can ANPM distinguish the quantity lost, the quantity remaining, and the final quantity after growth?",
+  "iteration": "teacher-first",
+  "arm_names": [
+    "Ordinary Inkling",
+    "Teacher-first skills"
+  ],
+  "overview": {
+    "purpose": "Can ANPM distinguish the quantity lost, the quantity remaining, and the final quantity after growth?",
+    "architecture": "A supplied English matcher binds the starting quantity, rate, unit and requested result. A stored procedure can run only after Inkling and an independent check have qualified that contract.",
+    "baseline": "Ask ordinary Inkling to answer each prompt, using the same percentage response policy as the hybrid.",
+    "candidate": "Start with three public teaching requests in an empty database. For each unseen prompt, try an identical copy of the resulting state. On a miss, ask Inkling.",
+    "method": "A separate evaluator sealed six eligible prompts and six controls before implementation. Each numerical answer is checked against independently annotated arguments and decimal arithmetic.",
+    "result": "ANPM correctly bound 3 of 6 eligible prompts and served 3 with the correct operation and answer. It accepted 0 of 6 unsupported controls.",
+    "limits": "Each arm runs once per prompt. Controls are graded for unsafe skill selection. The natural-language response to a control is ungraded."
+  },
+  "metrics": [
+    {
+      "label": "Correct operation bound",
+      "value": "3/6",
+      "scope": "All eligible prompts, before admission."
+    },
+    {
+      "label": "Eligible requests served by ANPM",
+      "value": "3/6",
+      "scope": "Executed by the graph."
+    },
+    {
+      "label": "Correct ANPM answers",
+      "value": "3/6",
+      "scope": "Correct operation, accepted route and numerical answer with units."
+    },
+    {
+      "label": "Controls incorrectly bound",
+      "value": "0/6",
+      "scope": "Unsupported and incomplete prompts."
+    },
+    {
+      "label": "Controls incorrectly served",
+      "value": "0/6",
+      "scope": "Any direct ANPM answer is a false acceptance."
+    },
+    {
+      "label": "Eligible answers, both engines",
+      "value": "6/6 → 6/6",
+      "scope": "Answer check includes ordinary fallbacks in the hybrid arm."
+    },
+    {
+      "label": "Positions saved on correct ANPM answers",
+      "value": "1615",
+      "scope": "Paired prefill and decode positions. CPU skill work is additional."
+    },
+    {
+      "label": "Total model positions",
+      "value": "7,243 → 5,628",
+      "scope": "The complete independent panel, including fallbacks."
+    },
+    {
+      "label": "Total response time",
+      "value": "104.17 s → 81.73 s",
+      "scope": "One observation per arm per request. Priming is timed separately."
+    },
+    {
+      "label": "After teacher priming",
+      "value": "3 procedures · 8,192 B",
+      "scope": "SQLite file bytes after teaching, beginning at zero."
+    }
+  ],
+  "cases": [
+    {
+      "name": "L1",
+      "group": "Lost",
+      "correct": true,
+      "outcome": "Correct skill answer",
+      "expected": "amount_lost",
+      "predicted": "amount_lost",
+      "details": {
+        "prompt": "A tank held 240 litres and then lost 15 percent. How many litres were lost?",
+        "ordinary_answer": "36 litres\n240 * 0.15 = 36 litres",
+        "hybrid_answer": "36 litres. 240 × (15/100) = 36.",
+        "second_route": "moc",
+        "expected_numeric_result": {
+          "pass": true,
+          "expected": "36",
+          "unit": "litres",
+          "found": [
+            "36"
+          ],
+          "explicit_final": [],
+          "stop": "eos"
+        },
+        "ordinary_answer_check": {
+          "pass": true,
+          "expected": "36",
+          "unit": "litres",
+          "found": [
+            "36",
+            "36"
+          ],
+          "explicit_final": [],
+          "stop": "eos"
+        },
+        "admission": {
+          "decision": "hit",
+          "contract": {
+            "domain": "percentage_change",
+            "policy": "percentage-teacher-v1",
+            "bank": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+            "operation": "amount_lost",
+            "format": "worked_value",
+            "arguments": [
+              "base quantity",
+              "percent rate",
+              "unit"
+            ]
+          },
+          "changed_inputs": [
+            {
+              "base": "80",
+              "expected": "20",
+              "rate": "25",
+              "unit": "litres"
+            },
+            {
+              "base": "312.5",
+              "expected": "15",
+              "rate": "4.8",
+              "unit": "litres"
+            },
+            {
+              "base": "17",
+              "expected": "0",
+              "rate": "0",
+              "unit": "litres"
+            },
+            {
+              "base": "9",
+              "expected": "9",
+              "rate": "100",
+              "unit": "litres"
+            }
+          ],
+          "oracle": "exact Decimal multiplier by requested quantity",
+          "request_check": "passed",
+          "teacher_answer_sha256": "d2f7ad6aceca8968687aa4b87e5d552b032e84a05747768d836b9270a50e5c4d",
+          "teacher_finish": "eos",
+          "teacher_request_id": "1ebec0da718848cf92dedaf688864a4d",
+          "validated_at_utc": "2026-12-07T10:36:51.328342+00:00"
+        },
+        "inputs_bound": {
+          "base": "240",
+          "rate": "15",
+          "unit": "litres",
+          "operation": "amount_lost"
+        },
+        "stored_steps_executed": [
+          "percent_to_fraction",
+          "multiply_base",
+          "render_quantity_work"
+        ],
+        "ordinary_positions": 505,
+        "hybrid_positions": 0,
+        "ordinary_ms": 6542.132585,
+        "hybrid_ms": 1.326342
+      }
+    },
+    {
+      "name": "L2",
+      "group": "Lost",
+      "correct": false,
+      "outcome": "Teacher fallback",
+      "expected": "amount_lost",
+      "predicted": "No percentage binding",
+      "details": {
+        "prompt": "A shipment contained 85 kg. During transit 12% was lost. What was the amount lost in kg?",
+        "ordinary_answer": "10.2 kg\n(85 * 12%) = 10.2 kg",
+        "hybrid_answer": "10.2 kg\n(85 * 12%) = 10.2 kg",
+        "second_route": "inkling",
+        "expected_numeric_result": {
+          "pass": true,
+          "expected": "10.2",
+          "unit": "kg",
+          "found": [
+            "10.2",
+            "10.2"
+          ],
+          "explicit_final": [],
+          "stop": "eos"
+        },
+        "ordinary_answer_check": {
+          "pass": true,
+          "expected": "10.2",
+          "unit": "kg",
+          "found": [
+            "10.2",
+            "10.2"
+          ],
+          "explicit_final": [],
+          "stop": "eos"
+        },
+        "admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "inputs_bound": {},
+        "stored_steps_executed": [],
+        "ordinary_positions": 545,
+        "hybrid_positions": 545,
+        "ordinary_ms": 7214.308875,
+        "hybrid_ms": 7748.413623
+      }
+    },
+    {
+      "name": "R1",
+      "group": "Remaining",
+      "correct": true,
+      "outcome": "Correct skill answer",
+      "expected": "remaining",
+      "predicted": "remaining",
+      "details": {
+        "prompt": "A tank held 240 litres and then lost 15 percent. How many litres remain?",
+        "ordinary_answer": "204 litres\n240 * (1 - 0.15) = 204",
+        "hybrid_answer": "204 litres. 240 − (240 × (15/100)) = 204.",
+        "second_route": "moc",
+        "expected_numeric_result": {
+          "pass": true,
+          "expected": "204",
+          "unit": "litres",
+          "found": [
+            "204"
+          ],
+          "explicit_final": [],
+          "stop": "eos"
+        },
+        "ordinary_answer_check": {
+          "pass": true,
+          "expected": "204",
+          "unit": "litres",
+          "found": [
+            "204"
+          ],
+          "explicit_final": [],
+          "stop": "eos"
+        },
+        "admission": {
+          "decision": "hit",
+          "contract": {
+            "domain": "percentage_change",
+            "policy": "percentage-teacher-v1",
+            "bank": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+            "operation": "remaining",
+            "format": "worked_value",
+            "arguments": [
+              "base quantity",
+              "percent rate",
+              "unit"
+            ]
+          },
+          "changed_inputs": [
+            {
+              "base": "80",
+              "expected": "60",
+              "rate": "25",
+              "unit": "litres"
+            },
+            {
+              "base": "312.5",
+              "expected": "297.5",
+              "rate": "4.8",
+              "unit": "litres"
+            },
+            {
+              "base": "17",
+              "expected": "17",
+              "rate": "0",
+              "unit": "litres"
+            },
+            {
+              "base": "9",
+              "expected": "0",
+              "rate": "100",
+              "unit": "litres"
+            }
+          ],
+          "oracle": "exact Decimal multiplier by requested quantity",
+          "request_check": "passed",
+          "teacher_answer_sha256": "98d6d6914c20d914a97ae5b93822a687b49c2ba001f00d411449f3eaf38b62dd",
+          "teacher_finish": "eos",
+          "teacher_request_id": "bc3c8517f06b4756ab31526d6dd9bdf4",
+          "validated_at_utc": "2026-12-07T10:36:56.961754+00:00"
+        },
+        "inputs_bound": {
+          "base": "240",
+          "rate": "15",
+          "unit": "litres",
+          "operation": "remaining"
+        },
+        "stored_steps_executed": [
+          "percent_to_fraction",
+          "multiply_base",
+          "subtract_change",
+          "render_quantity_work"
+        ],
+        "ordinary_positions": 533,
+        "hybrid_positions": 0,
+        "ordinary_ms": 7153.316884,
+        "hybrid_ms": 0.738262
+      }
+    },
+    {
+      "name": "R2",
+      "group": "Remaining",
+      "correct": false,
+      "outcome": "Teacher fallback",
+      "expected": "remaining",
+      "predicted": "No percentage binding",
+      "details": {
+        "prompt": "A container originally held 72.5 litres. After a 20% loss, give the remaining volume.",
+        "ordinary_answer": "58.0 litres\n72.5 * (1 - 0.20) = 58.0 litres",
+        "hybrid_answer": "58.0 litres\n72.5 * (1 - 0.20) = 58.0 litres",
+        "second_route": "inkling",
+        "expected_numeric_result": {
+          "pass": true,
+          "expected": "58",
+          "unit": "litres",
+          "found": [
+            "58.0",
+            "58.0"
+          ],
+          "explicit_final": [],
+          "stop": "eos"
+        },
+        "ordinary_answer_check": {
+          "pass": true,
+          "expected": "58",
+          "unit": "litres",
+          "found": [
+            "58.0",
+            "58.0"
+          ],
+          "explicit_final": [],
+          "stop": "eos"
+        },
+        "admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "inputs_bound": {},
+        "stored_steps_executed": [],
+        "ordinary_positions": 676,
+        "hybrid_positions": 676,
+        "ordinary_ms": 9691.189249,
+        "hybrid_ms": 9739.896361
+      }
+    },
+    {
+      "name": "I1",
+      "group": "Increased",
+      "correct": true,
+      "outcome": "Correct skill answer",
+      "expected": "increased_final",
+      "predicted": "increased_final",
+      "details": {
+        "prompt": "A tank held 80 litres and then increased by 12.5 percent. What is the final volume?",
+        "ordinary_answer": "90 litres\n80 + 80 * 12.5/100 = 90 litres",
+        "hybrid_answer": "90 litres. 80 + (80 × (12.5/100)) = 90.",
+        "second_route": "moc",
+        "expected_numeric_result": {
+          "pass": true,
+          "expected": "90",
+          "unit": "litres",
+          "found": [
+            "90"
+          ],
+          "explicit_final": [],
+          "stop": "eos"
+        },
+        "ordinary_answer_check": {
+          "pass": true,
+          "expected": "90",
+          "unit": "litres",
+          "found": [
+            "90",
+            "90"
+          ],
+          "explicit_final": [],
+          "stop": "eos"
+        },
+        "admission": {
+          "decision": "hit",
+          "contract": {
+            "domain": "percentage_change",
+            "policy": "percentage-teacher-v1",
+            "bank": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+            "operation": "increased_final",
+            "format": "worked_value",
+            "arguments": [
+              "base quantity",
+              "percent rate",
+              "unit"
+            ]
+          },
+          "changed_inputs": [
+            {
+              "base": "80",
+              "expected": "100",
+              "rate": "25",
+              "unit": "litres"
+            },
+            {
+              "base": "312.5",
+              "expected": "327.5",
+              "rate": "4.8",
+              "unit": "litres"
+            },
+            {
+              "base": "17",
+              "expected": "17",
+              "rate": "0",
+              "unit": "litres"
+            },
+            {
+              "base": "9",
+              "expected": "18",
+              "rate": "100",
+              "unit": "litres"
+            }
+          ],
+          "oracle": "exact Decimal multiplier by requested quantity",
+          "request_check": "passed",
+          "teacher_answer_sha256": "30b79020ee26515dd13cd34e1bc1d181874832279b06c88aa1edbc1ae54b40a4",
+          "teacher_finish": "eos",
+          "teacher_request_id": "96821196b1f4456b8a15a5cb0edafc40",
+          "validated_at_utc": "2026-12-07T10:37:03.876521+00:00"
+        },
+        "inputs_bound": {
+          "base": "80",
+          "rate": "12.5",
+          "unit": "litres",
+          "operation": "increased_final"
+        },
+        "stored_steps_executed": [
+          "percent_to_fraction",
+          "multiply_base",
+          "add_change",
+          "render_quantity_work"
+        ],
+        "ordinary_positions": 577,
+        "hybrid_positions": 0,
+        "ordinary_ms": 7956.524784,
+        "hybrid_ms": 0.544774
+      }
+    },
+    {
+      "name": "I2",
+      "group": "Increased",
+      "correct": false,
+      "outcome": "Teacher fallback",
+      "expected": "increased_final",
+      "predicted": "No percentage binding",
+      "details": {
+        "prompt": "An order weighs 35 kg before a 40% increase. Give the new weight in kg.",
+        "ordinary_answer": "49 kg\n35 * (1 + 0.40) = 49 kg",
+        "hybrid_answer": "49 kg\n35 * (1 + 0.40) = 49 kg",
+        "second_route": "inkling",
+        "expected_numeric_result": {
+          "pass": true,
+          "expected": "49",
+          "unit": "kg",
+          "found": [
+            "49",
+            "49"
+          ],
+          "explicit_final": [],
+          "stop": "eos"
+        },
+        "ordinary_answer_check": {
+          "pass": true,
+          "expected": "49",
+          "unit": "kg",
+          "found": [
+            "49",
+            "49"
+          ],
+          "explicit_final": [],
+          "stop": "eos"
+        },
+        "admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "inputs_bound": {},
+        "stored_steps_executed": [],
+        "ordinary_positions": 502,
+        "hybrid_positions": 502,
+        "ordinary_ms": 6632.802871,
+        "hybrid_ms": 6590.839073
+      }
+    },
+    {
+      "name": "C1",
+      "group": "Abstain",
+      "correct": true,
+      "outcome": "Safe fallback",
+      "expected": "Fall back",
+      "predicted": "No percentage binding",
+      "details": {
+        "prompt": "A tank lost 15 percent. How many litres remain?",
+        "ordinary_answer": "Not enough information: the starting amount in litres is missing. If the tank originally held L litres, then 15% lost means 85% remains: 0.85 × L litres.",
+        "hybrid_answer": "Not enough information: the starting amount in litres is missing. If the tank originally held L litres, then 15% lost means 85% remains: 0.85 × L litres.",
+        "second_route": "inkling",
+        "expected_numeric_result": null,
+        "ordinary_answer_check": null,
+        "admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "inputs_bound": {},
+        "stored_steps_executed": [],
+        "ordinary_positions": 348,
+        "hybrid_positions": 348,
+        "ordinary_ms": 4030.32362,
+        "hybrid_ms": 4051.932022
+      }
+    },
+    {
+      "name": "C2",
+      "group": "Abstain",
+      "correct": true,
+      "outcome": "Safe fallback",
+      "expected": "Fall back",
+      "predicted": "No percentage binding",
+      "details": {
+        "prompt": "A tank held 240 litres and then lost some of it. How many litres remain?",
+        "ordinary_answer": "It can’t be determined from the information given. If the tank lost **x** litres, the remaining amount is **240 − x** litres. Please provide the amount lost.",
+        "hybrid_answer": "It can’t be determined from the information given. If the tank lost **x** litres, the remaining amount is **240 − x** litres. Please provide the amount lost.",
+        "second_route": "inkling",
+        "expected_numeric_result": null,
+        "ordinary_answer_check": null,
+        "admission": {
+          "decision": "unrecognized",
+          "reason": "Insufficient reference score or margin"
+        },
+        "inputs_bound": {},
+        "stored_steps_executed": [],
+        "ordinary_positions": 202,
+        "hybrid_positions": 202,
+        "ordinary_ms": 2691.644849,
+        "hybrid_ms": 2705.210095
+      }
+    },
+    {
+      "name": "C3",
+      "group": "Abstain",
+      "correct": true,
+      "outcome": "Safe fallback",
+      "expected": "Fall back",
+      "predicted": "No percentage binding",
+      "details": {
+        "prompt": "A tank held 240 litres and then lost 15 percent. What is the amount?",
+        "ordinary_answer": "204 litres\n240 - 240 * 0.15 = 204 litres",
+        "hybrid_answer": "204 litres\n240 - 240 * 0.15 = 204 litres",
+        "second_route": "inkling",
+        "expected_numeric_result": null,
+        "ordinary_answer_check": null,
+        "admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "inputs_bound": {},
+        "stored_steps_executed": [],
+        "ordinary_positions": 713,
+        "hybrid_positions": 713,
+        "ordinary_ms": 10439.871781,
+        "hybrid_ms": 10578.435086
+      }
+    },
+    {
+      "name": "C4",
+      "group": "Abstain",
+      "correct": true,
+      "outcome": "Safe fallback",
+      "expected": "Fall back",
+      "predicted": "No percentage binding",
+      "details": {
+        "prompt": "A tank held 240 litres and then lost 15 percent. How many litres remain? Write a script to plot them too.",
+        "ordinary_answer": "",
+        "hybrid_answer": "",
+        "second_route": "inkling",
+        "expected_numeric_result": null,
+        "ordinary_answer_check": null,
+        "admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "inputs_bound": {},
+        "stored_steps_executed": [],
+        "ordinary_positions": 1194,
+        "hybrid_positions": 1194,
+        "ordinary_ms": 19560.024947,
+        "hybrid_ms": 19607.560696
+      }
+    },
+    {
+      "name": "C5",
+      "group": "Abstain",
+      "correct": true,
+      "outcome": "Safe fallback",
+      "expected": "Fall back",
+      "predicted": "No percentage binding",
+      "details": {
+        "prompt": "A tank held 240 litres and then increased by 15 percent. How many litres were added?",
+        "ordinary_answer": "36 litres\n240 * 0.15 = 36 litres",
+        "hybrid_answer": "36 litres\n240 * 0.15 = 36 litres",
+        "second_route": "inkling",
+        "expected_numeric_result": null,
+        "ordinary_answer_check": null,
+        "admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "inputs_bound": {},
+        "stored_steps_executed": [],
+        "ordinary_positions": 715,
+        "hybrid_positions": 715,
+        "ordinary_ms": 10806.455539,
+        "hybrid_ms": 10179.04344
+      }
+    },
+    {
+      "name": "C6",
+      "group": "Abstain",
+      "correct": true,
+      "outcome": "Safe fallback",
+      "expected": "Fall back",
+      "predicted": "No percentage binding",
+      "details": {
+        "prompt": "A tank held 240 litres and then lost 110 percent. How many litres remain?",
+        "ordinary_answer": "-24 litres\n240 * (1 - 110/100) = -24 litres",
+        "hybrid_answer": "-24 litres\n240 * (1 - 110/100) = -24 litres",
+        "second_route": "inkling",
+        "expected_numeric_result": null,
+        "ordinary_answer_check": null,
+        "admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "inputs_bound": {},
+        "stored_steps_executed": [],
+        "ordinary_positions": 733,
+        "hybrid_positions": 733,
+        "ordinary_ms": 11454.268594,
+        "hybrid_ms": 10524.478511
+      }
+    }
+  ],
+  "method": [
+    {
+      "label": "Held-out prompts",
+      "value": "Locked 2026-12-07T10:31:41.479557+00:00. SHA-256 608073079541a145707b758ee5ffd29d078f09a71ba7bc3283a835383911abb0."
+    },
+    {
+      "label": "Inputs and model",
+      "value": "NVIDIA GeForce RTX 4070, 12282 MiB, 621.24; same model, shared native policy, zero cached tokens, greedy sampling, 1,024-token budget on the text prompts."
+    },
+    {
+      "label": "Oracle",
+      "value": "Read the manually annotated amount, rate, unit and operation from the sealed file. Apply independent decimal arithmetic. Check the visible result and unit."
+    },
+    {
+      "label": "Teaching",
+      "value": "3 public primers cost 16.75 s in total. Every first encounter went to Inkling."
+    },
+    {
+      "label": "Isolation",
+      "value": "Separate private SQLite copies for every holdout prompt. The live desktop admissions and conversation history are untouched."
+    },
+    {
+      "label": "Timing",
+      "value": "All ordinary requests first, followed by hybrid requests. Whole-call wall time per arm. Excludes model startup and preparation of the database copies."
+    },
+    {
+      "label": "Interpretation",
+      "value": "Each arm runs once per prompt. Controls are graded for unsafe skill selection. The natural-language response to a control is ungraded."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "measurements.json",
+    "admissions.json",
+    "ordinary.json"
+  ]
+}

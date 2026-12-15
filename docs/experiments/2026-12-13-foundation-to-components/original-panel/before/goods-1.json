@@ -1,0 +1,272 @@
+{
+  "id": "6f799278cb244215917faa165c3ae6dd",
+  "created_at": "2026-12-13T14:11:59.971+09:00",
+  "prompt": "Build a Python CLI for candle sales with a fictional 8.25% add-on tax. The user enters a unit price in cents and a quantity. Print tax then total. Round tax once on the line to the nearest cent, half up.",
+  "instant": "2026-12-13T05:11:59.971585+00:00",
+  "clock_source": "live",
+  "default_zone": "Asia/Tokyo",
+  "variant": "goods_app",
+  "artifact_sha256": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+  "graph": {
+    "primitives": {}
+  },
+  "training_junctions": [],
+  "new_junctions": [],
+  "route": "moc",
+  "accepted": true,
+  "answer": "```python\n#!/usr/bin/env python3\n\"\"\"Receipt for candle sales. Amounts are integer cents. Verified rates span 0 to 10,000 basis points.\"\"\"\nimport sys\n\nfields = ('unit_price_cents', 'quantity')\nlabels = ('tax', 'total')\n\ndef calculate(unit_price_cents, quantity):\n    price = unit_price_cents\n    rate = 825\n    subtotal = (price * quantity)\n    tax = (((subtotal * rate) + 5000) // 10000)\n    total = (subtotal + (((subtotal * rate) + 5000) // 10000))\n    return (tax, total,)\n\nif __name__ == '__main__':\n    tokens = sys.argv[1:]\n    if len(tokens) != len(fields):\n        sys.exit('usage: ' + ' '.join(fields))\n    if any(not text.isascii() or not (text[1:] if text.startswith('-') else text).isdecimal() for text in tokens):\n        sys.exit('expected unsigned decimal integers')\n    values = tuple(map(int, tokens))\n    if any(value < 0 for value in values):\n        sys.exit('expected nonnegative values')\n    outputs = calculate(*values)\n    if len(labels) != len(outputs):\n        sys.exit('result count mismatch')\n    for label, value in zip(labels, outputs):\n        print(f'{label}={value}')\n```",
+  "reason": null,
+  "bindings": {},
+  "router_work": {},
+  "program": [
+    "math",
+    "economics",
+    "python"
+  ],
+  "candidate_program": [],
+  "prompt_rows": 0,
+  "decode_rows": 0,
+  "stages": [
+    {
+      "name": "goods_bind",
+      "label": "Bind the component lesson or application specification",
+      "status": "ok",
+      "details": {
+        "kind": null,
+        "spec": {
+          "good": "candle",
+          "rate": 825,
+          "outputs": [
+            "tax",
+            "total"
+          ]
+        },
+        "reason": null
+      },
+      "elapsed_us": 1377.496
+    },
+    {
+      "name": "goods_math",
+      "label": "Use math component",
+      "status": "executed",
+      "details": {
+        "root": "math",
+        "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+        "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+        "source_id": "52e6adc9a0ddb202b8997d19fc8fbce62a6c8e3b6843071d44728b514ac4b941",
+        "arithmetic_sharing": {
+          "code_bytes": 3,
+          "operations": 1,
+          "references": 0
+        }
+      },
+      "elapsed_us": 681.64
+    },
+    {
+      "name": "goods_economics",
+      "label": "Use economics component",
+      "status": "executed",
+      "details": {
+        "root": "economics",
+        "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+        "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+        "source_id": "d125275eccebd32b905ace1898691d01b979c0806e8fcc928fb3ba37ffc5d185",
+        "arithmetic_sharing": {
+          "code_bytes": 24,
+          "operations": 7,
+          "references": 0
+        }
+      },
+      "elapsed_us": 0.734
+    },
+    {
+      "name": "goods_python",
+      "label": "Use python component",
+      "status": "executed",
+      "details": {
+        "root": "python",
+        "graph_id": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032",
+        "claim_id": "a10cb0269e344540d809be9757e2723882bde03ff55eb8d80643bd9375a6f9b2",
+        "source_id": "646d06c4f49ea381e997f74f043be47d10e43e78b0b4024f59fff0ab8c9d37f2"
+      },
+      "elapsed_us": 0.418
+    },
+    {
+      "name": "goods_link",
+      "label": "Connect typed outputs to the requested app",
+      "status": "executed",
+      "details": {
+        "links": [
+          {
+            "source": "input:unit_price_cents",
+            "port": "price",
+            "target": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e"
+          },
+          {
+            "source": "input:quantity",
+            "port": "quantity",
+            "target": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e"
+          },
+          {
+            "source": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "port": "subtotal",
+            "target": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e"
+          },
+          {
+            "source": "spec:fixed_rate",
+            "port": "rate",
+            "target": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e"
+          },
+          {
+            "source": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "port": "tax",
+            "target": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032"
+          },
+          {
+            "source": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "port": "total",
+            "target": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032"
+          }
+        ],
+        "outputs": [
+          "tax",
+          "total"
+        ]
+      },
+      "elapsed_us": 0.585
+    },
+    {
+      "name": "admission",
+      "label": "Compose the requested Python app",
+      "status": "ok",
+      "details": {
+        "decision": "hit",
+        "component_count": 3
+      },
+      "elapsed_us": 3.067
+    },
+    {
+      "name": "conversation",
+      "label": "Resolve conversation context",
+      "status": "ok",
+      "details": {
+        "id": "432d6ebebae043b69cc7bfe6948bebc5",
+        "turn": 1,
+        "before": {},
+        "after": {},
+        "committed": false,
+        "steps": [
+          {
+            "kind": "ordinary",
+            "question": "Build a Python CLI for candle sales with a fictional 8.25% add-on tax. The user enters a unit price in cents and a quantity. Print tax then total. Round tax once on the line to the nearest cent, half up.",
+            "route": "moc"
+          }
+        ],
+        "clarification": null,
+        "prior_turns_sent_to_teacher": [],
+        "explanation_subject": null
+      },
+      "elapsed_us": 2234.59
+    }
+  ],
+  "foreground_teacher_calls": [],
+  "skill": "goods_app",
+  "goods_app": {
+    "roots": [
+      {
+        "root": "math",
+        "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+        "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+        "source_id": "52e6adc9a0ddb202b8997d19fc8fbce62a6c8e3b6843071d44728b514ac4b941",
+        "arithmetic_sharing": {
+          "code_bytes": 3,
+          "operations": 1,
+          "references": 0
+        }
+      },
+      {
+        "root": "economics",
+        "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+        "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+        "source_id": "d125275eccebd32b905ace1898691d01b979c0806e8fcc928fb3ba37ffc5d185",
+        "arithmetic_sharing": {
+          "code_bytes": 24,
+          "operations": 7,
+          "references": 0
+        }
+      },
+      {
+        "root": "python",
+        "graph_id": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032",
+        "claim_id": "a10cb0269e344540d809be9757e2723882bde03ff55eb8d80643bd9375a6f9b2",
+        "source_id": "646d06c4f49ea381e997f74f043be47d10e43e78b0b4024f59fff0ab8c9d37f2"
+      }
+    ],
+    "links": [
+      {
+        "source": "input:unit_price_cents",
+        "port": "price",
+        "target": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e"
+      },
+      {
+        "source": "input:quantity",
+        "port": "quantity",
+        "target": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e"
+      },
+      {
+        "source": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+        "port": "subtotal",
+        "target": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e"
+      },
+      {
+        "source": "spec:fixed_rate",
+        "port": "rate",
+        "target": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e"
+      },
+      {
+        "source": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+        "port": "tax",
+        "target": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032"
+      },
+      {
+        "source": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+        "port": "total",
+        "target": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032"
+      }
+    ],
+    "source": "#!/usr/bin/env python3\n\"\"\"Receipt for candle sales. Amounts are integer cents. Verified rates span 0 to 10,000 basis points.\"\"\"\nimport sys\n\nfields = ('unit_price_cents', 'quantity')\nlabels = ('tax', 'total')\n\ndef calculate(unit_price_cents, quantity):\n    price = unit_price_cents\n    rate = 825\n    subtotal = (price * quantity)\n    tax = (((subtotal * rate) + 5000) // 10000)\n    total = (subtotal + (((subtotal * rate) + 5000) // 10000))\n    return (tax, total,)\n\nif __name__ == '__main__':\n    tokens = sys.argv[1:]\n    if len(tokens) != len(fields):\n        sys.exit('usage: ' + ' '.join(fields))\n    if any(not text.isascii() or not (text[1:] if text.startswith('-') else text).isdecimal() for text in tokens):\n        sys.exit('expected unsigned decimal integers')\n    values = tuple(map(int, tokens))\n    if any(value < 0 for value in values):\n        sys.exit('expected nonnegative values')\n    outputs = calculate(*values)\n    if len(labels) != len(outputs):\n        sys.exit('result count mismatch')\n    for label, value in zip(labels, outputs):\n        print(f'{label}={value}')\n",
+    "filename": "candle-receipt.py",
+    "cli_actions": [
+      "ARGS",
+      "ARITY",
+      "PARSE",
+      "NATURAL",
+      "APPLY",
+      "LABEL"
+    ]
+  },
+  "route_kind": "anpm_only",
+  "execution_route": "ANPM only",
+  "admission": {
+    "decision": "hit",
+    "component_count": 3
+  },
+  "elapsed_ms": 2.236376,
+  "conversation": {
+    "id": "432d6ebebae043b69cc7bfe6948bebc5",
+    "turn": 1,
+    "before": {},
+    "after": {},
+    "committed": false,
+    "steps": [
+      {
+        "kind": "ordinary",
+        "question": "Build a Python CLI for candle sales with a fictional 8.25% add-on tax. The user enters a unit price in cents and a quantity. Print tax then total. Round tax once on the line to the nearest cent, half up.",
+        "route": "moc"
+      }
+    ],
+    "clarification": null,
+    "prior_turns_sent_to_teacher": [],
+    "explanation_subject": null
+  }
+}

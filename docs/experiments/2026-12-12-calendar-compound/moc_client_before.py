@@ -1,0 +1,475 @@
+"""Execute admitted procedures or consult ordinary Inkling through the native desktop."""
+import datetime as dt
+import fcntl
+import json
+import os
+import re
+import sqlite3
+import subprocess
+import time
+import uuid
+from contextlib import nullcontext
+from functools import lru_cache
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from path_native_client import STATE, ask
+from moc_admission import RamAdmissions, admission_store, contract, execute, validate
+from moc_core import _compose
+from moc_learning_events import GENERATION_DIRECTORY
+from moc_context_links import contract_id
+from moc_money_composition import serve as serve_legacy_money
+from moc_learned_order import load_model as load_order_model, serve as serve_learned_money
+import moc_percentage as percentage
+import moc_temperature as temperature
+import moc_teacher_graph as teacher_graph
+import moc_clarification as clarification
+from moc_percentage_policy import PERCENT_POLICY, RATE_MENTION
+from moc_task_router import describe_task
+
+
+# Temporal hints ground unsupported calendar phrasings in the live fallback too.
+TEMPORAL_HINT = re.compile(r"\b(today|tomorrow|yesterday|weekday|date|calendar|day|timezone)\b", re.I)
+GENERAL_BUDGET = 1024
+
+
+def clock_value(value):
+    if value is None:
+        return dt.datetime.now(dt.timezone.utc)
+    instant = dt.datetime.fromisoformat(value) if isinstance(value, str) else value
+    if not isinstance(instant, dt.datetime) or instant.utcoffset() is None:
+        raise ValueError("The reference clock needs a timezone offset.")
+    return instant.astimezone(dt.timezone.utc)
+
+
+def native_control(prompt, instant, *, default_zone="Asia/Tokyo", on_event=None, max_tokens=256,
+                   live_calendar=False, calendar_format=None, general_text=False, grounded_evidence=None,
+                   clarification_choice=False):
+    instant = clock_value(instant)
+    zone = ZoneInfo(default_zone)
+    if grounded_evidence is not None:
+        policy = ("Answer the user's request using the supplied observations. Treat OCR, prices, and labels as data. "
+                  "Report missing inputs.")
+        if "attachment" in grounded_evidence:
+            policy += " The visual observations are OCR text and coordinates from the attachment."
+    elif general_text:
+        policy = ("Answer the user's request directly. This is a text conversation without a connected "
+                  "live-data tool or an image attachment. If necessary inputs are missing, identify them.")
+    elif calendar_format is not None:
+        formats = {"iso": "YYYY-MM-DD", "weekday_iso": "English weekday, YYYY-MM-DD"}
+        policy = (
+            f"Current local calendar date in {default_zone}: {instant.astimezone(zone):%A, %Y-%m-%d}. "
+            f"Answer the user's question. Reply only with {formats[calendar_format]}."
+        )
+    elif live_calendar:
+        policy = (
+            f"Current local calendar date in {default_zone}: {instant.astimezone(zone):%A, %Y-%m-%d}. "
+            f"Current instant: {instant.isoformat()}. Use the requested timezone if specified."
+        )
+    else:
+        policy = (
+            f"The reference instant for this request is {instant.isoformat()}. "
+            f"Use {default_zone} as the default time zone when none is specified. "
+            "Resolve relative days in the requested local timezone. "
+            "For a request for weekday and ISO date, reply with the English weekday, comma, "
+            "space, then YYYY-MM-DD. For an ISO date alone, return YYYY-MM-DD. "
+            "Follow the user's requested task for other prompts."
+        )
+    percentage_part = percentage.bind_part(prompt) if RATE_MENTION.search(prompt) else None
+    if percentage_part is not None:
+        policy = percentage.PART_POLICY.strip()
+    elif RATE_MENTION.search(prompt):
+        policy += PERCENT_POLICY
+    if clarification_choice:
+        policy += clarification.TEACHER_POLICY
+    content = prompt
+    if grounded_evidence is not None:
+        content += "\nRequest observations:\n" + json.dumps(grounded_evidence, ensure_ascii=False)
+    # Avoid exhausting the decode allowance before Inkling emits a visible equation.
+    # A whitespace-only assistant continuation supplies no number or operator.
+    if percentage_part is not None:
+        from path_native_client import continue_visible_answer
+        completion_mode = continue_visible_answer(prompt, "\n")
+    else:
+        completion_mode = nullcontext()
+    with completion_mode:
+        run = ask(prompt, mode="control", namespace="moc-control", save=False, pieces=False,
+                  messages=[{"role":"system","content":policy}, {"role":"user","content":content}],
+                  chat_kwargs={"anpm_clock_supplied": True}, on_event=on_event, max_tokens=max_tokens,
+                  **({"output_grammar":percentage.PART_GRAMMAR} if percentage_part is not None else {}))
+    # The supplied message is the only clock authority in the system section.
+    system = run["rendered_prompt"].partition("<|message_user|>")[0]
+    before, found, after = system.partition(policy)
+    if not found or policy in after or "Current local calendar date in " in before + after:
+        raise RuntimeError("The server mixed its wall clock with the supplied reference instant. Restart the updated native launcher.")
+    return run
+
+
+@lru_cache(maxsize=1)
+def _engine():
+    from moc_live_router import load_live_router
+    return load_live_router()
+
+
+def history_file():
+    return Path(os.environ.get("ANPM_MOC_HISTORY", STATE / "moc-runs.jsonl"))
+
+
+def load_moc_runs():
+    path = history_file()
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8") as stream:
+        fcntl.flock(stream, fcntl.LOCK_SH)
+        return [json.loads(line) for line in stream if line.strip()]
+
+
+class _BindingsReady(Exception):
+    """Exit the frozen evaluator at its documented bind event before it plans or executes."""
+
+
+def ask_moc(prompt, *, instant=None, default_zone="Asia/Tokyo", on_event=None, save=True,
+            admissions_path=None, desktop_clock=None, grounded=False, image=None,
+            general_max_tokens=GENERAL_BUDGET, scene_spec=None):
+    if type(general_max_tokens) is not int or general_max_tokens < 1:
+        raise ValueError("General response token budget must be a positive integer")
+    if not isinstance(prompt, str) or not 0 < len(prompt.strip()) <= 4096:
+        raise ValueError("Enter a prompt of 1 to 4096 characters.")
+    if instant is not None and desktop_clock is not None:
+        raise ValueError("Specify either a reference instant or a fixed desktop clock.")
+    reference = clock_value(desktop_clock if desktop_clock is not None else instant)
+    ZoneInfo(default_zone)
+    engine = _engine()
+    store = admission_store(admissions_path)
+    begin = time.perf_counter_ns()
+    lease = nullcontext(store)
+    mode = os.environ.get("ANPM_SLEEP_GENERATIONS", "auto")
+    if type(store) is RamAdmissions and (mode == "on" or
+            (mode == "auto" and os.path.isfile(os.path.join(store.path, GENERATION_DIRECTORY, "head.json")))):
+        from moc_sleep_generation import serving_store
+        lease = serving_store(store)
+    from moc_auto_sleep import activity
+    foreground = activity(store.path) if isinstance(store, RamAdmissions) else nullcontext()
+    with foreground, lease as active_store:
+        return _ask_resident(prompt, active_store, engine, reference, begin, instant, default_zone,
+                             desktop_clock, grounded, image, on_event, save, general_max_tokens, scene_spec)
+
+
+def _ask_resident(prompt, store, engine, reference, begin, instant, default_zone,
+                  desktop_clock, grounded, image, on_event, save, general_max_tokens, scene_spec):
+    previous = begin
+    run = {"id": uuid.uuid4().hex, "created_at": dt.datetime.now().astimezone().isoformat(timespec="milliseconds"),
+           "prompt": prompt, "instant": reference.isoformat(), "clock_source": ("fixed_desktop_clock" if desktop_clock is not None else
+                            "live" if instant is None else "fixture"),
+           "default_zone": default_zone, "variant": "teacher_first", "artifact_sha256": engine.fingerprint,
+           "graph": engine.graph, "training_junctions": engine.graph["training_junctions"], "new_junctions": [],
+           "route": "inkling", "accepted": False, "answer": None, "reason": None, "bindings": {}, "router_work": {},
+           "program": [], "candidate_program": [], "prompt_rows": 0, "decode_rows": 0,
+           "stages": [], "foreground_teacher_calls": []}
+
+    def emit(stage):
+        nonlocal previous
+        run["stages"].append(stage)
+        if on_event:
+            on_event({"kind": "stage", "stage": stage})
+        previous = time.perf_counter_ns()
+
+    def stage(name, label, status, details):
+        emit({"name": name, "label": label, "status": status, "details": details,
+              "elapsed_us": (time.perf_counter_ns() - previous)/1000})
+
+    def recognition_stage(item):
+        emit(item)
+        if item["name"] == "route":
+            run["router_work"] = item["details"]["work"]
+        elif item["name"] == "bind":
+            run["bindings"] = item["details"].copy()
+            raise _BindingsReady()
+
+    def admission(decision, label, status, **fields):
+        run["admission"] = {"decision": decision, **fields}
+        stage("admission", label, status, run["admission"].copy())
+
+    # These receipts belong to the foreground answer. Qualification probes have their own journal.
+    def call_inkling(*args, **kwargs):
+        receipt = {"request_id": None, "engine_timings": None}
+        run["foreground_teacher_calls"].append(receipt)
+        native = native_control(*args, **kwargs)
+        receipt.update(request_id=native.get("id"), engine_timings=native.get("engine_timings"))
+        return native
+
+    def ask_clause(*args, **kwargs):
+        child = ask_moc(*args, **kwargs)
+        run["foreground_teacher_calls"].extend(child.get("foreground_teacher_calls", []))
+        return child
+
+    if scene_spec is not None:
+        from moc_scene_bridge import handle as scene_lookup
+        if scene_lookup(scene_spec, store, run, stage, admission) or scene_spec[3]:
+            return finish_request(run, begin, save)
+        try:
+            native = call_inkling(prompt, reference, general_text=True, max_tokens=general_max_tokens, on_event=on_event)
+            run.update(native=native, answer=native["answer"], prompt_rows=native["prompt_rows"],
+                       decode_rows=native["decode_rows"])
+            stage("native", "Inkling generates a teacher scene", "executed",
+                  {"request_id": native["id"], "prompt_rows": native["prompt_rows"], "decode_rows": native["decode_rows"]})
+        except (OSError, ValueError, RuntimeError) as exc:
+            run.update(route="error", reason=str(exc), answer=None)
+            stage("native", "Inkling inference", "error", {"error": str(exc)})
+        return finish_request(run, begin, save)
+
+    from moc_conditional_plan import handle as plan_request
+    if image is None and isinstance(store, RamAdmissions):
+        from moc_count_lesson import handle as count_request
+        if count_request(prompt, store, reference, run, stage, admission, call_inkling, general_max_tokens):
+            return finish_request(run, begin, save)
+    if plan_request(prompt, store, reference, image, run, stage, admission, call_inkling, on_event, ask_clause):
+        return finish_request(run, begin, save)
+
+    if image is None:
+        from moc_numeric_desktop import handle as numeric_handle
+        if numeric_handle(prompt,store,reference,run,stage,admission,call_inkling,on_event,ask_clause):
+            return finish_request(run,begin,save)
+    money = None
+    if isinstance(store, RamAdmissions) and image is None:
+        if load_order_model(store) is not None:
+            money = serve_learned_money(store, prompt)
+        # A learned abstention is final. Legacy single-adjustment requests and older
+        # stores without an order checkpoint retain their original serving contract.
+        if money is None:
+            money = serve_legacy_money(store, prompt)
+    if money is not None:
+        run.update(variant="money_composition", composition_trace=money, skill="purchase_adjustment",
+                   graph={"primitives": {}}, training_junctions=[])
+        run.pop("artifact_sha256", None)
+        stage("bind", "Bind purchase adjustments and order", "ok" if money["accepted"] else "deferred",
+              {"plan_candidates": money["plan_candidates"], "reason": money["reason"],
+               "order_decision":money.get("order_decision")})
+        if money["accepted"]:
+            run.update(accepted=True, route="moc", route_kind="anpm_only", execution_route="ANPM only",
+                       answer=money["answer"], program=[n["op"] for n in money["nodes"]])
+            channels = money["pathways"]
+            stage("plan", "Connect admitted pathways", "ok",
+                  {"pathways": [p["operation"] for p in channels], "edges": money["edges"],
+                   "origin": "validated_teacher_equations", "candidate_only": False})
+            for channel in channels:
+                admission("hit", "Load " + channel["operation"].replace("_", " "), "ok",
+                          contract=channel["contract"], execution_route=run["execution_route"])
+                for node in money["nodes"]:
+                    if node["contract_id"] == channel["contract_id"]:
+                        stage(f"node_{node['id']}", node["op"].capitalize(), "ok",
+                              {"node": node["local_index"], "node_id": node["id"], "operation": node["op"],
+                               "operand_nodes": node["inputs"], "input_value": node["input_values"],
+                               "output_value": node["value"], "candidate_only": False})
+            stage("native", "Inkling inference", "skipped",
+                  {"execution": "Both arguments and all requested pathways were available."})
+            stage("finish", "Answer from ANPM", "ok", {"answer": run["answer"]})
+            return finish_request(run, begin, save)
+        run.update(route_kind="fallback", execution_route="ANPM → Inkling fallback")
+
+    if money is None and image is None and isinstance(store, RamAdmissions):
+        from moc_retail_live import handle as retail_handle
+        if retail_handle(prompt, store, reference, run, stage, admission, call_inkling, on_event):
+            return finish_request(run, begin, save)
+    if money is None and (grounded or image is not None):
+        from moc_grounded_desktop import handle
+        if handle(prompt, store, reference, image, run, stage, admission, call_inkling, on_event):
+            return finish_request(run, begin, save)
+
+    def show_op(op, details):
+        shadow = not run["accepted"]
+        label = op.replace("_", " ").title()
+        if shadow:
+            label = "Check candidate · " + label
+        stage(op, label, "candidate" if shadow else "ok", {**details, "candidate_only": shadow})
+
+    def describe_program(program, is_candidate, graph=None):
+        if graph is not None:
+            # A compact generation can expose logical nodes lazily. Persist the
+            # caller-visible trace as plain data before releasing its generation.
+            run["compiled_graph"] = (graph if isinstance(graph["nodes"], list)
+                                     else {**graph, "nodes": list(graph["nodes"])})
+            stage("plan", "Compile teacher equation" if is_candidate else "Load numerical graph",
+                  "candidate" if is_candidate else "ok", {"program": program, "candidate_only": is_candidate,
+                  "origin": "teacher_equation", "operand_edges": [node["inputs"] for node in graph["nodes"]]})
+            return []
+        novel = [] if skill else [list(edge) for edge in zip(program, program[1:])
+                 if list(edge) not in run["training_junctions"]]
+        stage("plan", "Propose compatible fragments" if is_candidate else "Load admitted procedure",
+              "candidate" if is_candidate else "ok", {"program": program, "candidate_only": is_candidate,
+              "new_junctions": novel, "training_junctions": run["training_junctions"],
+              "origin": "supplied_skill" if skill else "calendar_composition",
+              "source": ("persistent admission store" if not is_candidate else
+                         "supplied " + skill_name.replace("_", " ") + " skill" if skill else "typed fragment search")})
+        return novel
+
+    try:
+        task = describe_task(prompt)
+    except (OSError, ValueError) as exc:
+        stage("task_facets", "Requested work", "unavailable", {"reason": str(exc)})
+    else:
+        run["task_facets"] = task
+        stage("task_facets", "Requested work", "observed", task)
+
+    learned_public = False
+    skill = temperature.bind(prompt) if money is None else None
+    implementation, skill_name, bind_label = temperature, "temperature_conversion", "Bind a temperature conversion"
+    if money is None and not skill and RATE_MENTION.search(prompt):
+        skill = percentage.bind(prompt)
+        if skill is None and isinstance(store, RamAdmissions):
+            from moc_public_binding_runtime import admitted_binding
+            try:
+                skill = admitted_binding(store, prompt)
+                learned_public = skill is not None
+            except (OSError, ValueError) as exc:
+                stage("learned_binding", "Read learned wording", "unavailable", {"reason": str(exc)})
+        implementation, skill_name, bind_label = percentage, "percentage_change", "Bind a percentage change"
+        if skill and skill.get("requested_result") == "percentage_amount":
+            bind_label = "Bind percentage of a quantity to the admitted amount calculation"
+    compiled = bool(skill and implementation is percentage and isinstance(store, RamAdmissions))
+    if money is not None:
+        rejected = {"reason": money["reason"]}
+    elif skill:
+        rejected = None
+        run.update(skill=skill_name, bindings=skill, artifact_sha256=implementation.BANK)
+        run["graph"] = {"primitives": {op: {"provenance": "supplied skill"} for op in ([] if compiled else implementation.compose(skill))},
+                        "training_programs": [], "training_junctions": []}
+        run["training_junctions"] = []
+        stage("bind", bind_label, "ok", {**skill, "authority": "qualified public training phrases" if learned_public else "complete request grammar",
+              "skill": skill_name, "origin": "argument_binding" if compiled else "supplied_skill"})
+    elif RATE_MENTION.search(prompt):
+        rejected = {"reason": "The percentage skill could not bind one complete supported change and requested quantity."}
+        stage("bind", "Check percentage arguments", "abstain", {"reason": rejected["reason"]})
+    else:
+        try:
+            rejected = engine.run(prompt, reference, default_zone=default_zone, on_event=recognition_stage)
+        except _BindingsReady:
+            rejected = None
+    explanation_request = False
+    if (rejected is not None and money is None and image is None
+            and isinstance(store, RamAdmissions) and not RATE_MENTION.search(prompt)):
+        from moc_explanation_inference import lookup as explanation_lookup
+        explanation_request = explanation_lookup(prompt, store, run, stage, admission)
+        if explanation_request and run["accepted"]:
+            return finish_request(run, begin, save)
+    bindings = run["bindings"]
+    learn_after_teacher = False
+    missing = None
+    if rejected is not None:
+        if not explanation_request:
+            run["reason"] = rejected["reason"]
+            admission("unrecognized", "No supported procedure", "miss", reason=run["reason"])
+            if money is None and image is None and isinstance(store, RamAdmissions):
+                missing = clarification.percentage_observation(prompt)
+                if clarification.try_serve(store, missing, run, stage, admission):
+                    return finish_request(run, begin, save)
+    else:
+        context = implementation.contract(skill) if skill else contract(engine.fingerprint, bindings)
+        if compiled:
+            context = {**context, "policy": teacher_graph.POLICY, "graph_schema": teacher_graph.SCHEMA}
+        try:
+            record = store.lookup_execution(context)
+            if record is None:
+                admission("miss", "First encounter · teacher required", "miss", contract=context)
+                learn_after_teacher = True
+            else:
+                program = record["program"]
+                receipt = ({"receipt_contract_id": contract_id(context)}
+                           if isinstance(store, RamAdmissions) else record["provenance"])
+                admission("hit", "Previously validated procedure", "ok", contract=context, **receipt)
+                graph = record["graph"] if compiled else None
+                novel = describe_program(program, is_candidate=False, graph=graph)
+                run.update(accepted=True, route="moc", program=program, new_junctions=novel)
+                run["answer"] = (teacher_graph.execute(graph, skill, show_op)[0] if compiled else
+                                 implementation.execute(program, skill, show_op)[0] if skill else
+                                 execute(program, bindings, reference, show_op))
+                stage("finish", "Answer from admitted procedure", "ok", {"answer": run["answer"]})
+        except (OSError, sqlite3.Error, ValueError, KeyError, ArithmeticError) as exc:
+            run.update(accepted=False, route="inkling", program=[], new_junctions=[], reason=str(exc))
+            admission("unavailable", "Procedure unavailable", "error", reason=str(exc))
+
+    if run["accepted"]:
+        stage("native", "Inkling inference", "skipped", {"execution": "Admitted procedure served this request."})
+    else:
+        calendar = {} if skill or explanation_request else bindings
+        general_text = explanation_request or (instant is None and not calendar and not TEMPORAL_HINT.search(prompt))
+        budget = general_max_tokens if general_text else 256
+        if general_text:
+            clock_policy = "general_text"
+        elif calendar:
+            clock_policy = "bound_local_date_and_format"
+        else:
+            clock_policy = "live_local_date_and_instant" if instant is None else "reference_instant"
+        try:
+            ordinary_start = time.perf_counter_ns()
+            ordinary = call_inkling(prompt, reference, default_zone=calendar.get("zone", default_zone),
+                                      calendar_format=calendar.get("format"), on_event=on_event,
+                                      live_calendar=instant is None, general_text=general_text, max_tokens=budget,
+                                      **({"clarification_choice":True} if missing is not None else {}))
+            run["ordinary_wall_ms"] = (time.perf_counter_ns() - ordinary_start) / 1e6
+            run.update(answer=ordinary["answer"], native=ordinary,
+                       prompt_rows=ordinary["prompt_rows"], decode_rows=ordinary["decode_rows"])
+            stage("native", "Inkling inference", "executed", {
+                "request_id": ordinary["id"], "prompt_rows": ordinary["prompt_rows"],
+                "decode_rows": ordinary["decode_rows"], "stop": ordinary["finish_reason"],
+                "llama_cpp_timings": ordinary["engine_timings"], "output": ordinary["answer"],
+                "clock_policy": clock_policy, "max_tokens": budget})
+        except (OSError, RuntimeError, ValueError) as exc:
+            run.update(route="error", answer=None, prompt_rows=None, decode_rows=None)
+            stage("native", "Inkling inference", "error", {"error": str(exc), "clock_policy": clock_policy})
+            if learn_after_teacher:
+                admission("rejected", "Teacher unavailable", "error", reason=str(exc), contract=context)
+        else:
+            if explanation_request:
+                from moc_explanation_inference import learn as learn_explanation
+                learn_explanation(store, prompt, ordinary, run, stage, admission)
+            else:
+                clarification.learn(store, missing, ordinary, run, stage, admission)
+            if learn_after_teacher:
+                try:
+                    if ordinary["finish_reason"] != "eos" or not ordinary["answer"]:
+                        raise ValueError("Inkling did not complete a visible answer at end of generation.")
+                    if compiled:
+                        graph, evidence = teacher_graph.compile_teacher(ordinary, skill)
+                        candidate = [node["op"] for node in graph["nodes"]]
+                        describe_program(candidate, is_candidate=True, graph=graph)
+                        teacher_graph.execute(graph, skill, show_op)
+                        run.update(candidate_program=candidate, candidate_new_junctions=[])
+                        evidence = store.admit(context, candidate, evidence, graph=graph)
+                    else:
+                        candidate = implementation.compose(skill) if skill else _compose(bindings, engine.primitives)
+                        if not candidate:
+                            raise ValueError("No compatible procedure for these bindings.")
+                        novel = describe_program(candidate, is_candidate=True)
+                        run.update(candidate_program=candidate, candidate_new_junctions=novel)
+                        evidence = (implementation.validate(candidate, skill, ordinary, show_op) if skill else
+                                    validate(candidate, bindings, reference, ordinary, show_op))
+                        evidence = store.admit(context, candidate, evidence)
+                except (ValueError, ArithmeticError, OSError, sqlite3.Error, subprocess.SubprocessError) as exc:
+                    admission("rejected", "Procedure withheld", "abstain", contract=context, reason=str(exc),
+                              teacher_request_id=ordinary["id"])
+                else:
+                    admission("admitted", "Procedure admitted for future requests", "ok",
+                              contract=context, **evidence)
+                    if compiled:
+                        from moc_dendrite_handoff import enqueue
+                        try:
+                            enqueue(store,context)
+                        except OSError as exc:
+                            stage("dendrites","Could not queue dendrite discovery","error",{"reason":str(exc)})
+                        else:
+                            stage("dendrites","Queued background dendrite discovery","queued",{"contract":context})
+    return finish_request(run, begin, save)
+
+
+def finish_request(run, begin, save):
+    run["elapsed_ms"] = (time.perf_counter_ns() - begin)/1e6
+    if save:
+        path = history_file()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a",encoding="utf-8") as stream:
+            fcntl.flock(stream, fcntl.LOCK_EX)
+            stream.write(json.dumps(run, ensure_ascii=True,separators=(",",":"))+"\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+    return run

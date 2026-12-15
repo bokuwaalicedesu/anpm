@@ -1,0 +1,5 @@
+# Follow-up on the five missed retail purchases
+
+The first evaluator froze the follow-up at 2026-12-07 13:54:57 UTC after the first checkpoint's 24 results and before inspecting the second syntax intervention. The owner of the implementation received the digest and general panel structure. The fixture is `retail-holdout-v2.json`, SHA-256 `37e69187734f0703b91df8c618b6ae7ee9dcc8f28d5ec7ccc9318b5acc69a771`.
+
+The new 18 requests form nine fixed-price/rate eligible–guard pairs. An eligible row requires the correct bound inputs, operation, unit and visible answer. A guard requires the parent to withhold the discounted-price child. The first panel can now guide development. Preserve its original blind score and label any rerun on it as a development result. Keep outcomes on the second panel separate from the first. Test the old and revised syntax on identical prompts and numerical checkpoints. Report whether the new experiment needed further teacher calls. The added cases reuse some English question forms and retail domain terms by design.

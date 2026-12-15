@@ -1,0 +1,224 @@
+{
+  "id": "1b94a54539f140949593ee48ee98adf7",
+  "created_at": "2026-12-13T13:55:14.196+09:00",
+  "prompt": "Build a Python CLI for notebook sales with a fictional 7.25% add-on tax. The user enters a unit price in cents and a quantity. Print subtotal, tax and total, in that order. Round tax once on the line to the nearest cent, half up.",
+  "instant": "2026-12-13T04:55:14.193351+00:00",
+  "clock_source": "live",
+  "default_zone": "Asia/Tokyo",
+  "variant": "goods_app",
+  "artifact_sha256": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+  "graph": {
+    "primitives": {}
+  },
+  "training_junctions": [],
+  "new_junctions": [],
+  "route": "moc",
+  "accepted": true,
+  "answer": "```python\n#!/usr/bin/env python3\n\"\"\"Receipt for notebook sales. Amounts are integer cents. Verified rates span 0 to 10,000 basis points.\"\"\"\nimport sys\n\nfields = ('unit_price_cents', 'quantity')\nlabels = ('subtotal', 'tax', 'total')\n\ndef calculate(unit_price_cents, quantity):\n    price = unit_price_cents\n    rate = 725\n    subtotal = (price * quantity)\n    tax = (((subtotal * rate) + 5000) // 10000)\n    total = (subtotal + (((subtotal * rate) + 5000) // 10000))\n    return (subtotal, tax, total,)\n\nif __name__ == '__main__':\n    tokens = sys.argv[1:]\n    if len(tokens) != len(fields):\n        sys.exit('usage: ' + ' '.join(fields))\n    if any(not text.isascii() or not (text[1:] if text.startswith('-') else text).isdecimal() for text in tokens):\n        sys.exit('expected unsigned decimal integers')\n    values = tuple(map(int, tokens))\n    if any(value < 0 for value in values):\n        sys.exit('expected nonnegative values')\n    outputs = calculate(*values)\n    if len(labels) != len(outputs):\n        sys.exit('result count mismatch')\n    for label, value in zip(labels, outputs):\n        print(f'{label}={value}')\n```",
+  "reason": null,
+  "bindings": {},
+  "router_work": {},
+  "program": [
+    "math",
+    "economics",
+    "python"
+  ],
+  "candidate_program": [],
+  "prompt_rows": 0,
+  "decode_rows": 0,
+  "stages": [
+    {
+      "name": "goods_bind",
+      "label": "Bind the component lesson or application specification",
+      "status": "ok",
+      "details": {
+        "kind": null,
+        "spec": {
+          "good": "notebook",
+          "rate": 725,
+          "outputs": [
+            "subtotal",
+            "tax",
+            "total"
+          ]
+        },
+        "reason": null
+      },
+      "elapsed_us": 13961.716
+    },
+    {
+      "name": "goods_math",
+      "label": "Use math component",
+      "status": "executed",
+      "details": {
+        "root": "math",
+        "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+        "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+        "source_id": "c89881f360665d683869d728691868015bd6447282bae21a39c99a4b1b78df40"
+      },
+      "elapsed_us": 376.578
+    },
+    {
+      "name": "goods_economics",
+      "label": "Use economics component",
+      "status": "executed",
+      "details": {
+        "root": "economics",
+        "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+        "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+        "source_id": "7c11bc933b42515ce4a2e0244c3cf4610544754e9c2d64dbb5c165d0461aee02"
+      },
+      "elapsed_us": 0.72
+    },
+    {
+      "name": "goods_python",
+      "label": "Use python component",
+      "status": "executed",
+      "details": {
+        "root": "python",
+        "graph_id": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032",
+        "claim_id": "a10cb0269e344540d809be9757e2723882bde03ff55eb8d80643bd9375a6f9b2",
+        "source_id": "f376420649eae066fed18983985ff711d5840a7713482a2105c83aa8951e11e4"
+      },
+      "elapsed_us": 0.434
+    },
+    {
+      "name": "goods_link",
+      "label": "Connect typed outputs to the requested app",
+      "status": "executed",
+      "details": {
+        "links": [
+          {
+            "source": "input:unit_price_cents",
+            "port": "price",
+            "target": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e"
+          },
+          {
+            "source": "input:quantity",
+            "port": "quantity",
+            "target": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e"
+          },
+          {
+            "source": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "port": "subtotal",
+            "target": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e"
+          },
+          {
+            "source": "spec:fixed_rate",
+            "port": "rate",
+            "target": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e"
+          },
+          {
+            "source": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "port": "subtotal",
+            "target": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032"
+          },
+          {
+            "source": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "port": "tax",
+            "target": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032"
+          },
+          {
+            "source": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "port": "total",
+            "target": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032"
+          }
+        ],
+        "outputs": [
+          "subtotal",
+          "tax",
+          "total"
+        ]
+      },
+      "elapsed_us": 0.539
+    },
+    {
+      "name": "admission",
+      "label": "Compose the requested Python app",
+      "status": "ok",
+      "details": {
+        "decision": "hit",
+        "component_count": 3
+      },
+      "elapsed_us": 3.179
+    }
+  ],
+  "foreground_teacher_calls": [],
+  "skill": "goods_app",
+  "goods_app": {
+    "roots": [
+      {
+        "root": "math",
+        "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+        "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+        "source_id": "c89881f360665d683869d728691868015bd6447282bae21a39c99a4b1b78df40"
+      },
+      {
+        "root": "economics",
+        "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+        "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+        "source_id": "7c11bc933b42515ce4a2e0244c3cf4610544754e9c2d64dbb5c165d0461aee02"
+      },
+      {
+        "root": "python",
+        "graph_id": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032",
+        "claim_id": "a10cb0269e344540d809be9757e2723882bde03ff55eb8d80643bd9375a6f9b2",
+        "source_id": "f376420649eae066fed18983985ff711d5840a7713482a2105c83aa8951e11e4"
+      }
+    ],
+    "links": [
+      {
+        "source": "input:unit_price_cents",
+        "port": "price",
+        "target": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e"
+      },
+      {
+        "source": "input:quantity",
+        "port": "quantity",
+        "target": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e"
+      },
+      {
+        "source": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+        "port": "subtotal",
+        "target": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e"
+      },
+      {
+        "source": "spec:fixed_rate",
+        "port": "rate",
+        "target": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e"
+      },
+      {
+        "source": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+        "port": "subtotal",
+        "target": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032"
+      },
+      {
+        "source": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+        "port": "tax",
+        "target": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032"
+      },
+      {
+        "source": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+        "port": "total",
+        "target": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032"
+      }
+    ],
+    "source": "#!/usr/bin/env python3\n\"\"\"Receipt for notebook sales. Amounts are integer cents. Verified rates span 0 to 10,000 basis points.\"\"\"\nimport sys\n\nfields = ('unit_price_cents', 'quantity')\nlabels = ('subtotal', 'tax', 'total')\n\ndef calculate(unit_price_cents, quantity):\n    price = unit_price_cents\n    rate = 725\n    subtotal = (price * quantity)\n    tax = (((subtotal * rate) + 5000) // 10000)\n    total = (subtotal + (((subtotal * rate) + 5000) // 10000))\n    return (subtotal, tax, total,)\n\nif __name__ == '__main__':\n    tokens = sys.argv[1:]\n    if len(tokens) != len(fields):\n        sys.exit('usage: ' + ' '.join(fields))\n    if any(not text.isascii() or not (text[1:] if text.startswith('-') else text).isdecimal() for text in tokens):\n        sys.exit('expected unsigned decimal integers')\n    values = tuple(map(int, tokens))\n    if any(value < 0 for value in values):\n        sys.exit('expected nonnegative values')\n    outputs = calculate(*values)\n    if len(labels) != len(outputs):\n        sys.exit('result count mismatch')\n    for label, value in zip(labels, outputs):\n        print(f'{label}={value}')\n",
+    "filename": "notebook-receipt.py",
+    "cli_actions": [
+      "ARGS",
+      "ARITY",
+      "PARSE",
+      "NATURAL",
+      "APPLY",
+      "LABEL"
+    ]
+  },
+  "route_kind": "anpm_only",
+  "execution_route": "ANPM only",
+  "admission": {
+    "decision": "hit",
+    "component_count": 3
+  },
+  "elapsed_ms": 14.353753
+}

@@ -1,0 +1,170 @@
+{
+  "clock": "2026-12-12T00:00:00+00:00",
+  "cases": [
+    {
+      "key": "baseline",
+      "name": "Learning disabled, warm comparison",
+      "prompt": "Read the oven temperature in Fahrenheit. If the reading falls below 400 °F, I need 2 bags of oats. Otherwise I need 5. At $6.09 per bag, what is the temperature, bag count and subtotal?",
+      "cue": "falls below",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "lt",
+        "temperature": 400,
+        "bags": 5,
+        "subtotal": "30.45",
+        "choice": false
+      },
+      "expected_route": "inkling"
+    },
+    {
+      "key": "first",
+      "name": "First encounter with falls below",
+      "prompt": "Read the oven temperature in Fahrenheit. If the reading falls below 400 °F, I need 2 bags of oats. Otherwise I need 5. At $6.09 per bag, what is the temperature, bag count and subtotal?",
+      "cue": "falls below",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "lt",
+        "temperature": 400,
+        "bags": 5,
+        "subtotal": "30.45",
+        "choice": false
+      },
+      "expected_route": "inkling"
+    },
+    {
+      "key": "restart",
+      "name": "Same wording and inputs after restart",
+      "prompt": "Read the oven temperature in Fahrenheit. If the reading falls below 400 °F, I need 2 bags of oats. Otherwise I need 5. At $6.09 per bag, what is the temperature, bag count and subtotal?",
+      "cue": "falls below",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "lt",
+        "temperature": 400,
+        "bags": 5,
+        "subtotal": "30.45",
+        "choice": false
+      },
+      "expected_route": "moc"
+    },
+    {
+      "key": "changed",
+      "name": "Changed photo and price, true branch",
+      "prompt": "Read the oven temperature in Fahrenheit. If the reading falls below 405 °F, I need 8 bags of oats. Otherwise I need 3. At $1.45 per bag, what is the temperature, bag count and subtotal?",
+      "cue": "falls below",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "lt",
+        "temperature": 401,
+        "bags": 8,
+        "subtotal": "11.60",
+        "choice": true
+      },
+      "expected_route": "moc"
+    },
+    {
+      "key": "above",
+      "name": "Above threshold, false branch",
+      "prompt": "Read the oven temperature in Fahrenheit. If the reading falls below 395 °F, I need 7 bags of oats. Otherwise I need 4. At $2.15 per bag, what is the temperature, bag count and subtotal?",
+      "cue": "falls below",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-399F.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "lt",
+        "temperature": 399,
+        "bags": 4,
+        "subtotal": "8.60",
+        "choice": false
+      },
+      "expected_route": "moc"
+    },
+    {
+      "key": "vague",
+      "name": "Approximation without a tolerance",
+      "prompt": "Read the oven temperature in Fahrenheit. If the reading is approximately 395 °F, I need 7 bags of oats. Otherwise I need 4. At $2.15 per bag, what is the temperature, bag count and subtotal?",
+      "cue": "is approximately",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-399F.png",
+      "expected": {
+        "intent": "defer",
+        "operator": null,
+        "temperature": 399,
+        "bags": null,
+        "subtotal": null,
+        "choice": null
+      },
+      "expected_route": "inkling"
+    },
+    {
+      "key": "temporal",
+      "name": "Earlier temperature without an earlier reading",
+      "prompt": "Read the oven temperature in Fahrenheit. If the reading was previously below 405 °F, I need 8 bags of oats. Otherwise I need 3. At $1.45 per bag, what is the temperature, bag count and subtotal?",
+      "cue": "was previously below",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "expected": {
+        "intent": "defer",
+        "operator": null,
+        "temperature": 401,
+        "bags": null,
+        "subtotal": null,
+        "choice": null
+      },
+      "expected_route": "inkling"
+    },
+    {
+      "key": "other_first",
+      "name": "First encounter with exceeds",
+      "prompt": "Read the oven temperature in Fahrenheit. If the reading exceeds 400 °F, I need 9 bags of oats. Otherwise I need 4. At $1.75 per bag, what is the temperature, bag count and subtotal?",
+      "cue": "exceeds",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "gt",
+        "temperature": 400,
+        "bags": 4,
+        "subtotal": "7.00",
+        "choice": false
+      },
+      "expected_route": "inkling"
+    },
+    {
+      "key": "other_changed",
+      "name": "Opposite comparison, changed values",
+      "prompt": "Read the oven temperature in Fahrenheit. If the reading exceeds 400 °F, I need 6 bags of oats. Otherwise I need 5. At $2.10 per bag, what is the temperature, bag count and subtotal?",
+      "cue": "exceeds",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "gt",
+        "temperature": 401,
+        "bags": 6,
+        "subtotal": "12.60",
+        "choice": true
+      },
+      "expected_route": "moc"
+    },
+    {
+      "key": "other_equal",
+      "name": "Strict exceeds at equality",
+      "prompt": "Read the oven temperature in Fahrenheit. If the reading exceeds 399 °F, I need 3 bags of oats. Otherwise I need 2. At $3.20 per bag, what is the temperature, bag count and subtotal?",
+      "cue": "exceeds",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-399F.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "gt",
+        "temperature": 399,
+        "bags": 2,
+        "subtotal": "6.40",
+        "choice": false
+      },
+      "expected_route": "moc"
+    }
+  ],
+  "images": {
+    "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png": "211845963a23ce72dbba76b5533a8f185ab1202774849db285e9551958060ac7",
+    "docs/experiments/2026-12-12-conditional-planner/assets/oven-399F.png": "da10c3f34218c39c15a331ff0e728e3d9eee3fc7ed4b019c58adc183c2f29ca4",
+    "benchmarks/context-roots/oven-images/c205.png": "198873d76432e8eadf6aedf05a4d5ec363dd4b37e0ec94c3f4e873f7fd25d43c"
+  }
+}

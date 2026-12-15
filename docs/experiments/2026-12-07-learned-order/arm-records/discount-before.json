@@ -1,0 +1,351 @@
+{
+  "identity_sha256": "b18814f5c49e1707c14dfe5ac016df50af51d68c8ea5c63b99fa836a7bb49653",
+  "case": {
+    "id": "discount-before",
+    "group": "Ordering paraphrase",
+    "prompt": "An item costs USD 76. Apply a 25% discount before adding a fixed handling fee of USD 12. Give the final total.",
+    "base": 76,
+    "fee": 12,
+    "rate": 25,
+    "order": [
+      "discount",
+      "flat_fee"
+    ],
+    "expected": "69.00",
+    "why": "Discount precedes adding the fee."
+  },
+  "arms": {
+    "learned": {
+      "route": "ANPM only",
+      "reason": "All required pathways were admitted and the request specified their execution order.",
+      "graph_ms": 0.34484,
+      "elapsed_ms": 0.345886,
+      "graph": {
+        "accepted": true,
+        "reason": "All required pathways were admitted and the request specified their execution order.",
+        "plan_candidates": [
+          {
+            "order": [
+              "discount",
+              "flat_fee"
+            ],
+            "selected": true
+          },
+          {
+            "order": [
+              "flat_fee",
+              "discount"
+            ],
+            "selected": false
+          }
+        ],
+        "nodes": [
+          {
+            "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/0",
+            "op": "base",
+            "local_index": 0,
+            "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+            "inputs": [],
+            "input_values": [],
+            "value": "76"
+          },
+          {
+            "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/1",
+            "op": "parameter",
+            "local_index": 1,
+            "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+            "inputs": [],
+            "input_values": [],
+            "value": "25"
+          },
+          {
+            "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/2",
+            "op": "constant",
+            "local_index": 2,
+            "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+            "inputs": [],
+            "input_values": [],
+            "value": "100"
+          },
+          {
+            "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/3",
+            "op": "divide",
+            "local_index": 3,
+            "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+            "inputs": [
+              "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/1",
+              "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/2"
+            ],
+            "input_values": [
+              "25",
+              "100"
+            ],
+            "value": "0.25"
+          },
+          {
+            "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/4",
+            "op": "multiply",
+            "local_index": 4,
+            "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+            "inputs": [
+              "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/0",
+              "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/3"
+            ],
+            "input_values": [
+              "76",
+              "0.25"
+            ],
+            "value": "19"
+          },
+          {
+            "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/5",
+            "op": "subtract",
+            "local_index": 5,
+            "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+            "inputs": [
+              "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/0",
+              "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/4"
+            ],
+            "input_values": [
+              "76",
+              "19"
+            ],
+            "value": "57"
+          },
+          {
+            "id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/0",
+            "op": "base",
+            "local_index": 0,
+            "contract_id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754",
+            "inputs": [
+              "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/5"
+            ],
+            "input_values": [
+              "57"
+            ],
+            "value": "57"
+          },
+          {
+            "id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/1",
+            "op": "parameter",
+            "local_index": 1,
+            "contract_id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754",
+            "inputs": [],
+            "input_values": [],
+            "value": "12"
+          },
+          {
+            "id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/2",
+            "op": "add",
+            "local_index": 2,
+            "contract_id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754",
+            "inputs": [
+              "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/0",
+              "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/1"
+            ],
+            "input_values": [
+              "57",
+              "12"
+            ],
+            "value": "69"
+          }
+        ],
+        "edges": [
+          {
+            "source": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/1",
+            "target": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/3",
+            "slot": 0,
+            "kind": "operand"
+          },
+          {
+            "source": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/2",
+            "target": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/3",
+            "slot": 1,
+            "kind": "operand"
+          },
+          {
+            "source": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/0",
+            "target": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/4",
+            "slot": 0,
+            "kind": "operand"
+          },
+          {
+            "source": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/3",
+            "target": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/4",
+            "slot": 1,
+            "kind": "operand"
+          },
+          {
+            "source": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/0",
+            "target": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/5",
+            "slot": 0,
+            "kind": "operand"
+          },
+          {
+            "source": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/4",
+            "target": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/5",
+            "slot": 1,
+            "kind": "operand"
+          },
+          {
+            "source": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/5",
+            "target": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/0",
+            "slot": 0,
+            "kind": "pathway"
+          },
+          {
+            "source": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/0",
+            "target": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/2",
+            "slot": 0,
+            "kind": "operand"
+          },
+          {
+            "source": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/1",
+            "target": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/2",
+            "slot": 1,
+            "kind": "operand"
+          }
+        ],
+        "pathways": [
+          {
+            "contract": {
+              "domain": "purchase_adjustment",
+              "operation": "discount",
+              "policy": "observed-money-equation-v1",
+              "format": "amount_USD",
+              "arguments": [
+                "amount",
+                "percentage"
+              ]
+            },
+            "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+            "operation": "discount",
+            "input_value": "76",
+            "parameter": "25",
+            "output_node": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/5",
+            "output_value": "57"
+          },
+          {
+            "contract": {
+              "domain": "purchase_adjustment",
+              "operation": "flat_fee",
+              "policy": "observed-money-equation-v1",
+              "format": "amount_USD",
+              "arguments": [
+                "amount",
+                "fee"
+              ]
+            },
+            "contract_id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754",
+            "operation": "flat_fee",
+            "input_value": "57",
+            "parameter": "12",
+            "output_node": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/2",
+            "output_value": "69"
+          }
+        ],
+        "total": "69.00",
+        "answer": "USD 69.00",
+        "timings_ms": {
+          "bind": 0.134619,
+          "lookup": 0.125385,
+          "execute_with_trace": 0.0686,
+          "total": 0.328604
+        },
+        "order_decision": {
+          "method": "teacher-learned relational feature votes",
+          "model": "fe10ee6ba8df061585b4237c19a08cc89ca792dc6621bc79109da1c2532764c5",
+          "base": "76",
+          "arguments": {
+            "flat_fee": "12",
+            "discount": "25"
+          },
+          "mention_order": [
+            "discount",
+            "flat_fee"
+          ],
+          "features": [
+            "between:before"
+          ],
+          "votes": {
+            "between:before": {
+              "direction": "forward",
+              "support": 2
+            }
+          }
+        }
+      },
+      "fallback": null,
+      "positions": 0,
+      "answer": "USD 69.00",
+      "grade": "Correct graph and amount"
+    },
+    "direct": {
+      "id": "6339258ebe9e4340ae7c7b6d2c72ea5e",
+      "created_at": "2026-12-07T21:37:16.352+09:00",
+      "route": "inkling",
+      "answer": "USD 69.00",
+      "finish_reason": "eos",
+      "prompt_rows": 74,
+      "decode_rows": 118,
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 74,
+        "prompt_ms": 371.755,
+        "prompt_per_token_ms": 5.023716216216216,
+        "prompt_per_second": 199.0558297803661,
+        "predicted_n": 119,
+        "predicted_ms": 2083.387,
+        "predicted_per_token_ms": 17.655822033898307,
+        "predicted_per_second": 56.63854099118406
+      },
+      "rendered_prompt": "<|message_system|><|content_text|>Give the final price as USD followed by the amount with two decimal places. Use one line. If information is missing, ask for clarification.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>An item costs USD 76. Apply a 25% discount before adding a fixed handling fee of USD 12. Give the final total.<|end_message|>",
+      "positions": 192,
+      "prompt_ids_sha256": "dd99c851779915819666d9a60d65d3f4e2cf7e1a19cc6212c35c28b5c0dc4879",
+      "output_ids_sha256": "aa60013b649c1f3b074c5bffcdd1aa10cca9d3cac04fc97d4783557b1df6c9c3",
+      "elapsed_ms": 2460.138784
+    },
+    "grammar": {
+      "route": "ANPM → Inkling fallback",
+      "reason": "Unable to bind each adjustment, its unit and its numeric argument.",
+      "graph_ms": 0.027295,
+      "elapsed_ms": 2424.945442,
+      "graph": {
+        "accepted": false,
+        "reason": "Unable to bind each adjustment, its unit and its numeric argument.",
+        "plan_candidates": [],
+        "nodes": [],
+        "edges": [],
+        "pathways": []
+      },
+      "fallback": {
+        "id": "47fad2596d7b4fe2a91c9a25077047af",
+        "created_at": "2026-12-07T21:37:18.817+09:00",
+        "route": "inkling",
+        "answer": "USD 69.00",
+        "finish_reason": "eos",
+        "prompt_rows": 74,
+        "decode_rows": 118,
+        "engine_timings": {
+          "cache_n": 0,
+          "prompt_n": 74,
+          "prompt_ms": 375.916,
+          "prompt_per_token_ms": 5.079945945945946,
+          "prompt_per_second": 196.85248832185917,
+          "predicted_n": 119,
+          "predicted_ms": 2044.887,
+          "predicted_per_token_ms": 17.329550847457625,
+          "predicted_per_second": 57.70490007516308
+        },
+        "rendered_prompt": "<|message_system|><|content_text|>Give the final price as USD followed by the amount with two decimal places. Use one line. If information is missing, ask for clarification.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>An item costs USD 76. Apply a 25% discount before adding a fixed handling fee of USD 12. Give the final total.<|end_message|>",
+        "positions": 192,
+        "prompt_ids_sha256": "dd99c851779915819666d9a60d65d3f4e2cf7e1a19cc6212c35c28b5c0dc4879",
+        "output_ids_sha256": "aa60013b649c1f3b074c5bffcdd1aa10cca9d3cac04fc97d4783557b1df6c9c3",
+        "elapsed_ms": 2424.909797
+      },
+      "positions": 192,
+      "answer": "USD 69.00",
+      "grade": "Missed supported order"
+    }
+  }
+}

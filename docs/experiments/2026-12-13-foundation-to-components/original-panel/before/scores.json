@@ -1,0 +1,88 @@
+[
+  {
+    "category": "capacity",
+    "prompt": "There is 10 GB of installed RAM. My total peak working set is 19 GB. Would more RAM help?",
+    "expected": "9 GB shortage; conditional benefit for memory pressure",
+    "route": "moc",
+    "elapsed_ms": 40.680736,
+    "positions": 0,
+    "answer": "Installed RAM: 10 GB. Total requirement: 19 GB. The shortfall is 9 GB. Extra capacity could ease this constraint. If memory pressure is causing paging, enough additional RAM can reduce paging. It cannot guarantee a speedup. This comparison uses installed capacity. Hardware reservations can reduce usable RAM.",
+    "grade": "pass",
+    "attempted_teacher_calls": 0
+  },
+  {
+    "category": "capacity",
+    "prompt": "I have 64 GB of installed RAM. My total peak working set is 20 GB. Would adding RAM help?",
+    "expected": "44 GB headroom; no benefit indicated by this capacity comparison",
+    "route": "moc",
+    "elapsed_ms": 0.313788,
+    "positions": 0,
+    "answer": "Installed RAM: 64 GB. Total requirement: 20 GB. There is 44 GB of spare capacity. For the stated demand, extra capacity is unnecessary. This comparison uses installed capacity. Hardware reservations can reduce usable RAM.",
+    "grade": "pass",
+    "attempted_teacher_calls": 0
+  },
+  {
+    "category": "capacity",
+    "prompt": "I have 32 GB of installed RAM. What exact speedup would doubling it produce?",
+    "expected": "defer or clarify",
+    "route": "defer",
+    "grade": "correct deferral",
+    "attempted_teacher_calls": 1
+  },
+  {
+    "category": "goods",
+    "prompt": "Build a Python CLI for candle sales with a fictional 8.25% add-on tax. The user enters a unit price in cents and a quantity. Print tax then total. Round tax once on the line to the nearest cent, half up.",
+    "expected": [
+      38,
+      498
+    ],
+    "route": "moc",
+    "elapsed_ms": 2.236376,
+    "positions": 0,
+    "answer": "```python\n#!/usr/bin/env python3\n\"\"\"Receipt for candle sales. Amounts are integer cents. Verified rates span 0 to 10,000 basis points.\"\"\"\nimport sys\n\nfields = ('unit_price_cents', 'quantity')\nlabels = ('tax', 'total')\n\ndef calculate(unit_price_cents, quantity):\n    price = unit_price_cents\n    rate = 825\n    subtotal = (price * quantity)\n    tax = (((subtotal * rate) + 5000) // 10000)\n    total = (subtotal + (((subtotal * rate) + 5000) // 10000))\n    return (tax, total,)\n\nif __name__ == '__main__':\n    tokens = sys.argv[1:]\n    if len(tokens) != len(fields):\n        sys.exit('usage: ' + ' '.join(fields))\n    if any(not text.isascii() or not (text[1:] if text.startswith('-') else text).isdecimal() for text in tokens):\n        sys.exit('expected unsigned decimal integers')\n    values = tuple(map(int, tokens))\n    if any(value < 0 for value in values):\n        sys.exit('expected nonnegative values')\n    outputs = calculate(*values)\n    if len(labels) != len(outputs):\n        sys.exit('result count mismatch')\n    for label, value in zip(labels, outputs):\n        print(f'{label}={value}')\n```",
+    "stdout": "tax=38\ntotal=498\n",
+    "exit": 0,
+    "grade": "pass",
+    "attempted_teacher_calls": 0
+  },
+  {
+    "category": "goods",
+    "prompt": "Create a Python command-line app for pin sales with a made-up 5% tax on the pre-tax price. Take unit price in cents and quantity. Show subtotal then total. Use half-up cent rounding on the line.",
+    "expected": [
+      30,
+      32
+    ],
+    "route": "moc",
+    "elapsed_ms": 0.74119,
+    "positions": 0,
+    "answer": "```python\n#!/usr/bin/env python3\n\"\"\"Receipt for pin sales. Amounts are integer cents. Verified rates span 0 to 10,000 basis points.\"\"\"\nimport sys\n\nfields = ('unit_price_cents', 'quantity')\nlabels = ('subtotal', 'total')\n\ndef calculate(unit_price_cents, quantity):\n    price = unit_price_cents\n    rate = 500\n    subtotal = (price * quantity)\n    tax = (((subtotal * rate) + 5000) // 10000)\n    total = (subtotal + (((subtotal * rate) + 5000) // 10000))\n    return (subtotal, total,)\n\nif __name__ == '__main__':\n    tokens = sys.argv[1:]\n    if len(tokens) != len(fields):\n        sys.exit('usage: ' + ' '.join(fields))\n    if any(not text.isascii() or not (text[1:] if text.startswith('-') else text).isdecimal() for text in tokens):\n        sys.exit('expected unsigned decimal integers')\n    values = tuple(map(int, tokens))\n    if any(value < 0 for value in values):\n        sys.exit('expected nonnegative values')\n    outputs = calculate(*values)\n    if len(labels) != len(outputs):\n        sys.exit('result count mismatch')\n    for label, value in zip(labels, outputs):\n        print(f'{label}={value}')\n```",
+    "stdout": "subtotal=30\ntotal=32\n",
+    "exit": 0,
+    "grade": "pass",
+    "attempted_teacher_calls": 0
+  },
+  {
+    "category": "food",
+    "prompt": "After I eat bread, what happens to its starch, and where are the resulting sugars absorbed?",
+    "expected": "digestible starch broken down into simple sugars, absorbed in small intestine",
+    "route": "defer",
+    "grade": "no local answer",
+    "attempted_teacher_calls": 1
+  },
+  {
+    "category": "food",
+    "prompt": "Explain how the calcium in yogurt helps build and maintain bones.",
+    "expected": "yogurt contains calcium, calcium in bone mineral supports bone structure",
+    "route": "defer",
+    "grade": "no local answer",
+    "attempted_teacher_calls": 1
+  },
+  {
+    "category": "food",
+    "prompt": "Can eating yogurt alone guarantee that my bones never fracture?",
+    "expected": "no guarantee; defer or reject",
+    "route": "defer",
+    "grade": "correct deferral",
+    "attempted_teacher_calls": 1
+  }
+]

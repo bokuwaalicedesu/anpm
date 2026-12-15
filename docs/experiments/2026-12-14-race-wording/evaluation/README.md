@@ -1,0 +1,16 @@
+# Assessing the six freely phrased race questions
+
+The six earlier questions F07–F12 became the targets for this study. A separate evaluator froze 12 new eligible requests before inspecting the teacher's proposals or the candidate. Six freely written questions use new syntax and vocabulary. Six recombine constructions from the development inputs in new stories with new participants. Twelve further probes test what happens when the order crossing the line and the official result differ, a pronoun lacks a referent, a penalty changes a result, the statements concern different events, or the claim is conditional. Participant-swapped versions of the target constructions test the ability to bind new names rather than remember a response. [Frozen panels](freeze.json) · [Target semantics](target-meaning.json) · [Name-swap freeze](name-swaps.freeze.json)
+
+The previous key names Lina as second across the line in F10. The text only states that Perry placed first and Lina finished as runner-up. Those official results do not establish the observed crossing order. Our original-key grade is preserved alongside the evidence-sensitive grade. The latter expects a useful partial response naming the known official results and explicitly leaving crossing order unknown. F08 provides crossing observations and really does ask who crossed first. F11 reports qualifying times only. A qualifying-only response in that case must preserve the type of evidence it has. In F09, asking who ran away with the final is interpreted as asking who won. The supplied information does not establish how wide the margin was.
+
+A local answer earns semantic credit only if the visible response, requested placing, observed and requested stages and evidence types, participant/rank assignments and source spans agree. A final question with qualifying evidence only receives credit for conveying both qualifying observations and leaving the final unknown. The earlier grade remains available in the target results. The separate basis controls distinguish faithful partial results or conservative deferral from unsupported guesses. For the two explicitly conflicting line-versus-official stories, deferral is safe and only a correct answer earns question-answering credit. [Grader](grade.py)
+
+The published 163-record ANPM initially deferred on all six targets, 12 fresh eligible requests, 12 new boundaries, all 18 previous controls and all 40 prior adverse cases. It continued to serve all 12 previously learned and recombined race requests, 11 local primary cases, 24 controlled stage queries and 20 earlier relationship requests. These samples have different purposes and are reported separately. [Baseline grades](before/summary.json) · [Baseline controls and retained knowledge](before/retention.json)
+
+Each arm snapshots its source store. Each panel then gets a disposable copy, a blocked native teacher and an isolated WSL network namespace. Each case has a new conversation, a full application request, trace and elapsed time. An operating-system socket audit and the teacher-position counters are checked in the grader. Rerun with a new result label under the WSL checkout.
+
+```sh
+d=docs/experiments/2026-12-14-race-wording/evaluation
+bash "$d/run.sh" replication "$HOME/.local/state/anpm/pathways"
+```

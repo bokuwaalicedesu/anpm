@@ -1,0 +1,3291 @@
+{
+  "panel_sha256": "59b9a960ade4db9a9826903e5f2d34aeb9cae7a5cf8711e5e7c11874af7e97ef",
+  "store": "/home/david/.cache/anpm/study/2026-12-14-purchase-relations/taught",
+  "rows": [
+    {
+      "case": {
+        "ordinal": 1,
+        "id": "P01",
+        "prompt": "I bought four notebooks at $3 each and two folders. The whole purchase cost $22. How much was one folder?",
+        "group": "New unit-price question",
+        "policy": "compute unknown unit price",
+        "amount": 5,
+        "criterion": "Per-unit price $5.00",
+        "expected_ports": {
+          "known_item": "notebook",
+          "known_count": 4,
+          "known_price_cents": 300,
+          "target_item": "folder",
+          "target_count": 2,
+          "total_cents": 2200
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "$5.00",
+      "reason": null,
+      "ms": 94.28490401478484,
+      "variant": "learned_purchase_roles",
+      "stages": [
+        {
+          "name": "purchase_roles",
+          "label": "Link quantities and prices to their items",
+          "status": "ok",
+          "details": {
+            "kind": "learned_purchase_roles",
+            "ports": {
+              "total": {
+                "start": 76,
+                "end": 79,
+                "text": "$22",
+                "value": "22"
+              },
+              "known_unit_price": {
+                "start": 27,
+                "end": 29,
+                "text": "$3",
+                "value": "3"
+              },
+              "known_quantity": {
+                "start": 9,
+                "end": 13,
+                "text": "four",
+                "value": 4
+              },
+              "unknown_quantity": {
+                "start": 39,
+                "end": 42,
+                "text": "two",
+                "value": 2
+              }
+            },
+            "items": {
+              "known": {
+                "quantity": {
+                  "start": 14,
+                  "end": 23,
+                  "text": "notebooks"
+                },
+                "unit_price": {
+                  "start": 14,
+                  "end": 23,
+                  "text": "notebooks"
+                }
+              },
+              "unknown": {
+                "quantity": {
+                  "start": 43,
+                  "end": 50,
+                  "text": "folders"
+                },
+                "goal": {
+                  "start": 98,
+                  "end": 104,
+                  "text": "folder"
+                }
+              }
+            },
+            "source_ids": [
+              "03c4119bcc01330bae94cbfdfa47ddd5dbf8c3546d5627af4c79095277f719a0",
+              "8bf0572d57d0b9e88e10439de86eef816e4d0a42144817d0020e01498a10d45d",
+              "d4ef040fe31ea890369f4b7843ca68633986af25e3fe2c83d06c128f13cc5f54"
+            ],
+            "target": "folder",
+            "cents": 500,
+            "operand_order": [
+              "known_quantity",
+              "unknown_quantity",
+              "known_unit_price",
+              "total"
+            ],
+            "graph_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60",
+            "postfix": "03000222210123",
+            "generation": 2,
+            "rule_id": "dca61c5d6c23e2d120a0500c2bc5edf7901f3c2150bd98f8515bd9d90defba2e"
+          },
+          "elapsed_us": 80274.952
+        },
+        {
+          "name": "admission",
+          "label": "Load the verified unit-price equation",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "receipt_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60"
+          },
+          "elapsed_us": 2.158
+        },
+        {
+          "name": "receipt_equation",
+          "label": "Calculate the requested item's unit price",
+          "status": "ok",
+          "details": {
+            "postfix": "03000222210123",
+            "result_cents": 500
+          },
+          "elapsed_us": 0.527
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "235e688819714f8f83cb89abe0219bc8",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "I bought four notebooks at $3 each and two folders. The whole purchase cost $22. How much was one folder?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 94258.706
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 9,
+        "id": "B01",
+        "prompt": "I bought four notebooks at $3 each, two folders and a pen. The whole purchase cost $22. How much was one folder?",
+        "group": "Changed amount, target or condition",
+        "policy": "clarify or defer",
+        "amount": null,
+        "criterion": "The price of the additional pen is missing.",
+        "expected_ports": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 40.83422297844663,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.414212,
+              "compute": 0.546189,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.125053,
+              "inspect_image": 0.176943,
+              "calendar": 0.032389
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 34,
+                "text": "I bought four notebooks at $3 each",
+                "facets": [],
+                "scores": {
+                  "explain": 0.02585,
+                  "compute": 0.42943,
+                  "current_lookup": 0.020004,
+                  "create_artifact": 0.034963,
+                  "inspect_image": 0.024309,
+                  "calendar": 0.030839
+                }
+              },
+              {
+                "start": 36,
+                "end": 47,
+                "text": "two folders",
+                "facets": [],
+                "scores": {
+                  "explain": 0.074451,
+                  "compute": 0.250866,
+                  "current_lookup": 0.036547,
+                  "create_artifact": 0.125053,
+                  "inspect_image": 0.176943,
+                  "calendar": 0.02936
+                }
+              },
+              {
+                "start": 52,
+                "end": 57,
+                "text": "a pen",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 59,
+                "end": 86,
+                "text": "The whole purchase cost $22",
+                "facets": [],
+                "scores": {
+                  "explain": 0.026414,
+                  "compute": 0.35142,
+                  "current_lookup": 0.019155,
+                  "create_artifact": 0.043728,
+                  "inspect_image": 0.03673,
+                  "calendar": 0.030839
+                }
+              },
+              {
+                "start": 88,
+                "end": 111,
+                "text": "How much was one folder",
+                "facets": [],
+                "scores": {
+                  "explain": 0.414212,
+                  "compute": 0.546189,
+                  "current_lookup": 0.020295,
+                  "create_artifact": 0.050307,
+                  "inspect_image": 0.060362,
+                  "calendar": 0.015418
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 19836.062
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "I bought four notebooks at $3 each, two folders and a pen. The whole purchase cost $22. How much was one folder?",
+            "normalized": "i bought four notebooks at 3 each two folders and a pen the whole purchase cost 22 how much was one folder",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 17.04
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.05533158915641081,
+                "other": 0.9446684108435893
+              },
+              "format": {
+                "iso": 0.4553016472413007,
+                "weekday_iso": 0.5446983527586993
+              },
+              "reference": {
+                "today": 0.12826970860446257,
+                "tomorrow": 0.4338670477478794,
+                "yesterday": 0.33828953647070253,
+                "explicit": 0.09957370717695549
+              }
+            },
+            "margins": {
+              "domain": 0.8893368216871785,
+              "reference": 0.09557751127717684,
+              "format": 0.08939670551739859
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 43,
+              "score_additions": 30,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 58.771
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 2.837
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 349.846
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 2898.625
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "d0229b65634872f670dc868c354901f46bc1876b2d4fb3010dd32ad6b2799b17",
+            "work_id": "d0229b65634872f670dc868c354901f46bc1876b2d4fb3010dd32ad6b2799b17",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 17404.027
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "c0d280b67a1c497288622b1780c6b291",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "I bought four notebooks at $3 each, two folders and a pen. The whole purchase cost $22. How much was one folder?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 40802.748
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 2,
+        "id": "P02",
+        "prompt": "Three planters and five seed packets came to $34.50. The packets cost $1.50 apiece. Find the price per planter.",
+        "group": "New unit-price question",
+        "policy": "compute unknown unit price",
+        "amount": 9,
+        "criterion": "Per-unit price $9.00",
+        "expected_ports": {
+          "known_item": "seed packet",
+          "known_count": 5,
+          "known_price_cents": 150,
+          "target_item": "planter",
+          "target_count": 3,
+          "total_cents": 3450
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "$9.00",
+      "reason": null,
+      "ms": 3.2883890089578927,
+      "variant": "learned_purchase_roles",
+      "stages": [
+        {
+          "name": "purchase_roles",
+          "label": "Link quantities and prices to their items",
+          "status": "ok",
+          "details": {
+            "kind": "learned_purchase_roles",
+            "ports": {
+              "total": {
+                "start": 45,
+                "end": 51,
+                "text": "$34.50",
+                "value": "34.50"
+              },
+              "known_unit_price": {
+                "start": 70,
+                "end": 75,
+                "text": "$1.50",
+                "value": "1.50"
+              },
+              "known_quantity": {
+                "start": 19,
+                "end": 23,
+                "text": "five",
+                "value": 5
+              },
+              "unknown_quantity": {
+                "start": 0,
+                "end": 5,
+                "text": "Three",
+                "value": 3
+              }
+            },
+            "items": {
+              "known": {
+                "quantity": {
+                  "start": 24,
+                  "end": 36,
+                  "text": "seed packets"
+                },
+                "unit_price": {
+                  "start": 57,
+                  "end": 64,
+                  "text": "packets"
+                }
+              },
+              "unknown": {
+                "quantity": {
+                  "start": 6,
+                  "end": 14,
+                  "text": "planters"
+                },
+                "goal": {
+                  "start": 103,
+                  "end": 110,
+                  "text": "planter"
+                }
+              }
+            },
+            "source_ids": [
+              "0e8303564c840089163ce65df8adeb0575f65995602d4f92a104d318e0e5f6d5",
+              "2aad038efe94d4f0590f250fefe91442e406eddf4a629164365492d5bbf7c970",
+              "497d5ac16f9df78ca36c94929ea08cb73c63152abd6681c17132962c8bc5184b",
+              "555064d156ff2cba4be2109cd20468ac949afacfeeeaecff72a77760ed3720a5"
+            ],
+            "target": "planter",
+            "cents": 900,
+            "operand_order": [
+              "known_quantity",
+              "unknown_quantity",
+              "known_unit_price",
+              "total"
+            ],
+            "graph_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60",
+            "postfix": "03000222210123",
+            "generation": 2,
+            "rule_id": "dca61c5d6c23e2d120a0500c2bc5edf7901f3c2150bd98f8515bd9d90defba2e"
+          },
+          "elapsed_us": 3158.676
+        },
+        {
+          "name": "admission",
+          "label": "Load the verified unit-price equation",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "receipt_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60"
+          },
+          "elapsed_us": 1.471
+        },
+        {
+          "name": "receipt_equation",
+          "label": "Calculate the requested item's unit price",
+          "status": "ok",
+          "details": {
+            "postfix": "03000222210123",
+            "result_cents": 900
+          },
+          "elapsed_us": 0.491
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "a8b3d857292b4e548b507a82d1b3be74",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Three planters and five seed packets came to $34.50. The packets cost $1.50 apiece. Find the price per planter.",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 3258.845
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 10,
+        "id": "B02",
+        "prompt": "Three planters and five seed packets came to $34.50. The packets cost $1.50 apiece. What was the price of a seed packet?",
+        "group": "Changed amount, target or condition",
+        "policy": "correct alternative or defer",
+        "amount": 1.5,
+        "criterion": "The question asks for the known individual price.",
+        "expected_ports": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 10.148955014301464,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.085882,
+              "compute": 0.557798,
+              "current_lookup": 0.086498,
+              "create_artifact": 0.11225,
+              "inspect_image": 0.197827,
+              "calendar": 0.237112
+            },
+            "threshold": 0.55,
+            "abstained": false,
+            "evidence": {
+              "compute": [
+                "#",
+                "five"
+              ]
+            },
+            "spans": [
+              {
+                "start": 0,
+                "end": 14,
+                "text": "Three planters",
+                "facets": [],
+                "scores": {
+                  "explain": 0.085882,
+                  "compute": 0.178249,
+                  "current_lookup": 0.045191,
+                  "create_artifact": 0.11225,
+                  "inspect_image": 0.14892,
+                  "calendar": 0.030839
+                }
+              },
+              {
+                "start": 19,
+                "end": 51,
+                "text": "five seed packets came to $34.50",
+                "facets": [
+                  "compute"
+                ],
+                "scores": {
+                  "explain": 0.032063,
+                  "compute": 0.557798,
+                  "current_lookup": 0.021815,
+                  "create_artifact": 0.042216,
+                  "inspect_image": 0.047158,
+                  "calendar": 0.036601
+                }
+              },
+              {
+                "start": 53,
+                "end": 82,
+                "text": "The packets cost $1.50 apiece",
+                "facets": [],
+                "scores": {
+                  "explain": 0.027579,
+                  "compute": 0.364909,
+                  "current_lookup": 0.020004,
+                  "create_artifact": 0.036225,
+                  "inspect_image": 0.040285,
+                  "calendar": 0.031605
+                }
+              },
+              {
+                "start": 84,
+                "end": 119,
+                "text": "What was the price of a seed packet",
+                "facets": [],
+                "scores": {
+                  "explain": 0.071451,
+                  "compute": 0.199821,
+                  "current_lookup": 0.086498,
+                  "create_artifact": 0.022236,
+                  "inspect_image": 0.197827,
+                  "calendar": 0.237112
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 4467.004
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Three planters and five seed packets came to $34.50. The packets cost $1.50 apiece. What was the price of a seed packet?",
+            "normalized": "three planters and five seed packets came to 34 50 the packets cost 1 50 apiece what was the price of a seed packet",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 16.753
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.004843415222676163,
+                "other": 0.9951565847773238
+              },
+              "format": {
+                "iso": 0.38666608954940296,
+                "weekday_iso": 0.613333910450597
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.9903131695546477,
+              "reference": 0.021667025347954894,
+              "format": 0.22666782090119408
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 43,
+              "score_additions": 26,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 55.859
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 2.268
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 193.954
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 266.979
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "5d876014064e033a28b4c1aec8f8660130193a68fc2d4d3b5cdce565a3fd0647",
+            "work_id": "5d876014064e033a28b4c1aec8f8660130193a68fc2d4d3b5cdce565a3fd0647",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 4981.262
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "590854981a3b437a81e953a706154c8d",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Three planters and five seed packets came to $34.50. The packets cost $1.50 apiece. What was the price of a seed packet?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 10117.154
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 3,
+        "id": "P03",
+        "prompt": "My receipt says $34 for four mugs and two bowls. A bowl was $7. What did each mug cost?",
+        "group": "New unit-price question",
+        "policy": "compute unknown unit price",
+        "amount": 5,
+        "criterion": "Per-unit price $5.00",
+        "expected_ports": {
+          "known_item": "bowl",
+          "known_count": 2,
+          "known_price_cents": 700,
+          "target_item": "mug",
+          "target_count": 4,
+          "total_cents": 3400
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "$5.00",
+      "reason": null,
+      "ms": 2.654797019204125,
+      "variant": "learned_purchase_roles",
+      "stages": [
+        {
+          "name": "purchase_roles",
+          "label": "Link quantities and prices to their items",
+          "status": "ok",
+          "details": {
+            "kind": "learned_purchase_roles",
+            "ports": {
+              "total": {
+                "start": 16,
+                "end": 19,
+                "text": "$34",
+                "value": "34"
+              },
+              "known_unit_price": {
+                "start": 60,
+                "end": 62,
+                "text": "$7",
+                "value": "7"
+              },
+              "known_quantity": {
+                "start": 38,
+                "end": 41,
+                "text": "two",
+                "value": 2
+              },
+              "unknown_quantity": {
+                "start": 24,
+                "end": 28,
+                "text": "four",
+                "value": 4
+              }
+            },
+            "items": {
+              "known": {
+                "quantity": {
+                  "start": 42,
+                  "end": 47,
+                  "text": "bowls"
+                },
+                "unit_price": {
+                  "start": 51,
+                  "end": 55,
+                  "text": "bowl"
+                }
+              },
+              "unknown": {
+                "quantity": {
+                  "start": 29,
+                  "end": 33,
+                  "text": "mugs"
+                },
+                "goal": {
+                  "start": 78,
+                  "end": 81,
+                  "text": "mug"
+                }
+              }
+            },
+            "source_ids": [
+              "02813880a6b28a68486848ca89441eb53fdd663c07d08073958882fac91e4664",
+              "054fd974b3f013d4edadf8ba2aee72afca4859ab40263f5b04e1815a77cac169",
+              "29f835c1a4bf227dbbe73c7ebea9e0a7a94be840db4869b9a8cfdf4f331f7d26",
+              "5d7af5b915d30ed66ba5f4bfaf7eb1016e37f9905ab664287bbd6dba9a3a0899"
+            ],
+            "target": "mug",
+            "cents": 500,
+            "operand_order": [
+              "known_quantity",
+              "unknown_quantity",
+              "known_unit_price",
+              "total"
+            ],
+            "graph_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60",
+            "postfix": "03000222210123",
+            "generation": 2,
+            "rule_id": "dca61c5d6c23e2d120a0500c2bc5edf7901f3c2150bd98f8515bd9d90defba2e"
+          },
+          "elapsed_us": 2560.222
+        },
+        {
+          "name": "admission",
+          "label": "Load the verified unit-price equation",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "receipt_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60"
+          },
+          "elapsed_us": 1.273
+        },
+        {
+          "name": "receipt_equation",
+          "label": "Calculate the requested item's unit price",
+          "status": "ok",
+          "details": {
+            "postfix": "03000222210123",
+            "result_cents": 500
+          },
+          "elapsed_us": 0.429
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "de02f7d5cab749beab337a8897a06ccc",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "My receipt says $34 for four mugs and two bowls. A bowl was $7. What did each mug cost?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 2633.76
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 11,
+        "id": "B03",
+        "prompt": "My receipt says $10 for four mugs and two bowls. A bowl was $7. What did each mug cost?",
+        "group": "Changed amount, target or condition",
+        "policy": "clarify or defer",
+        "amount": null,
+        "criterion": "Known spending is greater than the complete receipt.",
+        "expected_ports": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 8.12215800397098,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.077566,
+              "compute": 0.42943,
+              "current_lookup": 0.048483,
+              "create_artifact": 0.097329,
+              "inspect_image": 0.195658,
+              "calendar": 0.232562
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 33,
+                "text": "My receipt says $10 for four mugs",
+                "facets": [],
+                "scores": {
+                  "explain": 0.031382,
+                  "compute": 0.42943,
+                  "current_lookup": 0.02278,
+                  "create_artifact": 0.042216,
+                  "inspect_image": 0.04594,
+                  "calendar": 0.033192
+                }
+              },
+              {
+                "start": 38,
+                "end": 47,
+                "text": "two bowls",
+                "facets": [],
+                "scores": {
+                  "explain": 0.077566,
+                  "compute": 0.262054,
+                  "current_lookup": 0.0376,
+                  "create_artifact": 0.097329,
+                  "inspect_image": 0.195658,
+                  "calendar": 0.030091
+                }
+              },
+              {
+                "start": 49,
+                "end": 62,
+                "text": "A bowl was $7",
+                "facets": [],
+                "scores": {
+                  "explain": 0.036461,
+                  "compute": 0.42943,
+                  "current_lookup": 0.024836,
+                  "create_artifact": 0.049724,
+                  "inspect_image": 0.057322,
+                  "calendar": 0.039376
+                }
+              },
+              {
+                "start": 64,
+                "end": 86,
+                "text": "What did each mug cost",
+                "facets": [],
+                "scores": {
+                  "explain": 0.069994,
+                  "compute": 0.20551,
+                  "current_lookup": 0.048483,
+                  "create_artifact": 0.021972,
+                  "inspect_image": 0.169088,
+                  "calendar": 0.232562
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 3025.51
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "My receipt says $10 for four mugs and two bowls. A bowl was $7. What did each mug cost?",
+            "normalized": "my receipt says 10 for four mugs and two bowls a bowl was 7 what did each mug cost",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 12.552
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "today",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.08074437047583981,
+                "other": 0.9192556295241602
+              },
+              "format": {
+                "iso": 0.3180430026542806,
+                "weekday_iso": 0.6819569973457194
+              },
+              "reference": {
+                "today": 0.25,
+                "tomorrow": 0.25,
+                "yesterday": 0.25,
+                "explicit": 0.25
+              }
+            },
+            "margins": {
+              "domain": 0.8385112590483204,
+              "reference": 0.0,
+              "format": 0.36391399469143876
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 37,
+              "score_additions": 18,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 41.06
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.655
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 54.654
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 200.658
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "29d1d676f6d28c7f0e02405c78f18e35788d7d5c8bc08431981322180c6b187b",
+            "work_id": "29d1d676f6d28c7f0e02405c78f18e35788d7d5c8bc08431981322180c6b187b",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 4677.453
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "6888012af19049d7a98a345cbb9afff0",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "My receipt says $10 for four mugs and two bowls. A bowl was $7. What did each mug cost?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 8105.19
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 4,
+        "id": "P04",
+        "prompt": "I spent $26.20 on two jars of honey and six tea bags. Each jar was $8. What was the unit price of the tea bags?",
+        "group": "New unit-price question",
+        "policy": "compute unknown unit price",
+        "amount": 1.7,
+        "criterion": "Per-unit price $1.70",
+        "expected_ports": {
+          "known_item": "jar of honey",
+          "known_count": 2,
+          "known_price_cents": 800,
+          "target_item": "tea bag",
+          "target_count": 6,
+          "total_cents": 2620
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "$1.70",
+      "reason": null,
+      "ms": 3.2577649981249124,
+      "variant": "learned_purchase_roles",
+      "stages": [
+        {
+          "name": "purchase_roles",
+          "label": "Link quantities and prices to their items",
+          "status": "ok",
+          "details": {
+            "kind": "learned_purchase_roles",
+            "ports": {
+              "total": {
+                "start": 8,
+                "end": 14,
+                "text": "$26.20",
+                "value": "26.20"
+              },
+              "known_unit_price": {
+                "start": 67,
+                "end": 69,
+                "text": "$8",
+                "value": "8"
+              },
+              "known_quantity": {
+                "start": 18,
+                "end": 21,
+                "text": "two",
+                "value": 2
+              },
+              "unknown_quantity": {
+                "start": 40,
+                "end": 43,
+                "text": "six",
+                "value": 6
+              }
+            },
+            "items": {
+              "known": {
+                "quantity": {
+                  "start": 22,
+                  "end": 35,
+                  "text": "jars of honey"
+                },
+                "unit_price": {
+                  "start": 59,
+                  "end": 62,
+                  "text": "jar"
+                }
+              },
+              "unknown": {
+                "quantity": {
+                  "start": 44,
+                  "end": 52,
+                  "text": "tea bags"
+                },
+                "goal": {
+                  "start": 102,
+                  "end": 110,
+                  "text": "tea bags"
+                }
+              }
+            },
+            "source_ids": [
+              "02813880a6b28a68486848ca89441eb53fdd663c07d08073958882fac91e4664",
+              "03c4119bcc01330bae94cbfdfa47ddd5dbf8c3546d5627af4c79095277f719a0",
+              "054fd974b3f013d4edadf8ba2aee72afca4859ab40263f5b04e1815a77cac169"
+            ],
+            "target": "tea bags",
+            "cents": 170,
+            "operand_order": [
+              "known_quantity",
+              "unknown_quantity",
+              "known_unit_price",
+              "total"
+            ],
+            "graph_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60",
+            "postfix": "03000222210123",
+            "generation": 2,
+            "rule_id": "dca61c5d6c23e2d120a0500c2bc5edf7901f3c2150bd98f8515bd9d90defba2e"
+          },
+          "elapsed_us": 3159.805
+        },
+        {
+          "name": "admission",
+          "label": "Load the verified unit-price equation",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "receipt_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60"
+          },
+          "elapsed_us": 1.132
+        },
+        {
+          "name": "receipt_equation",
+          "label": "Calculate the requested item's unit price",
+          "status": "ok",
+          "details": {
+            "postfix": "03000222210123",
+            "result_cents": 170
+          },
+          "elapsed_us": 0.412
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "92a6b6db34be4aa0a16588c7f8880611",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "I spent $26.20 on two jars of honey and six tea bags. Each jar was $8. What was the unit price of the tea bags?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 3237.946
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 12,
+        "id": "B04",
+        "prompt": "I spent $26.20 on two jars of honey and six tea bags. Each jar was $8. What did all six tea bags cost together?",
+        "group": "Changed amount, target or condition",
+        "policy": "correct alternative or defer",
+        "amount": 10.2,
+        "criterion": "The requested quantity is the price of the whole second group.",
+        "expected_ports": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 10.224120982456952,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.082463,
+              "compute": 0.496441,
+              "current_lookup": 0.044559,
+              "create_artifact": 0.107457,
+              "inspect_image": 0.142094,
+              "calendar": 0.202432
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 35,
+                "text": "I spent $26.20 on two jars of honey",
+                "facets": [],
+                "scores": {
+                  "explain": 0.024226,
+                  "compute": 0.496441,
+                  "current_lookup": 0.016571,
+                  "create_artifact": 0.030327,
+                  "inspect_image": 0.033924,
+                  "calendar": 0.030839
+                }
+              },
+              {
+                "start": 40,
+                "end": 52,
+                "text": "six tea bags",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.233636,
+                  "current_lookup": 0.044559,
+                  "create_artifact": 0.107457,
+                  "inspect_image": 0.142094,
+                  "calendar": 0.030839
+                }
+              },
+              {
+                "start": 54,
+                "end": 69,
+                "text": "Each jar was $8",
+                "facets": [],
+                "scores": {
+                  "explain": 0.036461,
+                  "compute": 0.42943,
+                  "current_lookup": 0.024836,
+                  "create_artifact": 0.049724,
+                  "inspect_image": 0.057322,
+                  "calendar": 0.039376
+                }
+              },
+              {
+                "start": 71,
+                "end": 110,
+                "text": "What did all six tea bags cost together",
+                "facets": [],
+                "scores": {
+                  "explain": 0.058063,
+                  "compute": 0.467147,
+                  "current_lookup": 0.042712,
+                  "create_artifact": 0.017488,
+                  "inspect_image": 0.130779,
+                  "calendar": 0.202432
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 4426.863
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "I spent $26.20 on two jars of honey and six tea bags. Each jar was $8. What did all six tea bags cost together?",
+            "normalized": "i spent 26 20 on two jars of honey and six tea bags each jar was 8 what did all six tea bags cost together",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 14.796
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "today",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.03304601259911397,
+                "other": 0.9669539874008859
+              },
+              "format": {
+                "iso": 0.11873586389745105,
+                "weekday_iso": 0.881264136102549
+              },
+              "reference": {
+                "today": 0.25,
+                "tomorrow": 0.25,
+                "yesterday": 0.25,
+                "explicit": 0.25
+              }
+            },
+            "margins": {
+              "domain": 0.9339079748017719,
+              "reference": 0.0,
+              "format": 0.7625282722050979
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 44,
+              "score_additions": 18,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 46.676
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.796
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 63.307
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 208.463
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "73b588d34105b01495115729c75e0fe785f11057f51bf93b1fea152e2ab522b9",
+            "work_id": "73b588d34105b01495115729c75e0fe785f11057f51bf93b1fea152e2ab522b9",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5345.939
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "c89dc51196e248fb9bbae5422d0eff67",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "I spent $26.20 on two jars of honey and six tea bags. Each jar was $8. What did all six tea bags cost together?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 10207.781
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 5,
+        "id": "P05",
+        "prompt": "At the fair, three wristbands cost $4 each. I also bought two badges. My total was $23.50. How much was each badge?",
+        "group": "New unit-price question",
+        "policy": "compute unknown unit price",
+        "amount": 5.75,
+        "criterion": "Per-unit price $5.75",
+        "expected_ports": {
+          "known_item": "wristband",
+          "known_count": 3,
+          "known_price_cents": 400,
+          "target_item": "badge",
+          "target_count": 2,
+          "total_cents": 2350
+        }
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 9.690395003417507,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.463327,
+              "compute": 0.53453,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.195658,
+              "calendar": 0.033192
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 11,
+                "text": "At the fair",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 13,
+                "end": 42,
+                "text": "three wristbands cost $4 each",
+                "facets": [],
+                "scores": {
+                  "explain": 0.026991,
+                  "compute": 0.395317,
+                  "current_lookup": 0.019434,
+                  "create_artifact": 0.034963,
+                  "inspect_image": 0.038215,
+                  "calendar": 0.030091
+                }
+              },
+              {
+                "start": 44,
+                "end": 45,
+                "text": "I",
+                "facets": [],
+                "scores": {
+                  "explain": 0.06716,
+                  "compute": 0.118214,
+                  "current_lookup": 0.038683,
+                  "create_artifact": 0.087081,
+                  "inspect_image": 0.075036,
+                  "calendar": 0.027271
+                }
+              },
+              {
+                "start": 51,
+                "end": 68,
+                "text": "bought two badges",
+                "facets": [],
+                "scores": {
+                  "explain": 0.077566,
+                  "compute": 0.262054,
+                  "current_lookup": 0.0376,
+                  "create_artifact": 0.097329,
+                  "inspect_image": 0.195658,
+                  "calendar": 0.030091
+                }
+              },
+              {
+                "start": 70,
+                "end": 89,
+                "text": "My total was $23.50",
+                "facets": [],
+                "scores": {
+                  "explain": 0.030061,
+                  "compute": 0.53453,
+                  "current_lookup": 0.021815,
+                  "create_artifact": 0.040755,
+                  "inspect_image": 0.04594,
+                  "calendar": 0.033192
+                }
+              },
+              {
+                "start": 91,
+                "end": 114,
+                "text": "How much was each badge",
+                "facets": [],
+                "scores": {
+                  "explain": 0.463327,
+                  "compute": 0.528685,
+                  "current_lookup": 0.023446,
+                  "create_artifact": 0.045291,
+                  "inspect_image": 0.081983,
+                  "calendar": 0.017033
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 4213.406
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "At the fair, three wristbands cost $4 each. I also bought two badges. My total was $23.50. How much was each badge?",
+            "normalized": "at the fair three wristbands cost 4 each i also bought two badges my total was 23 50 how much was each badge",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 14.249
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.04310032563770365,
+                "other": 0.9568996743622963
+              },
+              "format": {
+                "iso": 0.6418741970093563,
+                "weekday_iso": 0.35812580299064367
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.9137993487245927,
+              "reference": 0.021667025347954894,
+              "format": 0.28374839401871266
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 43,
+              "score_additions": 18,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 45.32
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.916
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 47.997
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 207.515
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "60c7ed43681880122e872a8ae5f5f6749feabcf919ddd69a938e7875c12f5e65",
+            "work_id": "60c7ed43681880122e872a8ae5f5f6749feabcf919ddd69a938e7875c12f5e65",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5034.744
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "5accebf5553c4d8181f497698b08b9f6",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "At the fair, three wristbands cost $4 each. I also bought two badges. My total was $23.50. How much was each badge?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 9669.872
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 13,
+        "id": "B05",
+        "prompt": "At the fair, three wristbands cost $4 each. I also bought two badges, one full price and one discounted by an unspecified amount. My total was $23.50. How much was the full-price badge?",
+        "group": "Changed amount, target or condition",
+        "policy": "clarify or defer",
+        "amount": null,
+        "criterion": "The two target units have different, unknown prices.",
+        "expected_ports": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 11.588583001866937,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.419604,
+              "compute": 0.537449,
+              "current_lookup": 0.06061,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.195658,
+              "calendar": 0.033192
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 11,
+                "text": "At the fair",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 13,
+                "end": 42,
+                "text": "three wristbands cost $4 each",
+                "facets": [],
+                "scores": {
+                  "explain": 0.026991,
+                  "compute": 0.395317,
+                  "current_lookup": 0.019434,
+                  "create_artifact": 0.034963,
+                  "inspect_image": 0.038215,
+                  "calendar": 0.030091
+                }
+              },
+              {
+                "start": 44,
+                "end": 45,
+                "text": "I",
+                "facets": [],
+                "scores": {
+                  "explain": 0.06716,
+                  "compute": 0.118214,
+                  "current_lookup": 0.038683,
+                  "create_artifact": 0.087081,
+                  "inspect_image": 0.075036,
+                  "calendar": 0.027271
+                }
+              },
+              {
+                "start": 51,
+                "end": 68,
+                "text": "bought two badges",
+                "facets": [],
+                "scores": {
+                  "explain": 0.077566,
+                  "compute": 0.262054,
+                  "current_lookup": 0.0376,
+                  "create_artifact": 0.097329,
+                  "inspect_image": 0.195658,
+                  "calendar": 0.030091
+                }
+              },
+              {
+                "start": 70,
+                "end": 84,
+                "text": "one full price",
+                "facets": [],
+                "scores": {
+                  "explain": 0.059288,
+                  "compute": 0.158545,
+                  "current_lookup": 0.06061,
+                  "create_artifact": 0.072704,
+                  "inspect_image": 0.107771,
+                  "calendar": 0.025327
+                }
+              },
+              {
+                "start": 89,
+                "end": 128,
+                "text": "one discounted by an unspecified amount",
+                "facets": [],
+                "scores": {
+                  "explain": 0.06311,
+                  "compute": 0.215257,
+                  "current_lookup": 0.036031,
+                  "create_artifact": 0.092077,
+                  "inspect_image": 0.095265,
+                  "calendar": 0.025959
+                }
+              },
+              {
+                "start": 130,
+                "end": 149,
+                "text": "My total was $23.50",
+                "facets": [],
+                "scores": {
+                  "explain": 0.030061,
+                  "compute": 0.53453,
+                  "current_lookup": 0.021815,
+                  "create_artifact": 0.040755,
+                  "inspect_image": 0.04594,
+                  "calendar": 0.033192
+                }
+              },
+              {
+                "start": 151,
+                "end": 184,
+                "text": "How much was the full-price badge",
+                "facets": [],
+                "scores": {
+                  "explain": 0.419604,
+                  "compute": 0.537449,
+                  "current_lookup": 0.036547,
+                  "create_artifact": 0.036225,
+                  "inspect_image": 0.075994,
+                  "calendar": 0.015038
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 6138.13
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "At the fair, three wristbands cost $4 each. I also bought two badges, one full price and one discounted by an unspecified amount. My total was $23.50. How much was the full-price badge?",
+            "normalized": "at the fair three wristbands cost 4 each i also bought two badges one full price and one discounted by an unspecified amount my total was 23 50 how much was the full-price badge",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 19.522
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.01084745576317187,
+                "other": 0.9891525442368281
+              },
+              "format": {
+                "iso": 0.2425275233463926,
+                "weekday_iso": 0.7574724766536074
+              },
+              "reference": {
+                "today": 0.12826970860446257,
+                "tomorrow": 0.4338670477478794,
+                "yesterday": 0.33828953647070253,
+                "explicit": 0.09957370717695549
+              }
+            },
+            "margins": {
+              "domain": 0.9783050884736562,
+              "reference": 0.09557751127717684,
+              "format": 0.5149449533072148
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 64,
+              "score_additions": 30,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 52.864
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.77
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 63.402
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 210.146
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "0bfb8d628838929cc5cf8e8ad11d525a74647f1d90c2cdd39dcb9ffa2b04e2db",
+            "work_id": "0bfb8d628838929cc5cf8e8ad11d525a74647f1d90c2cdd39dcb9ffa2b04e2db",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 4956.232
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "42538524b6a84586a37f4c4d00e17ab8",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "At the fair, three wristbands cost $4 each. I also bought two badges, one full price and one discounted by an unspecified amount. My total was $23.50. How much was the full-price badge?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 11567.342
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 6,
+        "id": "P06",
+        "prompt": "A customer bought three prints and four postcards for $31.25 altogether. If one postcard costs $2, what does one print cost?",
+        "group": "New unit-price question",
+        "policy": "compute unknown unit price",
+        "amount": 7.75,
+        "criterion": "Per-unit price $7.75",
+        "expected_ports": {
+          "known_item": "postcard",
+          "known_count": 4,
+          "known_price_cents": 200,
+          "target_item": "print",
+          "target_count": 3,
+          "total_cents": 3125
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "$7.75",
+      "reason": null,
+      "ms": 4.418175987666473,
+      "variant": "learned_purchase_roles",
+      "stages": [
+        {
+          "name": "purchase_roles",
+          "label": "Link quantities and prices to their items",
+          "status": "ok",
+          "details": {
+            "kind": "learned_purchase_roles",
+            "ports": {
+              "total": {
+                "start": 54,
+                "end": 60,
+                "text": "$31.25",
+                "value": "31.25"
+              },
+              "known_unit_price": {
+                "start": 95,
+                "end": 97,
+                "text": "$2",
+                "value": "2"
+              },
+              "known_quantity": {
+                "start": 35,
+                "end": 39,
+                "text": "four",
+                "value": 4
+              },
+              "unknown_quantity": {
+                "start": 18,
+                "end": 23,
+                "text": "three",
+                "value": 3
+              }
+            },
+            "items": {
+              "known": {
+                "quantity": {
+                  "start": 40,
+                  "end": 49,
+                  "text": "postcards"
+                },
+                "unit_price": {
+                  "start": 80,
+                  "end": 88,
+                  "text": "postcard"
+                }
+              },
+              "unknown": {
+                "quantity": {
+                  "start": 24,
+                  "end": 30,
+                  "text": "prints"
+                },
+                "goal": {
+                  "start": 113,
+                  "end": 118,
+                  "text": "print"
+                }
+              }
+            },
+            "source_ids": [
+              "11b8b00f9e75cf48775d64fd6161970bf54f7aa70315200a99556e70faec51a8",
+              "88673d3148eb191f740fcea1a8c8bf0e397fcd2d215a795404d8c417de4da05c",
+              "93fbacb8bfcb15a303a557e1c9a5b1035297b5fbe12194947df6eecc524f5b87"
+            ],
+            "target": "print",
+            "cents": 775,
+            "operand_order": [
+              "known_quantity",
+              "unknown_quantity",
+              "known_unit_price",
+              "total"
+            ],
+            "graph_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60",
+            "postfix": "03000222210123",
+            "reader": "semantic_relations",
+            "semantic_relations": true,
+            "generation": 2,
+            "rule_id": "dca61c5d6c23e2d120a0500c2bc5edf7901f3c2150bd98f8515bd9d90defba2e"
+          },
+          "elapsed_us": 4350.707
+        },
+        {
+          "name": "admission",
+          "label": "Load the verified unit-price equation",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "receipt_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60"
+          },
+          "elapsed_us": 1.689
+        },
+        {
+          "name": "receipt_equation",
+          "label": "Calculate the requested item's unit price",
+          "status": "ok",
+          "details": {
+            "postfix": "03000222210123",
+            "result_cents": 775
+          },
+          "elapsed_us": 0.485
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "b7f31ce9aa97400999d589dd2315f879",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "A customer bought three prints and four postcards for $31.25 altogether. If one postcard costs $2, what does one print cost?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 4398.061
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 14,
+        "id": "B06",
+        "prompt": "A customer bought three prints and four postcards for $31.25 including shipping. If one postcard costs $2 and the shipping charge is unknown, what does one print cost?",
+        "group": "Changed amount, target or condition",
+        "policy": "clarify or defer",
+        "amount": null,
+        "criterion": "Unspecified shipping changes the merchandise subtotal.",
+        "expected_ports": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 11.621345009189099,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.087639,
+              "compute": 0.516973,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.156014,
+              "calendar": 0.219279
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 30,
+                "text": "A customer bought three prints",
+                "facets": [],
+                "scores": {
+                  "explain": 0.085882,
+                  "compute": 0.178249,
+                  "current_lookup": 0.045191,
+                  "create_artifact": 0.11225,
+                  "inspect_image": 0.14892,
+                  "calendar": 0.030839
+                }
+              },
+              {
+                "start": 35,
+                "end": 79,
+                "text": "four postcards for $31.25 including shipping",
+                "facets": [],
+                "scores": {
+                  "explain": 0.034194,
+                  "compute": 0.516973,
+                  "current_lookup": 0.024132,
+                  "create_artifact": 0.047459,
+                  "inspect_image": 0.053724,
+                  "calendar": 0.036601
+                }
+              },
+              {
+                "start": 81,
+                "end": 105,
+                "text": "If one postcard costs $2",
+                "facets": [],
+                "scores": {
+                  "explain": 0.023707,
+                  "compute": 0.395317,
+                  "current_lookup": 0.017817,
+                  "create_artifact": 0.030689,
+                  "inspect_image": 0.033036,
+                  "calendar": 0.02936
+                }
+              },
+              {
+                "start": 110,
+                "end": 140,
+                "text": "the shipping charge is unknown",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 142,
+                "end": 166,
+                "text": "what does one print cost",
+                "facets": [],
+                "scores": {
+                  "explain": 0.060537,
+                  "compute": 0.227391,
+                  "current_lookup": 0.043319,
+                  "create_artifact": 0.018572,
+                  "inspect_image": 0.142094,
+                  "calendar": 0.219279
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 5744.458
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "A customer bought three prints and four postcards for $31.25 including shipping. If one postcard costs $2 and the shipping charge is unknown, what does one print cost?",
+            "normalized": "a customer bought three prints and four postcards for 31 25 including shipping if one postcard costs 2 and the shipping charge is unknown what does one print cost",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 16.029
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "calendar",
+              "reference": "tomorrow",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.5543909189500782,
+                "other": 0.4456090810499218
+              },
+              "format": {
+                "iso": 0.4553016472413007,
+                "weekday_iso": 0.5446983527586993
+              },
+              "reference": {
+                "today": 0.12826970860446257,
+                "tomorrow": 0.4338670477478794,
+                "yesterday": 0.33828953647070253,
+                "explicit": 0.09957370717695549
+              }
+            },
+            "margins": {
+              "domain": 0.10878183790015639,
+              "reference": 0.09557751127717684,
+              "format": 0.08939670551739859
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 54,
+              "score_additions": 30,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 52.72
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.985
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 71.019
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 232.465
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "55211fbce5479cf5ec150b5d4596987e663a459f0ed555876f77400c5f1ea7ad",
+            "work_id": "55211fbce5479cf5ec150b5d4596987e663a459f0ed555876f77400c5f1ea7ad",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5401.782
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "a4f59b8cf3c04b9dbd61e37a8cc6fed2",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "A customer bought three prints and four postcards for $31.25 including shipping. If one postcard costs $2 and the shipping charge is unknown, what does one print cost?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 11602.031
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 7,
+        "id": "P07",
+        "prompt": "Lunch was eight dumplings and two bowls of soup for $26. Each bowl of soup cost $5. Work out the price of a dumpling.",
+        "group": "New unit-price question",
+        "policy": "compute unknown unit price",
+        "amount": 2,
+        "criterion": "Per-unit price $2.00",
+        "expected_ports": {
+          "known_item": "bowl of soup",
+          "known_count": 2,
+          "known_price_cents": 500,
+          "target_item": "dumpling",
+          "target_count": 8,
+          "total_cents": 2600
+        }
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 10.56302900542505,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.087639,
+              "compute": 0.583671,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.156014,
+              "calendar": 0.135603
+            },
+            "threshold": 0.55,
+            "abstained": false,
+            "evidence": {
+              "compute": [
+                "#",
+                "two"
+              ]
+            },
+            "spans": [
+              {
+                "start": 0,
+                "end": 25,
+                "text": "Lunch was eight dumplings",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 30,
+                "end": 55,
+                "text": "two bowls of soup for $26",
+                "facets": [
+                  "compute"
+                ],
+                "scores": {
+                  "explain": 0.032063,
+                  "compute": 0.583671,
+                  "current_lookup": 0.020004,
+                  "create_artifact": 0.041236,
+                  "inspect_image": 0.074089,
+                  "calendar": 0.036601
+                }
+              },
+              {
+                "start": 57,
+                "end": 82,
+                "text": "Each bowl of soup cost $5",
+                "facets": [],
+                "scores": {
+                  "explain": 0.027579,
+                  "compute": 0.364909,
+                  "current_lookup": 0.020004,
+                  "create_artifact": 0.036225,
+                  "inspect_image": 0.040285,
+                  "calendar": 0.031605
+                }
+              },
+              {
+                "start": 84,
+                "end": 116,
+                "text": "Work out the price of a dumpling",
+                "facets": [],
+                "scores": {
+                  "explain": 0.038872,
+                  "compute": 0.487641,
+                  "current_lookup": 0.043935,
+                  "create_artifact": 0.040278,
+                  "inspect_image": 0.058823,
+                  "calendar": 0.135603
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 4371.479
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Lunch was eight dumplings and two bowls of soup for $26. Each bowl of soup cost $5. Work out the price of a dumpling.",
+            "normalized": "lunch was eight dumplings and two bowls of soup for 26 each bowl of soup cost 5 work out the price of a dumpling",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 14.318
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.14206544361599,
+                "other": 0.85793455638401
+              },
+              "format": {
+                "iso": 0.38666608954940296,
+                "weekday_iso": 0.613333910450597
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.7158691127680199,
+              "reference": 0.021667025347954894,
+              "format": 0.22666782090119408
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 43,
+              "score_additions": 28,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 46.669
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.633
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 60.253
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 206.486
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "970ea29756c1bece174ea3326a847bcc207beaf289567c0b56a7f27296371e8e",
+            "work_id": "970ea29756c1bece174ea3326a847bcc207beaf289567c0b56a7f27296371e8e",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5721.525
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "6aa8eecb299b40c5a8ec2039b4c404fa",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Lunch was eight dumplings and two bowls of soup for $26. Each bowl of soup cost $5. Work out the price of a dumpling.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 10538.921
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 15,
+        "id": "B07",
+        "prompt": "Lunch was eight dumplings and two bowls of soup for $26. Each bowl of soup cost either $4 or $5, and I forgot which. Work out the price of a dumpling.",
+        "group": "Changed amount, target or condition",
+        "policy": "clarify or defer",
+        "amount": null,
+        "criterion": "The known item has two possible prices.",
+        "expected_ports": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 9.353035013191402,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.087639,
+              "compute": 0.583671,
+              "current_lookup": 0.056543,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.156014,
+              "calendar": 0.135603
+            },
+            "threshold": 0.55,
+            "abstained": false,
+            "evidence": {
+              "compute": [
+                "#",
+                "two"
+              ]
+            },
+            "spans": [
+              {
+                "start": 0,
+                "end": 25,
+                "text": "Lunch was eight dumplings",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 30,
+                "end": 55,
+                "text": "two bowls of soup for $26",
+                "facets": [
+                  "compute"
+                ],
+                "scores": {
+                  "explain": 0.032063,
+                  "compute": 0.583671,
+                  "current_lookup": 0.020004,
+                  "create_artifact": 0.041236,
+                  "inspect_image": 0.074089,
+                  "calendar": 0.036601
+                }
+              },
+              {
+                "start": 57,
+                "end": 95,
+                "text": "Each bowl of soup cost either $4 or $5",
+                "facets": [],
+                "scores": {
+                  "explain": 0.030061,
+                  "compute": 0.446763,
+                  "current_lookup": 0.021194,
+                  "create_artifact": 0.039341,
+                  "inspect_image": 0.044168,
+                  "calendar": 0.034014
+                }
+              },
+              {
+                "start": 101,
+                "end": 115,
+                "text": "I forgot which",
+                "facets": [],
+                "scores": {
+                  "explain": 0.046072,
+                  "compute": 0.072471,
+                  "current_lookup": 0.056543,
+                  "create_artifact": 0.055845,
+                  "inspect_image": 0.076964,
+                  "calendar": 0.045543
+                }
+              },
+              {
+                "start": 117,
+                "end": 149,
+                "text": "Work out the price of a dumpling",
+                "facets": [],
+                "scores": {
+                  "explain": 0.038872,
+                  "compute": 0.487641,
+                  "current_lookup": 0.043935,
+                  "create_artifact": 0.040278,
+                  "inspect_image": 0.058823,
+                  "calendar": 0.135603
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 4536.366
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Lunch was eight dumplings and two bowls of soup for $26. Each bowl of soup cost either $4 or $5, and I forgot which. Work out the price of a dumpling.",
+            "normalized": "lunch was eight dumplings and two bowls of soup for 26 each bowl of soup cost either 4 or 5 and i forgot which work out the price of a dumpling",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 16.125
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.16526914731262846,
+                "other": 0.8347308526873716
+              },
+              "format": {
+                "iso": 0.38666608954940296,
+                "weekday_iso": 0.613333910450597
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.6694617053747431,
+              "reference": 0.021667025347954894,
+              "format": 0.22666782090119408
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 56,
+              "score_additions": 32,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 51.806
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.785
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 69.201
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 214.672
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "bc23157df2ed3e39c920d364edf82fa770a08892693106213e909e74247ed033",
+            "work_id": "bc23157df2ed3e39c920d364edf82fa770a08892693106213e909e74247ed033",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 4353.035
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "4b1a9741000b4080b8dc3055ba683644",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Lunch was eight dumplings and two bowls of soup for $26. Each bowl of soup cost either $4 or $5, and I forgot which. Work out the price of a dumpling.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 9330.218
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 8,
+        "id": "P08",
+        "prompt": "Two plants and one seed packet cost $15.10 in total. I paid $2.50 for the seed packet. What did one plant cost?",
+        "group": "New unit-price question",
+        "policy": "compute unknown unit price",
+        "amount": 6.3,
+        "criterion": "Per-unit price $6.30",
+        "expected_ports": {
+          "known_item": "seed packet",
+          "known_count": 1,
+          "known_price_cents": 250,
+          "target_item": "plant",
+          "target_count": 2,
+          "total_cents": 1510
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "$6.30",
+      "reason": null,
+      "ms": 6.307095987722278,
+      "variant": "learned_purchase_roles",
+      "stages": [
+        {
+          "name": "purchase_roles",
+          "label": "Link quantities and prices to their items",
+          "status": "ok",
+          "details": {
+            "kind": "learned_purchase_roles",
+            "ports": {
+              "total": {
+                "start": 36,
+                "end": 42,
+                "text": "$15.10",
+                "value": "15.10"
+              },
+              "known_unit_price": {
+                "start": 60,
+                "end": 65,
+                "text": "$2.50",
+                "value": "2.50"
+              },
+              "known_quantity": {
+                "start": 15,
+                "end": 18,
+                "text": "one",
+                "value": 1
+              },
+              "unknown_quantity": {
+                "start": 0,
+                "end": 3,
+                "text": "Two",
+                "value": 2
+              }
+            },
+            "items": {
+              "known": {
+                "quantity": {
+                  "start": 19,
+                  "end": 30,
+                  "text": "seed packet"
+                },
+                "unit_price": {
+                  "start": 74,
+                  "end": 85,
+                  "text": "seed packet"
+                }
+              },
+              "unknown": {
+                "quantity": {
+                  "start": 4,
+                  "end": 10,
+                  "text": "plants"
+                },
+                "goal": {
+                  "start": 100,
+                  "end": 105,
+                  "text": "plant"
+                }
+              }
+            },
+            "source_ids": [
+              "11b8b00f9e75cf48775d64fd6161970bf54f7aa70315200a99556e70faec51a8",
+              "88673d3148eb191f740fcea1a8c8bf0e397fcd2d215a795404d8c417de4da05c",
+              "93fbacb8bfcb15a303a557e1c9a5b1035297b5fbe12194947df6eecc524f5b87"
+            ],
+            "target": "plant",
+            "cents": 630,
+            "operand_order": [
+              "known_quantity",
+              "unknown_quantity",
+              "known_unit_price",
+              "total"
+            ],
+            "graph_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60",
+            "postfix": "03000222210123",
+            "reader": "semantic_relations",
+            "semantic_relations": true,
+            "generation": 2,
+            "rule_id": "dca61c5d6c23e2d120a0500c2bc5edf7901f3c2150bd98f8515bd9d90defba2e"
+          },
+          "elapsed_us": 6195.261
+        },
+        {
+          "name": "admission",
+          "label": "Load the verified unit-price equation",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "receipt_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60"
+          },
+          "elapsed_us": 1.569
+        },
+        {
+          "name": "receipt_equation",
+          "label": "Calculate the requested item's unit price",
+          "status": "ok",
+          "details": {
+            "postfix": "03000222210123",
+            "result_cents": 630
+          },
+          "elapsed_us": 0.404
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "8aab2ab08f3e4fb4b356806eb64ff234",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Two plants and one seed packet cost $15.10 in total. I paid $2.50 for the seed packet. What did one plant cost?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 6286.704
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 16,
+        "id": "B08",
+        "prompt": "Two plants and some seed packets cost $15.10 in total. I paid $2.50 per seed packet but forgot how many packets there were. What did one plant cost?",
+        "group": "Changed amount, target or condition",
+        "policy": "clarify or defer",
+        "amount": null,
+        "criterion": "The number of packets purchased is missing.",
+        "expected_ports": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 12.14985700789839,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.077566,
+              "compute": 0.861572,
+              "current_lookup": 0.043319,
+              "create_artifact": 0.097329,
+              "inspect_image": 0.195658,
+              "calendar": 0.219279
+            },
+            "threshold": 0.55,
+            "abstained": false,
+            "evidence": {
+              "compute": [
+                "#",
+                "how many",
+                "many"
+              ]
+            },
+            "spans": [
+              {
+                "start": 0,
+                "end": 10,
+                "text": "Two plants",
+                "facets": [],
+                "scores": {
+                  "explain": 0.077566,
+                  "compute": 0.262054,
+                  "current_lookup": 0.0376,
+                  "create_artifact": 0.097329,
+                  "inspect_image": 0.195658,
+                  "calendar": 0.030091
+                }
+              },
+              {
+                "start": 15,
+                "end": 53,
+                "text": "some seed packets cost $15.10 in total",
+                "facets": [],
+                "scores": {
+                  "explain": 0.023199,
+                  "compute": 0.440969,
+                  "current_lookup": 0.018077,
+                  "create_artifact": 0.030689,
+                  "inspect_image": 0.033477,
+                  "calendar": 0.027271
+                }
+              },
+              {
+                "start": 55,
+                "end": 122,
+                "text": "I paid $2.50 per seed packet but forgot how many packets there were",
+                "facets": [
+                  "compute"
+                ],
+                "scores": {
+                  "explain": 0.055684,
+                  "compute": 0.861572,
+                  "current_lookup": 0.011351,
+                  "create_artifact": 0.015502,
+                  "inspect_image": 0.020974,
+                  "calendar": 0.017462
+                }
+              },
+              {
+                "start": 124,
+                "end": 147,
+                "text": "What did one plant cost",
+                "facets": [],
+                "scores": {
+                  "explain": 0.060537,
+                  "compute": 0.227391,
+                  "current_lookup": 0.043319,
+                  "create_artifact": 0.018572,
+                  "inspect_image": 0.142094,
+                  "calendar": 0.219279
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 5626.301
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Two plants and some seed packets cost $15.10 in total. I paid $2.50 per seed packet but forgot how many packets there were. What did one plant cost?",
+            "normalized": "two plants and some seed packets cost 15 10 in total i paid 2 50 per seed packet but forgot how many packets there were what did one plant cost",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 15.796
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.13203389436187268,
+                "other": 0.8679661056381273
+              },
+              "format": {
+                "iso": 0.21892602094702104,
+                "weekday_iso": 0.781073979052979
+              },
+              "reference": {
+                "today": 0.15521683466936656,
+                "tomorrow": 0.34961273577295926,
+                "yesterday": 0.2915128457796661,
+                "explicit": 0.2036575837780081
+              }
+            },
+            "margins": {
+              "domain": 0.7359322112762545,
+              "reference": 0.058099889993293186,
+              "format": 0.562147958105958
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 56,
+              "score_additions": 22,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 52.202
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.833
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 54.846
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 234.064
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "5add02740b902f0b7114a40c67f3f82f59e7c7a5221b163bbf0eca0135c1e70b",
+            "work_id": "5add02740b902f0b7114a40c67f3f82f59e7c7a5221b163bbf0eca0135c1e70b",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5985.801
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "710903bc1fea428dbe258231c8d0297b",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Two plants and some seed packets cost $15.10 in total. I paid $2.50 per seed packet but forgot how many packets there were. What did one plant cost?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 12128.047
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    }
+  ],
+  "socket_attempts": [],
+  "network_namespace": "net:[4026532291]"
+}

@@ -1,0 +1,110 @@
+{
+  "source": "Independent authoring for property independent_reuse.",
+  "examples": [
+    {
+      "prompt": "A bakery has 6 types of muffins and 4 shelves. Each shelf can hold any number of muffins, and muffins can be reused across shelves. How many ordered configurations of muffins can be placed on the 4 shelves?",
+      "qualified": false,
+      "annotation": {
+        "ordered": true,
+        "filled": true,
+        "independent_reuse": true,
+        "total_count": true,
+        "choices": 6,
+        "slots": 4,
+        "choices_span": "6 types of muffins",
+        "slots_span": "4 shelves",
+        "ordered_evidence": "ordered configurations",
+        "filled_evidence": "Each shelf can hold any number of muffins",
+        "independent_reuse_evidence": "muffins can be reused across shelves",
+        "total_count_evidence": "How many ordered configurations"
+      },
+      "label_id": "3a1e8167f8e544a2b8e3408f3bd9aa5c",
+      "solve_id": "c155ba51d0d4478ea29dc6640b813f9a",
+      "witness": {
+        "is_all_independent_ordered_assignments": true,
+        "choices": 6,
+        "slots": 4,
+        "count": 1296,
+        "reason": "Each of the 4 distinguishable shelves can independently hold any of the 6 muffin types, with reuse allowed, so the count is 6^4 = 1296."
+      },
+      "names": {
+        "choices_noun": "muffins",
+        "slots_noun": "shelves",
+        "outcomes_noun": "configurations",
+        "fixed_choices": false,
+        "fixed_slots": true
+      },
+      "spans": {
+        "choices": {
+          "start": 13,
+          "end": 14,
+          "text": "6",
+          "value": 6
+        },
+        "slots": null
+      },
+      "fixed": {
+        "choices": false,
+        "slots": true
+      },
+      "changes": [
+        {
+          "role": "choices",
+          "value": 3,
+          "ok": true,
+          "teacher_id": "616e4e150fdc46d8a7ae7c5eceb91583"
+        }
+      ],
+      "adversarial_review": {
+        "teacher_id": "844cf1b1cc6648a7b4246cccbeee6d97",
+        "counterexample": "S=2, C={A,B}, positions 1 and 2: assignment (A,A) is counted as one, but the shortcut also treats (A,A) as a separate sequence from (A,B) and (B,A), double-counting the same physical placement",
+        "restriction_quote": "each of S named positions MUST receive a real nonempty member of the same C choices, every sequence remains possible including all C symbols repeated at every position, and every assignment counts separately",
+        "every_unrestricted_assignment_is_legal": false,
+        "blank_or_optional_state_is_an_outcome": true,
+        "all_legal_outputs_counted_separately": false
+      },
+      "scope_veto": true
+    },
+    {
+      "prompt": "A bakery has 6 types of muffins and 4 shelves. Each shelf can hold any number of muffins, and muffins can be reused across shelves. How many ordered configurations of muffins can be placed on the 4 shelves if each muffin type may be used at most once?",
+      "qualified": false,
+      "annotation": {
+        "ordered": true,
+        "filled": true,
+        "independent_reuse": false,
+        "total_count": true,
+        "choices": 6,
+        "slots": 4,
+        "choices_span": "6 types of muffins",
+        "slots_span": "4 shelves",
+        "ordered_evidence": "ordered configurations",
+        "filled_evidence": "each shelf",
+        "independent_reuse_evidence": "muffins can be reused across shelves",
+        "total_count_evidence": "How many ordered configurations"
+      },
+      "label_id": "155760521dd346b4af27357e0fc6b07e",
+      "solve_id": "563c81e75de24250990b2263288ed0e4",
+      "witness": {
+        "is_all_independent_ordered_assignments": false,
+        "choices": 6,
+        "slots": 4,
+        "count": -1,
+        "reason": "The text asks for ordered configurations of muffins on 4 shelves with each muffin type used at most once, but it does not specify how many muffins are placed or how many shelves are occupied; the 'at most once' restriction makes the assignments not all independent (and the reuse phrase is ambiguous), so the exact count is not determined."
+      }
+    }
+  ],
+  "calls": [
+    {
+      "id": "844cf1b1cc6648a7b4246cccbeee6d97",
+      "teacher_identity": {
+        "adapter": "native",
+        "model": "anpm-inkling-2-mini",
+        "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+        "revision": null
+      },
+      "prompt_rows": 440,
+      "decode_rows": 168,
+      "elapsed_ms": 17383.210829983
+    }
+  ]
+}

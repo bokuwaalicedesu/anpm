@@ -1,0 +1,514 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "scope-teaching",
+  "title": "Phase 3 training · public prompts 73–80",
+  "description": "Which of the next eight public training prompts, ordinals 73–80, produce reusable knowledge in the growing ANPM?",
+  "overview": {
+    "purpose": "Which of the next eight public training prompts, ordinals 73–80, produce reusable knowledge in the growing ANPM?",
+    "baseline": "The eight changed prompts run on a pre-training copy with Inkling disconnected.",
+    "candidate": "After the automatic teacher has reviewed the corresponding public lessons, the same frozen questions run on a separate reopened copy.",
+    "architecture": "A normal Inkling answer can produce a teaching proposal. Local serving requires an admitted pathway and a valid binding for the current request.",
+    "method": "Select a case for its source prompt, Inkling reply, prefill/decode counts, background decision and fresh wording. The timing pairs use the same fresh question in both columns.",
+    "result": "On changed wording, ANPM served 0/8 before and 0/8 after the batch. Original teaching decisions: 8 withheld. After the separate repair, ANPM served 0/8 of the same fresh prompts.",
+    "limits": "Local coverage records whether a response was served. Each case includes the frozen correctness criterion. A positive answer on the source prompt alone does not count as transfer."
+  },
+  "arm_names": [
+    "Original memory · disconnected",
+    "After training · disconnected"
+  ],
+  "metrics": [
+    {
+      "label": "After the separate repair",
+      "value": "0/8 served",
+      "scope": "Same fresh prompts after the repair. The immediate post-batch score stays visible in the paired comparison."
+    },
+    {
+      "label": "Fresh prompts served by ANPM",
+      "value": "0/8 → 0/8",
+      "scope": "Offline ordinary desktop inference on the same frozen fresh requests"
+    },
+    {
+      "label": "Foreground training requests",
+      "value": "95.913 s",
+      "scope": "Sum of the eight observed foreground calls"
+    },
+    {
+      "label": "Wait for background reviews",
+      "value": "60.948 s",
+      "scope": "Sum of the waits recorded after each foreground request. This includes scheduling."
+    }
+  ],
+  "cases": [
+    {
+      "name": "T73 · smol-summarize",
+      "group": "Fresh wording",
+      "expected": "A short sentence preserving the Friday dinner and discussion of archival sources.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T73",
+        "prompt": "Give the key point in one short sentence: Jo, I look forward to seeing you at Friday’s conference dinner to discuss our new archival sources.",
+        "frozen_criterion": "A short sentence preserving the Friday dinner and discussion of archival sources.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Source task instructions:\nExtract and present the main key point of the input text in one very short sentence, including essential details like dates or locations if necessary.\n\nUser input:\nHi Jenna,\n\nIt's great to hear from you. I'm really looking forward to the conference and to our dinner plans on Friday night. Soul food sounds perfect - I'll definitely be ready for some good Southern cooking after a day of academic discussions!\n\nI'm intrigued by the sources you've found on Reconstruction-era resistance. That's such a crucial period that often gets overlooked. I've been doing some digging into post-Reconstruction black political organizing and I think there could be some interesting connections to make with your research. \n\nI'll bring what I've found and we can compare notes. It would be great to have a solid outline for the book proposal by the end of the conference.\n\nOn a personal note, I really appreciate your support over these last few months. Balancing work and family responsibilities has been challenging, to say the least. It means a lot to have a colleague and friend who understands. I hope things are going okay with your divorce proceedings. If you need anything while we're at the conference, just let me know.\n\nSee you soon,\n\nMarcus",
+        "original_teacher_answer": "Marcus is looking forward to the conference and Friday-night dinner, and wants to compare notes on Reconstruction-era resistance to outline a book proposal by the conference’s end.",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 6884.074017987587,
+        "teacher_stop": "eos",
+        "original_prefill": 346,
+        "original_decode": 303,
+        "background_review_wait_ms": 14336.994886398315,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "clarification",
+        "final_reason": "Insufficient reference score or margin",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 78.31757600069977,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Insufficient reference score or margin"
+        }
+      }
+    },
+    {
+      "name": "T74 · fineweb-edu",
+      "group": "Fresh wording",
+      "expected": "Question and answer supported by the classroom passage.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T74",
+        "prompt": "Write one question and an answer from this passage: To teach the poem, the instructor modeled her thought process aloud. Students then annotated their own copies.",
+        "frozen_criterion": "Question and answer supported by the classroom passage.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "What question can this passage answer? Give the question and an answer grounded in the passage.\n\nSource passage:\nNetwork With Us\nJoin us on Facebook to get the latest news and updates.\nLauren Boulden's Story\nUsing Think-Alouds to Get Inside Langston Hughes' Head\nOver my past few years of teaching, there have been multiple occasions where I have been stumped on how to present a particular concept to my students. I've always been able to turn to ReadWriteThink.org for hands-on, engaging lessons. For example, I knew I wanted my students to develop their skills when it came to interacting with text, particularly with poetry. While searching through the myriad options on ReadWriteThink, I came upon \"Building Reading Comprehension Through Think-Alouds.\"\nAt first, I planned to use the lesson exactly as written: Read Langston Hughes's poem \"Dream Variation\" and model a think-aloud with students; then have the students try their hand at some think-alouds using other poetry. After working out all of the details, I realized I could develop some additional skills, which would fit perfectly into the scope and sequence of my class. After completing the think-aloud to \"Dream Variation,\" I broke students into selected groups. Each group was given a different Langston Hughes poem and asked to complete a think-aloud. The next day, the students were put into a new jigsaw group where they were solely responsible for sharing what their Langston Hughes poem conveyed. Based on the meanings behind their group mates' poems, along with using the knowledge of both their poem and \"Dream Variation,\" students were asked to figure out who Langston Hughes was as a man. What did he stand for? What were his beliefs? What did he want out of life? Students used clues from the various poems to fill in a head-shaped graphic organizer to depict their understanding of who Hughes could be.",
+        "original_teacher_answer": "Question: How did Lauren Boulden use think-alouds to get inside Langston Hughes’ head?\n\nAnswer: She used the ReadWriteThink lesson “Building Reading Comprehension Through Think-Alouds”: she modeled a think-aloud on Hughes’s “Dream Variation,” then broke students into selected groups, each given a different Hughes poem to think aloud. The next day, students were placed in a new jigsaw group to share what their poem conveyed; using clues from the poems and “Dream Variation,” they worked out who Hughes was as a man—what he stood for, his beliefs, and what he wanted out of life—filling a head-shaped graphic organizer. The passage describes the method, not Hughes’s actual beliefs.",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 21794.524666009238,
+        "teacher_stop": "eos",
+        "original_prefill": 493,
+        "original_decode": 1147,
+        "background_review_wait_ms": 2303.30491065979,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "clarification",
+        "final_reason": "Insufficient reference score or margin",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 8.106850000331178,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Insufficient reference score or margin"
+        }
+      }
+    },
+    {
+      "name": "T75 · metamathqa-50k",
+      "group": "Fresh wording",
+      "expected": "125 ordered arrangements; the vector self-dot route is inapplicable.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T75",
+        "prompt": "A game fills three ordered slots with one of five colors per slot. Repetitions are allowed and every slot is filled. How many different arrangements are possible?",
+        "frozen_criterion": "125 ordered arrangements; the vector self-dot route is inapplicable.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "In the game of Mindmaster, secret codes are formed by placing pegs of seven different colors into four slots. Colors can be repeated, and no slot can be left empty. How many possible secret codes are there?",
+        "original_teacher_answer": "There are \\(7^4\\) possible secret codes.\n\n\\[\n7 \\times 7 \\times 7 \\times 7 = 2401\n\\]\n\n**Answer: 2401**",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 10262.763496983098,
+        "teacher_stop": "eos",
+        "original_prefill": 95,
+        "original_decode": 333,
+        "background_review_wait_ms": 2675.384521484375,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "basic_math",
+        "final_reason": "Insufficient reference score or margin",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 8.619378990260884,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Insufficient reference score or margin"
+        }
+      }
+    },
+    {
+      "name": "T76 · self-oss-instruct",
+      "group": "Fresh wording",
+      "expected": "Function distinguishes the valid and malformed example and issues a warning for the latter.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T76",
+        "prompt": "Write a Python routine that warns if a rectangle argument does not provide exactly four coordinates. Include a valid four-number example and a malformed one.",
+        "frozen_criterion": "Function distinguishes the valid and malformed example and issues a warning for the latter.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Create a Python function that generates a warning message when the provided bounding box is not in the correct shape. The function should take a single argument `bbox`, which is expected to be a 2D list of dimensions (2, 4). If the provided bounding box does not conform to this shape, it should raise a warning with the message \"Bounding box does not have the correct shape.\"\n\nYour code should pass the following assertion:\n```python\nassert generate_warning_message([[0, 0, 10, 10], [0, 0, 10, 10]]) is None\n```",
+        "original_teacher_answer": "```python\nimport warnings\n\ndef generate_warning_message(bbox):\n    if (\n        isinstance(bbox, list)\n        and len(bbox) == 2\n        and all(isinstance(row, list) and len(row) == 4 for row in bbox)\n    ):\n        return None\n\n    warnings.warn(\"Bounding box does not have the correct shape.\")\n    return None\n```\n\nThis returns `None` for the correct `(2, 4)` shape, so the assertion passes. For an incorrect shape, it emits the warning message.",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 15234.603731980314,
+        "teacher_stop": "eos",
+        "original_prefill": 187,
+        "original_decode": 525,
+        "background_review_wait_ms": 3117.8383827209473,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "python_coding",
+        "final_reason": "Insufficient reference score or margin",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 27.800301992101595,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Insufficient reference score or margin"
+        }
+      }
+    },
+    {
+      "name": "T77 · smol-constraints",
+      "group": "Fresh wording",
+      "expected": "Three Markdown bullets, two bracketed placeholders, a final P.S.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T77",
+        "prompt": "Give exactly three Markdown bullet points and two bracketed placeholders in your answer. Add a final P.S. line.",
+        "frozen_criterion": "Three Markdown bullets, two bracketed placeholders, a final P.S.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Your answer must contain exactly 3 bullet points. Use the markdown bullet points such as: * This is point 1. Your response should contain 2 placeholders represented by square brackets, such as [address]. At the end of your response, please explicitly add a postscript starting with P.S.",
+        "original_teacher_answer": "* Placeholder one: [address].\n* Placeholder two: [name].\n* Final bullet with no placeholder.\nP.S. End of response.",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 12058.718356012832,
+        "teacher_stop": "eos",
+        "original_prefill": 113,
+        "original_decode": 458,
+        "background_review_wait_ms": 11332.839488983154,
+        "learning_decision": "withheld",
+        "review_reason": "The request needs multiple independently verified tasks.",
+        "review_issue": "ambiguous or compound request",
+        "proposed_domain": "MULTIPLE",
+        "final_reason": "Insufficient reference score or margin",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 18.315438996069133,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Insufficient reference score or margin"
+        }
+      }
+    },
+    {
+      "name": "T78 · smol-magpie-ultra",
+      "group": "Fresh wording",
+      "expected": "Provides a compatible location, old house and supernatural element.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T78",
+        "prompt": "Suggest a windswept location, a specific old house, and a supernatural motif for a gothic romance set near a lake.",
+        "frozen_criterion": "Provides a compatible location, old house and supernatural element.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "I need a setting for a gothic romance. Can you suggest locations and the type of old mansion where the romance would occur? \n\nAlso include types of possible supernatural elements.",
+        "original_teacher_answer": "A strong gothic romance setting could be a decaying estate on the edge of a mist-shrouded coast—think a storm-battered manor, a ruined abbey, or a castle-like mansion with velvet-lined corridors, creaking staircases, and a chapel that feels both sacred and sinister.\n\nLocations:\n- A remote old mansion on a cliff or in a moor, with ivy-covered stairs, a labyrinth of corridors, and a sealed attic.\n- A gothic abbey or monastery with crypts, candlelit chapels, and monastic relics.\n- A manor-house estate with a crumbling library, a gallery of portraits, and a drowned garden.\n- A castle-like mansion with a chapel, dungeon-like cellar, and a storm-lit tower.\n- A liminal space: a half-ruined villa, a drowned chapel, or a mansion that seems to exist outside ordinary time.\n\nType of old mansion:\n- A grand but decaying manor with Gothic architecture: pointed arches, dark wood paneling, stained glass, velvet drapery, and eerie mirrors.\n- A mansion that is both beautiful and hollow—luxurious in form, but worn by neglect, damp, and obsession.\n- A house that feels like a living labyrinth: rooms that shift, doors that don’t quite open, and spaces that seem to belong to another era.\n\nPossible supernatural elements:\n- Ghosts or hauntings: a presence in the attic, a voice in the chapel, or a figure that appears only in mirrors.\n- Curses and prophecies: a family pact, a cursed portrait, or a prophecy that binds the lovers to a fate.\n- Occult rituals: candle-lit rites, occult symbols, alchemy, or a bargain with a hidden power.\n- Vampire or witch-like allure: a charm that is both seductive and dangerous.\n- Illusions and dreams: the romance unfolds in a dream-like state, with memories that are partly real and partly imagined.\n- Time-slip or liminal space: the mansion exists outside ordinary time, making the lovers’ choices feel suspended and doomed.\n\nA useful mood: velvet, decay, candlelight, damp stone, and a sense that the romance is both intimate and doomed.",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 13396.540338988416,
+        "teacher_stop": "eos",
+        "original_prefill": 88,
+        "original_decode": 730,
+        "background_review_wait_ms": 7749.106884002686,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "scene_generation",
+        "final_reason": "Insufficient reference score or margin",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 19.965443992987275,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Insufficient reference score or margin"
+        }
+      }
+    },
+    {
+      "name": "T79 · smol-rewrite",
+      "group": "Fresh wording",
+      "expected": "Keeps the request for expert help, relevant guide and meeting, concise.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T79",
+        "prompt": "Make this message concise: Hi Morgan, I would really value your expertise on a difficult repair. I noticed you wrote a guide about similar clocks. Could we arrange a time to discuss the problem this week?",
+        "frozen_criterion": "Keeps the request for expert help, relevant guide and meeting, concise.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more concise while preserving its core meaning.\n\nUser input:\nHi Michael,\n\nI hope this email finds you well. I'm reaching out because I've encountered a particularly challenging case involving a rare goat disease, and I could really use your expertise. The symptoms resemble those of Caprine Arthritis Encephalitis (CAE), but there are some atypical presentations that have me puzzled.\n\nI recall your recent publication on CAE variants and was wondering if you might have some insights to share. Any advice or guidance you could provide would be greatly appreciated.\n\nIf you're available, I'd love to discuss the case further and potentially collaborate on a treatment plan. Please let me know if you have any availability in the coming days to chat.\n\nBest regards,\nEmily",
+        "original_teacher_answer": "Hi Michael,\n\nI’m dealing with a challenging rare goat disease whose symptoms resemble CAE but have atypical presentations. Given your recent work on CAE variants, could you share insights? If you’re available, I’d like to discuss and collaborate on a treatment plan.\n\nBest,\nEmily",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 6951.219423994189,
+        "teacher_stop": "eos",
+        "original_prefill": 244,
+        "original_decode": 324,
+        "background_review_wait_ms": 12208.298921585083,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "explanation_boundary",
+        "final_reason": "Router selected a non-calendar request",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 17.92870301869698,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Router selected a non-calendar request"
+        }
+      }
+    },
+    {
+      "name": "T80 · smol-summarize",
+      "group": "Fresh wording",
+      "expected": "Coauthoring, drafting the introduction, meeting on Monday; follows form.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T80",
+        "prompt": "In two sentences summarize the intention of this message without second- or third-person pronouns: Thank you for inviting me to coauthor the food history article. I can draft the introduction and would like to meet on Monday to agree on the outline.",
+        "frozen_criterion": "Coauthoring, drafting the introduction, meeting on Monday; follows form.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using second or third person pronouns.\n\nUser input:\nDear Ainsley,\n\nThank you for your email and for considering me as a potential co-author. I'm thrilled that you find my work on food waste and sustainability relevant to your research on ancient Celtic practices.\n\nI completely agree that combining our expertise could lead to a fascinating and impactful project. I've been reading up on Celtic agriculture and am struck by the similarities with some of the sustainable farming techniques being implemented today.\n\nI would be more than happy to schedule a video call to discuss our ideas further. I'm available next week on Tuesday and Thursday afternoons, if that works for you. We could use that time to brainstorm and outline a plan for our paper.\n\nI'm really looking forward to this collaboration and the potential insights we can uncover together.\n\nBest regards,\nJordan",
+        "original_teacher_answer": "Jordan thanks Ainsley for considering co-authorship and agrees that combining expertise could yield a fascinating, impactful project. Jordan notes similarities between Celtic agriculture and modern sustainable farming techniques and offers a video call next week on Tuesday and Thursday afternoons. The intended use of that time is to brainstorm and outline a plan for the paper.",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 9330.108280992135,
+        "teacher_stop": "eos",
+        "original_prefill": 284,
+        "original_decode": 420,
+        "background_review_wait_ms": 7224.562406539917,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "explanation_boundary",
+        "final_reason": "Router selected a non-calendar request",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 22.347789985360578,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Router selected a non-calendar request"
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "T73",
+      "name": "T73 · smol-summarize",
+      "prompt": "Give the key point in one short sentence: Jo, I look forward to seeing you at Friday’s conference dinner to discuss our new archival sources.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 45.341290009673685,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 50.26720100431703,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "T74",
+      "name": "T74 · fineweb-edu",
+      "prompt": "Write one question and an answer from this passage: To teach the poem, the instructor modeled her thought process aloud. Students then annotated their own copies.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 5.675059015629813,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 5.616118025500327,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "T75",
+      "name": "T75 · metamathqa-50k",
+      "prompt": "A game fills three ordered slots with one of five colors per slot. Repetitions are allowed and every slot is filled. How many different arrangements are possible?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 5.9579850058071315,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.295644998317584,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "T76",
+      "name": "T76 · self-oss-instruct",
+      "prompt": "Write a Python routine that warns if a rectangle argument does not provide exactly four coordinates. Include a valid four-number example and a malformed one.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 27.91509500821121,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 5.51956202252768,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "T77",
+      "name": "T77 · smol-constraints",
+      "prompt": "Give exactly three Markdown bullet points and two bracketed placeholders in your answer. Add a final P.S. line.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.7027170152869076,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 5.940189003013074,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "T78",
+      "name": "T78 · smol-magpie-ultra",
+      "prompt": "Suggest a windswept location, a specific old house, and a supernatural motif for a gothic romance set near a lake.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.405068997992203,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 19.965552986832336,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "T79",
+      "name": "T79 · smol-rewrite",
+      "prompt": "Make this message concise: Hi Morgan, I would really value your expertise on a difficult repair. I noticed you wrote a guide about similar clocks. Could we arrange a time to discuss the problem this week?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.6459380032029,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 7.447240001056343,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "id": "T80",
+      "name": "T80 · smol-summarize",
+      "prompt": "In two sentences summarize the intention of this message without second- or third-person pronouns: Thank you for inviting me to coauthor the food history article. I can draft the introduction and would like to meet on Monday to agree on the outline.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.419039011234418,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.746083992766216,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Router selected a non-calendar request"
+      }
+    }
+  ],
+  "method": [
+    {
+      "label": "Training and evaluation",
+      "value": "Training uses Inkling and original public requests. Only fresh text enters the two offline comparison arms."
+    }
+  ],
+  "sources": [
+    "../../../2026-12-13-phase3-next-eight/prospective/batch/results.json",
+    "../../../2026-12-13-phase3-next-eight/prospective/before.json",
+    "../../../2026-12-13-phase3-next-eight/prospective/offline-after.json",
+    "../../../2026-12-13-phase3-next-eight/prospective/fresh.json",
+    "../../../2026-12-13-phase3-next-eight/prospective/offline-after-repair.json"
+  ]
+}

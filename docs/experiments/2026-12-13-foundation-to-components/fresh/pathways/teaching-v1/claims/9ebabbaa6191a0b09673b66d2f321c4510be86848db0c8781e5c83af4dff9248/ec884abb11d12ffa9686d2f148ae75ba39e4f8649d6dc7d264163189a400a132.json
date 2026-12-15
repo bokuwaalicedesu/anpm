@@ -1,0 +1,21 @@
+{
+  "domain": "goods_app_component",
+  "relation": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+  "source_id": "d125275eccebd32b905ace1898691d01b979c0806e8fcc928fb3ba37ffc5d185",
+  "teacher_id": "cf3353602fbe40b3a579b8588fe1a555",
+  "checks": {
+    "target": true,
+    "control": true
+  },
+  "challenge": null,
+  "evidence": {
+    "teacher_provider": "Inkling 2 Mini",
+    "candidate_hex": "060305000102138802271003000603050001021388022710",
+    "projection": null,
+    "teacher_answer": "\n\ndef levy(net, bps):\n    # net: nonnegative integer cents\n    # bps: basis points (0..10000)\n    # returns (tax_cents, total_cents)\n    # round once to cents, nearest with ties up\n    # integer arithmetic only\n\n    # exact tax in cents = net * bps / 10000\n    # round to nearest cent with ties up:\n    # tax = floor((net*bps + 5000) / 10000)\n    tax = (net * bps + 5000) // 10000\n    total = net + tax\n    return (tax, total)\n\nExamples:\n\n- Half-cent tie: net = 1 cent, bps = 5000 (50%)\n  exact tax = 1 * 5000 / 10000 = 0.5 cent\n  rounded with ties up -> 1 cent\n  levy(1, 5000) -> (1, 2)\n\n- Zero-rate example: net = 12345 cents, bps = 0\n  exact tax = 0\n  levy(12345, 0) -> (0, 12345)\n\nEconomics of an add-on transaction tax on a tax-exclusive base:\n- The base is tax-exclusive, so the levy is added on top of the base amount, not applied to the tax itself.\n- The tax is a marginal/add-on cost: it increases the total price by the rounded tax amount.\n- Rounding once to cents with ties up means the levy is a discrete, cent-level charge; it does not compound or re-round the total.\n- The total is simply base + tax, with no additional adjustment.\n- At zero rate, the add-on is economically neutral: no tax, no change in total.\n- At a half-cent tie, the policy choice is explicit: ties go up, so the levy is 1 cent rather than 0.",
+    "positive_and_boundary": {
+      "target": true,
+      "control": true
+    }
+  }
+}

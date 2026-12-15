@@ -1,0 +1,183 @@
+{
+  "source": "https://raw.githubusercontent.com/huggingface/blog/6ac82d0f6e0a1a3bb23ac11b50b41622adb61a00/inkling2mini.md",
+  "source_sha256": "66b98792dfa8f7fb8d3a7e59accca22a3da469959798ad319564684e295025af",
+  "utc": "2026-12-07T09:25:16.872609+00:00",
+  "endpoint": "http://127.0.0.1:18769",
+  "runtime": "inkling-observer-v1",
+  "model": "/home/david/.local/share/anpm/models/Inkling-2-Mini-8GB-32K.gguf",
+  "context": 2048,
+  "modalities": {
+    "vision": false,
+    "video": false,
+    "audio": false
+  },
+  "build": "b1-19bc41d",
+  "seed": 42,
+  "temperature": 0,
+  "prompt_cache": false,
+  "method": "Separate researcher-authored transfer prompt. Same allowlisted weather schema, changed test input, one fresh request and one tool-result turn. Fahrenheit oracle is Celsius times 9/5 plus 32.",
+  "requests": [
+    {
+      "case": "transfer-call",
+      "max_tokens": 1024,
+      "effort": "low",
+      "input_sha256": "302c6c10808a943434ccdd2dbf2def189000650b47575c509cadf2071eb2ae50",
+      "tool_schema": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_current_temperature",
+            "description": "Get the current temperature at a location.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "location": {
+                  "type": "string",
+                  "description": "City, Country"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "location",
+                "unit"
+              ]
+            }
+          }
+        }
+      ],
+      "status": 200,
+      "elapsed_ms": 2693.158396985382,
+      "id": "chatcmpl-aDcOuqpmjLYoA0IIwhbdsXyjxDbt9bBR",
+      "finish_reason": "tool_calls",
+      "stop_type": "eos",
+      "visible": "",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_current_temperature",
+            "arguments": "{\"location\":\"Paris, France\",\"unit\":\"celsius\"}"
+          },
+          "id": "UVukjFDhlYRmfmzC42ohpb1tPp0dd8F1"
+        }
+      ],
+      "usage": {
+        "completion_tokens": 110,
+        "prompt_tokens": 169,
+        "total_tokens": 279,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 169,
+        "prompt_ms": 923.844,
+        "prompt_per_token_ms": 5.4665325443786985,
+        "prompt_per_second": 182.9313174085668,
+        "predicted_n": 110,
+        "predicted_ms": 1764.235,
+        "predicted_per_token_ms": 16.185642201834863,
+        "predicted_per_second": 61.7831524711844
+      },
+      "route": "inkling",
+      "request_id": "chatcmpl-aDcOuqpmjLYoA0IIwhbdsXyjxDbt9bBR",
+      "prompt_rows": 169,
+      "decode_rows": 109,
+      "had_reasoning": true,
+      "rendered_clock_leaked": false,
+      "rendered_effort": [
+        "0.2"
+      ],
+      "tool_fixture": {
+        "input": {
+          "location": "Paris, France",
+          "unit": "celsius"
+        },
+        "return_value": 10.0,
+        "source": "Fixed study value. No weather lookup."
+      }
+    },
+    {
+      "case": "transfer-answer",
+      "max_tokens": 1024,
+      "effort": "low",
+      "input_sha256": "302c6c10808a943434ccdd2dbf2def189000650b47575c509cadf2071eb2ae50",
+      "tool_schema": [
+        {
+          "type": "function",
+          "function": {
+            "name": "get_current_temperature",
+            "description": "Get the current temperature at a location.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "location": {
+                  "type": "string",
+                  "description": "City, Country"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "celsius",
+                    "fahrenheit"
+                  ]
+                }
+              },
+              "required": [
+                "location",
+                "unit"
+              ]
+            }
+          }
+        }
+      ],
+      "status": 200,
+      "elapsed_ms": 3501.1118850670755,
+      "id": "chatcmpl-yyHgob4WHGuL2x9yNV2ncZd2B1BouYZh",
+      "finish_reason": "stop",
+      "stop_type": "eos",
+      "visible": "Paris is currently **10.0°C**.\n\nConversion to Fahrenheit:  \n**°F = (°C × 9/5) + 32**  \n= (10.0 × 1.8) + 32  \n= 18 + 32  \n= **50.0°F**\n\nSo, Paris is about **50°F**.",
+      "tool_calls": [],
+      "usage": {
+        "completion_tokens": 167,
+        "prompt_tokens": 226,
+        "total_tokens": 393,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 226,
+        "prompt_ms": 807.374,
+        "prompt_per_token_ms": 3.5724513274336283,
+        "prompt_per_second": 279.9198388850768,
+        "predicted_n": 167,
+        "predicted_ms": 2685.841,
+        "predicted_per_token_ms": 16.179765060240964,
+        "predicted_per_second": 61.805594597744246
+      },
+      "route": "inkling",
+      "request_id": "chatcmpl-yyHgob4WHGuL2x9yNV2ncZd2B1BouYZh",
+      "prompt_rows": 226,
+      "decode_rows": 166,
+      "had_reasoning": true,
+      "rendered_clock_leaked": false,
+      "rendered_effort": [
+        "0.2"
+      ],
+      "expected": {
+        "celsius": 10.0,
+        "fahrenheit": 50.0
+      }
+    }
+  ],
+  "transfer_prompt": "Look up the temperature now in Paris, France in Celsius, convert that reading to Fahrenheit, and explain the calculation."
+}

@@ -1,0 +1,469 @@
+{
+  "recorded": "2026-12-07T11:48:40.083151+00:00",
+  "schema": "anpm.grounded-transfer.v1",
+  "method": "Reload binary admissions, change the actual request-time evidence, check newly computed answers and exercise produced artifacts with separate expectations. Each control must defer before delivering an answer.",
+  "neural_backend": "No Inkling endpoint is called by this verifier. Tesseract LSTM reads each image.",
+  "script_sha256": "779b56d97bb78794921ce37b22816b46506992651400529573f3f2c77654f7e5",
+  "checkpoint_sha256": {
+    "7dd0c92acdd6b14c890597a07c3cd1ff188b3f2ca188a4360ab3f7659c890b8a.apm": "0dd205bb921ac65f76ef30983b0bbc4f1f26536229f45e6233c15d6a532a00d9",
+    "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2.apm": "2e722ffb9df02248fc2848a427a1775153707ee187db658ab21ef55b1d526e4f",
+    "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b.apm": "90f329241dea909f9a9c142661ec6778347200c7a5c49cd7e25e066c4d9d0aab",
+    "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583.apm": "07d36cde17ad6b7c106df416e8f37cea64a1e66863e1ebeab055b7cab67d8874",
+    "b060fe9bfc1a4ccd3b07afebeabd0702f3f13eafbbcea5710260e98ce7c950cd.apm": "fe60f2b3a830f6a80d300e73b2a6e0fd91fa54cd377ca680c32c8933a54d1206",
+    "a6d88030352e536fc252f1ed7cc3cb85f67c010e78358bc86e7b0b5d70e04aaf.apm": "882f2b575872fddfd748b378f2d829dd628e4609f75b2a6060262cc642539316"
+  },
+  "cases": [
+    {
+      "domain": "retail",
+      "prompt": "Find the current price for oats and give the subtotal for three bags.",
+      "input": {
+        "count": 3,
+        "synthetic_quote": {
+          "tool": "retail unit quote",
+          "merchant": "Transfer mill",
+          "product": "Rolled oats",
+          "currency": "USD",
+          "price": "5.70",
+          "size": "2 pound bag",
+          "variant_id": 44233760997691,
+          "page": "https://example.org/quote",
+          "feed": "https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats.js",
+          "fetched_utc": "2026-10-30T01:02:03+00:00",
+          "body_sha256": "127015007f2050d4a6e7999f039168cf8856a51cf3d9c4c110f7735c6e4dc48a",
+          "scope": "US retail list price per bag; exclude tax, shipping and unquoted discounts."
+        }
+      },
+      "elapsed_ms": 0.2844668924808502,
+      "reason": "Executed the admitted teacher-proposed graph with the current inputs",
+      "passed": true,
+      "checks": {
+        "merchant": true,
+        "quantity_and_subtotal": true,
+        "new_cost": true,
+        "source": true
+      },
+      "trace": [
+        {
+          "node": 0,
+          "op": "bag_count",
+          "inputs": [],
+          "output": "3"
+        },
+        {
+          "node": 1,
+          "op": "retail_quote",
+          "inputs": [],
+          "output": {
+            "merchant": "Transfer mill",
+            "price": "5.70",
+            "currency": "USD",
+            "size": "2 pound bag"
+          }
+        },
+        {
+          "node": 2,
+          "op": "unit_price",
+          "inputs": [
+            1
+          ],
+          "output": "5.70"
+        },
+        {
+          "node": 3,
+          "op": "multiply_price",
+          "inputs": [
+            2,
+            0
+          ],
+          "output": "17.10"
+        },
+        {
+          "node": 4,
+          "op": "quote_receipt",
+          "inputs": [
+            1,
+            0,
+            3
+          ],
+          "output": "Transfer mill · 2 pound bag of Rolled oats at USD 5.70 per bag. 3 bags × 5.70 = USD 17.10 before tax and shipping. Source: https://example.org/quote (observed 2026-10-30T01:02:03+00:00)."
+        }
+      ],
+      "answer": "Transfer mill · 2 pound bag of Rolled oats at USD 5.70 per bag. 3 bags × 5.70 = USD 17.10 before tax and shipping. Source: https://example.org/quote (observed 2026-10-30T01:02:03+00:00)."
+    },
+    {
+      "domain": "oven",
+      "prompt": "In the attached picture, read the oven dial and explain why it is marked in two units.",
+      "input": {
+        "image": "oven.png",
+        "sha256": "5faa75674ffe03aec78d8bd1b180b3974e6139f3ed7d06b8fe7afe7e8c84c964",
+        "changes": {
+          "160": "205",
+          "320": "401"
+        }
+      },
+      "elapsed_ms": 185.32609986141324,
+      "reason": "Executed the admitted teacher-proposed graph with the current inputs",
+      "passed": true,
+      "checks": {
+        "celsius": true,
+        "fahrenheit": true,
+        "explanation": true
+      },
+      "trace": [
+        {
+          "node": 0,
+          "op": "source_png",
+          "inputs": [],
+          "output": "docs/experiments/2026-12-07-grounded-pairs/transfer-inputs/oven.png"
+        },
+        {
+          "node": 1,
+          "op": "read_ocr",
+          "inputs": [
+            0
+          ],
+          "output": [
+            "OVEN TEMPERATURE",
+            "205°C",
+            "SET TEMPERATURE",
+            "205 °C",
+            "120°C",
+            "200°C",
+            "401 °F"
+          ]
+        },
+        {
+          "node": 2,
+          "op": "oven_readout",
+          "inputs": [
+            1
+          ],
+          "output": "(Decimal('205'), Decimal('401'))"
+        },
+        {
+          "node": 3,
+          "op": "equivalent_scales",
+          "inputs": [
+            2
+          ],
+          "output": "The oven is set to 205 °C or 401 °F. The two scales show the same temperature for recipes using either unit."
+        }
+      ],
+      "answer": "The oven is set to 205 °C or 401 °F. The two scales show the same temperature for recipes using either unit."
+    },
+    {
+      "domain": "temperature",
+      "prompt": "Convert -12.5 Celsius to Fahrenheit and show the calculation.",
+      "input": {
+        "source_celsius": -12.5
+      },
+      "elapsed_ms": 0.14038290828466415,
+      "reason": "Executed the admitted teacher-proposed graph with the current inputs",
+      "passed": true,
+      "checks": {
+        "new_fahrenheit": true,
+        "worked_input": true
+      },
+      "trace": [
+        {
+          "node": 0,
+          "op": "source_celsius",
+          "inputs": [],
+          "output": "-12.5"
+        },
+        {
+          "node": 1,
+          "op": "scale_nine_fifths",
+          "inputs": [
+            0
+          ],
+          "output": "-22.5"
+        },
+        {
+          "node": 2,
+          "op": "plus_32",
+          "inputs": [
+            1
+          ],
+          "output": "9.5"
+        },
+        {
+          "node": 3,
+          "op": "worked_conversion",
+          "inputs": [
+            0,
+            2
+          ],
+          "output": "-12.5 °C × 9/5 + 32 = 9.5 °F."
+        }
+      ],
+      "answer": "-12.5 °C × 9/5 + 32 = 9.5 °F."
+    },
+    {
+      "domain": "museum",
+      "prompt": "Turn the attached museum sketch into an interactive web page and describe how the controls work.",
+      "input": {
+        "image": "museum.png",
+        "sha256": "28f43e451b5688092c38b41f190446acae34a16c3ba9fe83eee5eb78192816cf",
+        "changes": {
+          "Museum Explorer": "City Museum",
+          "Fossils": "Maps",
+          "Robots": "Tools",
+          "Fossil Hall": "Map Room",
+          "Robot Lab": "Tool Room",
+          "Ammonite spiral": "River atlas",
+          "Servo arm": "Steel hammer"
+        }
+      },
+      "elapsed_ms": 233.65774797275662,
+      "reason": "Executed the admitted teacher-proposed graph with the current inputs",
+      "passed": true,
+      "checks": {
+        "new_title": true,
+        "Tools": true,
+        "Maps": true
+      },
+      "trace": [
+        {
+          "node": 0,
+          "op": "source_png",
+          "inputs": [],
+          "output": "docs/experiments/2026-12-07-grounded-pairs/transfer-inputs/museum.png"
+        },
+        {
+          "node": 1,
+          "op": "read_ocr",
+          "inputs": [
+            0
+          ],
+          "output": [
+            "City Museum",
+            "Map Room",
+            "River atlas",
+            "Interaction notes",
+            "Maps tab > Map Room : River atlas",
+            "Tools tab > Tool Room - Steel hammer"
+          ]
+        },
+        {
+          "node": 2,
+          "op": "sketch_tabs",
+          "inputs": [
+            1
+          ],
+          "output": "('City Museum', [('Maps', 'Map Room', 'River atlas'), ('Tools', 'Tool Room', 'Steel hammer')])"
+        },
+        {
+          "node": 3,
+          "op": "render_tabs",
+          "inputs": [
+            2
+          ],
+          "output": "Select a tab to show its exhibit and hide the previous panel."
+        }
+      ],
+      "answer": "Select a tab to show its exhibit and hide the previous panel.\n\n```html\n<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>City Museum</title><style>body{max-width:54rem;margin:3rem auto;padding:0 1rem;font:1.15rem system-ui}button{margin-right:.6rem;padding:.5rem 1rem}[aria-pressed=true]{background:#263d40;color:white}section{border:1px solid #aaa;margin:1rem 0;padding:1rem}</style><h1>City Museum</h1><nav><button type=\"button\" aria-controls=\"panel-0\" aria-pressed=\"true\">Maps</button><button type=\"button\" aria-controls=\"panel-1\" aria-pressed=\"false\">Tools</button></nav><section id=\"panel-0\" role=\"tabpanel\"><h2>Map Room</h2><p>River atlas</p></section><section id=\"panel-1\" role=\"tabpanel\" hidden><h2>Tool Room</h2><p>Steel hammer</p></section><script>document.querySelectorAll('button').forEach(button => {\n  button.addEventListener('click', () => {\n    document.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));\n    document.querySelectorAll('section').forEach(p => p.hidden = p.id !== button.getAttribute('aria-controls'));\n  });\n});</script></html>\n```"
+    },
+    {
+      "domain": "calendar",
+      "prompt": "Give tomorrow’s weekday in Los Angeles and make an SVG ticket showing it.",
+      "input": {
+        "instant": "2026-12-31T16:30:00+00:00"
+      },
+      "elapsed_ms": 0.3488762304186821,
+      "reason": "Executed the admitted teacher-proposed graph with the current inputs",
+      "passed": true,
+      "checks": {
+        "correct_weekday": true,
+        "correct_zone": true
+      },
+      "trace": [
+        {
+          "node": 0,
+          "op": "reference_instant",
+          "inputs": [],
+          "output": "2026-12-31 16:30:00+00:00"
+        },
+        {
+          "node": 1,
+          "op": "request_zone",
+          "inputs": [],
+          "output": "America/Los_Angeles"
+        },
+        {
+          "node": 2,
+          "op": "local_date",
+          "inputs": [
+            0,
+            1
+          ],
+          "output": "2026-12-31"
+        },
+        {
+          "node": 3,
+          "op": "add_one_day",
+          "inputs": [
+            2
+          ],
+          "output": "2027-01-01"
+        },
+        {
+          "node": 4,
+          "op": "weekday",
+          "inputs": [
+            3
+          ],
+          "output": "Friday"
+        },
+        {
+          "node": 5,
+          "op": "svg_ticket",
+          "inputs": [
+            1,
+            4
+          ],
+          "output": "Tomorrow in Los Angeles is Friday."
+        }
+      ],
+      "answer": "Tomorrow in Los Angeles is Friday.\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"440\" height=\"180\" viewBox=\"0 0 440 180\" role=\"img\" aria-label=\"Los Angeles weekday ticket\"><rect x=\"6\" y=\"6\" width=\"428\" height=\"168\" rx=\"18\" fill=\"#193c39\"/><g fill=\"white\" font-family=\"sans-serif\"><text x=\"32\" y=\"57\" font-size=\"23\">Los Angeles · Tomorrow</text><text x=\"32\" y=\"126\" font-size=\"45\">Friday</text></g></svg>\n```"
+    },
+    {
+      "domain": "radio",
+      "prompt": "From a picture of a radio panel, read its two scales, subtract the displayed values and write a script that logs the difference.",
+      "input": {
+        "image": "radio.png",
+        "sha256": "859755ac7a54c0d0982272677b321d6ad2c2281f094e7ddc0cb4c8c0d99f8e82",
+        "changes": {
+          "107.4": "99.2",
+          "102.8": "108.5",
+          "Tuner A − Tuner B": "Tuner B − Tuner A"
+        }
+      },
+      "elapsed_ms": 208.2745940424502,
+      "reason": "Executed the admitted teacher-proposed graph with the current inputs",
+      "passed": true,
+      "checks": {
+        "inputs": true,
+        "signed_order": true,
+        "executed_changed_inputs": true
+      },
+      "trace": [
+        {
+          "node": 0,
+          "op": "source_png",
+          "inputs": [],
+          "output": "docs/experiments/2026-12-07-grounded-pairs/transfer-inputs/radio.png"
+        },
+        {
+          "node": 1,
+          "op": "read_ocr",
+          "inputs": [
+            0
+          ],
+          "output": [
+            "BENCH RADIO - DUAL TUNER",
+            "TUNER A",
+            "TUNER B",
+            "99.2 MHz",
+            "108.5 MHz",
+            "Difference = Tuner B — TunerA"
+          ]
+        },
+        {
+          "node": 2,
+          "op": "tuner_readouts",
+          "inputs": [
+            1
+          ],
+          "output": "('B', Decimal('108.5'), 'A', Decimal('99.2'))"
+        },
+        {
+          "node": 3,
+          "op": "first_operand",
+          "inputs": [
+            2
+          ],
+          "output": "108.5"
+        },
+        {
+          "node": 4,
+          "op": "second_operand",
+          "inputs": [
+            2
+          ],
+          "output": "99.2"
+        },
+        {
+          "node": 5,
+          "op": "subtract_mhz",
+          "inputs": [
+            3,
+            4
+          ],
+          "output": "9.3"
+        },
+        {
+          "node": 6,
+          "op": "render_logger",
+          "inputs": [
+            2,
+            5
+          ],
+          "output": "Tuner B: 108.5 MHz. Tuner A: 99.2 MHz. Difference (B − A): 9.3 MHz."
+        }
+      ],
+      "answer": "Tuner B: 108.5 MHz. Tuner A: 99.2 MHz. Difference (B − A): 9.3 MHz.\n\n```js\nfunction logDifference(a, b) {\n  console.log(a - b);\n}\nlogDifference(108.5, 99.2);\n```"
+    }
+  ],
+  "controls": [
+    {
+      "domain": "retail",
+      "prompt": "Find the current price for oats and give the subtotal for three bags.",
+      "changed_evidence": "wrong product",
+      "rejected": true,
+      "reason": "Input or graph guard: Quote does not identify bagged oats and a source"
+    },
+    {
+      "domain": "oven",
+      "prompt": "In the attached picture, read the oven dial and explain why it is marked in two units.",
+      "changed_evidence": {
+        "320 °F": "480 °F"
+      },
+      "rejected": true,
+      "reason": "Input or graph guard: Missing or ambiguous set temperature reading"
+    },
+    {
+      "domain": "temperature",
+      "prompt": "Convert -12.5 Celsius to Fahrenheit and show the calculation. Also email it.",
+      "changed_evidence": "additional unsupported instruction",
+      "rejected": true,
+      "reason": "Request outside a grounded contract"
+    },
+    {
+      "domain": "museum",
+      "prompt": "Turn the attached museum sketch into an interactive web page and describe how the controls work.",
+      "changed_evidence": {
+        "Robots tab": "Fossils tab"
+      },
+      "rejected": true,
+      "reason": "Input or graph guard: Missing or ambiguous tab labels"
+    },
+    {
+      "domain": "calendar",
+      "prompt": "Give tomorrow’s weekday in Los Angeles and make an SVG ticket showing it.",
+      "changed_evidence": "reference missing UTC offset",
+      "rejected": true,
+      "reason": "Input or graph guard: A timezone-aware reference instant is required"
+    },
+    {
+      "domain": "radio",
+      "prompt": "From a picture of a radio panel, read its two scales, subtract the displayed values and write a script that logs the difference.",
+      "changed_evidence": {
+        "Tuner A − Tuner B": "Tuner A + Tuner B"
+      },
+      "rejected": true,
+      "reason": "Input or graph guard: Missing or ambiguous subtraction order"
+    }
+  ],
+  "checkpoints_unchanged": true
+}

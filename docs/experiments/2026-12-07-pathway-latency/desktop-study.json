@@ -1,0 +1,236 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "title": "Where does ANPM time go?",
+  "description": "Where do the seconds in an ANPM-enabled workload go, and does a RAM hit wait for storage?",
+  "iteration": "ram-pathways",
+  "arm_names": [
+    "History off",
+    "History on"
+  ],
+  "overview": {
+    "purpose": "Where do the seconds in an ANPM-enabled workload go, and does a RAM hit wait for storage?",
+    "architecture": "A task observer labels work. A separate binder identifies a supported operation and its operands. On a compatible hit, ANPM decodes a compact RAM record, executes its equation, and constructs a trace. An unrecognized request goes to local Inkling.",
+    "baseline": "Call the recovered RAM graphs with request history disabled, the setting used in the published percentage comparison.",
+    "candidate": "Ask exactly the same nine questions with history enabled. Each request appends its trace to a private JSONL file and calls fsync. New pathway admission is measured in a separate experiment.",
+    "method": "Use the original 24-request trace for fallback timings. Warm the current WSL application and run both history modes for each of nine correct graph-hit queries for 40 shuffled rounds. Time the full call externally. Separately instrument functional boundaries, replay teacher equations for durable admissions, and use Linux strace to audit the file calls.",
+    "result": "The nine graph hits consumed 4.293 ms combined. Fifteen neural fallbacks consumed 133.780 s. A warm graph hit took 0.298 ms median without history and 3.678 ms with immediate trace persistence.",
+    "limits": "Repeated warm hits characterize these admitted graphs. Disk and scheduler load affect timings. Animation, user input, display latency, and service startup are outside the timed boundary. The desktop may deliberately animate individual events after they have been computed."
+  },
+  "metrics": [
+    {
+      "label": "Published hybrid run",
+      "value": "133.785 s",
+      "scope": "All 24 requests, excluding the three teaching calls."
+    },
+    {
+      "label": "Fall back to Inkling",
+      "value": "133.780 s",
+      "scope": "Sum for 15 requests. The serving workload made no new admissions."
+    },
+    {
+      "label": "Graph hits",
+      "value": "4.293 ms total",
+      "scope": "Sum for the nine correct, fully graph-served requests in the original trial."
+    },
+    {
+      "label": "Fallback prefill",
+      "value": "9.344 s",
+      "scope": "Sum of llama.cpp prompt_ms from the 15 recorded fallbacks."
+    },
+    {
+      "label": "Fallback generation",
+      "value": "124.357 s",
+      "scope": "Sum of llama.cpp predicted_ms. This includes generation before the visible final answer."
+    },
+    {
+      "label": "Warm RAM hit, history off",
+      "value": "0.298 ms / 0.430 ms",
+      "scope": "Median / P95 across 360 fully timed calls."
+    },
+    {
+      "label": "Warm RAM hit, history on",
+      "value": "3.678 ms / 5.756 ms",
+      "scope": "Median / P95 across 360 fully timed calls. Writes and syncs the separate request-history file."
+    },
+    {
+      "label": "New admission",
+      "value": "6.245 ms / 9.571 ms",
+      "scope": "Median / P95 across 60 durable admissions, with three admissions per fresh store. This is paid on successful learning."
+    },
+    {
+      "label": "Pathway proof",
+      "value": "0.188 ms / 0.246 ms",
+      "scope": "Median / P95 for compiling and checking 60 archived teacher equations in a separate loop."
+    },
+    {
+      "label": "Warm RAM hit without history · disk audit",
+      "value": "0 monitored file calls",
+      "scope": "One traced hit after recovery/warm-up. No new admission."
+    },
+    {
+      "label": "Warm RAM hit with history · disk audit",
+      "value": "1 history file fsync",
+      "scope": "One traced hit. The fsync targeted the JSONL request history."
+    },
+    {
+      "label": "New admission · disk audit",
+      "value": "3 fsync calls and 1 atomic rename",
+      "scope": "One traced admission into a new directory. The parent directory sync happens on directory creation."
+    },
+    {
+      "label": "Task observer",
+      "value": "104.5 µs mean",
+      "scope": "Trained task-facet observer with clause/evidence production. Separate 360-hit stage run."
+    },
+    {
+      "label": "Temperature matcher",
+      "value": "2.3 µs mean",
+      "scope": "Excludes a temperature request before binding a percentage. Separate 360-hit stage run."
+    },
+    {
+      "label": "Percentage binder",
+      "value": "22.9 µs mean",
+      "scope": "Recover operation, base, rate and unit. Separate 360-hit stage run."
+    },
+    {
+      "label": "RAM lookup",
+      "value": "11.0 µs mean",
+      "scope": "Contract serialization, hashing, locking and record lookup after subtracting materialization. Separate 360-hit stage run."
+    },
+    {
+      "label": "Record materialization",
+      "value": "12.4 µs mean",
+      "scope": "Decode contract and provenance JSON and rebuild graph/operand lists from packed bytes. Separate 360-hit stage run."
+    },
+    {
+      "label": "Execute and trace graph",
+      "value": "40.2 µs mean",
+      "scope": "Fraction arithmetic, value formatting, per-node callbacks, answer rendering. Separate 360-hit stage run."
+    },
+    {
+      "label": "Remaining request work",
+      "value": "31.6 µs mean",
+      "scope": "Includes outer request setup, stage dictionaries outside the executor, instrumentation overhead and return. Separate 360-hit stage run."
+    }
+  ],
+  "method": [
+    {
+      "label": "Why the hybrid took seconds",
+      "value": "The published 24-request trial asked 12 eligible prompts and 12 controls. Three eligible prompts could not bind. Those three and the 12 controls went to Inkling. Both arms ran once per prompt. The original benchmark disabled request history."
+    },
+    {
+      "label": "How the hit test works",
+      "value": "Recover the three real archived equations from files into a newly constructed RAM store. Warm each of the nine served prompts once per mode. In each of 40 rounds, shuffle prompts with seed 1743 and alternate which history setting runs first per case. Check the graph answer, hit decision, and zero evaluated positions after each timed call. Disable neural fallback in this timed loop."
+    },
+    {
+      "label": "Which clock measures what",
+      "value": "Use perf_counter_ns around the entire Python request. It includes input normalization, initialization lookups, task observation, binding, record decode, arithmetic, answer formatting, trace construction and any history write. The internal elapsed_ms stops before writing history. Both use wall time."
+    },
+    {
+      "label": "How stages were separated",
+      "value": "Repeat nine prompts for 40 rounds without history. Place interval timers around five normal functions. Inside the lookup, measure packed record decoding separately and subtract that nested time from lookup. Subtract these disjoint components from whole-call time for the remainder. This separate run has different instrumentation, timing order and system load."
+    },
+    {
+      "label": "How durability was measured",
+      "value": "In 20 private fresh stores compile each of the three archived ordinary Inkling equations and separately time admitting each resulting graph using the default always policy. Each file and directory sync completes before admit returns. Timers for these two operations exclude the original teacher inference."
+    },
+    {
+      "label": "How disk access was audited",
+      "value": "Run a new interpreter under Linux strace with tagged windows. Trace one real warm hit in each history mode and a new admission into an absent directory. Count openat, flock, write, fsync, fdatasync and rename-family calls inside the windows. Startup and audit marker writes are excluded."
+    },
+    {
+      "label": "Environment",
+      "value": "Python 3.12.16, WSL kernel 6.6.87.2-microsoft-standard-WSL2, scratch filesystem ext4 on the WSL root filesystem. Source digests and samples are in profile.json. Prior GPU timings came from the published RTX 4070 trial. Quantiles use nearest-rank P95 and sample median."
+    }
+  ],
+  "cases": [
+    {
+      "name": "fresh-01",
+      "group": "Historical six compound requests",
+      "expected": "Read the observed serving route",
+      "predicted": "Inkling fallback",
+      "correct": null,
+      "outcome": "Inkling fallback",
+      "details": {
+        "prompt": "Price eight bags of oats",
+        "time_ms": 5384.324385,
+        "gate_decision": "unrecognized",
+        "study": "Original six compound prompts, second pass"
+      }
+    },
+    {
+      "name": "fresh-05",
+      "group": "Historical six compound requests",
+      "expected": "Read the observed serving route",
+      "predicted": "Inkling fallback",
+      "correct": null,
+      "outcome": "Inkling fallback",
+      "details": {
+        "prompt": "Read and explain an oven dial",
+        "time_ms": 6501.436191,
+        "gate_decision": "unrecognized",
+        "study": "Original six compound prompts, second pass"
+      }
+    },
+    {
+      "name": "fresh-06",
+      "group": "Historical six compound requests",
+      "expected": "Read the observed serving route",
+      "predicted": "ANPM skill",
+      "correct": null,
+      "outcome": "ANPM skill",
+      "details": {
+        "prompt": "Convert 175 °C and explain the calculation",
+        "time_ms": 0.628128,
+        "gate_decision": "hit",
+        "study": "Original six compound prompts, second pass"
+      }
+    },
+    {
+      "name": "fresh-09",
+      "group": "Historical six compound requests",
+      "expected": "Read the observed serving route",
+      "predicted": "Inkling fallback",
+      "correct": null,
+      "outcome": "Inkling fallback",
+      "details": {
+        "prompt": "Build a page from a museum sketch",
+        "time_ms": 8392.142906,
+        "gate_decision": "unrecognized",
+        "study": "Original six compound prompts, second pass"
+      }
+    },
+    {
+      "name": "fresh-11",
+      "group": "Historical six compound requests",
+      "expected": "Read the observed serving route",
+      "predicted": "Inkling fallback",
+      "correct": null,
+      "outcome": "Inkling fallback",
+      "details": {
+        "prompt": "Create a ticket with tomorrow’s weekday in Seoul",
+        "time_ms": 4514.701847,
+        "gate_decision": "unrecognized",
+        "study": "Original six compound prompts, second pass"
+      }
+    },
+    {
+      "name": "fresh-13",
+      "group": "Historical six compound requests",
+      "expected": "Read the observed serving route",
+      "predicted": "Inkling fallback",
+      "correct": null,
+      "outcome": "Inkling fallback",
+      "details": {
+        "prompt": "Read a radio panel and log the difference",
+        "time_ms": 12239.328438,
+        "gate_decision": "unrecognized",
+        "study": "Original six compound prompts, second pass"
+      }
+    }
+  ],
+  "sources": [
+    "report.md",
+    "profile.json"
+  ]
+}

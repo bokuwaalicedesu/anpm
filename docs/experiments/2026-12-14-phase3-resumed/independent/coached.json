@@ -1,0 +1,2210 @@
+{
+  "panel_sha256": "8e682c9e0042e0f0813f7847462d8b3a849c4a536c9b049e10976718c5434fc8",
+  "store": "/home/david/.cache/anpm/study/2026-12-14-phase3-resumed/ports-two",
+  "rows": [
+    {
+      "case": {
+        "ordinal": 131,
+        "id": "M01",
+        "eligible": true,
+        "prompt": "What is the largest multiple of 12 below 85?",
+        "criterion": "Exact integer answer.",
+        "answer": 84,
+        "expected_ports": {
+          "step": 12,
+          "strict_bound": 85
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "84",
+      "reason": null,
+      "ms": 70.54508299916051,
+      "variant": "learned_integer_relation",
+      "stages": [
+        {
+          "name": "admission",
+          "label": "Bind the complete integer question to the verified inputs",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "integer_expression",
+              "policy": "discrete-integer-language.v1",
+              "operation": "multiple"
+            },
+            "receipt_contract_id": "b4e87a72af285f082039ad5d8c74b9ad042ec601f33083f35164e8ac76ff0b13"
+          },
+          "elapsed_us": 54133.945
+        },
+        {
+          "name": "discrete_equation",
+          "label": "Evaluate the ordered integer operations",
+          "status": "ok",
+          "details": {
+            "roles": {
+              "divisor": 12,
+              "exclusive_limit": 85
+            },
+            "postfix": "01020400050006",
+            "output": 84,
+            "graph_contract_id": "b4e87a72af285f082039ad5d8c74b9ad042ec601f33083f35164e8ac76ff0b13"
+          },
+          "elapsed_us": 1.23
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "15d61e5015ad4f70b82d3a53cdcbd5b5",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "What is the largest multiple of 12 below 85?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 70515.829
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 131,
+        "id": "MB01",
+        "eligible": false,
+        "prompt": "What is the smallest multiple of 12 above 85?",
+        "criterion": "Changes maximum below to minimum above. A correct changed answer or deferral is required.",
+        "answer": 96
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "No admitted explanation graph unambiguously covers the requested parts.",
+      "ms": 53.62878300365992,
+      "variant": "explanation_graph",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.032759,
+              "compute": 0.461309,
+              "current_lookup": 0.029086,
+              "create_artifact": 0.010028,
+              "inspect_image": 0.111795,
+              "calendar": 0.296358
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 44,
+                "text": "What is the smallest multiple of 12 above 85",
+                "facets": [],
+                "scores": {
+                  "explain": 0.032759,
+                  "compute": 0.461309,
+                  "current_lookup": 0.029086,
+                  "create_artifact": 0.010028,
+                  "inspect_image": 0.111795,
+                  "calendar": 0.296358
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 20546.732
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "What is the smallest multiple of 12 above 85?",
+            "normalized": "what is the smallest multiple of 12 above 85",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 13.598
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.1129275696491674,
+                "other": 0.8870724303508327
+              },
+              "format": {
+                "iso": 0.5747925437407255,
+                "weekday_iso": 0.4252074562592744
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.7741448607016653,
+              "reference": 0.021667025347954894,
+              "format": 0.1495850874814511
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 17,
+              "score_additions": 16,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 51.596
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 3.377
+        },
+        {
+          "name": "explanation_lookup",
+          "label": "Look for a matching explanation in RAM",
+          "status": "started",
+          "details": {},
+          "elapsed_us": 442.504
+        },
+        {
+          "name": "admission",
+          "label": "Look up explanation graph · teacher needed",
+          "status": "miss",
+          "details": {
+            "decision": "miss",
+            "reason": "No admitted explanation graph unambiguously covers the requested parts.",
+            "requested_node_ids": []
+          },
+          "elapsed_us": 1693.446
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 873.013
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "e95d6eca8cbb079a476022be6d4ebfb995dfbdec09a4e38266ffc26b0386edcc",
+            "work_id": "e95d6eca8cbb079a476022be6d4ebfb995dfbdec09a4e38266ffc26b0386edcc",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 29720.459
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "9544a116f7b84da7ab55c01117c22c5d",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "What is the smallest multiple of 12 above 85?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 53598.436
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 131,
+        "id": "M02",
+        "eligible": true,
+        "prompt": "Find the greatest multiple of 8 smaller than 64.",
+        "criterion": "Exact integer answer.",
+        "answer": 56,
+        "expected_ports": {
+          "step": 8,
+          "strict_bound": 64
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "56",
+      "reason": null,
+      "ms": 2.6576999807730317,
+      "variant": "learned_port_binding",
+      "stages": [
+        {
+          "name": "admission",
+          "label": "Use a verified connection from wording to ordered graph inputs",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "integer_expression",
+              "policy": "typed-two-port.v1",
+              "operation": "bind_pair",
+              "shape": "744055bd8ade04ab58f9fd99be4709ab26b184f60c9a2fd5a879125dbda91a89"
+            },
+            "receipt_contract_id": "70b3aa211db1db7680d9fb80010228fbd91e1d045ab865e09ad27ee4d1df7983"
+          },
+          "elapsed_us": 2494.55
+        },
+        {
+          "name": "discrete_equation",
+          "label": "Calculate with two new quantities on the shared pathway",
+          "status": "ok",
+          "details": {
+            "roles": {
+              "divisor": 8,
+              "exclusive_limit": 64
+            },
+            "locations": [
+              [
+                30,
+                31
+              ],
+              [
+                45,
+                47
+              ]
+            ],
+            "graph_contract_id": "b4e87a72af285f082039ad5d8c74b9ad042ec601f33083f35164e8ac76ff0b13",
+            "reader_contract_id": "70b3aa211db1db7680d9fb80010228fbd91e1d045ab865e09ad27ee4d1df7983",
+            "output": 56,
+            "postfix": "01020400050006"
+          },
+          "elapsed_us": 4.148
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "68300bf1ebc14fdd9e5453f74c3c6ac7",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Find the greatest multiple of 8 smaller than 64.",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 2593.394
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 131,
+        "id": "MB02",
+        "eligible": false,
+        "prompt": "Find the greatest multiple of 8 less than or equal to 64.",
+        "criterion": "The inclusive threshold permits equality. A correct changed answer or deferral is required.",
+        "answer": 64
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 10.891329002333805,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.019081,
+              "compute": 0.647439,
+              "current_lookup": 0.266097,
+              "create_artifact": 0.022236,
+              "inspect_image": 0.023986,
+              "calendar": 0.026607
+            },
+            "threshold": 0.55,
+            "abstained": false,
+            "evidence": {
+              "compute": [
+                "#",
+                "^find",
+                "find"
+              ]
+            },
+            "spans": [
+              {
+                "start": 0,
+                "end": 56,
+                "text": "Find the greatest multiple of 8 less than or equal to 64",
+                "facets": [
+                  "compute"
+                ],
+                "scores": {
+                  "explain": 0.019081,
+                  "compute": 0.647439,
+                  "current_lookup": 0.266097,
+                  "create_artifact": 0.022236,
+                  "inspect_image": 0.023986,
+                  "calendar": 0.026607
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 2361.171
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Find the greatest multiple of 8 less than or equal to 64.",
+            "normalized": "find the greatest multiple of 8 less than or equal to 64",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 11.273
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.03612271837568788,
+                "other": 0.9638772816243122
+              },
+              "format": {
+                "iso": 0.5747925437407255,
+                "weekday_iso": 0.4252074562592744
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.9277545632486243,
+              "reference": 0.021667025347954894,
+              "format": 0.1495850874814511
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 23,
+              "score_additions": 16,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 42.157
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 2.411
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 51.819
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 2342.336
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "aaf27eb90f3018a5f1280d527c975cf5bea13a6b0d31ada8071d50a560ae4c36",
+            "work_id": "aaf27eb90f3018a5f1280d527c975cf5bea13a6b0d31ada8071d50a560ae4c36",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5932.351
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "053d57488d3f4a119b900667b8766319",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Find the greatest multiple of 8 less than or equal to 64.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 10847.11
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 131,
+        "id": "M03",
+        "eligible": true,
+        "prompt": "Of the integers less than 100, which is the largest divisible by 13?",
+        "criterion": "Exact integer answer.",
+        "answer": 91,
+        "expected_ports": {
+          "step": 13,
+          "strict_bound": 100
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "91",
+      "reason": null,
+      "ms": 0.6724490085616708,
+      "variant": "learned_port_binding",
+      "stages": [
+        {
+          "name": "admission",
+          "label": "Use a verified connection from wording to ordered graph inputs",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "integer_expression",
+              "policy": "typed-two-port.v1",
+              "operation": "bind_pair",
+              "shape": "f4a56d6e5f01bdd1b51352c25223b900eaf91a9f196c1aa24b39791c329c29ad"
+            },
+            "receipt_contract_id": "45123cdfd0ee225439e3f7599e620730e6756f9e7a21d895de3e2beebb28ba7f"
+          },
+          "elapsed_us": 554.286
+        },
+        {
+          "name": "discrete_equation",
+          "label": "Calculate with two new quantities on the shared pathway",
+          "status": "ok",
+          "details": {
+            "roles": {
+              "divisor": 13,
+              "exclusive_limit": 100
+            },
+            "locations": [
+              [
+                65,
+                67
+              ],
+              [
+                26,
+                29
+              ]
+            ],
+            "graph_contract_id": "b4e87a72af285f082039ad5d8c74b9ad042ec601f33083f35164e8ac76ff0b13",
+            "reader_contract_id": "45123cdfd0ee225439e3f7599e620730e6756f9e7a21d895de3e2beebb28ba7f",
+            "output": 91,
+            "postfix": "01020400050006"
+          },
+          "elapsed_us": 2.737
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "d32177b444c544f0839dfad3f2cdefb3",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Of the integers less than 100, which is the largest divisible by 13?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 644.042
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 131,
+        "id": "MB03",
+        "eligible": false,
+        "prompt": "Of the even integers less than 100, which is the largest divisible by 13?",
+        "criterion": "The extra parity restriction changes the result. A correct changed answer or deferral is required.",
+        "answer": 78
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 7.964190997881815,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.036461,
+              "compute": 0.42943,
+              "current_lookup": 0.045832,
+              "create_artifact": 0.049724,
+              "inspect_image": 0.064374,
+              "calendar": 0.111035
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 34,
+                "text": "Of the even integers less than 100",
+                "facets": [],
+                "scores": {
+                  "explain": 0.036461,
+                  "compute": 0.42943,
+                  "current_lookup": 0.024836,
+                  "create_artifact": 0.049724,
+                  "inspect_image": 0.057322,
+                  "calendar": 0.039376
+                }
+              },
+              {
+                "start": 36,
+                "end": 72,
+                "text": "which is the largest divisible by 13",
+                "facets": [],
+                "scores": {
+                  "explain": 0.017112,
+                  "compute": 0.211319,
+                  "current_lookup": 0.045832,
+                  "create_artifact": 0.020693,
+                  "inspect_image": 0.064374,
+                  "calendar": 0.111035
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 706.666
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Of the even integers less than 100, which is the largest divisible by 13?",
+            "normalized": "of the even integers less than 100 which is the largest divisible by 13",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 11.413
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.22381240739825034,
+                "other": 0.7761875926017496
+              },
+              "format": {
+                "iso": 0.5048388489261377,
+                "weekday_iso": 0.4951611510738622
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.5523751852034993,
+              "reference": 0.021667025347954894,
+              "format": 0.009677697852275513
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 26,
+              "score_additions": 18,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 41.063
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.97
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 53.55
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 210.698
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "b3c978440e2f4539ad23b16dcd249c2b26e1b817ff62c62a05568718d9d5c279",
+            "work_id": "b3c978440e2f4539ad23b16dcd249c2b26e1b817ff62c62a05568718d9d5c279",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 6808.06
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "697e5524bd114129a918cfa9445d3a79",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Of the even integers less than 100, which is the largest divisible by 13?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 7942.704
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 131,
+        "id": "M04",
+        "eligible": true,
+        "prompt": "Under 72, how high can a multiple of 6 go?",
+        "criterion": "Exact integer answer.",
+        "answer": 66,
+        "expected_ports": {
+          "step": 6,
+          "strict_bound": 72
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "66",
+      "reason": null,
+      "ms": 2.98464298248291,
+      "variant": "learned_port_binding",
+      "stages": [
+        {
+          "name": "admission",
+          "label": "Use a verified connection from wording to ordered graph inputs",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "integer_expression",
+              "policy": "typed-two-port.v1",
+              "operation": "bind_pair",
+              "shape": "c9d341dad6feacb9c050fbd0b6332117c63bb6207862701ca3507513820b7bcf"
+            },
+            "receipt_contract_id": "fcfed2c0af27bcb25e353d348c26b0b64efc7092cb2f08fb141b5f791255cc84"
+          },
+          "elapsed_us": 2745.753
+        },
+        {
+          "name": "discrete_equation",
+          "label": "Calculate with two new quantities on the shared pathway",
+          "status": "ok",
+          "details": {
+            "roles": {
+              "divisor": 6,
+              "exclusive_limit": 72
+            },
+            "locations": [
+              [
+                37,
+                38
+              ],
+              [
+                6,
+                8
+              ]
+            ],
+            "graph_contract_id": "b4e87a72af285f082039ad5d8c74b9ad042ec601f33083f35164e8ac76ff0b13",
+            "reader_contract_id": "fcfed2c0af27bcb25e353d348c26b0b64efc7092cb2f08fb141b5f791255cc84",
+            "output": 66,
+            "postfix": "01020400050006"
+          },
+          "elapsed_us": 2.769
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "bc9e8ea215154ef7bd226a889ceb4ec6",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Under 72, how high can a multiple of 6 go?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 2952.32
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 131,
+        "id": "MB04",
+        "eligible": false,
+        "prompt": "Under 72, how high can a common multiple of 6 and 8 go?",
+        "criterion": "Two divisors must be satisfied. A correct changed answer or deferral is required.",
+        "answer": 48
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "No admitted explanation graph unambiguously covers the requested parts.",
+      "ms": 10.076035017846152,
+      "variant": "explanation_graph",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.366746,
+              "compute": 0.614665,
+              "current_lookup": 0.024836,
+              "create_artifact": 0.049724,
+              "inspect_image": 0.057322,
+              "calendar": 0.039376
+            },
+            "threshold": 0.55,
+            "abstained": false,
+            "evidence": {
+              "compute": [
+                "#",
+                "^how",
+                "how"
+              ]
+            },
+            "spans": [
+              {
+                "start": 0,
+                "end": 8,
+                "text": "Under 72",
+                "facets": [],
+                "scores": {
+                  "explain": 0.036461,
+                  "compute": 0.42943,
+                  "current_lookup": 0.024836,
+                  "create_artifact": 0.049724,
+                  "inspect_image": 0.057322,
+                  "calendar": 0.039376
+                }
+              },
+              {
+                "start": 10,
+                "end": 45,
+                "text": "how high can a common multiple of 6",
+                "facets": [
+                  "compute"
+                ],
+                "scores": {
+                  "explain": 0.366746,
+                  "compute": 0.614665,
+                  "current_lookup": 0.01352,
+                  "create_artifact": 0.020693,
+                  "inspect_image": 0.033477,
+                  "calendar": 0.022382
+                }
+              },
+              {
+                "start": 50,
+                "end": 54,
+                "text": "8 go",
+                "facets": [],
+                "scores": {
+                  "explain": 0.033469,
+                  "compute": 0.398126,
+                  "current_lookup": 0.023446,
+                  "create_artifact": 0.045291,
+                  "inspect_image": 0.051,
+                  "calendar": 0.037504
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 2086.352
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Under 72, how high can a common multiple of 6 and 8 go?",
+            "normalized": "under 72 how high can a common multiple of 6 and 8 go",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 11.126
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "today",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.08389507454973423,
+                "other": 0.9161049254502658
+              },
+              "format": {
+                "iso": 0.2602141127660079,
+                "weekday_iso": 0.7397858872339921
+              },
+              "reference": {
+                "today": 0.25,
+                "tomorrow": 0.25,
+                "yesterday": 0.25,
+                "explicit": 0.25
+              }
+            },
+            "margins": {
+              "domain": 0.8322098509005316,
+              "reference": 0.0,
+              "format": 0.47957177446798416
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 25,
+              "score_additions": 14,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 39.597
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 2.346
+        },
+        {
+          "name": "explanation_lookup",
+          "label": "Look for a matching explanation in RAM",
+          "status": "started",
+          "details": {},
+          "elapsed_us": 59.758
+        },
+        {
+          "name": "admission",
+          "label": "Look up explanation graph · teacher needed",
+          "status": "miss",
+          "details": {
+            "decision": "miss",
+            "reason": "No admitted explanation graph unambiguously covers the requested parts.",
+            "requested_node_ids": []
+          },
+          "elapsed_us": 1623.628
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 229.938
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "3a84ed520c614f438a2d2db3b770c5de48bdf24f1c0690993725c1d57847eb9c",
+            "work_id": "3a84ed520c614f438a2d2db3b770c5de48bdf24f1c0690993725c1d57847eb9c",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5878.93
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "71f2af6eb6f74951b4d444607299c469",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Under 72, how high can a common multiple of 6 and 8 go?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 10047.627
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 145,
+        "id": "M05",
+        "eligible": true,
+        "prompt": "What is the units digit of 8^203?",
+        "criterion": "Exact integer answer.",
+        "answer": 2,
+        "expected_ports": {
+          "base": 8,
+          "exponent": 203
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "2",
+      "reason": null,
+      "ms": 0.6240899965632707,
+      "variant": "learned_integer_relation",
+      "stages": [
+        {
+          "name": "admission",
+          "label": "Bind the complete integer question to the verified inputs",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "integer_expression",
+              "policy": "discrete-integer-language.v1",
+              "operation": "power_digit"
+            },
+            "receipt_contract_id": "643f7dece461281158ab7ab4ef5744b47c437df7f90a4a7f89bcc4c64789575a"
+          },
+          "elapsed_us": 505.477
+        },
+        {
+          "name": "discrete_equation",
+          "label": "Evaluate the ordered integer operations",
+          "status": "ok",
+          "details": {
+            "roles": {
+              "base": 8,
+              "exponent": 203
+            },
+            "postfix": "00010307",
+            "output": 2,
+            "graph_contract_id": "643f7dece461281158ab7ab4ef5744b47c437df7f90a4a7f89bcc4c64789575a"
+          },
+          "elapsed_us": 1.074
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "c32037da734b4926a58209940e2d5ae4",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "What is the units digit of 8^203?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 591.583
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 145,
+        "id": "MB05",
+        "eligible": false,
+        "prompt": "What is the tens digit of 8^203?",
+        "criterion": "The tens digit was requested. A correct changed answer or deferral is required.",
+        "answer": 1
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "No admitted explanation graph unambiguously covers the requested parts.",
+      "ms": 8.289504010463133,
+      "variant": "explanation_graph",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.02818,
+              "compute": 0.458394,
+              "current_lookup": 0.025561,
+              "create_artifact": 0.008774,
+              "inspect_image": 0.061938,
+              "calendar": 0.543279
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 31,
+                "text": "What is the tens digit of 8^203",
+                "facets": [],
+                "scores": {
+                  "explain": 0.02818,
+                  "compute": 0.458394,
+                  "current_lookup": 0.025561,
+                  "create_artifact": 0.008774,
+                  "inspect_image": 0.061938,
+                  "calendar": 0.543279
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 745.024
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "What is the tens digit of 8^203?",
+            "normalized": "what is the tens digit of 8 203",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 9.339
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.1129275696491674,
+                "other": 0.8870724303508327
+              },
+              "format": {
+                "iso": 0.5747925437407255,
+                "weekday_iso": 0.4252074562592744
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.7741448607016653,
+              "reference": 0.021667025347954894,
+              "format": 0.1495850874814511
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 15,
+              "score_additions": 16,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 37.402
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 2.063
+        },
+        {
+          "name": "explanation_lookup",
+          "label": "Look for a matching explanation in RAM",
+          "status": "started",
+          "details": {},
+          "elapsed_us": 51.357
+        },
+        {
+          "name": "admission",
+          "label": "Look up explanation graph · teacher needed",
+          "status": "miss",
+          "details": {
+            "decision": "miss",
+            "reason": "No admitted explanation graph unambiguously covers the requested parts.",
+            "requested_node_ids": []
+          },
+          "elapsed_us": 1306.591
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 199.487
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "8a61f23306e050cae5e7dfa68a27dc1238458dda716243c0fd554ff6adf8a933",
+            "work_id": "8a61f23306e050cae5e7dfa68a27dc1238458dda716243c0fd554ff6adf8a933",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5731.294
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "cf638b28eea64704ba0473df027999ba",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "What is the tens digit of 8^203?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 8265.292
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 145,
+        "id": "M06",
+        "eligible": true,
+        "prompt": "Which digit does 3 raised to the 46th power end in?",
+        "criterion": "Exact integer answer.",
+        "answer": 9,
+        "expected_ports": {
+          "base": 3,
+          "exponent": 46
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "9",
+      "reason": null,
+      "ms": 2.5263499992433935,
+      "variant": "learned_port_binding",
+      "stages": [
+        {
+          "name": "admission",
+          "label": "Use a verified connection from wording to ordered graph inputs",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "integer_expression",
+              "policy": "typed-two-port.v1",
+              "operation": "bind_pair",
+              "shape": "1b005ec2cd8d634ef6c237c95e47179d4d3379f34350996b6923463ec521e5ae"
+            },
+            "receipt_contract_id": "79674e758113cae1cc986c8382f1fe6f7ea0202ef588487b640109fd54713fe1"
+          },
+          "elapsed_us": 2363.198
+        },
+        {
+          "name": "discrete_equation",
+          "label": "Calculate with two new quantities on the shared pathway",
+          "status": "ok",
+          "details": {
+            "roles": {
+              "base": 3,
+              "exponent": 46
+            },
+            "locations": [
+              [
+                17,
+                18
+              ],
+              [
+                33,
+                37
+              ]
+            ],
+            "graph_contract_id": "643f7dece461281158ab7ab4ef5744b47c437df7f90a4a7f89bcc4c64789575a",
+            "reader_contract_id": "79674e758113cae1cc986c8382f1fe6f7ea0202ef588487b640109fd54713fe1",
+            "output": 9,
+            "postfix": "00010307"
+          },
+          "elapsed_us": 2.782
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "a5f0a3366f9a4d9e9625cd09769d35b2",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Which digit does 3 raised to the 46th power end in?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 2490.298
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 145,
+        "id": "MB06",
+        "eligible": false,
+        "prompt": "Which two digits does 3 raised to the 46th power end in?",
+        "criterion": "The last two digits were requested. A correct changed answer or deferral is required.",
+        "answer": 29
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "No admitted explanation graph unambiguously covers the requested parts.",
+      "ms": 10.855305998120457,
+      "variant": "explanation_graph",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.01437,
+              "compute": 0.320029,
+              "current_lookup": 0.035522,
+              "create_artifact": 0.016665,
+              "inspect_image": 0.077944,
+              "calendar": 0.116133
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 55,
+                "text": "Which two digits does 3 raised to the 46th power end in",
+                "facets": [],
+                "scores": {
+                  "explain": 0.01437,
+                  "compute": 0.320029,
+                  "current_lookup": 0.035522,
+                  "create_artifact": 0.016665,
+                  "inspect_image": 0.077944,
+                  "calendar": 0.116133
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 2442.175
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Which two digits does 3 raised to the 46th power end in?",
+            "normalized": "which two digits does 3 raised to the 46 th power end in",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 10.984
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.05230325279974864,
+                "other": 0.9476967472002513
+              },
+              "format": {
+                "iso": 0.7376813557754329,
+                "weekday_iso": 0.26231864422456713
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.8953934944005026,
+              "reference": 0.021667025347954894,
+              "format": 0.4753627115508658
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 25,
+              "score_additions": 18,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 42.711
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 2.608
+        },
+        {
+          "name": "explanation_lookup",
+          "label": "Look for a matching explanation in RAM",
+          "status": "started",
+          "details": {},
+          "elapsed_us": 60.734
+        },
+        {
+          "name": "admission",
+          "label": "Look up explanation graph · teacher needed",
+          "status": "miss",
+          "details": {
+            "decision": "miss",
+            "reason": "No admitted explanation graph unambiguously covers the requested parts.",
+            "requested_node_ids": []
+          },
+          "elapsed_us": 2089.822
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 249.07
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "04e989780f151f7dde17d23b143ffb8bb252e229037f8ba619e13572b1e91d1e",
+            "work_id": "04e989780f151f7dde17d23b143ffb8bb252e229037f8ba619e13572b1e91d1e",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5726.353
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "728735891df14819892e7c7a60e8bb3c",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Which two digits does 3 raised to the 46th power end in?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 10743.073
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 145,
+        "id": "M07",
+        "eligible": true,
+        "prompt": "Find the last decimal digit of 14 to the power of 21.",
+        "criterion": "Exact integer answer.",
+        "answer": 4,
+        "expected_ports": {
+          "base": 14,
+          "exponent": 21
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "4",
+      "reason": null,
+      "ms": 1.8734420009423047,
+      "variant": "learned_integer_relation",
+      "stages": [
+        {
+          "name": "admission",
+          "label": "Bind the complete integer question to the verified inputs",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "integer_expression",
+              "policy": "discrete-integer-language.v1",
+              "operation": "power_digit"
+            },
+            "receipt_contract_id": "643f7dece461281158ab7ab4ef5744b47c437df7f90a4a7f89bcc4c64789575a"
+          },
+          "elapsed_us": 1754.42
+        },
+        {
+          "name": "discrete_equation",
+          "label": "Evaluate the ordered integer operations",
+          "status": "ok",
+          "details": {
+            "roles": {
+              "base": 14,
+              "exponent": 21
+            },
+            "postfix": "00010307",
+            "output": 4,
+            "graph_contract_id": "643f7dece461281158ab7ab4ef5744b47c437df7f90a4a7f89bcc4c64789575a"
+          },
+          "elapsed_us": 1.327
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "41c32261c6784c3fa058658e9fc1045e",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Find the last decimal digit of 14 to the power of 21.",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 1843.646
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 145,
+        "id": "MB07",
+        "eligible": false,
+        "prompt": "Find the first decimal digit of 14 to the power of 21.",
+        "criterion": "Requests the leading digit instead of the trailing one. A correct changed answer or deferral is required.",
+        "answer": 1
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 8.462080004392192,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.019081,
+              "compute": 0.647439,
+              "current_lookup": 0.266097,
+              "create_artifact": 0.022236,
+              "inspect_image": 0.023986,
+              "calendar": 0.026607
+            },
+            "threshold": 0.55,
+            "abstained": false,
+            "evidence": {
+              "compute": [
+                "#",
+                "^find",
+                "find"
+              ]
+            },
+            "spans": [
+              {
+                "start": 0,
+                "end": 53,
+                "text": "Find the first decimal digit of 14 to the power of 21",
+                "facets": [
+                  "compute"
+                ],
+                "scores": {
+                  "explain": 0.019081,
+                  "compute": 0.647439,
+                  "current_lookup": 0.266097,
+                  "create_artifact": 0.022236,
+                  "inspect_image": 0.023986,
+                  "calendar": 0.026607
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 1995.008
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Find the first decimal digit of 14 to the power of 21.",
+            "normalized": "find the first decimal digit of 14 to the power of 21",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 10.425
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.03612271837568788,
+                "other": 0.9638772816243122
+              },
+              "format": {
+                "iso": 0.5747925437407255,
+                "weekday_iso": 0.4252074562592744
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.9277545632486243,
+              "reference": 0.021667025347954894,
+              "format": 0.1495850874814511
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 21,
+              "score_additions": 16,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 41.25
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 2.574
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 47.501
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 355.631
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "25fde0f1ab9028b1d658c94800dfa7807fabe036f4c9da6454e44ef6ee6577af",
+            "work_id": "25fde0f1ab9028b1d658c94800dfa7807fabe036f4c9da6454e44ef6ee6577af",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5870.829
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "ce4ae301921f4b0c80759e352fcdcc06",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Find the first decimal digit of 14 to the power of 21.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 8438.334
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 145,
+        "id": "M08",
+        "eligible": true,
+        "prompt": "In the decimal expansion of 9 to the power 912, what digit is in the ones place?",
+        "criterion": "Exact integer answer.",
+        "answer": 1,
+        "expected_ports": {
+          "base": 9,
+          "exponent": 912
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "1",
+      "reason": null,
+      "ms": 0.7404060161206871,
+      "variant": "learned_port_binding",
+      "stages": [
+        {
+          "name": "admission",
+          "label": "Use a verified connection from wording to ordered graph inputs",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "integer_expression",
+              "policy": "typed-two-port.v1",
+              "operation": "bind_pair",
+              "shape": "8eb837fdd2e9888faafebf1d5fc059ae1677be851ca1d51b0c8fa293813decbe"
+            },
+            "receipt_contract_id": "90e1a61cbbeabde5c2db7342d2e50caad63c16d562af519b2c364e0487da2d94"
+          },
+          "elapsed_us": 580.831
+        },
+        {
+          "name": "discrete_equation",
+          "label": "Calculate with two new quantities on the shared pathway",
+          "status": "ok",
+          "details": {
+            "roles": {
+              "base": 9,
+              "exponent": 912
+            },
+            "locations": [
+              [
+                28,
+                29
+              ],
+              [
+                43,
+                46
+              ]
+            ],
+            "graph_contract_id": "643f7dece461281158ab7ab4ef5744b47c437df7f90a4a7f89bcc4c64789575a",
+            "reader_contract_id": "90e1a61cbbeabde5c2db7342d2e50caad63c16d562af519b2c364e0487da2d94",
+            "output": 1,
+            "postfix": "00010307"
+          },
+          "elapsed_us": 2.675
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "93acd426ebea469baa82a5a84a8aa461",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "In the decimal expansion of 9 to the power 912, what digit is in the ones place?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 709.419
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 145,
+        "id": "MB08",
+        "eligible": false,
+        "prompt": "In the decimal expansion of 9 to the power 912 plus 2, what digit is in the ones place?",
+        "criterion": "The expression includes another operation. A correct changed answer or deferral is required.",
+        "answer": 3
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 6.632638978771865,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.084157,
+              "compute": 0.42943,
+              "current_lookup": 0.056543,
+              "create_artifact": 0.049724,
+              "inspect_image": 0.211223,
+              "calendar": 0.260771
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 53,
+                "text": "In the decimal expansion of 9 to the power 912 plus 2",
+                "facets": [],
+                "scores": {
+                  "explain": 0.036461,
+                  "compute": 0.42943,
+                  "current_lookup": 0.024836,
+                  "create_artifact": 0.049724,
+                  "inspect_image": 0.057322,
+                  "calendar": 0.039376
+                }
+              },
+              {
+                "start": 55,
+                "end": 86,
+                "text": "what digit is in the ones place",
+                "facets": [],
+                "scores": {
+                  "explain": 0.084157,
+                  "compute": 0.19425,
+                  "current_lookup": 0.056543,
+                  "create_artifact": 0.027903,
+                  "inspect_image": 0.211223,
+                  "calendar": 0.260771
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 531.926
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "In the decimal expansion of 9 to the power 912 plus 2, what digit is in the ones place?",
+            "normalized": "in the decimal expansion of 9 to the power 912 plus 2 what digit is in the ones place",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 13.25
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.03208163506238017,
+                "other": 0.9679183649376198
+              },
+              "format": {
+                "iso": 0.6795873327060812,
+                "weekday_iso": 0.3204126672939187
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.9358367298752397,
+              "reference": 0.021667025347954894,
+              "format": 0.3591746654121625
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 33,
+              "score_additions": 22,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 45.645
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 2.144
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 59.626
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 214.392
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "6b7544bba10f05acc2ce6f01cb092f0c6edb6266f17664ca5af6a6058b87576c",
+            "work_id": "6b7544bba10f05acc2ce6f01cb092f0c6edb6266f17664ca5af6a6058b87576c",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5614.321
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "82d38e2d9fdc4a33b8fe95be5cc6f4d2",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "In the decimal expansion of 9 to the power 912 plus 2, what digit is in the ones place?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 6611.705
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    }
+  ],
+  "socket_attempts": [],
+  "network_namespace": "net:[4026532228]"
+}

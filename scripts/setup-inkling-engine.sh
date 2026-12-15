@@ -73,7 +73,11 @@ cmake -S "$src" -B "$build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
     -DGGML_BMI2=ON -DGGML_AVX_VNNI=OFF "${cuda_options[@]}" \
     -DLLAMA_BUILD_TESTS=ON -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_APP=OFF \
     -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_OPENSSL=OFF
-cmake --build "$build" --parallel "${ANPM_BUILD_JOBS:-4}" --target llama-server llama-bench test-gguf
+targets=(llama-server llama-bench test-gguf)
+if [[ "$backend" == cpu ]]; then
+    targets+=(llama-tokenize)
+fi
+cmake --build "$build" --parallel "${ANPM_BUILD_JOBS:-4}" --target "${targets[@]}"
 ctest --test-dir "$build" -R '^test-gguf$' --no-tests=error --output-on-failure
 "$build/bin/llama-server" --version
 devices=$("$build/bin/llama-server" --list-devices 2>&1)

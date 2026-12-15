@@ -1,0 +1,749 @@
+[
+  {
+    "case": "single-today",
+    "observed": "local",
+    "forwarded_prompts": [],
+    "checkpoints_before": 2,
+    "checkpoints_after": 2,
+    "id": "39729f6c811d4ee3a41b1c775bb8f097",
+    "prompt": "what day is today ?",
+    "instant": "2026-12-31T15:30:00+00:00",
+    "clock_source": "fixture",
+    "variant": "teacher_first",
+    "route": "moc",
+    "execution_route": null,
+    "answer": "Friday, 2027-01-01",
+    "elapsed_ms": 17.069437,
+    "admission": {
+      "decision": "hit",
+      "contract": {
+        "policy": "calendar-teacher-v1",
+        "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+        "domain": "calendar",
+        "reference": "today",
+        "offset_days": 0,
+        "format": "weekday_iso",
+        "arguments": [
+          "utc_instant",
+          "iana_zone"
+        ]
+      },
+      "receipt_contract_id": "a863395f9e76fe5e1dfaeee85d8ccc69a5973107f5994b33762350846760a57f"
+    },
+    "subtasks": null,
+    "prompt_rows": 0,
+    "decode_rows": 0,
+    "ordinary_wall_ms": null,
+    "reason": null,
+    "teacher_id": null,
+    "finish_reason": null,
+    "teacher_calls": 0,
+    "route_matches": true,
+    "answer_matches": true
+  },
+  {
+    "case": "single-tomorrow",
+    "observed": "local",
+    "forwarded_prompts": [],
+    "checkpoints_before": 2,
+    "checkpoints_after": 2,
+    "id": "2765d89a8d0a4008b7e65838f76eb5fa",
+    "prompt": "what day will it be tomorrow ?",
+    "instant": "2026-12-31T15:30:00+00:00",
+    "clock_source": "fixture",
+    "variant": "teacher_first",
+    "route": "moc",
+    "execution_route": null,
+    "answer": "Saturday, 2027-01-02",
+    "elapsed_ms": 0.39223,
+    "admission": {
+      "decision": "hit",
+      "contract": {
+        "policy": "calendar-teacher-v1",
+        "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+        "domain": "calendar",
+        "reference": "tomorrow",
+        "offset_days": 1,
+        "format": "weekday_iso",
+        "arguments": [
+          "utc_instant",
+          "iana_zone"
+        ]
+      },
+      "receipt_contract_id": "c82f85826067d8a4039a992eb583071157911cef3e9099364205d55428574e06"
+    },
+    "subtasks": null,
+    "prompt_rows": 0,
+    "decode_rows": 0,
+    "ordinary_wall_ms": null,
+    "reason": null,
+    "teacher_id": null,
+    "finish_reason": null,
+    "teacher_calls": 0,
+    "route_matches": true,
+    "answer_matches": true
+  },
+  {
+    "case": "both-known",
+    "observed": "local",
+    "forwarded_prompts": [],
+    "checkpoints_before": 2,
+    "checkpoints_after": 2,
+    "id": "9692d8dae97447a7b4978256a4148b88",
+    "prompt": "what day is today ? and what day will it be tomorrow ?",
+    "instant": "2026-12-31T15:30:00+00:00",
+    "clock_source": "fixture",
+    "variant": "calendar_compound",
+    "route": "moc",
+    "execution_route": "ANPM only",
+    "answer": "1. Friday, 2027-01-01\n2. Saturday, 2027-01-02",
+    "elapsed_ms": 0.87997,
+    "admission": {
+      "decision": "subtasks",
+      "decisions": [
+        "hit",
+        "hit"
+      ],
+      "execution_route": "ANPM only"
+    },
+    "subtasks": [
+      {
+        "question_number": 1,
+        "prompt": "what day is today",
+        "answer": "Friday, 2027-01-01",
+        "answered_by": "anpm",
+        "decision": "hit",
+        "teacher_request_id": null,
+        "contract": {
+          "policy": "calendar-teacher-v1",
+          "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+          "domain": "calendar",
+          "reference": "today",
+          "offset_days": 0,
+          "format": "weekday_iso",
+          "arguments": [
+            "utc_instant",
+            "iana_zone"
+          ]
+        },
+        "bindings": {
+          "reference": "today",
+          "zone": "Asia/Tokyo",
+          "offset_days": 0,
+          "format": "weekday_iso",
+          "literal_date": null
+        },
+        "prompt_rows": 0,
+        "decode_rows": 0,
+        "elapsed_ms": 0.354222,
+        "ordinary_wall_ms": 0,
+        "program": [
+          "local_date",
+          "weekday_iso"
+        ]
+      },
+      {
+        "question_number": 2,
+        "prompt": "what day will it be tomorrow ?",
+        "answer": "Saturday, 2027-01-02",
+        "answered_by": "anpm",
+        "decision": "hit",
+        "teacher_request_id": null,
+        "contract": {
+          "policy": "calendar-teacher-v1",
+          "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+          "domain": "calendar",
+          "reference": "tomorrow",
+          "offset_days": 1,
+          "format": "weekday_iso",
+          "arguments": [
+            "utc_instant",
+            "iana_zone"
+          ]
+        },
+        "bindings": {
+          "reference": "tomorrow",
+          "zone": "Asia/Tokyo",
+          "offset_days": 1,
+          "format": "weekday_iso",
+          "literal_date": null
+        },
+        "prompt_rows": 0,
+        "decode_rows": 0,
+        "elapsed_ms": 0.363568,
+        "ordinary_wall_ms": 0,
+        "program": [
+          "local_date",
+          "shift_days",
+          "weekday_iso"
+        ]
+      }
+    ],
+    "prompt_rows": 0,
+    "decode_rows": 0,
+    "ordinary_wall_ms": 0,
+    "reason": null,
+    "teacher_id": null,
+    "finish_reason": null,
+    "teacher_calls": 0,
+    "route_matches": true,
+    "answer_matches": true
+  },
+  {
+    "case": "reverse",
+    "observed": "local",
+    "forwarded_prompts": [],
+    "checkpoints_before": 2,
+    "checkpoints_after": 2,
+    "id": "6ff613bd74ca4b119663af02f0f1dc9e",
+    "prompt": "Which day is tomorrow and what day is today?",
+    "instant": "2026-12-31T15:30:00+00:00",
+    "clock_source": "fixture",
+    "variant": "calendar_compound",
+    "route": "moc",
+    "execution_route": "ANPM only",
+    "answer": "1. Saturday, 2027-01-02\n2. Friday, 2027-01-01",
+    "elapsed_ms": 0.831154,
+    "admission": {
+      "decision": "subtasks",
+      "decisions": [
+        "hit",
+        "hit"
+      ],
+      "execution_route": "ANPM only"
+    },
+    "subtasks": [
+      {
+        "question_number": 1,
+        "prompt": "Which day is tomorrow",
+        "answer": "Saturday, 2027-01-02",
+        "answered_by": "anpm",
+        "decision": "hit",
+        "teacher_request_id": null,
+        "contract": {
+          "policy": "calendar-teacher-v1",
+          "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+          "domain": "calendar",
+          "reference": "tomorrow",
+          "offset_days": 1,
+          "format": "weekday_iso",
+          "arguments": [
+            "utc_instant",
+            "iana_zone"
+          ]
+        },
+        "bindings": {
+          "reference": "tomorrow",
+          "zone": "Asia/Tokyo",
+          "offset_days": 1,
+          "format": "weekday_iso",
+          "literal_date": null
+        },
+        "prompt_rows": 0,
+        "decode_rows": 0,
+        "elapsed_ms": 0.404176,
+        "ordinary_wall_ms": 0,
+        "program": [
+          "local_date",
+          "shift_days",
+          "weekday_iso"
+        ]
+      },
+      {
+        "question_number": 2,
+        "prompt": "what day is today?",
+        "answer": "Friday, 2027-01-01",
+        "answered_by": "anpm",
+        "decision": "hit",
+        "teacher_request_id": null,
+        "contract": {
+          "policy": "calendar-teacher-v1",
+          "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+          "domain": "calendar",
+          "reference": "today",
+          "offset_days": 0,
+          "format": "weekday_iso",
+          "arguments": [
+            "utc_instant",
+            "iana_zone"
+          ]
+        },
+        "bindings": {
+          "reference": "today",
+          "zone": "Asia/Tokyo",
+          "offset_days": 0,
+          "format": "weekday_iso",
+          "literal_date": null
+        },
+        "prompt_rows": 0,
+        "decode_rows": 0,
+        "elapsed_ms": 0.276925,
+        "ordinary_wall_ms": 0,
+        "program": [
+          "local_date",
+          "weekday_iso"
+        ]
+      }
+    ],
+    "prompt_rows": 0,
+    "decode_rows": 0,
+    "ordinary_wall_ms": 0,
+    "reason": null,
+    "teacher_id": null,
+    "finish_reason": null,
+    "teacher_calls": 0,
+    "route_matches": true,
+    "answer_matches": true
+  },
+  {
+    "case": "two-zones",
+    "observed": "local",
+    "forwarded_prompts": [],
+    "checkpoints_before": 2,
+    "checkpoints_after": 2,
+    "id": "a0d61215d7114c4683a0a8d86f6a93a1",
+    "prompt": "What day is today in Tokyo? What day will it be tomorrow in Los Angeles?",
+    "instant": "2026-12-31T15:30:00+00:00",
+    "clock_source": "fixture",
+    "variant": "calendar_compound",
+    "route": "moc",
+    "execution_route": "ANPM only",
+    "answer": "1. Friday, 2027-01-01\n2. Friday, 2027-01-01",
+    "elapsed_ms": 0.96116,
+    "admission": {
+      "decision": "subtasks",
+      "decisions": [
+        "hit",
+        "hit"
+      ],
+      "execution_route": "ANPM only"
+    },
+    "subtasks": [
+      {
+        "question_number": 1,
+        "prompt": "What day is today in Tokyo",
+        "answer": "Friday, 2027-01-01",
+        "answered_by": "anpm",
+        "decision": "hit",
+        "teacher_request_id": null,
+        "contract": {
+          "policy": "calendar-teacher-v1",
+          "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+          "domain": "calendar",
+          "reference": "today",
+          "offset_days": 0,
+          "format": "weekday_iso",
+          "arguments": [
+            "utc_instant",
+            "iana_zone"
+          ]
+        },
+        "bindings": {
+          "reference": "today",
+          "zone": "Asia/Tokyo",
+          "offset_days": 0,
+          "format": "weekday_iso",
+          "literal_date": null
+        },
+        "prompt_rows": 0,
+        "decode_rows": 0,
+        "elapsed_ms": 0.353167,
+        "ordinary_wall_ms": 0,
+        "program": [
+          "local_date",
+          "weekday_iso"
+        ]
+      },
+      {
+        "question_number": 2,
+        "prompt": "What day will it be tomorrow in Los Angeles?",
+        "answer": "Friday, 2027-01-01",
+        "answered_by": "anpm",
+        "decision": "hit",
+        "teacher_request_id": null,
+        "contract": {
+          "policy": "calendar-teacher-v1",
+          "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+          "domain": "calendar",
+          "reference": "tomorrow",
+          "offset_days": 1,
+          "format": "weekday_iso",
+          "arguments": [
+            "utc_instant",
+            "iana_zone"
+          ]
+        },
+        "bindings": {
+          "reference": "tomorrow",
+          "zone": "America/Los_Angeles",
+          "offset_days": 1,
+          "format": "weekday_iso",
+          "literal_date": null
+        },
+        "prompt_rows": 0,
+        "decode_rows": 0,
+        "elapsed_ms": 0.433514,
+        "ordinary_wall_ms": 0,
+        "program": [
+          "local_date",
+          "shift_days",
+          "weekday_iso"
+        ]
+      }
+    ],
+    "prompt_rows": 0,
+    "decode_rows": 0,
+    "ordinary_wall_ms": 0,
+    "reason": null,
+    "teacher_id": null,
+    "finish_reason": null,
+    "teacher_calls": 0,
+    "route_matches": true,
+    "answer_matches": true
+  },
+  {
+    "case": "partial",
+    "observed": "mixed",
+    "forwarded_prompts": [
+      "what day will it be tomorrow ?"
+    ],
+    "checkpoints_before": 1,
+    "checkpoints_after": 2,
+    "id": "caf8f8e37e1040398bdabd467be8065f",
+    "prompt": "what day is today ? and what day will it be tomorrow ?",
+    "instant": "2026-12-31T15:30:00+00:00",
+    "clock_source": "fixture",
+    "variant": "calendar_compound",
+    "route": "hybrid",
+    "execution_route": "ANPM + Inkling · independent calendar questions",
+    "answer": "1. Friday, 2027-01-01\n2. Saturday, 2027-01-02",
+    "elapsed_ms": 2830.214316,
+    "admission": {
+      "decision": "subtasks",
+      "decisions": [
+        "hit",
+        "admitted"
+      ],
+      "execution_route": "ANPM + Inkling · independent calendar questions"
+    },
+    "subtasks": [
+      {
+        "question_number": 1,
+        "prompt": "what day is today",
+        "answer": "Friday, 2027-01-01",
+        "answered_by": "anpm",
+        "decision": "hit",
+        "teacher_request_id": null,
+        "contract": {
+          "policy": "calendar-teacher-v1",
+          "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+          "domain": "calendar",
+          "reference": "today",
+          "offset_days": 0,
+          "format": "weekday_iso",
+          "arguments": [
+            "utc_instant",
+            "iana_zone"
+          ]
+        },
+        "bindings": {
+          "reference": "today",
+          "zone": "Asia/Tokyo",
+          "offset_days": 0,
+          "format": "weekday_iso",
+          "literal_date": null
+        },
+        "prompt_rows": 0,
+        "decode_rows": 0,
+        "elapsed_ms": 0.319097,
+        "ordinary_wall_ms": 0,
+        "program": [
+          "local_date",
+          "weekday_iso"
+        ]
+      },
+      {
+        "question_number": 2,
+        "prompt": "what day will it be tomorrow ?",
+        "answer": "Saturday, 2027-01-02",
+        "answered_by": "inkling",
+        "decision": "admitted",
+        "teacher_request_id": "94b416c3e0ee42858575da839171aabd",
+        "contract": {
+          "policy": "calendar-teacher-v1",
+          "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+          "domain": "calendar",
+          "reference": "tomorrow",
+          "offset_days": 1,
+          "format": "weekday_iso",
+          "arguments": [
+            "utc_instant",
+            "iana_zone"
+          ]
+        },
+        "bindings": {
+          "reference": "tomorrow",
+          "zone": "Asia/Tokyo",
+          "offset_days": 1,
+          "format": "weekday_iso",
+          "literal_date": null
+        },
+        "prompt_rows": 64,
+        "decode_rows": 116,
+        "elapsed_ms": 2829.699096,
+        "ordinary_wall_ms": 2810.067527,
+        "program": [
+          "local_date",
+          "shift_days",
+          "weekday_iso"
+        ]
+      }
+    ],
+    "prompt_rows": 64,
+    "decode_rows": 116,
+    "ordinary_wall_ms": 2810.067527,
+    "reason": null,
+    "teacher_id": null,
+    "finish_reason": null,
+    "teacher_calls": 1,
+    "route_matches": true,
+    "answer_matches": true,
+    "after_reopen": {
+      "id": "5c0b2724c52940dcae86c4fc3946fdc5",
+      "prompt": "what day is today ? and what day will it be tomorrow ?",
+      "instant": "2026-12-31T15:30:00+00:00",
+      "clock_source": "fixture",
+      "variant": "calendar_compound",
+      "route": "moc",
+      "execution_route": "ANPM only",
+      "answer": "1. Friday, 2027-01-01\n2. Saturday, 2027-01-02",
+      "elapsed_ms": 1.232742,
+      "admission": {
+        "decision": "subtasks",
+        "decisions": [
+          "hit",
+          "hit"
+        ],
+        "execution_route": "ANPM only"
+      },
+      "subtasks": [
+        {
+          "question_number": 1,
+          "prompt": "what day is today",
+          "answer": "Friday, 2027-01-01",
+          "answered_by": "anpm",
+          "decision": "hit",
+          "teacher_request_id": null,
+          "contract": {
+            "policy": "calendar-teacher-v1",
+            "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+            "domain": "calendar",
+            "reference": "today",
+            "offset_days": 0,
+            "format": "weekday_iso",
+            "arguments": [
+              "utc_instant",
+              "iana_zone"
+            ]
+          },
+          "bindings": {
+            "reference": "today",
+            "zone": "Asia/Tokyo",
+            "offset_days": 0,
+            "format": "weekday_iso",
+            "literal_date": null
+          },
+          "prompt_rows": 0,
+          "decode_rows": 0,
+          "elapsed_ms": 0.530256,
+          "ordinary_wall_ms": 0,
+          "program": [
+            "local_date",
+            "weekday_iso"
+          ]
+        },
+        {
+          "question_number": 2,
+          "prompt": "what day will it be tomorrow ?",
+          "answer": "Saturday, 2027-01-02",
+          "answered_by": "anpm",
+          "decision": "hit",
+          "teacher_request_id": null,
+          "contract": {
+            "policy": "calendar-teacher-v1",
+            "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+            "domain": "calendar",
+            "reference": "tomorrow",
+            "offset_days": 1,
+            "format": "weekday_iso",
+            "arguments": [
+              "utc_instant",
+              "iana_zone"
+            ]
+          },
+          "bindings": {
+            "reference": "tomorrow",
+            "zone": "Asia/Tokyo",
+            "offset_days": 1,
+            "format": "weekday_iso",
+            "literal_date": null
+          },
+          "prompt_rows": 0,
+          "decode_rows": 0,
+          "elapsed_ms": 0.493304,
+          "ordinary_wall_ms": 0,
+          "program": [
+            "local_date",
+            "shift_days",
+            "weekday_iso"
+          ]
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0,
+      "ordinary_wall_ms": 0,
+      "reason": null,
+      "teacher_id": null,
+      "finish_reason": null,
+      "teacher_calls": 0
+    }
+  },
+  {
+    "case": "format-and",
+    "observed": "local",
+    "forwarded_prompts": [],
+    "checkpoints_before": 2,
+    "checkpoints_after": 2,
+    "id": "521618277f91427192f9641a0af987b1",
+    "prompt": "Give me tomorrow’s weekday and ISO date in Los Angeles.",
+    "instant": "2026-12-31T15:30:00+00:00",
+    "clock_source": "fixture",
+    "variant": "teacher_first",
+    "route": "moc",
+    "execution_route": null,
+    "answer": "Friday, 2027-01-01",
+    "elapsed_ms": 0.925139,
+    "admission": {
+      "decision": "hit",
+      "contract": {
+        "policy": "calendar-teacher-v1",
+        "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+        "domain": "calendar",
+        "reference": "tomorrow",
+        "offset_days": 1,
+        "format": "weekday_iso",
+        "arguments": [
+          "utc_instant",
+          "iana_zone"
+        ]
+      },
+      "receipt_contract_id": "c82f85826067d8a4039a992eb583071157911cef3e9099364205d55428574e06"
+    },
+    "subtasks": null,
+    "prompt_rows": 0,
+    "decode_rows": 0,
+    "ordinary_wall_ms": null,
+    "reason": null,
+    "teacher_id": null,
+    "finish_reason": null,
+    "teacher_calls": 0,
+    "route_matches": true,
+    "answer_matches": true
+  },
+  {
+    "case": "ambiguous-zone",
+    "observed": "whole_teacher",
+    "forwarded_prompts": [
+      "What day is today and what day is tomorrow in Los Angeles?"
+    ],
+    "checkpoints_before": 2,
+    "checkpoints_after": 2,
+    "id": "374aa435302a40e09ffaf73717bb5485",
+    "prompt": "What day is today and what day is tomorrow in Los Angeles?",
+    "instant": "2026-12-31T15:30:00+00:00",
+    "clock_source": "fixture",
+    "variant": "teacher_first",
+    "route": "inkling",
+    "execution_route": null,
+    "answer": "",
+    "elapsed_ms": 5206.750012,
+    "admission": {
+      "decision": "unrecognized",
+      "reason": "Router selected a non-calendar request"
+    },
+    "subtasks": null,
+    "prompt_rows": 136,
+    "decode_rows": 255,
+    "ordinary_wall_ms": 5202.818336,
+    "reason": "Router selected a non-calendar request",
+    "teacher_id": "0fbd70b3b95b4c76a0afb88514f26b03",
+    "finish_reason": "limit",
+    "teacher_calls": 1,
+    "route_matches": true,
+    "answer_matches": null
+  },
+  {
+    "case": "dependent",
+    "observed": "whole_teacher",
+    "forwarded_prompts": [
+      "What day is today and what day will it be tomorrow if I cross the date line?"
+    ],
+    "checkpoints_before": 2,
+    "checkpoints_after": 2,
+    "id": "c815bf88cf6845f6b6e30dfd97323023",
+    "prompt": "What day is today and what day will it be tomorrow if I cross the date line?",
+    "instant": "2026-12-31T15:30:00+00:00",
+    "clock_source": "fixture",
+    "variant": "teacher_first",
+    "route": "inkling",
+    "execution_route": null,
+    "answer": "",
+    "elapsed_ms": 5239.922617,
+    "admission": {
+      "decision": "unrecognized",
+      "reason": "Unsupported instruction, quotation or condition"
+    },
+    "subtasks": null,
+    "prompt_rows": 141,
+    "decode_rows": 255,
+    "ordinary_wall_ms": 5239.491949,
+    "reason": "Unsupported instruction, quotation or condition",
+    "teacher_id": "6bb3402dbecc4414b9d4aca4a86ef322",
+    "finish_reason": "limit",
+    "teacher_calls": 1,
+    "route_matches": true,
+    "answer_matches": null
+  },
+  {
+    "case": "non-calendar-tail",
+    "observed": "whole_teacher",
+    "forwarded_prompts": [
+      "What day is today and what is two plus two?"
+    ],
+    "checkpoints_before": 2,
+    "checkpoints_after": 2,
+    "id": "b72f8033521c443f9a386d3eba84a3bf",
+    "prompt": "What day is today and what is two plus two?",
+    "instant": "2026-12-31T15:30:00+00:00",
+    "clock_source": "fixture",
+    "variant": "teacher_first",
+    "route": "inkling",
+    "execution_route": null,
+    "answer": "",
+    "elapsed_ms": 5214.914184,
+    "admission": {
+      "decision": "unrecognized",
+      "reason": "Insufficient domain score or margin"
+    },
+    "subtasks": null,
+    "prompt_rows": 134,
+    "decode_rows": 255,
+    "ordinary_wall_ms": 5214.487231,
+    "reason": "Insufficient domain score or margin",
+    "teacher_id": "e18faf8b12924a8ebcd39c74a264cacd",
+    "finish_reason": "limit",
+    "teacher_calls": 1,
+    "route_matches": true,
+    "answer_matches": null
+  }
+]

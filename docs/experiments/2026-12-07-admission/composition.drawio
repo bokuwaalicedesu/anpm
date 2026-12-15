@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Composition" id="anpm-flow">
+    <mxGraphModel grid="1" page="1" pageWidth="1020" pageHeight="726" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="How ANPM handles a calendar request" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=0;fontFamily=Helvetica;fontSize=29;fontColor=#18352F;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="32" y="15" width="950" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="The context router identifies the task. The admission store decides which engine answers." style="text;html=1;align=left;verticalAlign=middle;spacingLeft=0;fontFamily=Helvetica;fontSize=17;fontColor=#405951;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="33" y="67" width="945" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="prompt" value="&lt;b&gt;User prompt&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;“What day is today?”&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F1F5F2;strokeColor=#526D65;strokeWidth=1.5;fontFamily=Helvetica;fontSize=17;fontColor=#18352F;" vertex="1" parent="1">
+          <mxGeometry x="32" y="215" width="200" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="offline" value="&lt;b&gt;Offline training&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;102 labelled examples → weights&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F1F5F2;strokeColor=#526D65;strokeWidth=1.5;fontFamily=Helvetica;fontSize=17;fontColor=#18352F;" vertex="1" parent="1">
+          <mxGeometry x="290" y="108" width="250" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="router" value="&lt;b&gt;Context router&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;Recognize task and bind arguments&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F1F5F2;strokeColor=#526D65;strokeWidth=1.5;fontFamily=Helvetica;fontSize=17;fontColor=#18352F;" vertex="1" parent="1">
+          <mxGeometry x="290" y="215" width="250" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="lookup" value="&lt;b&gt;Already admitted?&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;Look up the validated procedure for this context&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#F1F5F2;strokeColor=#526D65;strokeWidth=1.5;fontFamily=Helvetica;fontSize=17;fontColor=#18352F;" vertex="1" parent="1">
+          <mxGeometry x="605" y="215" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="a" source="prompt" target="router" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#526D65;dashed=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b" source="offline" target="router" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#526D65;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c" source="router" target="lookup" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#526D65;dashed=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d" source="lookup" target="teacher" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1F5480;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="795" y="323" />
+              <mxPoint x="280" y="323" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e" source="lookup" target="stored" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#106C52;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="no" value="NO  ·  New or unsupported" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=0;fontFamily=Helvetica;fontSize=16;fontColor=#1F5480;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="43" y="340" width="478" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="yes" value="YES  ·  Already validated" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=0;fontFamily=Helvetica;fontSize=16;fontColor=#106C52;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="586" y="340" width="398" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teacher" value="&lt;b&gt;Inkling 2 Mini answers&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;llama.cpp runs normal inference on the original question.&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#EBF3FB;strokeColor=#1F5480;strokeWidth=1.5;fontFamily=Helvetica;fontSize=17;fontColor=#18352F;" vertex="1" parent="1">
+          <mxGeometry x="32" y="377" width="496" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="stored" value="&lt;b&gt;ANPM executes the stored steps&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;Bind the current clock and the requested timezone.&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E6F4EE;strokeColor=#106C52;strokeWidth=1.5;fontFamily=Helvetica;fontSize=17;fontColor=#18352F;" vertex="1" parent="1">
+          <mxGeometry x="586" y="377" width="399" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="f" source="teacher" target="check" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1F5480;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g" source="stored" target="answer" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#106C52;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="check" value="&lt;b&gt;Check a candidate after the teacher returns&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;Compare the teacher and procedure to an independent oracle.&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FCF4E4;strokeColor=#81521B;strokeWidth=1.5;fontFamily=Helvetica;fontSize=17;fontColor=#18352F;" vertex="1" parent="1">
+          <mxGeometry x="32" y="495" width="496" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="answer" value="&lt;b&gt;Return a freshly computed answer&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;Zero Inkling positions evaluated on this route.&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E6F4EE;strokeColor=#106C52;strokeWidth=1.5;fontFamily=Helvetica;fontSize=17;fontColor=#18352F;" vertex="1" parent="1">
+          <mxGeometry x="586" y="495" width="399" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="h" source="check" target="save" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#81521B;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="save" value="&lt;b&gt;Save the procedure when all checks pass&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;Persist operations and evidence for the next matching request.&lt;/font&gt;" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#E6F4EE;strokeColor=#106C52;strokeWidth=1.5;fontFamily=Helvetica;fontSize=17;fontColor=#18352F;" vertex="1" parent="1">
+          <mxGeometry x="32" y="615" width="496" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="note1" value="Failed check or unsupported context?" style="text;html=1;align=left;verticalAlign=middle;spacingLeft=0;fontFamily=Helvetica;fontSize=15;fontColor=#405951;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="625" width="418" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" value="Keep the trace. Inkling handles the next miss." style="text;html=1;align=left;verticalAlign=middle;spacingLeft=0;fontFamily=Helvetica;fontSize=15;fontColor=#405951;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="580" y="652" width="425" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

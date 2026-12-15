@@ -1,0 +1,15 @@
+# Which bytes live in RAM?
+
+A packed C++ index owns one contiguous allocation. For 163 pathways it contains an 8-byte header, 163 lookup entries of 40 bytes each, and 395,017 bytes of executable payload. That adds up to 401,545 bytes (392.13 KiB). A directory entry stores the 32-byte contract digest and the information needed to locate and interpret the payload. The C++ race reader expands the admitted race programs into additional in-memory structures at load time. Those allocations fall outside the index counter.
+
+The Python pathway store on the same 163 records occupies 436,177 bytes (425.95 KiB) under its retained-object accounting. It includes program and graph bytes, keys, containers and lookup bookkeeping. This store has served live requests and persisted admissions in the mixed application. The desktop can display it because it uses the same store object. Inkling, GUI objects, temporary decoding, other ANPM caches and allocator overhead have separate lifetimes.
+
+## What changed during this study?
+
+In the preceding implementation an instrumented application processed two race questions through the Python lookup store. Opening Memory between them constructed, measured and destroyed one genuine native packed allocation. Neither ordinary request entered that native index. Other native facilities, including the numeric execution arena and an admitted consolidated generation where applicable, have their own serving paths. [Historical application and ABI trace](lifetime-before.json)
+
+With the native race reader, the first ordinary race request loads the checkpoints into a C++ packed index and pins a compiled reader. A second request on the same unmodified store reuses that generation. Opening Memory between these two requests reads the live service counter. The check makes a temporary packed allocation fail the test. A separate native executable also answered both queries from one generation. It has no Python runtime dependency. [Application, Memory and standalone lifetime trace on 163 pathways](lifetime-native.json) · [Reproduction](resident.py)
+
+When the desktop has loaded both stores, they are separate RAM allocations holding overlapping logical records. Both count toward the process footprint. Adding the two counters gives only their combined attributed bytes. The compiled native reader, GUI, other libraries, allocator retention and many other allocations contribute to process RSS. When no resident native service is available the Memory tab labels its on-demand comparison measurement as a snapshot. [Native allocator and process-level measurements](../verification/lifetime.md)
+
+The executable supports a standalone reader for this race domain. The full application still has Python serving and training components for other pathway families. [C++ checkpoint reader and owner](../../../../src/race_store.cpp) · [C++ command-line request entry point](../../../../src/race_query.cpp) · [Thin desktop and application adapter](../../../../scripts/moc_race_native_store.py)

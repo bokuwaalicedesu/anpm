@@ -1,0 +1,264 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "automatic-sleep",
+  "title": "When does ANPM sleep, and what does it cost?",
+  "description": "Foreground request overhead and background consolidation after new learning.",
+  "arm_names": [
+    "Scheduler off",
+    "Scheduler on"
+  ],
+  "overview": {
+    "purpose": "Does validated learning schedule sleep at the right time, and how much does tracking it add to foreground work?",
+    "architecture": "Iteration 18 connects admitted changes in the growing store to a durable queue. An idle worker evaluates alternative layouts and records the decision.",
+    "baseline": "Serve the same local requests and durably checkpoint admissions with sleep scheduling disabled.",
+    "candidate": "Track foreground activity and validated changes. In a separate test, run a manual cycle and an automatic cycle after an idle threshold.",
+    "method": "Pin the process to CPU 0. Use seed 374020 to alternate comparison order. Time complete local requests and isolate the activity marker in a separate diagnostic.",
+    "result": "The changed-input request used zero Inkling positions. The automatic cycle examined 5 layouts across 15 pathways and retained the serving arrangement in 79.88 ms.",
+    "limits": "One host and one frozen seed store. Request and worker timing samples have different scopes. Iteration 17 measured a 162,527-byte increase for the alternative serving runtime. This experiment measures scheduling and admission costs."
+  },
+  "metrics": [
+    {
+      "label": "Complete ANPM hit · median",
+      "value": "410.85 / 422.30 µs",
+      "scope": "Scheduler off / on. Difference +11.45 µs. 256 off and 256 on observations."
+    },
+    {
+      "label": "Complete ANPM hit · p95",
+      "value": "627.25 / 592.27 µs",
+      "scope": "Scheduler off / on. Difference -34.99 µs. 256 off and 256 on observations."
+    },
+    {
+      "label": "Foreground activity marker · median",
+      "value": "1.19 / 2.51 µs",
+      "scope": "Scheduler off / on. Difference +1.32 µs. 256 off and 256 on observations."
+    },
+    {
+      "label": "Foreground activity marker · p95",
+      "value": "1.57 / 3.32 µs",
+      "scope": "Scheduler off / on. Difference +1.75 µs. 256 off and 256 on observations."
+    },
+    {
+      "label": "Durable admission · median",
+      "value": "5,279.96 / 5,399.81 µs",
+      "scope": "Scheduler off / on. Difference +119.85 µs. 90 off and 90 on observations."
+    },
+    {
+      "label": "Durable admission · p95",
+      "value": "8,384.17 / 8,312.48 µs",
+      "scope": "Scheduler off / on. Difference -71.69 µs. 90 off and 90 on observations."
+    },
+    {
+      "label": "Manual on original store",
+      "value": "102.20 ms",
+      "scope": "Background cycle over 15 pathways and 5 candidate layouts. Independent deployment retained the incumbent. Failed gates: resident memory, physical memory."
+    },
+    {
+      "label": "Manual after Inkling lesson",
+      "value": "97.43 ms",
+      "scope": "Background cycle over 15 pathways and 5 candidate layouts. New learning changed the source. This source needs its own deployment qualification."
+    },
+    {
+      "label": "Automatic after two admissions",
+      "value": "79.88 ms",
+      "scope": "Background cycle over 15 pathways and 5 candidate layouts. Independent deployment retained the incumbent. Failed gates: resident memory, physical memory."
+    },
+    {
+      "label": "First request with unfamiliar comparison",
+      "value": "12,515.15 ms",
+      "scope": "ANPM → Inkling fallback + OCR · 244 prompt + 448 decode positions. One observation."
+    },
+    {
+      "label": "Changed-input request after teaching",
+      "value": "182.44 ms",
+      "scope": "ANPM + OCR · 0 prompt + 0 decode positions. One observation."
+    },
+    {
+      "label": "Inkling only · visible answer rate",
+      "value": "1.06 tok/s",
+      "scope": "15 output tokens divided by 14,156.204 ms full request time. Inkling decode 52.23 tok/s. One measured request."
+    },
+    {
+      "label": "ANPM + Inkling · visible answer rate",
+      "value": "1.82 tok/s",
+      "scope": "13 output tokens divided by 7,145.276 ms full request time. Inkling decode 51.66 tok/s. One measured request."
+    },
+    {
+      "label": "ANPM only · visible answer rate",
+      "value": "15,959.28 tok/s",
+      "scope": "13 output tokens divided by 0.815 ms full request time. Zero foreground Inkling positions. One measured request."
+    }
+  ],
+  "cases": [
+    {
+      "name": "Manual on original store",
+      "group": "Worker decision",
+      "expected": "retained",
+      "predicted": "retained",
+      "correct": true,
+      "details": {
+        "Reason": "Independent deployment retained the incumbent. Failed gates: resident memory, physical memory.",
+        "Candidate layouts": 5,
+        "Changes in this cycle": 0,
+        "Selected layout": "incumbent",
+        "Teacher positions in cycle": 0
+      }
+    },
+    {
+      "name": "Manual after Inkling lesson",
+      "group": "Worker decision",
+      "expected": "retained",
+      "predicted": "retained",
+      "correct": true,
+      "details": {
+        "Reason": "New learning changed the source. This source needs its own deployment qualification.",
+        "Candidate layouts": 5,
+        "Changes in this cycle": 1,
+        "Selected layout": "incumbent",
+        "Teacher positions in cycle": 0
+      }
+    },
+    {
+      "name": "Automatic after two admissions",
+      "group": "Worker decision",
+      "expected": "retained",
+      "predicted": "retained",
+      "correct": true,
+      "details": {
+        "Reason": "Independent deployment retained the incumbent. Failed gates: resident memory, physical memory.",
+        "Candidate layouts": 5,
+        "Changes in this cycle": 2,
+        "Selected layout": "incumbent",
+        "Teacher positions in cycle": 0
+      }
+    },
+    {
+      "name": "First request with unfamiliar comparison",
+      "group": "Teacher and transfer",
+      "expected": "inkling",
+      "predicted": "inkling",
+      "correct": true,
+      "details": {
+        "Request": "Read the oven temperature in Fahrenheit. If the reading exceeds 400 °F, I need 9 bags of oats. Otherwise I need 4. At $1.75 per bag, what is the temperature, bag count and subtotal?",
+        "Answer": "Oven reading: 400 °F  \nGate check: one setting (“SET TEMPERATURE”) and one unit (“F”) — identified.  \nSince 400 °F does not exceed 400 °F, bag count: 4  \nSubtotal: 4 × $1.75 = $7.00",
+        "Independent grade": "Correct teacher",
+        "Grade passed": true,
+        "Engine": "ANPM → Inkling fallback + OCR",
+        "Wall time (ms)": 12515.147382,
+        "Prompt positions": 244,
+        "Decode positions": 448
+      }
+    },
+    {
+      "name": "Changed-input request after teaching",
+      "group": "Teacher and transfer",
+      "expected": "moc",
+      "predicted": "moc",
+      "correct": true,
+      "details": {
+        "Request": "Read the oven temperature in Fahrenheit. If the reading exceeds 400 °F, I need 6 bags of oats. Otherwise I need 5. At $2.10 per bag, what is the temperature, bag count and subtotal?",
+        "Answer": "401 °F, 6 bags of oats, USD 12.60 before tax.",
+        "Independent grade": "Correct local",
+        "Grade passed": true,
+        "Engine": "ANPM + OCR",
+        "Wall time (ms)": 182.442285,
+        "Prompt positions": 0,
+        "Decode positions": 0
+      }
+    },
+    {
+      "name": "Manual request while foreground active",
+      "group": "Trigger conditions",
+      "expected": "foreground active",
+      "predicted": "foreground active",
+      "correct": true,
+      "details": {
+        "Pending changes": 0,
+        "Manual request pending": true,
+        "Completed cycles": 0
+      }
+    },
+    {
+      "name": "One of two required changes",
+      "group": "Trigger conditions",
+      "expected": "waiting for changes",
+      "predicted": "waiting for changes",
+      "correct": true,
+      "details": {
+        "Pending changes": 1,
+        "Manual request pending": false,
+        "Completed cycles": 0
+      }
+    },
+    {
+      "name": "Two changes during foreground request",
+      "group": "Trigger conditions",
+      "expected": "foreground active",
+      "predicted": "foreground active",
+      "correct": true,
+      "details": {
+        "Pending changes": 2,
+        "Manual request pending": false,
+        "Completed cycles": 0
+      }
+    },
+    {
+      "name": "Idle interval begins",
+      "group": "Trigger conditions",
+      "expected": "waiting for idle",
+      "predicted": "waiting for idle",
+      "correct": true,
+      "details": {
+        "Pending changes": 2,
+        "Manual request pending": false,
+        "Completed cycles": 0
+      }
+    }
+  ],
+  "method": [
+    {
+      "label": "Starting state",
+      "value": "Use separate private copies of the same 15-pathway snapshot. Preserve the personal store."
+    },
+    {
+      "label": "Manual trigger",
+      "value": "Queue sleep with a foreground request held open. Release the request and read the worker’s durable cycle receipt."
+    },
+    {
+      "label": "Acquire and transfer",
+      "value": "Send an unfamiliar oven comparison to Inkling. Exercise the learned wording with changed inputs, then rescan the changed source."
+    },
+    {
+      "label": "Automatic trigger",
+      "value": "Readmit two archived pathways through the durable admission API. Require two changes and 1.5 idle seconds. Observe the queue before and after releasing the foreground request."
+    },
+    {
+      "label": "Request timing",
+      "value": "Pin the process to CPU 0. Use seed 374020 to alternate comparison order. Time complete local requests and isolate the activity marker in a separate diagnostic."
+    },
+    {
+      "label": "Admission timing",
+      "value": "Use six fresh stores per arm to measure the durable checkpoint and additional notification cost. Manual scheduling prevents a background run from overlapping this benchmark."
+    },
+    {
+      "label": "Timing scope",
+      "value": "The timing harness recorded 0 teacher positions and 0 sleep cycles. Worker times come from separately recorded foreground/idle tests."
+    },
+    {
+      "label": "Historical comparison",
+      "value": "Iteration 17 measured a 162,527-byte increase for the alternative serving runtime. This experiment measures scheduling and admission costs."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "results.json",
+    "overhead.json",
+    "meter-results.json",
+    "meter-live.json",
+    "viewer-meter.md",
+    "study.py",
+    "overhead.py",
+    "meter-study.py",
+    "desktop_study.py",
+    "desktop-check.log"
+  ]
+}

@@ -1,0 +1,932 @@
+{
+  "id": "f2b6463cd4e74ff8a45c7148de7caea8",
+  "created_at": "2026-12-13T21:33:20.070+09:00",
+  "prompt": "I have 5 apples and get 1 apples from a grocery store. How many apples do I have now?",
+  "instant": "2026-12-13T12:33:20.048518+00:00",
+  "clock_source": "live",
+  "default_zone": "Asia/Tokyo",
+  "variant": "learned_transfer",
+  "graph": {
+    "primitives": {}
+  },
+  "training_junctions": [],
+  "new_junctions": [],
+  "route": "inkling",
+  "accepted": false,
+  "answer": "You have 6 apples now.",
+  "reason": "This construction has no verified direction in the current store.",
+  "bindings": {
+    "initial": 5,
+    "change": 1,
+    "unit": "apples",
+    "actor": "speaker",
+    "counterparty": "a grocery store",
+    "cue": "get",
+    "construction": "oblique",
+    "connector": "from",
+    "requested_result": "speaker's current holding"
+  },
+  "router_work": {},
+  "program": [],
+  "candidate_program": [],
+  "prompt_rows": 78,
+  "decode_rows": 55,
+  "stages": [
+    {
+      "name": "bind",
+      "label": "Bind participants and quantities",
+      "status": "ok",
+      "details": {
+        "initial": 5,
+        "change": 1,
+        "unit": "apples",
+        "actor": "speaker",
+        "counterparty": "a grocery store",
+        "cue": "get",
+        "construction": "oblique",
+        "connector": "from",
+        "requested_result": "speaker's current holding"
+      },
+      "elapsed_us": 24579.16
+    },
+    {
+      "name": "admission",
+      "label": "Transfer needs the connected teacher",
+      "status": "miss",
+      "details": {
+        "decision": "miss",
+        "contract": {
+          "counterparty_kind": "retail_premises",
+          "domain": "inventory_count",
+          "frame": "speaker-and-peer-v1",
+          "operation": "learned_direction",
+          "action": "get",
+          "construction": "oblique",
+          "link": "from",
+          "unit": "apples"
+        },
+        "reason": "This construction has no verified direction in the current store."
+      },
+      "elapsed_us": 163.859
+    },
+    {
+      "name": "native",
+      "label": "Teacher answered the original request",
+      "status": "executed",
+      "details": {
+        "request_id": "9b3aeb19c9cc4dbeb59e9a798622e8b6",
+        "output": "You have 6 apples now.",
+        "teacher_provider": "Inkling 2 Mini",
+        "prompt_rows": 78,
+        "decode_rows": 55,
+        "llama_cpp_timings": {
+          "cache_n": 0,
+          "prompt_n": 78,
+          "prompt_ms": 326.286,
+          "prompt_per_token_ms": 4.1831538461538464,
+          "prompt_per_second": 239.0540813887203,
+          "predicted_n": 56,
+          "predicted_ms": 863.191,
+          "predicted_per_token_ms": 15.694381818181819,
+          "predicted_per_second": 63.71706841243711
+        }
+      },
+      "elapsed_us": 13899190.656
+    },
+    {
+      "name": "transfer_probe",
+      "label": "Check teacher transfer semantics",
+      "status": "executed",
+      "details": {
+        "kind": "semantic_direction",
+        "provider": "Inkling 2 Mini",
+        "model": "Inkling 2 Mini",
+        "adapter": "native",
+        "finish_reason": "eos",
+        "request_id": "676fdc03eb334bdbaf3fa457080aeff5",
+        "prompt_positions": 141,
+        "decode_positions": 107,
+        "answer_sha256": "fed1d872f6d540f4118582ec694270274e987b12f5dfe2057dddf1e12df2761a",
+        "prompt": "Classify the completed inventory event described by the speaker. Reply only OUT if goods leave the speaker's own holding, IN if goods enter it, or OTHER if no definite transfer of the goods has occurred. A promise, offer, debt, or display is OTHER. The labels refer to the speaker. Event: I have 5 apples and get 1 apples from a grocery store. How many apples do I have now?",
+        "output": "IN"
+      },
+      "elapsed_us": 9758315.905
+    },
+    {
+      "name": "transfer_probe",
+      "label": "Check teacher transfer semantics",
+      "status": "executed",
+      "details": {
+        "kind": "changed_amounts",
+        "provider": "Inkling 2 Mini",
+        "model": "Inkling 2 Mini",
+        "adapter": "native",
+        "finish_reason": "eos",
+        "request_id": "f06817f8f27344cbac3af69d1d10f1c4",
+        "prompt_positions": 81,
+        "decode_positions": 70,
+        "answer_sha256": "aea92132c4cbeb263e6ac2bf6c183b5d81737f179f21efdc5863739672f0f470",
+        "prompt": "I have 31 apples and get 7 apples from the store. How many apples do I have now? Respond with just the integer.",
+        "output": "38"
+      },
+      "elapsed_us": 7271278.547
+    },
+    {
+      "name": "transfer_probe",
+      "label": "Check teacher transfer semantics",
+      "status": "executed",
+      "details": {
+        "kind": "two_holders",
+        "provider": "Inkling 2 Mini",
+        "model": "Inkling 2 Mini",
+        "adapter": "native",
+        "finish_reason": "eos",
+        "request_id": "5d33985e8aff4724a20229810e4030bb",
+        "prompt_positions": 108,
+        "decode_positions": 165,
+        "answer_sha256": "57b90b299de4c07bd7b79cbc6b36bb15cf7050bbcbf9fc514fe894be04dc4851",
+        "prompt": "I have 47 apples. the store has 23 apples. I get 11 apples from the store. After this one event how many apples do I have, and how many does the store have? Return just two integers separated by a comma, in that order.",
+        "output": "58, 12"
+      },
+      "elapsed_us": 13914186.155
+    },
+    {
+      "name": "transfer_probe",
+      "label": "Check teacher transfer semantics",
+      "status": "executed",
+      "details": {
+        "kind": "changed_item",
+        "provider": "Inkling 2 Mini",
+        "model": "Inkling 2 Mini",
+        "adapter": "native",
+        "finish_reason": "eos",
+        "request_id": "5a7c185ebe8b4152b42260461a5e5ee4",
+        "prompt_positions": 81,
+        "decode_positions": 70,
+        "answer_sha256": "eb1e33e8a81b697b75855af6bfcdbcbf7cbbde9f94962ceaec1ed8af21f5a50f",
+        "prompt": "I have 26 pencils and get 5 pencils from the store. How many pencils do I have now? Respond with just the integer.",
+        "output": "31"
+      },
+      "elapsed_us": 7393892.797
+    },
+    {
+      "name": "admission",
+      "label": "Direction agreed with the teacher on both holders",
+      "status": "ok",
+      "details": {
+        "decision": "admitted",
+        "contract": {
+          "counterparty_kind": "retail_premises",
+          "domain": "inventory_count",
+          "frame": "speaker-and-peer-v1",
+          "operation": "learned_direction",
+          "action": "get",
+          "construction": "oblique",
+          "link": "from",
+          "unit": "portable-count-object-wn30-v1"
+        },
+        "operation": "add",
+        "changed": true
+      },
+      "elapsed_us": 6602.07
+    },
+    {
+      "name": "router_feedback",
+      "label": "Offer ordinary fallback to the offline router trainer",
+      "status": "queued",
+      "details": {
+        "decision": "queued",
+        "id": "515afe5e7642cd551a50fdf5a25f64898d8cd6f5df97ac8c83aeb27153c320b9",
+        "work_id": "515afe5e7642cd551a50fdf5a25f64898d8cd6f5df97ac8c83aeb27153c320b9"
+      },
+      "elapsed_us": 6507.092
+    },
+    {
+      "name": "conversation",
+      "label": "Resolve conversation context",
+      "status": "ok",
+      "details": {
+        "id": "1787a76e42414768a83729919b7f41be",
+        "turn": 1,
+        "before": {},
+        "after": {
+          "apples": {
+            "value": 6,
+            "turn": 1,
+            "step": 1
+          }
+        },
+        "committed": true,
+        "steps": [
+          {
+            "kind": "direct",
+            "item": "apples",
+            "step": 1,
+            "question": "I have 5 apples and get 1 apples from a grocery store. How many apples do I have now?",
+            "route": "inkling",
+            "request_id": "f2b6463cd4e74ff8a45c7148de7caea8",
+            "program": [
+              "base",
+              "rate",
+              "add"
+            ],
+            "contract": {
+              "counterparty_kind": "retail_premises",
+              "domain": "inventory_count",
+              "frame": "speaker-and-peer-v1",
+              "operation": "learned_direction",
+              "action": "get",
+              "construction": "oblique",
+              "link": "from",
+              "unit": "portable-count-object-wn30-v1"
+            },
+            "operands": [
+              5,
+              1
+            ],
+            "operation": "add",
+            "source": "verified transfer",
+            "value": 6,
+            "verified": true
+          }
+        ],
+        "clarification": null,
+        "prior_turns_sent_to_teacher": [],
+        "explanation_subject": null
+      },
+      "elapsed_us": 52310086.259
+    }
+  ],
+  "foreground_teacher_calls": [
+    {
+      "request_id": "9b3aeb19c9cc4dbeb59e9a798622e8b6",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 78,
+        "prompt_ms": 326.286,
+        "prompt_per_token_ms": 4.1831538461538464,
+        "prompt_per_second": 239.0540813887203,
+        "predicted_n": 56,
+        "predicted_ms": 863.191,
+        "predicted_per_token_ms": 15.694381818181819,
+        "predicted_per_second": 63.71706841243711
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    },
+    {
+      "request_id": "676fdc03eb334bdbaf3fa457080aeff5",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 141,
+        "prompt_ms": 542.798,
+        "prompt_per_token_ms": 3.849631205673759,
+        "prompt_per_second": 259.76514283398245,
+        "predicted_n": 108,
+        "predicted_ms": 1664.228,
+        "predicted_per_token_ms": 15.553532710280374,
+        "predicted_per_second": 64.29407509067268
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    },
+    {
+      "request_id": "f06817f8f27344cbac3af69d1d10f1c4",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 81,
+        "prompt_ms": 362.814,
+        "prompt_per_token_ms": 4.479185185185186,
+        "prompt_per_second": 223.2548909358514,
+        "predicted_n": 71,
+        "predicted_ms": 1111.424,
+        "predicted_per_token_ms": 15.877485714285713,
+        "predicted_per_second": 62.98226419440285
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    },
+    {
+      "request_id": "5d33985e8aff4724a20229810e4030bb",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 108,
+        "prompt_ms": 442.648,
+        "prompt_per_token_ms": 4.098592592592593,
+        "prompt_per_second": 243.9861921888272,
+        "predicted_n": 166,
+        "predicted_ms": 2607.983,
+        "predicted_per_token_ms": 15.805957575757576,
+        "predicted_per_second": 63.26728356741589
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    },
+    {
+      "request_id": "5a7c185ebe8b4152b42260461a5e5ee4",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 81,
+        "prompt_ms": 341.937,
+        "prompt_per_token_ms": 4.221444444444445,
+        "prompt_per_second": 236.88574211038875,
+        "predicted_n": 71,
+        "predicted_ms": 1099.533,
+        "predicted_per_token_ms": 15.707614285714284,
+        "predicted_per_second": 63.663391639905306
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    }
+  ],
+  "skill": "inventory_count",
+  "admission": {
+    "decision": "admitted",
+    "contract": {
+      "counterparty_kind": "retail_premises",
+      "domain": "inventory_count",
+      "frame": "speaker-and-peer-v1",
+      "operation": "learned_direction",
+      "action": "get",
+      "construction": "oblique",
+      "link": "from",
+      "unit": "portable-count-object-wn30-v1"
+    },
+    "operation": "add",
+    "changed": true
+  },
+  "teacher_provider": "Inkling 2 Mini",
+  "native": {
+    "id": "9b3aeb19c9cc4dbeb59e9a798622e8b6",
+    "created_at": "2026-12-13T21:33:20.096+09:00",
+    "namespace": "moc-control",
+    "mode": "control",
+    "prompt": "I have 5 apples and get 1 apples from a grocery store. How many apples do I have now?",
+    "rendered_prompt": "<|message_system|><|content_text|>Answer the user's request directly. This is a text conversation without a connected live-data tool or an image attachment. If necessary inputs are missing, identify them.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>I have 5 apples and get 1 apples from a grocery store. How many apples do I have now?<|end_message|>",
+    "answer": "You have 6 apples now.",
+    "finish_reason": "eos",
+    "route": "inkling",
+    "elapsed_ms": 13891.087758,
+    "tokens": [
+      {
+        "token_id": 200001,
+        "position": 78
+      },
+      {
+        "token_id": 200008,
+        "position": 79
+      },
+      {
+        "token_id": 371,
+        "position": 80
+      },
+      {
+        "token_id": 150409,
+        "position": 81
+      },
+      {
+        "token_id": 171960,
+        "position": 82
+      },
+      {
+        "token_id": 149878,
+        "position": 83
+      },
+      {
+        "token_id": 150744,
+        "position": 84
+      },
+      {
+        "token_id": 169292,
+        "position": 85
+      },
+      {
+        "token_id": 150377,
+        "position": 86
+      },
+      {
+        "token_id": 25,
+        "position": 87
+      },
+      {
+        "token_id": 220,
+        "position": 88
+      },
+      {
+        "token_id": 20,
+        "position": 89
+      },
+      {
+        "token_id": 169226,
+        "position": 90
+      },
+      {
+        "token_id": 82,
+        "position": 91
+      },
+      {
+        "token_id": 196986,
+        "position": 92
+      },
+      {
+        "token_id": 220,
+        "position": 93
+      },
+      {
+        "token_id": 16,
+        "position": 94
+      },
+      {
+        "token_id": 169226,
+        "position": 95
+      },
+      {
+        "token_id": 196977,
+        "position": 96
+      },
+      {
+        "token_id": 220,
+        "position": 97
+      },
+      {
+        "token_id": 21,
+        "position": 98
+      },
+      {
+        "token_id": 169226,
+        "position": 99
+      },
+      {
+        "token_id": 82,
+        "position": 100
+      },
+      {
+        "token_id": 13,
+        "position": 101
+      },
+      {
+        "token_id": 170289,
+        "position": 102
+      },
+      {
+        "token_id": 150893,
+        "position": 103
+      },
+      {
+        "token_id": 152721,
+        "position": 104
+      },
+      {
+        "token_id": 13,
+        "position": 105
+      },
+      {
+        "token_id": 150166,
+        "position": 106
+      },
+      {
+        "token_id": 150261,
+        "position": 107
+      },
+      {
+        "token_id": 149887,
+        "position": 108
+      },
+      {
+        "token_id": 152804,
+        "position": 109
+      },
+      {
+        "token_id": 13,
+        "position": 110
+      },
+      {
+        "token_id": 174520,
+        "position": 111
+      },
+      {
+        "token_id": 149935,
+        "position": 112
+      },
+      {
+        "token_id": 150053,
+        "position": 113
+      },
+      {
+        "token_id": 34416,
+        "position": 114
+      },
+      {
+        "token_id": 319,
+        "position": 115
+      },
+      {
+        "token_id": 13,
+        "position": 116
+      },
+      {
+        "token_id": 154879,
+        "position": 117
+      },
+      {
+        "token_id": 149911,
+        "position": 118
+      },
+      {
+        "token_id": 4123,
+        "position": 119
+      },
+      {
+        "token_id": 13,
+        "position": 120
+      },
+      {
+        "token_id": 200010,
+        "position": 121
+      },
+      {
+        "token_id": 200001,
+        "position": 122
+      },
+      {
+        "token_id": 200004,
+        "position": 123
+      },
+      {
+        "token_id": 1735,
+        "position": 124
+      },
+      {
+        "token_id": 149952,
+        "position": 125
+      },
+      {
+        "token_id": 220,
+        "position": 126
+      },
+      {
+        "token_id": 21,
+        "position": 127
+      },
+      {
+        "token_id": 169226,
+        "position": 128
+      },
+      {
+        "token_id": 82,
+        "position": 129
+      },
+      {
+        "token_id": 150386,
+        "position": 130
+      },
+      {
+        "token_id": 13,
+        "position": 131
+      },
+      {
+        "token_id": 200010,
+        "position": 132
+      },
+      {
+        "token_id": 200006,
+        "position": 133
+      }
+    ],
+    "native": {
+      "request_id": "9b3aeb19c9cc4dbeb59e9a798622e8b6",
+      "namespace": "moc-control",
+      "route": "inkling",
+      "runtime": "inkling-observer-v1",
+      "eligible": false,
+      "recorded": false,
+      "lookup_us": 0,
+      "record_us": 0,
+      "before": {
+        "paths": 0,
+        "edges": 0,
+        "nodes": 0,
+        "file_bytes": 0,
+        "payload_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "after": {
+        "paths": 0,
+        "edges": 0,
+        "nodes": 0,
+        "file_bytes": 0,
+        "payload_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "prompt_rows": 78,
+      "decode_rows": 55,
+      "prompt_ids": [
+        200002,
+        200004,
+        3256,
+        149876,
+        150409,
+        6,
+        82,
+        151501,
+        152721,
+        13,
+        150078,
+        149884,
+        149878,
+        150311,
+        162956,
+        150471,
+        149878,
+        153457,
+        152206,
+        12,
+        822,
+        151955,
+        149918,
+        149916,
+        150641,
+        175585,
+        13,
+        150271,
+        151528,
+        161371,
+        149914,
+        154621,
+        11,
+        151967,
+        150190,
+        13,
+        200010,
+        200002,
+        200004,
+        34182,
+        279,
+        154554,
+        150628,
+        25,
+        220,
+        15,
+        200010,
+        200000,
+        200004,
+        40,
+        149952,
+        220,
+        20,
+        169226,
+        82,
+        149880,
+        150055,
+        220,
+        16,
+        169226,
+        82,
+        149920,
+        149878,
+        220,
+        35024,
+        88,
+        152860,
+        13,
+        151337,
+        150332,
+        169226,
+        82,
+        149906,
+        149904,
+        149952,
+        150386,
+        30,
+        200010
+      ],
+      "elapsed_us": 1189564
+    },
+    "response_model": "anpm-inkling-2-mini",
+    "engine_timings": {
+      "cache_n": 0,
+      "prompt_n": 78,
+      "prompt_ms": 326.286,
+      "prompt_per_token_ms": 4.1831538461538464,
+      "prompt_per_second": 239.0540813887203,
+      "predicted_n": 56,
+      "predicted_ms": 863.191,
+      "predicted_per_token_ms": 15.694381818181819,
+      "predicted_per_second": 63.71706841243711
+    },
+    "prompt_rows": 78,
+    "decode_rows": 55,
+    "before": {
+      "paths": 0,
+      "edges": 0,
+      "nodes": 0,
+      "file_bytes": 0,
+      "payload_bytes": 0,
+      "reserved_bytes": 0
+    },
+    "after": {
+      "paths": 0,
+      "edges": 0,
+      "nodes": 0,
+      "file_bytes": 0,
+      "payload_bytes": 0,
+      "reserved_bytes": 0
+    },
+    "lookup_us": 0,
+    "record_us": 0,
+    "token_budget": {
+      "requested": null,
+      "context_size": 4096,
+      "prompt_tokens": 78,
+      "reserve": 8,
+      "effective": 4010,
+      "sampled": 56
+    },
+    "teacher_provider": "Inkling 2 Mini",
+    "teacher_adapter": "native"
+  },
+  "ordinary_wall_ms": 13899.186958995415,
+  "learned_transfer": {
+    "answer": "6 apples now.",
+    "value": 6,
+    "unit": "apples",
+    "owner": "speaker",
+    "operation": "add",
+    "verified": true,
+    "direction": "incoming",
+    "contract": {
+      "counterparty_kind": "retail_premises",
+      "domain": "inventory_count",
+      "frame": "speaker-and-peer-v1",
+      "operation": "learned_direction",
+      "action": "get",
+      "construction": "oblique",
+      "link": "from",
+      "unit": "portable-count-object-wn30-v1"
+    },
+    "program": [
+      "base",
+      "rate",
+      "add"
+    ],
+    "context": {
+      "counterparty_kind": "retail_premises",
+      "domain": "inventory_count",
+      "frame": "speaker-and-peer-v1",
+      "operation": "learned_direction",
+      "action": "get",
+      "construction": "oblique",
+      "link": "from",
+      "unit": "portable-count-object-wn30-v1"
+    },
+    "changed": true,
+    "observations": [
+      {
+        "kind": "original",
+        "provider": "Inkling 2 Mini",
+        "model": "Inkling 2 Mini",
+        "adapter": "native",
+        "finish_reason": "eos",
+        "request_id": "9b3aeb19c9cc4dbeb59e9a798622e8b6",
+        "prompt_positions": 78,
+        "decode_positions": 55,
+        "answer_sha256": "d5713ddfae4b8381730be1a0472af28b33089932ed0e802513743a30b76b6b0d",
+        "inputs": [
+          5,
+          1
+        ],
+        "value": 6
+      },
+      {
+        "kind": "semantic_direction",
+        "provider": "Inkling 2 Mini",
+        "model": "Inkling 2 Mini",
+        "adapter": "native",
+        "finish_reason": "eos",
+        "request_id": "676fdc03eb334bdbaf3fa457080aeff5",
+        "prompt_positions": 141,
+        "decode_positions": 107,
+        "answer_sha256": "fed1d872f6d540f4118582ec694270274e987b12f5dfe2057dddf1e12df2761a",
+        "prompt": "Classify the completed inventory event described by the speaker. Reply only OUT if goods leave the speaker's own holding, IN if goods enter it, or OTHER if no definite transfer of the goods has occurred. A promise, offer, debt, or display is OTHER. The labels refer to the speaker. Event: I have 5 apples and get 1 apples from a grocery store. How many apples do I have now?",
+        "label": "IN"
+      },
+      {
+        "kind": "changed_amounts",
+        "provider": "Inkling 2 Mini",
+        "model": "Inkling 2 Mini",
+        "adapter": "native",
+        "finish_reason": "eos",
+        "request_id": "f06817f8f27344cbac3af69d1d10f1c4",
+        "prompt_positions": 81,
+        "decode_positions": 70,
+        "answer_sha256": "aea92132c4cbeb263e6ac2bf6c183b5d81737f179f21efdc5863739672f0f470",
+        "prompt": "I have 31 apples and get 7 apples from the store. How many apples do I have now? Respond with just the integer.",
+        "inputs": [
+          31,
+          7
+        ],
+        "value": 38
+      },
+      {
+        "kind": "two_holders",
+        "provider": "Inkling 2 Mini",
+        "model": "Inkling 2 Mini",
+        "adapter": "native",
+        "finish_reason": "eos",
+        "request_id": "5d33985e8aff4724a20229810e4030bb",
+        "prompt_positions": 108,
+        "decode_positions": 165,
+        "answer_sha256": "57b90b299de4c07bd7b79cbc6b36bb15cf7050bbcbf9fc514fe894be04dc4851",
+        "prompt": "I have 47 apples. the store has 23 apples. I get 11 apples from the store. After this one event how many apples do I have, and how many does the store have? Return just two integers separated by a comma, in that order.",
+        "inputs": [
+          47,
+          11,
+          23
+        ],
+        "speaker": 58,
+        "peer": 12
+      },
+      {
+        "kind": "changed_item",
+        "provider": "Inkling 2 Mini",
+        "model": "Inkling 2 Mini",
+        "adapter": "native",
+        "finish_reason": "eos",
+        "request_id": "5a7c185ebe8b4152b42260461a5e5ee4",
+        "prompt_positions": 81,
+        "decode_positions": 70,
+        "answer_sha256": "eb1e33e8a81b697b75855af6bfcdbcbf7cbbde9f94962ceaec1ed8af21f5a50f",
+        "prompt": "I have 26 pencils and get 5 pencils from the store. How many pencils do I have now? Respond with just the integer.",
+        "inputs": [
+          26,
+          5
+        ],
+        "item": "pencils",
+        "value": 31,
+        "mixed_items_rejected": true
+      }
+    ]
+  },
+  "qualification": {
+    "elapsed_ms": 38344.285152998054,
+    "teacher_calls": 4,
+    "prompt_positions": 411,
+    "decode_positions": 412,
+    "teacher_request_ids": [
+      "676fdc03eb334bdbaf3fa457080aeff5",
+      "f06817f8f27344cbac3af69d1d10f1c4",
+      "5d33985e8aff4724a20229810e4030bb",
+      "5a7c185ebe8b4152b42260461a5e5ee4"
+    ]
+  },
+  "elapsed_ms": 52310.088621,
+  "router_feedback": {
+    "decision": "queued",
+    "id": "515afe5e7642cd551a50fdf5a25f64898d8cd6f5df97ac8c83aeb27153c320b9",
+    "work_id": "515afe5e7642cd551a50fdf5a25f64898d8cd6f5df97ac8c83aeb27153c320b9"
+  },
+  "conversation": {
+    "id": "1787a76e42414768a83729919b7f41be",
+    "turn": 1,
+    "before": {},
+    "after": {
+      "apples": {
+        "value": 6,
+        "turn": 1,
+        "step": 1
+      }
+    },
+    "committed": true,
+    "steps": [
+      {
+        "kind": "direct",
+        "item": "apples",
+        "step": 1,
+        "question": "I have 5 apples and get 1 apples from a grocery store. How many apples do I have now?",
+        "route": "inkling",
+        "request_id": "f2b6463cd4e74ff8a45c7148de7caea8",
+        "program": [
+          "base",
+          "rate",
+          "add"
+        ],
+        "contract": {
+          "counterparty_kind": "retail_premises",
+          "domain": "inventory_count",
+          "frame": "speaker-and-peer-v1",
+          "operation": "learned_direction",
+          "action": "get",
+          "construction": "oblique",
+          "link": "from",
+          "unit": "portable-count-object-wn30-v1"
+        },
+        "operands": [
+          5,
+          1
+        ],
+        "operation": "add",
+        "source": "verified transfer",
+        "value": 6,
+        "verified": true
+      }
+    ],
+    "clarification": null,
+    "prior_turns_sent_to_teacher": [],
+    "explanation_subject": null
+  }
+}

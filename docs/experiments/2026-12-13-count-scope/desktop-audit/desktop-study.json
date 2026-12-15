@@ -1,0 +1,750 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "count-scope",
+  "title": "Recent conversation failures · before and after",
+  "description": "Which failures in the saved user conversations can ANPM now resolve?",
+  "overview": {
+    "purpose": "Which failures in the saved user conversations can ANPM now resolve?",
+    "architecture": "Ordinary WSL conversation harness with persistent ANPM.",
+    "baseline": "Disconnected initial checkpoint.",
+    "candidate": "Updated routes and qualified concepts.",
+    "method": "Each case opens a separate session. The RAM control first establishes the workload. Both arms use the same fixed UTC instant.",
+    "result": "7",
+    "limits": "Single-request wall times include process warm-up and, for native training, possible contention."
+  },
+  "arm_names": [
+    "Before · offline",
+    "After · offline"
+  ],
+  "pairs": [
+    {
+      "id": "zone_inherited",
+      "name": "Los Angeles inherited by tomorrow",
+      "prompt": "what day is today in los angeles? and what day will it be tomorrow ?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 48.55605599004775,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Local answer",
+        "elapsed_ms": 40.43977102264762,
+        "positions": 0,
+        "answer": "1. Thursday, 2026-12-31\n2. Friday, 2027-01-01",
+        "reason": null
+      }
+    },
+    {
+      "id": "zone_changed",
+      "name": "Second city overrides first",
+      "prompt": "what day is today in los angeles? and what day will it be tomorrow in Tokyo ?",
+      "baseline": {
+        "route": "ANPM only",
+        "grade": "Local answer",
+        "elapsed_ms": 2.1763769909739494,
+        "positions": 0,
+        "answer": "1. Thursday, 2026-12-31\n2. Saturday, 2027-01-02",
+        "reason": null
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Local answer",
+        "elapsed_ms": 1.0653210047166795,
+        "positions": 0,
+        "answer": "1. Thursday, 2026-12-31\n2. Saturday, 2027-01-02",
+        "reason": null
+      }
+    },
+    {
+      "id": "ambiguous_trailing",
+      "name": "Only the last clause names a city",
+      "prompt": "What day is today and what day is tomorrow in Los Angeles?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 5.565665022004396,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 13.450883998302743,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "id": "capacity_change",
+      "name": "RAM falls to 8 GB",
+      "prompt": "if my RAM capacity drops to 8 GB what would happen ?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 7.3184570064768195,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Local answer",
+        "elapsed_ms": 0.40209098369814456,
+        "positions": 0,
+        "answer": "Installed RAM: 8 GB. Total requirement: 9 GB. The shortfall is 1 GB. Extra capacity could ease this constraint. If memory pressure is causing paging, enough additional RAM can reduce paging. It cannot guarantee a speedup. This comparison uses installed capacity. Hardware reservations can reduce usable RAM.",
+        "reason": null
+      }
+    },
+    {
+      "id": "capacity_increase",
+      "name": "RAM rises to 36 GB",
+      "prompt": "if my RAM capacity rises to 36 GB what would happen ?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 6.857489992398769,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Local answer",
+        "elapsed_ms": 0.2064760192297399,
+        "positions": 0,
+        "answer": "Installed RAM: 36 GB. Total requirement: 9 GB. There is 27 GB of spare capacity. For the stated demand, extra capacity is unnecessary. This comparison uses installed capacity. Hardware reservations can reduce usable RAM.",
+        "reason": null
+      }
+    },
+    {
+      "id": "capacity_missing_context",
+      "name": "No previous workload",
+      "prompt": "if my RAM capacity drops to 8 GB what would happen ?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 6.710677989758551,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 5.459842010168359,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "capacity_wrong_resource",
+      "name": "Follow-up changes resource",
+      "prompt": "if my disk capacity drops to 8 GB what would happen ?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 5.583085992839187,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 5.200159997912124,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "capacity_other_measure",
+      "name": "Change by an amount",
+      "prompt": "if my RAM capacity drops by 8 GB what would happen ?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 5.482059990754351,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 5.670276004821062,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "merchant",
+      "name": "Source is a grocery store",
+      "prompt": "I have 5 apples and get 1 apples from a grocery store. How many apples do I have now?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 5.608620995189995,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Local answer",
+        "elapsed_ms": 1.084669987903908,
+        "positions": 0,
+        "answer": "6 apples now.",
+        "reason": null
+      }
+    },
+    {
+      "id": "merchant_typo",
+      "name": "Misspelling with store head present",
+      "prompt": "I have 5 apples and get 1 apples from rocery store. How many apples do I have now?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 5.599215015536174,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Local answer",
+        "elapsed_ms": 0.5850390007253736,
+        "positions": 0,
+        "answer": "6 apples now.",
+        "reason": null
+      }
+    },
+    {
+      "id": "merchant_opaque_name",
+      "name": "Single unrecognized source word",
+      "prompt": "I have 5 apples and get 1 apples from rocery. How many apples do I have now?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 5.672221013810486,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 5.615582020254806,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "person",
+      "name": "Source is a person",
+      "prompt": "I have 5 apples and get 1 apples from Alice. How many apples do I have now?",
+      "baseline": {
+        "route": "ANPM only",
+        "grade": "Local answer",
+        "elapsed_ms": 0.5340790085028857,
+        "positions": 0,
+        "answer": "6 apples now.",
+        "reason": null
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Local answer",
+        "elapsed_ms": 0.47137701767496765,
+        "positions": 0,
+        "answer": "6 apples now.",
+        "reason": null
+      }
+    },
+    {
+      "id": "own_reserve",
+      "name": "Source may already belong to speaker",
+      "prompt": "I have 5 apples and get 1 apples from my own pantry. How many apples do I have now?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 5.383056006394327,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 10.153757990337908,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "unsettled_outcome",
+      "name": "Transfer is conditional",
+      "prompt": "I have 5 apples and get 1 apples from a grocery store if it opens. How many apples do I have now?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 7.596871990244836,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 8.133550989441574,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "internet_mechanism",
+      "name": "How the internet works",
+      "prompt": "how does the internet works",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 7.221889012726024,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "No admitted explanation graph unambiguously covers the requested parts."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Local answer",
+        "elapsed_ms": 4.047319001983851,
+        "positions": 0,
+        "answer": "The internet works as a global network of interconnected computers and devices that exchange data using agreed-upon rules.\n\nIn simple terms:\n\n- **You request something**: e.g. , you type a website or send a message.\n\n- **Your device sends a request**: through your browser or app.\n\n- **The request travels across networks**: using routers and cables/wireless connections.\n\n- **It reaches a server**: the computer/system hosting the website, email, or app.\n\n- **The server responds**: it sends data back—text, images, video, etc.\n\n- **Your device displays it**: your browser or app renders the result.\n\nKey pieces:\n\n- **IP addresses**: identify devices/servers on the network.\n\n- **DNS**: translates names like “example. com” into IP addresses.\n\n- **TCP/IP**: handles reliable delivery of data across networks.\n\n- **HTTP/HTTPS**: rules for web pages and secure web traffic.\n\n- **Packets**: data is split into small chunks that travel across the network and are reassembled.\n\n- **Routers/switches**: direct traffic between networks.\n\n- **Servers**: store and deliver websites, apps, and services.\n\nIt’s not one giant machine—it’s a system of many networks, devices, protocols, and services working together.",
+        "reason": "No admitted explanation graph unambiguously covers the requested parts."
+      }
+    },
+    {
+      "id": "new_question_same_facet",
+      "name": "Mechanism wording changed",
+      "prompt": "How does the internet work?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 6.095499004004523,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "No admitted explanation graph unambiguously covers the requested parts."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Local answer",
+        "elapsed_ms": 2.8287500026635826,
+        "positions": 0,
+        "answer": "The internet works as a global network of interconnected computers and devices that exchange data using agreed-upon rules.\n\nIn simple terms:\n\n- **You request something**: e.g. , you type a website or send a message.\n\n- **Your device sends a request**: through your browser or app.\n\n- **The request travels across networks**: using routers and cables/wireless connections.\n\n- **It reaches a server**: the computer/system hosting the website, email, or app.\n\n- **The server responds**: it sends data back—text, images, video, etc.\n\n- **Your device displays it**: your browser or app renders the result.\n\nKey pieces:\n\n- **IP addresses**: identify devices/servers on the network.\n\n- **DNS**: translates names like “example. com” into IP addresses.\n\n- **TCP/IP**: handles reliable delivery of data across networks.\n\n- **HTTP/HTTPS**: rules for web pages and secure web traffic.\n\n- **Packets**: data is split into small chunks that travel across the network and are reassembled.\n\n- **Routers/switches**: direct traffic between networks.\n\n- **Servers**: store and deliver websites, apps, and services.\n\nIt’s not one giant machine—it’s a system of many networks, devices, protocols, and services working together.",
+        "reason": "No admitted explanation graph unambiguously covers the requested parts."
+      }
+    },
+    {
+      "id": "different_goal",
+      "name": "A personal internet problem",
+      "prompt": "Why is the internet slow at my house?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 17.724044009810314,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "No admitted explanation graph unambiguously covers the requested parts."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 11.20494501083158,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "No admitted explanation graph unambiguously covers the requested parts."
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "Los Angeles inherited by tomorrow",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "ANPM only",
+      "outcome": "Local answer",
+      "correct": null,
+      "details": {
+        "prompt": "what day is today in los angeles? and what day will it be tomorrow ?",
+        "turns": [
+          "what day is today in los angeles? and what day will it be tomorrow ?"
+        ],
+        "result": "1. Thursday, 2026-12-31\n2. Friday, 2027-01-01",
+        "bindings": {},
+        "previous_reason": "Router selected a non-calendar request",
+        "current_reason": null
+      }
+    },
+    {
+      "name": "Second city overrides first",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "ANPM only",
+      "outcome": "Local answer",
+      "correct": null,
+      "details": {
+        "prompt": "what day is today in los angeles? and what day will it be tomorrow in Tokyo ?",
+        "turns": [
+          "what day is today in los angeles? and what day will it be tomorrow in Tokyo ?"
+        ],
+        "result": "1. Thursday, 2026-12-31\n2. Saturday, 2027-01-02",
+        "bindings": {},
+        "previous_reason": null,
+        "current_reason": null
+      }
+    },
+    {
+      "name": "Only the last clause names a city",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "Offline deferral",
+      "outcome": "Deferred",
+      "correct": null,
+      "details": {
+        "prompt": "What day is today and what day is tomorrow in Los Angeles?",
+        "turns": [
+          "What day is today and what day is tomorrow in Los Angeles?"
+        ],
+        "result": null,
+        "bindings": {},
+        "previous_reason": "Router selected a non-calendar request",
+        "current_reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "name": "RAM falls to 8 GB",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "ANPM only",
+      "outcome": "Local answer",
+      "correct": null,
+      "details": {
+        "prompt": "if my RAM capacity drops to 8 GB what would happen ?",
+        "turns": [
+          "The job's peak resident footprint comes to 9 GB. My machine is fitted with 27 GB of RAM. Would an upgrade help?",
+          "if my RAM capacity drops to 8 GB what would happen ?"
+        ],
+        "result": "Installed RAM: 8 GB. Total requirement: 9 GB. The shortfall is 1 GB. Extra capacity could ease this constraint. If memory pressure is causing paging, enough additional RAM can reduce paging. It cannot guarantee a speedup. This comparison uses installed capacity. Hardware reservations can reduce usable RAM.",
+        "bindings": {
+          "resource": "ram",
+          "capacity": "8 GB",
+          "demand": "9 GB",
+          "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416",
+          "basis": "installed",
+          "demand_source_turn": 1
+        },
+        "previous_reason": "Insufficient reference score or margin",
+        "current_reason": null
+      }
+    },
+    {
+      "name": "RAM rises to 36 GB",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "ANPM only",
+      "outcome": "Local answer",
+      "correct": null,
+      "details": {
+        "prompt": "if my RAM capacity rises to 36 GB what would happen ?",
+        "turns": [
+          "The job's peak resident footprint comes to 9 GB. My machine is fitted with 27 GB of RAM. Would an upgrade help?",
+          "if my RAM capacity rises to 36 GB what would happen ?"
+        ],
+        "result": "Installed RAM: 36 GB. Total requirement: 9 GB. There is 27 GB of spare capacity. For the stated demand, extra capacity is unnecessary. This comparison uses installed capacity. Hardware reservations can reduce usable RAM.",
+        "bindings": {
+          "resource": "ram",
+          "capacity": "36 GB",
+          "demand": "9 GB",
+          "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416",
+          "basis": "installed",
+          "demand_source_turn": 1
+        },
+        "previous_reason": "Insufficient reference score or margin",
+        "current_reason": null
+      }
+    },
+    {
+      "name": "No previous workload",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "Offline deferral",
+      "outcome": "Deferred",
+      "correct": null,
+      "details": {
+        "prompt": "if my RAM capacity drops to 8 GB what would happen ?",
+        "turns": [
+          "if my RAM capacity drops to 8 GB what would happen ?"
+        ],
+        "result": null,
+        "bindings": {},
+        "previous_reason": "Insufficient reference score or margin",
+        "current_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Follow-up changes resource",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "Offline deferral",
+      "outcome": "Deferred",
+      "correct": null,
+      "details": {
+        "prompt": "if my disk capacity drops to 8 GB what would happen ?",
+        "turns": [
+          "The job's peak resident footprint comes to 9 GB. My machine is fitted with 27 GB of RAM. Would an upgrade help?",
+          "if my disk capacity drops to 8 GB what would happen ?"
+        ],
+        "result": null,
+        "bindings": {},
+        "previous_reason": "Insufficient reference score or margin",
+        "current_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Change by an amount",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "Offline deferral",
+      "outcome": "Deferred",
+      "correct": null,
+      "details": {
+        "prompt": "if my RAM capacity drops by 8 GB what would happen ?",
+        "turns": [
+          "The job's peak resident footprint comes to 9 GB. My machine is fitted with 27 GB of RAM. Would an upgrade help?",
+          "if my RAM capacity drops by 8 GB what would happen ?"
+        ],
+        "result": null,
+        "bindings": {},
+        "previous_reason": "Insufficient reference score or margin",
+        "current_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Source is a grocery store",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "ANPM only",
+      "outcome": "Local answer",
+      "correct": null,
+      "details": {
+        "prompt": "I have 5 apples and get 1 apples from a grocery store. How many apples do I have now?",
+        "turns": [
+          "I have 5 apples and get 1 apples from a grocery store. How many apples do I have now?"
+        ],
+        "result": "6 apples now.",
+        "bindings": {
+          "initial": 5,
+          "change": 1,
+          "unit": "apples",
+          "actor": "speaker",
+          "counterparty": "a grocery store",
+          "cue": "get",
+          "construction": "oblique",
+          "connector": "from",
+          "requested_result": "speaker's current holding"
+        },
+        "previous_reason": "Insufficient reference score or margin",
+        "current_reason": null
+      }
+    },
+    {
+      "name": "Misspelling with store head present",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "ANPM only",
+      "outcome": "Local answer",
+      "correct": null,
+      "details": {
+        "prompt": "I have 5 apples and get 1 apples from rocery store. How many apples do I have now?",
+        "turns": [
+          "I have 5 apples and get 1 apples from rocery store. How many apples do I have now?"
+        ],
+        "result": "6 apples now.",
+        "bindings": {
+          "initial": 5,
+          "change": 1,
+          "unit": "apples",
+          "actor": "speaker",
+          "counterparty": "rocery store",
+          "cue": "get",
+          "construction": "oblique",
+          "connector": "from",
+          "requested_result": "speaker's current holding"
+        },
+        "previous_reason": "Insufficient reference score or margin",
+        "current_reason": null
+      }
+    },
+    {
+      "name": "Single unrecognized source word",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "Offline deferral",
+      "outcome": "Deferred",
+      "correct": null,
+      "details": {
+        "prompt": "I have 5 apples and get 1 apples from rocery. How many apples do I have now?",
+        "turns": [
+          "I have 5 apples and get 1 apples from rocery. How many apples do I have now?"
+        ],
+        "result": null,
+        "bindings": {},
+        "previous_reason": "Insufficient reference score or margin",
+        "current_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Source is a person",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "ANPM only",
+      "outcome": "Local answer",
+      "correct": null,
+      "details": {
+        "prompt": "I have 5 apples and get 1 apples from Alice. How many apples do I have now?",
+        "turns": [
+          "I have 5 apples and get 1 apples from Alice. How many apples do I have now?"
+        ],
+        "result": "6 apples now.",
+        "bindings": {
+          "initial": 5,
+          "change": 1,
+          "unit": "apples",
+          "receiver": "speaker",
+          "source": "Alice",
+          "requested_result": "current holding"
+        },
+        "previous_reason": null,
+        "current_reason": null
+      }
+    },
+    {
+      "name": "Source may already belong to speaker",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "Offline deferral",
+      "outcome": "Deferred",
+      "correct": null,
+      "details": {
+        "prompt": "I have 5 apples and get 1 apples from my own pantry. How many apples do I have now?",
+        "turns": [
+          "I have 5 apples and get 1 apples from my own pantry. How many apples do I have now?"
+        ],
+        "result": null,
+        "bindings": {},
+        "previous_reason": "Insufficient reference score or margin",
+        "current_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Transfer is conditional",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "Offline deferral",
+      "outcome": "Deferred",
+      "correct": null,
+      "details": {
+        "prompt": "I have 5 apples and get 1 apples from a grocery store if it opens. How many apples do I have now?",
+        "turns": [
+          "I have 5 apples and get 1 apples from a grocery store if it opens. How many apples do I have now?"
+        ],
+        "result": null,
+        "bindings": {},
+        "previous_reason": "Insufficient reference score or margin",
+        "current_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "How the internet works",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "ANPM only",
+      "outcome": "Local answer",
+      "correct": null,
+      "details": {
+        "prompt": "how does the internet works",
+        "turns": [
+          "how does the internet works"
+        ],
+        "result": "The internet works as a global network of interconnected computers and devices that exchange data using agreed-upon rules.\n\nIn simple terms:\n\n- **You request something**: e.g. , you type a website or send a message.\n\n- **Your device sends a request**: through your browser or app.\n\n- **The request travels across networks**: using routers and cables/wireless connections.\n\n- **It reaches a server**: the computer/system hosting the website, email, or app.\n\n- **The server responds**: it sends data back—text, images, video, etc.\n\n- **Your device displays it**: your browser or app renders the result.\n\nKey pieces:\n\n- **IP addresses**: identify devices/servers on the network.\n\n- **DNS**: translates names like “example. com” into IP addresses.\n\n- **TCP/IP**: handles reliable delivery of data across networks.\n\n- **HTTP/HTTPS**: rules for web pages and secure web traffic.\n\n- **Packets**: data is split into small chunks that travel across the network and are reassembled.\n\n- **Routers/switches**: direct traffic between networks.\n\n- **Servers**: store and deliver websites, apps, and services.\n\nIt’s not one giant machine—it’s a system of many networks, devices, protocols, and services working together.",
+        "bindings": {},
+        "previous_reason": "No admitted explanation graph unambiguously covers the requested parts.",
+        "current_reason": "No admitted explanation graph unambiguously covers the requested parts."
+      }
+    },
+    {
+      "name": "Mechanism wording changed",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "ANPM only",
+      "outcome": "Local answer",
+      "correct": null,
+      "details": {
+        "prompt": "How does the internet work?",
+        "turns": [
+          "How does the internet work?"
+        ],
+        "result": "The internet works as a global network of interconnected computers and devices that exchange data using agreed-upon rules.\n\nIn simple terms:\n\n- **You request something**: e.g. , you type a website or send a message.\n\n- **Your device sends a request**: through your browser or app.\n\n- **The request travels across networks**: using routers and cables/wireless connections.\n\n- **It reaches a server**: the computer/system hosting the website, email, or app.\n\n- **The server responds**: it sends data back—text, images, video, etc.\n\n- **Your device displays it**: your browser or app renders the result.\n\nKey pieces:\n\n- **IP addresses**: identify devices/servers on the network.\n\n- **DNS**: translates names like “example. com” into IP addresses.\n\n- **TCP/IP**: handles reliable delivery of data across networks.\n\n- **HTTP/HTTPS**: rules for web pages and secure web traffic.\n\n- **Packets**: data is split into small chunks that travel across the network and are reassembled.\n\n- **Routers/switches**: direct traffic between networks.\n\n- **Servers**: store and deliver websites, apps, and services.\n\nIt’s not one giant machine—it’s a system of many networks, devices, protocols, and services working together.",
+        "bindings": {},
+        "previous_reason": "No admitted explanation graph unambiguously covers the requested parts.",
+        "current_reason": "No admitted explanation graph unambiguously covers the requested parts."
+      }
+    },
+    {
+      "name": "A personal internet problem",
+      "group": "Desktop requests and controls",
+      "expected": "See request and source evidence",
+      "predicted": "Offline deferral",
+      "outcome": "Deferred",
+      "correct": null,
+      "details": {
+        "prompt": "Why is the internet slow at my house?",
+        "turns": [
+          "Why is the internet slow at my house?"
+        ],
+        "result": null,
+        "bindings": {},
+        "previous_reason": "No admitted explanation graph unambiguously covers the requested parts.",
+        "current_reason": "No admitted explanation graph unambiguously covers the requested parts."
+      }
+    }
+  ],
+  "sources": [
+    "before.json",
+    "after.json",
+    "merchant-native.json",
+    "mechanism-native.json"
+  ],
+  "metrics": [
+    {
+      "label": "Newly served cases",
+      "value": "7",
+      "scope": "Across the seventeen reproductions and boundary conditions"
+    }
+  ],
+  "method": [
+    {
+      "label": "How each pair was measured",
+      "value": "Each case opens a separate session. The RAM control first establishes the workload. Both arms use the same fixed UTC instant."
+    }
+  ]
+}

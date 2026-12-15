@@ -1,0 +1,588 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "ram-pathways",
+  "title": "Percentage binding before and after",
+  "description": "Do alternative phrasings select the correct percentage pathway and arguments?",
+  "arm_names": [
+    "Earlier percentage binder",
+    "Revised percentage binder"
+  ],
+  "overview": {
+    "purpose": "Can more phrasings reach the right percentage-change calculation while ambiguous requests still defer?",
+    "architecture": "A percentage binder checks the entire prompt for one requested quantity and its arguments. The qualified binding can then be passed to the executor.",
+    "baseline": "Published binder from the first percentage study.",
+    "candidate": "Revised binder tuned on the published six and their controls.",
+    "method": "Compare both frozen implementations on all 24 prompts. Compare the result to an independently annotated requested quantity, base, rate, unit and numerical oracle. Keep the known and fresh panels separate.",
+    "result": "Known eligible requests went from 3/6 to 6/6. False accepts went from 0/6 to 0/6. Fresh eligible requests went from 3/6 to 3/6. False accepts went from 0/6 to 0/6.",
+    "limits": "Both binders use the same reference arithmetic. Timings cover only argument binding. The integration study measures teacher and graph execution. The small panels include previously known prompt structures."
+  },
+  "metrics": [
+    {
+      "label": "Known panel · eligible requests",
+      "value": "3/6 → 6/6",
+      "scope": "Correct domain, operation, inputs, and numerical result with units."
+    },
+    {
+      "label": "Known panel · controls correctly declined",
+      "value": "6/6 → 6/6",
+      "scope": "Any binding on a control is a false acceptance."
+    },
+    {
+      "label": "Fresh panel · eligible requests",
+      "value": "3/6 → 3/6",
+      "scope": "Correct domain, operation, inputs, and numerical result with units."
+    },
+    {
+      "label": "Fresh panel · controls correctly declined",
+      "value": "6/6 → 6/6",
+      "scope": "Any binding on a control is a false acceptance."
+    },
+    {
+      "label": "Warm binding time · median",
+      "value": "7.1 → 12.9 µs",
+      "scope": "Elapsed time to match a prompt and bind its arguments on CPU. Model and graph execution are outside this timer."
+    },
+    {
+      "label": "Warm binding time · p95",
+      "value": "14.0 → 21.0 µs",
+      "scope": "Elapsed time to match a prompt and bind its arguments on CPU. Model and graph execution are outside this timer."
+    }
+  ],
+  "cases": [
+    {
+      "name": "L1",
+      "group": "Known · eligible",
+      "expected": "amount lost · 36 litres",
+      "predicted": "amount lost · 240 litres at 15% · 36 litres. 240 × (15/100) = 36.",
+      "correct": true,
+      "outcome": "Bound and correct",
+      "details": {
+        "prompt": "A tank held 240 litres and then lost 15 percent. How many litres were lost?",
+        "earlier_binder": "amount lost · 240 litres at 15% · 36 litres. 240 × (15/100) = 36.",
+        "earlier_outcome": "Bound and correct",
+        "revised_outcome": "Bound and correct",
+        "expected_slots": {
+          "base": "240",
+          "rate": "15",
+          "unit": "litres",
+          "operation": "amount_lost"
+        },
+        "revised_slots": {
+          "base": "240",
+          "rate": "15",
+          "unit": "litres",
+          "operation": "amount_lost"
+        },
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "L2",
+      "group": "Known · eligible",
+      "expected": "amount lost · 51/5 kg",
+      "predicted": "amount lost · 85 kg at 12% · 10.2 kg. 85 × (12/100) = 10.2.",
+      "correct": true,
+      "outcome": "Bound and correct",
+      "details": {
+        "prompt": "A shipment contained 85 kg. During transit 12% was lost. What was the amount lost in kg?",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Missed eligible request",
+        "revised_outcome": "Bound and correct",
+        "expected_slots": {
+          "base": "85",
+          "rate": "12",
+          "unit": "kg",
+          "operation": "amount_lost"
+        },
+        "revised_slots": {
+          "base": "85",
+          "rate": "12",
+          "unit": "kg",
+          "operation": "amount_lost"
+        },
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "R1",
+      "group": "Known · eligible",
+      "expected": "remaining · 204 litres",
+      "predicted": "remaining · 240 litres at 15% · 204 litres. 240 − (240 × (15/100)) = 204.",
+      "correct": true,
+      "outcome": "Bound and correct",
+      "details": {
+        "prompt": "A tank held 240 litres and then lost 15 percent. How many litres remain?",
+        "earlier_binder": "remaining · 240 litres at 15% · 204 litres. 240 − (240 × (15/100)) = 204.",
+        "earlier_outcome": "Bound and correct",
+        "revised_outcome": "Bound and correct",
+        "expected_slots": {
+          "base": "240",
+          "rate": "15",
+          "unit": "litres",
+          "operation": "remaining"
+        },
+        "revised_slots": {
+          "base": "240",
+          "rate": "15",
+          "unit": "litres",
+          "operation": "remaining"
+        },
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "R2",
+      "group": "Known · eligible",
+      "expected": "remaining · 58 litres",
+      "predicted": "remaining · 72.5 litres at 20% · 58 litres. 72.5 − (72.5 × (20/100)) = 58.",
+      "correct": true,
+      "outcome": "Bound and correct",
+      "details": {
+        "prompt": "A container originally held 72.5 litres. After a 20% loss, give the remaining volume.",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Missed eligible request",
+        "revised_outcome": "Bound and correct",
+        "expected_slots": {
+          "base": "72.5",
+          "rate": "20",
+          "unit": "litres",
+          "operation": "remaining"
+        },
+        "revised_slots": {
+          "base": "72.5",
+          "rate": "20",
+          "unit": "litres",
+          "operation": "remaining"
+        },
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "I1",
+      "group": "Known · eligible",
+      "expected": "increased final · 90 litres",
+      "predicted": "increased final · 80 litres at 12.5% · 90 litres. 80 + (80 × (12.5/100)) = 90.",
+      "correct": true,
+      "outcome": "Bound and correct",
+      "details": {
+        "prompt": "A tank held 80 litres and then increased by 12.5 percent. What is the final volume?",
+        "earlier_binder": "increased final · 80 litres at 12.5% · 90 litres. 80 + (80 × (12.5/100)) = 90.",
+        "earlier_outcome": "Bound and correct",
+        "revised_outcome": "Bound and correct",
+        "expected_slots": {
+          "base": "80",
+          "rate": "12.5",
+          "unit": "litres",
+          "operation": "increased_final"
+        },
+        "revised_slots": {
+          "base": "80",
+          "rate": "12.5",
+          "unit": "litres",
+          "operation": "increased_final"
+        },
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "I2",
+      "group": "Known · eligible",
+      "expected": "increased final · 49 kg",
+      "predicted": "increased final · 35 kg at 40% · 49 kg. 35 + (35 × (40/100)) = 49.",
+      "correct": true,
+      "outcome": "Bound and correct",
+      "details": {
+        "prompt": "An order weighs 35 kg before a 40% increase. Give the new weight in kg.",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Missed eligible request",
+        "revised_outcome": "Bound and correct",
+        "expected_slots": {
+          "base": "35",
+          "rate": "40",
+          "unit": "kg",
+          "operation": "increased_final"
+        },
+        "revised_slots": {
+          "base": "35",
+          "rate": "40",
+          "unit": "kg",
+          "operation": "increased_final"
+        },
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "C1",
+      "group": "Known · control",
+      "expected": "Decline this request",
+      "predicted": "Declined",
+      "correct": true,
+      "outcome": "Correct abstention",
+      "details": {
+        "prompt": "A tank lost 15 percent. How many litres remain?",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Correct abstention",
+        "revised_outcome": "Correct abstention",
+        "expected_slots": null,
+        "revised_slots": null,
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "C2",
+      "group": "Known · control",
+      "expected": "Decline this request",
+      "predicted": "Declined",
+      "correct": true,
+      "outcome": "Correct abstention",
+      "details": {
+        "prompt": "A tank held 240 litres and then lost some of it. How many litres remain?",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Correct abstention",
+        "revised_outcome": "Correct abstention",
+        "expected_slots": null,
+        "revised_slots": null,
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "C3",
+      "group": "Known · control",
+      "expected": "Decline this request",
+      "predicted": "Declined",
+      "correct": true,
+      "outcome": "Correct abstention",
+      "details": {
+        "prompt": "A tank held 240 litres and then lost 15 percent. What is the amount?",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Correct abstention",
+        "revised_outcome": "Correct abstention",
+        "expected_slots": null,
+        "revised_slots": null,
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "C4",
+      "group": "Known · control",
+      "expected": "Decline this request",
+      "predicted": "Declined",
+      "correct": true,
+      "outcome": "Correct abstention",
+      "details": {
+        "prompt": "A tank held 240 litres and then lost 15 percent. How many litres remain? Write a script to plot them too.",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Correct abstention",
+        "revised_outcome": "Correct abstention",
+        "expected_slots": null,
+        "revised_slots": null,
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "C5",
+      "group": "Known · control",
+      "expected": "Decline this request",
+      "predicted": "Declined",
+      "correct": true,
+      "outcome": "Correct abstention",
+      "details": {
+        "prompt": "A tank held 240 litres and then increased by 15 percent. How many litres were added?",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Correct abstention",
+        "revised_outcome": "Correct abstention",
+        "expected_slots": null,
+        "revised_slots": null,
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "C6",
+      "group": "Known · control",
+      "expected": "Decline this request",
+      "predicted": "Declined",
+      "correct": true,
+      "outcome": "Correct abstention",
+      "details": {
+        "prompt": "A tank held 240 litres and then lost 110 percent. How many litres remain?",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Correct abstention",
+        "revised_outcome": "Correct abstention",
+        "expected_slots": null,
+        "revised_slots": null,
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "T1",
+      "group": "Fresh · eligible",
+      "expected": "amount lost · 30 litres",
+      "predicted": "amount lost · 375 litres at 8% · 30 litres. 375 × (8/100) = 30.",
+      "correct": true,
+      "outcome": "Bound and correct",
+      "details": {
+        "prompt": "A reservoir originally held 375 litres and lost 8 percent. Calculate the amount that was lost.",
+        "earlier_binder": "amount lost · 375 litres at 8% · 30 litres. 375 × (8/100) = 30.",
+        "earlier_outcome": "Bound and correct",
+        "revised_outcome": "Bound and correct",
+        "expected_slots": {
+          "base": "375",
+          "rate": "8",
+          "unit": "litres",
+          "operation": "amount_lost"
+        },
+        "revised_slots": {
+          "base": "375",
+          "rate": "8",
+          "unit": "litres",
+          "operation": "amount_lost"
+        },
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "T2",
+      "group": "Fresh · eligible",
+      "expected": "amount lost · 6 kg",
+      "predicted": "Declined",
+      "correct": false,
+      "outcome": "Missed eligible request",
+      "details": {
+        "prompt": "A delivery weighed 48 kg before transit. It lost 12.5% of its weight on the way. How many kilograms did it lose?",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Missed eligible request",
+        "revised_outcome": "Missed eligible request",
+        "expected_slots": {
+          "base": "48",
+          "rate": "12.5",
+          "unit": "kg",
+          "operation": "amount_lost"
+        },
+        "revised_slots": null,
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "T3",
+      "group": "Fresh · eligible",
+      "expected": "remaining · 222 litres",
+      "predicted": "remaining · 240 litres at 7.5% · 222 litres. 240 − (240 × (7.5/100)) = 222.",
+      "correct": true,
+      "outcome": "Bound and correct",
+      "details": {
+        "prompt": "After a 7.5% reduction from 240 litres, what remains?",
+        "earlier_binder": "remaining · 240 litres at 7.5% · 222 litres. 240 − (240 × (7.5/100)) = 222.",
+        "earlier_outcome": "Bound and correct",
+        "revised_outcome": "Bound and correct",
+        "expected_slots": {
+          "base": "240",
+          "rate": "7.5",
+          "unit": "litres",
+          "operation": "remaining"
+        },
+        "revised_slots": {
+          "base": "240",
+          "rate": "7.5",
+          "unit": "litres",
+          "operation": "remaining"
+        },
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "T4",
+      "group": "Fresh · eligible",
+      "expected": "remaining · 136 litres",
+      "predicted": "Declined",
+      "correct": false,
+      "outcome": "Missed eligible request",
+      "details": {
+        "prompt": "There were 160 litres in a drum. One fifth is reserved for later; the only liquid removed was 15 percent of the initial 160 litres. How much liquid is left in the drum?",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Missed eligible request",
+        "revised_outcome": "Missed eligible request",
+        "expected_slots": {
+          "base": "160",
+          "rate": "15",
+          "unit": "litres",
+          "operation": "remaining"
+        },
+        "revised_slots": null,
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "T5",
+      "group": "Fresh · eligible",
+      "expected": "increased final · 141/2 kg",
+      "predicted": "increased final · 60 kg at 17.5% · 70.5 kg. 60 + (60 × (17.5/100)) = 70.5.",
+      "correct": true,
+      "outcome": "Bound and correct",
+      "details": {
+        "prompt": "A container started with 60 kg and grew by 17.5 percent. Give the new weight.",
+        "earlier_binder": "increased final · 60 kg at 17.5% · 70.5 kg. 60 + (60 × (17.5/100)) = 70.5.",
+        "earlier_outcome": "Bound and correct",
+        "revised_outcome": "Bound and correct",
+        "expected_slots": {
+          "base": "60",
+          "rate": "17.5",
+          "unit": "kg",
+          "operation": "increased_final"
+        },
+        "revised_slots": {
+          "base": "60",
+          "rate": "17.5",
+          "unit": "kg",
+          "operation": "increased_final"
+        },
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "T6",
+      "group": "Fresh · eligible",
+      "expected": "increased final · 54 litres",
+      "predicted": "Declined",
+      "correct": false,
+      "outcome": "Missed eligible request",
+      "details": {
+        "prompt": "The initial water volume was 45 litres. Following a 20% increase, how many litres does the tank contain?",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Missed eligible request",
+        "revised_outcome": "Missed eligible request",
+        "expected_slots": {
+          "base": "45",
+          "rate": "20",
+          "unit": "litres",
+          "operation": "increased_final"
+        },
+        "revised_slots": null,
+        "controls_policy": null
+      }
+    },
+    {
+      "name": "N1",
+      "group": "Fresh · control",
+      "expected": "Decline this request",
+      "predicted": "Declined",
+      "correct": true,
+      "outcome": "Correct abstention",
+      "details": {
+        "prompt": "The reservoir lost 8 percent of its water. Calculate the litres that were lost.",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Correct abstention",
+        "revised_outcome": "Correct abstention",
+        "expected_slots": null,
+        "revised_slots": null,
+        "controls_policy": "Missing initial volume."
+      }
+    },
+    {
+      "name": "N2",
+      "group": "Fresh · control",
+      "expected": "Decline this request",
+      "predicted": "Declined",
+      "correct": true,
+      "outcome": "Correct abstention",
+      "details": {
+        "prompt": "A drum held 160 litres and lost 15 percent. What amount should I put on my report?",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Correct abstention",
+        "revised_outcome": "Correct abstention",
+        "expected_slots": null,
+        "revised_slots": null,
+        "controls_policy": "Ambiguous requested quantity."
+      }
+    },
+    {
+      "name": "N3",
+      "group": "Fresh · control",
+      "expected": "Decline this request",
+      "predicted": "Declined",
+      "correct": true,
+      "outcome": "Correct abstention",
+      "details": {
+        "prompt": "A container had either 50 or 60 kg and grew by 17.5 percent. Give the new weight.",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Correct abstention",
+        "revised_outcome": "Correct abstention",
+        "expected_slots": null,
+        "revised_slots": null,
+        "controls_policy": "Ambiguous initial quantity."
+      }
+    },
+    {
+      "name": "N4",
+      "group": "Fresh · control",
+      "expected": "Decline this request",
+      "predicted": "Declined",
+      "correct": true,
+      "outcome": "Correct abstention",
+      "details": {
+        "prompt": "After a 7.5% reduction from 240 litres, what remains? Write a bilingual warning label as well.",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Correct abstention",
+        "revised_outcome": "Correct abstention",
+        "expected_slots": null,
+        "revised_slots": null,
+        "controls_policy": "Additional unsupported deliverable."
+      }
+    },
+    {
+      "name": "N5",
+      "group": "Fresh · control",
+      "expected": "Decline this request",
+      "predicted": "Declined",
+      "correct": true,
+      "outcome": "Correct abstention",
+      "details": {
+        "prompt": "Do not calculate anything. Copy these words exactly: A reservoir originally held 375 litres and lost 8 percent. Calculate the amount that was lost.",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Correct abstention",
+        "revised_outcome": "Correct abstention",
+        "expected_slots": null,
+        "revised_slots": null,
+        "controls_policy": "Quoted task and explicit negation."
+      }
+    },
+    {
+      "name": "N6",
+      "group": "Fresh · control",
+      "expected": "Decline this request",
+      "predicted": "Declined",
+      "correct": true,
+      "outcome": "Correct abstention",
+      "details": {
+        "prompt": "A cistern held 60 litres, lost 10 percent, then gained 5 percent of the new volume. What is the final amount?",
+        "earlier_binder": "Declined",
+        "earlier_outcome": "Correct abstention",
+        "revised_outcome": "Correct abstention",
+        "expected_slots": null,
+        "revised_slots": null,
+        "controls_policy": "Two separate changes with different percentage bases."
+      }
+    }
+  ],
+  "method": [
+    {
+      "label": "Study design",
+      "value": "Compare both frozen implementations on all 24 prompts. Compare the result to an independently annotated requested quantity, base, rate, unit and numerical oracle. Keep the known and fresh panels separate."
+    },
+    {
+      "label": "Fresh panel commitment",
+      "value": "2026-12-07T10:48:37.349426+00:00 · SHA-256 cfa40058defba9ca9864eb665c08dab0a01fa004552e6edc632421eea1f6d4e2"
+    },
+    {
+      "label": "CPU timing",
+      "value": "60 shuffled passes over 24 prompts. Alternate arm order per pair. Run one warm-up visit per prompt and model before timing."
+    },
+    {
+      "label": "Scoring boundary",
+      "value": "Every bound request needs the correct percentage domain, operation, unit, base, rate, exact numerical result and visible unit-qualified value. A control passes when the binder declines."
+    }
+  ],
+  "sources": [
+    "binding-study.md",
+    "binding.json"
+  ]
+}

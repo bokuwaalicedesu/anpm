@@ -1,0 +1,133 @@
+[
+  {
+    "case": {
+      "id": "schedule",
+      "prompt": "Before noon, I need a total. The item costs USD 130. There is a USD 8 fee and a 20% discount. What will I pay?",
+      "expect": null
+    },
+    "accepted": false,
+    "value": null,
+    "reason": "The complete request or reference of an ordering cue falls outside the admitted price scope.",
+    "decision": {
+      "method": "teacher-learned relational feature votes",
+      "model": "fe10ee6ba8df061585b4237c19a08cc89ca792dc6621bc79109da1c2532764c5"
+    }
+  },
+  {
+    "case": {
+      "id": "new-buyer",
+      "prompt": "This is my first purchase. There is a USD 5 fee and a 10% discount on an item priced at USD 100. What is my price?",
+      "expect": null
+    },
+    "accepted": false,
+    "value": null,
+    "reason": "No independently supported learned cue licenses an order.",
+    "decision": {
+      "method": "teacher-learned relational feature votes",
+      "model": "fe10ee6ba8df061585b4237c19a08cc89ca792dc6621bc79109da1c2532764c5",
+      "base": "100",
+      "arguments": {
+        "flat_fee": "5",
+        "discount": "10"
+      },
+      "mention_order": [
+        "flat_fee",
+        "discount"
+      ],
+      "features": [],
+      "votes": {}
+    }
+  },
+  {
+    "case": {
+      "id": "reporting",
+      "prompt": "An item is USD 80. Its USD 4 fee and 25% discount are listed. Then send my final balance.",
+      "expect": null
+    },
+    "accepted": false,
+    "value": null,
+    "reason": "The complete request or reference of an ordering cue falls outside the admitted price scope.",
+    "decision": {
+      "method": "teacher-learned relational feature votes",
+      "model": "fe10ee6ba8df061585b4237c19a08cc89ca792dc6621bc79109da1c2532764c5"
+    }
+  },
+  {
+    "case": {
+      "id": "which-applies",
+      "prompt": "An item costs USD 120. Add a USD 8 fee and apply a 25% discount. Which comes first?",
+      "expect": null
+    },
+    "accepted": false,
+    "value": null,
+    "reason": "The complete request or reference of an ordering cue falls outside the admitted price scope.",
+    "decision": {
+      "method": "teacher-learned relational feature votes",
+      "model": "fe10ee6ba8df061585b4237c19a08cc89ca792dc6621bc79109da1c2532764c5"
+    }
+  },
+  {
+    "case": {
+      "id": "explicit-discount-last",
+      "prompt": "For an item priced at USD 120, add a fee of USD 8 before applying a 25% discount. Give the total.",
+      "expect": "96.00"
+    },
+    "accepted": true,
+    "value": "96.00",
+    "reason": "All required pathways were admitted and the request specified their execution order.",
+    "decision": {
+      "method": "teacher-learned relational feature votes",
+      "model": "fe10ee6ba8df061585b4237c19a08cc89ca792dc6621bc79109da1c2532764c5",
+      "base": "120",
+      "arguments": {
+        "flat_fee": "8",
+        "discount": "25"
+      },
+      "mention_order": [
+        "flat_fee",
+        "discount"
+      ],
+      "features": [
+        "between:before"
+      ],
+      "votes": {
+        "between:before": {
+          "direction": "forward",
+          "support": 2
+        }
+      }
+    }
+  },
+  {
+    "case": {
+      "id": "explicit-fee-last",
+      "prompt": "For an item priced at USD 120, add a fee of USD 8 after applying a 25% discount. Give the total.",
+      "expect": "98.00"
+    },
+    "accepted": true,
+    "value": "98.00",
+    "reason": "All required pathways were admitted and the request specified their execution order.",
+    "decision": {
+      "method": "teacher-learned relational feature votes",
+      "model": "fe10ee6ba8df061585b4237c19a08cc89ca792dc6621bc79109da1c2532764c5",
+      "base": "120",
+      "arguments": {
+        "flat_fee": "8",
+        "discount": "25"
+      },
+      "mention_order": [
+        "flat_fee",
+        "discount"
+      ],
+      "features": [
+        "between:after"
+      ],
+      "votes": {
+        "between:after": {
+          "direction": "reverse",
+          "support": 4
+        }
+      }
+    }
+  }
+]

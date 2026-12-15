@@ -1,0 +1,11 @@
+--- scripts/moc_client.py
++++ scripts/moc_client.py
+@@ -244,7 +244,7 @@
+                     evidence = (temperature.validate(candidate, skill, ordinary, show_op) if skill else
+                                 validate(candidate, bindings, reference, ordinary, show_op))
+                     evidence = store.admit(context, candidate, evidence)
+-                except (ValueError, ArithmeticError, OSError, sqlite3.Error, subprocess.SubprocessError) as exc:
++                except (ValueError, OverflowError, OSError, sqlite3.Error, subprocess.SubprocessError) as exc:
+                     admission("rejected", "Procedure withheld", "abstain", contract=context, reason=str(exc),
+                               teacher_request_id=ordinary["id"])
+                 else:

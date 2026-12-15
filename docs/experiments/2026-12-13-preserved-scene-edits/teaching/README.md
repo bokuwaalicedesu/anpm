@@ -1,0 +1,26 @@
+# How Inkling taught a protected object during a color edit
+
+Both development cases used “Make the ring navy. Leave the sphere just as it is.” Each used a different sealed parent scene from the previous independent study. We treated those two failures as training material for this experiment. Their original receipts remain available. [Development protocol](protocol.md) · [Earlier independent study](../../2026-12-13-ring-color-followup/independent/)
+
+## What ANPM learned
+
+The established ring connection authorizes one write to an exclusively owned diffuse material. The new relationship binds a separately named object as read-only. Its mesh and material must exist in the active parent revision, each must differ from the write endpoint, and the renderer reuses the original scene program. Protecting the sphere supplies no paint authorization for it.
+
+On first encounter the parser cuts the two clauses, fully consumes the existing paint command, and extracts a single explicit source noun from the remaining words. It proposes a slot at the noun’s position. It cannot infer preservation from a positive vocabulary list. Deterministic checks limit clause size and screen unsupported conditions, scope, colors and multiple objects. The connected teacher nominates the two roles and independently classifies the second clause. A successful first response uses Inkling to interpret the request and ANPM to execute a candidate edit on the sealed program. The measured hybrid image uses two teacher calls. Inkling does not regenerate a Three.js module on this route.
+
+The default worker validates the teacher receipts, both revisions, the actual generated module and PNG digest, render success, an actual single-material color delta, and exclusive endpoint ownership on the parent and a separately admitted scene of different lineage. It obtains new teacher votes for role reversal, a conditional edit, a double modification and a distinct object modification. Finally it asks Inkling to write three alternate English clauses without supplying candidate text. Each accepted alternate must fit an object slot and pass fresh role and action nominations. The attached ballots preserve which suggestions the model actually made. The observation supplied the template “leave the {object} just as it is”. Inkling originated the three alternate templates. The binary rule records those four templates, a typed relationship, and the source and verification graph IDs. Material and mesh IDs rebind for every request. No answer text, final PNG, concrete color or particular protected noun is a rule parameter. [First verified receipt](attempt-3/decision-0.json) · [Second verified receipt](attempt-3/decision-1.json)
+
+## Measurements and failed attempts
+
+| Historical parent | Before, ANPM only | First supported hybrid call | Teacher positions, input / decode | Background teacher probes | Promoted generation |
+| --- | --- | --- | --- | --- | --- |
+| ab08004a | Deferred | 1,616.6 ms | 208 / 9 | 12, using 1,175 / 71 positions | 33 |
+| abd2bddd | Deferred | 1,229.0 ms | 208 / 9 | 12, using 1,175 / 71 positions | 33 |
+
+These are single request times through scene-module generation. PNG rendering and background verification are separate from those times. The native receipts, software renderer measurements, PNGs and before/after bank are saved with each run. Both workers verified the same typed relationship and the store gained one rule. [Measured personal runs](attempt-3/)
+
+The first implementation mishandled leading whitespace on Inkling’s completed choice. The diagnostic captured the correct answer with two leading newlines. The next worker withheld both provisional lessons because one multiple-choice question mislabeled a two-color edit. Nothing was published in either attempt. The final verifier asks for the number of objects to change and tests the conditions, requested action and changed roles independently. The candidate’s positive English whitelist and author-supplied wording variants from the provisional implementation were removed before final training. [Whitespace diagnostic](attempt-1/diagnostic.json) · [Withheld teacher votes](attempt-2/decision-0.json)
+
+A separate study restored the exact prior binary bank and only three needed scene graphs, replayed the genuine first observation, and started the default worker. It used 12 fresh Inkling request IDs. The clean checkpoint deferred before training. Its ANPM-only follow-up executed with zero native positions and emitted byte-identical JavaScript to the teacher-assisted image. That clean check compared JavaScript bytes. The independent rendering studies separately grade the actual PNGs and protected pixels. [Reproduction result](clean-verified/report.json) · [Frozen panel comparison](../panel/) · [Independent transfer](../transfer/)
+
+The measured scope is one unambiguous color write plus one explicit protected noun. The router serves a verified slotted wording with new source-bound values. New linguistic constructions still need evidence. Independent negative controls and fresh language are reported separately from retraining the historical cases. [Focused source-integrity and serving tests](focused-tests.log)

@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1132" height="706" viewBox="0 0 1132 706" role="img">
+  <title>Where the model weights enter</title>
+  <desc>The weights supply parameters at several points in one forward evaluation. Token IDs, hidden vectors, sequence state, logits and visible text are distinct data.</desc>
+  <rect width="1132" height="706" fill="#ffffff" />
+  <defs>
+    <marker id="end-io" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#617984" />
+    </marker>
+    <marker id="end-anpm" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#24715b" />
+    </marker>
+    <marker id="end-engine" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#396b9d" />
+    </marker>
+    <marker id="end-learn" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#a46818" />
+    </marker>
+    <marker id="end-storage" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#7d5a93" />
+    </marker>
+    <marker id="end-muted" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#c7cfd3" />
+    </marker>
+  </defs>
+  <text x="18" y="35" font-family="DejaVu Sans" font-size="23" fill="#1d343d" font-weight="bold" text-anchor="start">Where the model weights enter</text>
+  <text x="18" y="60" font-family="DejaVu Sans" font-size="14" fill="#4f646e" font-weight="normal" text-anchor="start">The weights supply parameters at several points in one forward evaluation. Token IDs, hidden vectors, sequence state, logits and visible text are distinct</text>
+  <text x="18" y="79" font-family="DejaVu Sans" font-size="14" fill="#4f646e" font-weight="normal" text-anchor="start">data.</text>
+  <rect x="18" y="104" width="11" height="11" rx="3" fill="#edf1f3" stroke="#617984" />
+  <text x="35" y="114" font-family="DejaVu Sans" font-size="12" fill="#405864" font-weight="normal" text-anchor="start">Request and result</text>
+  <rect x="172.0" y="104" width="11" height="11" rx="3" fill="#eaf2fc" stroke="#396b9d" />
+  <text x="189.0" y="114" font-family="DejaVu Sans" font-size="12" fill="#405864" font-weight="normal" text-anchor="start">Inkling</text>
+  <rect x="253.0" y="104" width="11" height="11" rx="3" fill="#f3eef8" stroke="#7d5a93" />
+  <text x="270.0" y="114" font-family="DejaVu Sans" font-size="12" fill="#405864" font-weight="normal" text-anchor="start">Storage</text>
+  <g transform="translate(18 128)">
+    <rect x="16" y="12" width="308" height="503" rx="12" fill="#eaf1fa" stroke="#d2dde0" stroke-width="1" />
+    <rect x="345" y="12" width="391" height="503" rx="12" fill="#eaf1fa" stroke="#d2dde0" stroke-width="1" />
+    <rect x="755" y="12" width="324" height="503" rx="12" fill="#f2f3f0" stroke="#d2dde0" stroke-width="1" />
+    <polyline points="166,131 166,246" fill="none" stroke="#396b9d" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#end-engine)">
+      <title>GGUF checkpoint on disk → Resident model tensors on configured backends · load on server startup</title>
+    </polyline>
+    <polyline points="542,118 542,166" fill="none" stroke="#396b9d" stroke-width="2" stroke-linejoin="round" marker-end="url(#end-engine)">
+      <title>Token IDs + positions from the prepared batch → Gather embedding row → hidden vector</title>
+    </polyline>
+    <polyline points="290,258 370,258 370,193 410,193" fill="none" stroke="#396b9d" stroke-width="2" stroke-linejoin="round" marker-end="url(#end-engine)">
+      <title>Resident model tensors on configured backends → Gather embedding row → hidden vector · embedding</title>
+    </polyline>
+    <polyline points="290,277 357,277 357,302 410,302" fill="none" stroke="#396b9d" stroke-width="2" stroke-linejoin="round" marker-end="url(#end-engine)">
+      <title>Resident model tensors on configured backends → Transformer visits attention and MoE · layers</title>
+    </polyline>
+    <polyline points="290,297 340,297 340,435 410,435" fill="none" stroke="#396b9d" stroke-width="2" stroke-linejoin="round" marker-end="url(#end-engine)">
+      <title>Resident model tensors on configured backends → Normalize + project with output weights · head</title>
+    </polyline>
+    <polyline points="542,219 542,278" fill="none" stroke="#396b9d" stroke-width="2" stroke-linejoin="round" marker-end="url(#end-engine)">
+      <title>Gather embedding row → hidden vector → Transformer visits attention and MoE</title>
+    </polyline>
+    <polyline points="542,335 542,408" fill="none" stroke="#396b9d" stroke-width="2" stroke-linejoin="round" marker-end="url(#end-engine)">
+      <title>Transformer visits attention and MoE → Normalize + project with output weights</title>
+    </polyline>
+    <polyline points="673,435 796,435" fill="none" stroke="#396b9d" stroke-width="2" stroke-linejoin="round" marker-end="url(#end-engine)">
+      <title>Normalize + project with output weights → Vocabulary scores → sampler selects ID</title>
+    </polyline>
+    <polyline points="796,275 716,275 716,293 673,293" fill="none" stroke="#396b9d" stroke-width="2" stroke-linejoin="round" marker-end="url(#end-engine)">
+      <title>Sequence state KV + short-conv history → Transformer visits attention and MoE · read</title>
+    </polyline>
+    <polyline points="673,322 730,322 730,302 796,302" fill="none" stroke="#7d5a93" stroke-width="2" stroke-linejoin="round" marker-end="url(#end-storage)">
+      <title>Transformer visits attention and MoE → Sequence state KV + short-conv history · update</title>
+    </polyline>
+    <rect x="25" y="19" width="123.0" height="15" fill="#eaf1fa" />
+    <text x="28" y="31" font-family="DejaVu Sans" font-size="13" fill="#344f5c" font-weight="bold" text-anchor="start">LOADED MODEL</text>
+    <rect x="354" y="19" width="196.0" height="15" fill="#eaf1fa" />
+    <text x="357" y="31" font-family="DejaVu Sans" font-size="13" fill="#344f5c" font-weight="bold" text-anchor="start">FORWARD COMPUTATION</text>
+    <rect x="764" y="19" width="164.0" height="15" fill="#f2f3f0" />
+    <text x="767" y="31" font-family="DejaVu Sans" font-size="13" fill="#344f5c" font-weight="bold" text-anchor="start">PER-SEQUENCE DATA</text>
+    <rect x="93.0" y="177" width="148.0" height="16" fill="#ffffff" rx="3" />
+    <text x="167" y="189" font-family="DejaVu Sans" font-size="11" fill="#314852" font-weight="bold" text-anchor="middle">load on server startup</text>
+    <rect x="323.5" y="172" width="79.0" height="16" fill="#ffffff" rx="3" />
+    <text x="363" y="184" font-family="DejaVu Sans" font-size="11" fill="#314852" font-weight="bold" text-anchor="middle">embedding</text>
+    <rect x="304.5" y="260" width="47.0" height="16" fill="#ffffff" rx="3" />
+    <text x="328" y="272" font-family="DejaVu Sans" font-size="11" fill="#314852" font-weight="bold" text-anchor="middle">layers</text>
+    <rect x="351.0" y="413" width="40.0" height="16" fill="#ffffff" rx="3" />
+    <text x="371" y="425" font-family="DejaVu Sans" font-size="11" fill="#314852" font-weight="bold" text-anchor="middle">head</text>
+    <rect x="729.5" y="251" width="37.0" height="16" fill="#ffffff" rx="3" />
+    <text x="748" y="263" font-family="DejaVu Sans" font-size="11" fill="#314852" font-weight="bold" text-anchor="middle">read</text>
+    <rect x="726.5" y="326" width="53.0" height="16" fill="#ffffff" rx="3" />
+    <text x="753" y="338" font-family="DejaVu Sans" font-size="11" fill="#314852" font-weight="bold" text-anchor="middle">update</text>
+    <g>
+      <title>GGUF checkpoint on disk — At startup the server loads the tokenizer metadata and model tensors from Inkling-2-Mini-8GB-32K.gguf. It can memory-map or stage tensors and offload them using the configured backend. Model loading is outside the measured request.</title>
+      <desc>At startup the server loads the tokenizer metadata and model tensors from Inkling-2-Mini-8GB-32K.gguf. It can memory-map or stage tensors and offload them using the configured backend. Model loading is outside the measured request.</desc>
+      <rect x="42" y="75" width="248" height="56" rx="8" fill="#f3eef8" stroke="#7d5a93" stroke-width="1.6" />
+      <text x="166.0" y="99.1" font-family="DejaVu Sans" font-size="15" fill="#4e365f" font-weight="bold" text-anchor="middle">GGUF checkpoint</text>
+      <text x="166.0" y="117.1" font-family="DejaVu Sans" font-size="15" fill="#4e365f" font-weight="bold" text-anchor="middle">on disk</text>
+    </g>
+    <g>
+      <title>Resident model tensors on configured backends — The server on this RTX 4070 was restored with all 49 reported offload units. That log count includes the output unit; the forward schedule has 48 transformer visits. Repeated middle visits share physical weights.</title>
+      <desc>The server on this RTX 4070 was restored with all 49 reported offload units. That log count includes the output unit; the forward schedule has 48 transformer visits. Repeated middle visits share physical weights.</desc>
+      <rect x="42" y="246" width="248" height="64" rx="8" fill="#eaf2fc" stroke="#396b9d" stroke-width="1.6" />
+      <text x="166.0" y="274.1" font-family="DejaVu Sans" font-size="15" fill="#163e69" font-weight="bold" text-anchor="middle">Resident model tensors</text>
+      <text x="166.0" y="292.1" font-family="DejaVu Sans" font-size="15" fill="#163e69" font-weight="bold" text-anchor="middle">on configured backends</text>
+    </g>
+    <g>
+      <title>Token IDs + positions from the prepared batch — The batch contains integer identifiers and sequence metadata. These are the runtime inputs for a forward call.</title>
+      <desc>The batch contains integer identifiers and sequence metadata. These are the runtime inputs for a forward call.</desc>
+      <rect x="410" y="65" width="263" height="53" rx="8" fill="#edf1f3" stroke="#617984" stroke-width="1.6" />
+      <text x="541.5" y="87.6" font-family="DejaVu Sans" font-size="15" fill="#283c47" font-weight="bold" text-anchor="middle">Token IDs + positions</text>
+      <text x="541.5" y="105.6" font-family="DejaVu Sans" font-size="15" fill="#283c47" font-weight="bold" text-anchor="middle">from the prepared batch</text>
+    </g>
+    <g>
+      <title>Gather embedding row → hidden vector — Use the ID to index the frozen embedding table and normalize the resulting vector. The vector changes through subsequent layers.</title>
+      <desc>Use the ID to index the frozen embedding table and normalize the resulting vector. The vector changes through subsequent layers.</desc>
+      <rect x="410" y="166" width="263" height="53" rx="8" fill="#eaf2fc" stroke="#396b9d" stroke-width="1.6" />
+      <text x="541.5" y="188.6" font-family="DejaVu Sans" font-size="15" fill="#163e69" font-weight="bold" text-anchor="middle">Gather embedding row</text>
+      <text x="541.5" y="206.6" font-family="DejaVu Sans" font-size="15" fill="#163e69" font-weight="bold" text-anchor="middle">→ hidden vector</text>
+    </g>
+    <g>
+      <title>Transformer visits attention and MoE — Hidden vectors are multiplied by the attention and expert tensors throughout the forward schedule. The transformer uses past sequence state and writes new state for the next position.</title>
+      <desc>Hidden vectors are multiplied by the attention and expert tensors throughout the forward schedule. The transformer uses past sequence state and writes new state for the next position.</desc>
+      <a xlink:href="layer.svg">
+        <rect x="410" y="278" width="263" height="57" rx="8" fill="#eaf2fc" stroke="#396b9d" stroke-width="1.6" />
+        <text x="541.5" y="302.6" font-family="DejaVu Sans" font-size="15" fill="#163e69" font-weight="bold" text-anchor="middle">Transformer visits</text>
+        <text x="541.5" y="320.6" font-family="DejaVu Sans" font-size="15" fill="#163e69" font-weight="bold" text-anchor="middle">attention and MoE</text>
+      </a>
+    </g>
+    <g>
+      <title>Normalize + project with output weights — Project the selected final hidden state to vocabulary scores, apply the configured cap and trim padded rows.</title>
+      <desc>Project the selected final hidden state to vocabulary scores, apply the configured cap and trim padded rows.</desc>
+      <rect x="410" y="408" width="263" height="55" rx="8" fill="#eaf2fc" stroke="#396b9d" stroke-width="1.6" />
+      <text x="541.5" y="431.6" font-family="DejaVu Sans" font-size="15" fill="#163e69" font-weight="bold" text-anchor="middle">Normalize + project</text>
+      <text x="541.5" y="449.6" font-family="DejaVu Sans" font-size="15" fill="#163e69" font-weight="bold" text-anchor="middle">with output weights</text>
+    </g>
+    <g>
+      <title>Sequence state KV + short-conv history — This state is computed from the actual prefix and reused across decode steps. It belongs to llama.cpp. An ANPM hit that formats its own answer does not produce this model state.</title>
+      <desc>This state is computed from the actual prefix and reused across decode steps. It belongs to llama.cpp. An ANPM hit that formats its own answer does not produce this model state.</desc>
+      <rect x="796" y="251" width="244" height="65" rx="8" fill="#f3eef8" stroke="#7d5a93" stroke-width="1.6" />
+      <text x="918.0" y="279.6" font-family="DejaVu Sans" font-size="15" fill="#4e365f" font-weight="bold" text-anchor="middle">Sequence state</text>
+      <text x="918.0" y="297.6" font-family="DejaVu Sans" font-size="15" fill="#4e365f" font-weight="bold" text-anchor="middle">KV + short-conv history</text>
+    </g>
+    <g>
+      <title>Vocabulary scores → sampler selects ID — The score vector is an intermediate model output. The loop decides whether to stop or feed the selected ID back; the server assembles visible text from generated pieces.</title>
+      <desc>The score vector is an intermediate model output. The loop decides whether to stop or feed the selected ID back; the server assembles visible text from generated pieces.</desc>
+      <a xlink:href="engine.svg">
+        <rect x="796" y="408" width="244" height="55" rx="8" fill="#eaf2fc" stroke="#396b9d" stroke-width="1.6" />
+        <text x="918.0" y="431.6" font-family="DejaVu Sans" font-size="15" fill="#163e69" font-weight="bold" text-anchor="middle">Vocabulary scores</text>
+        <text x="918.0" y="449.6" font-family="DejaVu Sans" font-size="15" fill="#163e69" font-weight="bold" text-anchor="middle">→ sampler selects ID</text>
+      </a>
+    </g>
+  </g>
+</svg>

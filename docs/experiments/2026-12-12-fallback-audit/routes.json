@@ -1,0 +1,67 @@
+{
+  "mixed_preflight": {
+    "method": "Actual ANPM entry point with the teacher call intercepted before inference.",
+    "prompt": "A reservoir held 200 litres and lost 10 percent. What is the remaining volume? || A tank held 200 litres and increased by 10 percent. What is the new volume?",
+    "lookups": [
+      {
+        "operation": "remaining",
+        "found": true,
+        "qualified": true
+      },
+      {
+        "operation": "increased_final",
+        "found": false,
+        "qualified": false
+      }
+    ],
+    "reason": "Missing qualified pathway for increased final",
+    "full_prompt_forwarded": true,
+    "partial_result_forwarded": false,
+    "scheduler_calls": 0,
+    "native_boundary_calls": 1,
+    "stages_before_teacher": [
+      "bind",
+      "admission"
+    ]
+  },
+  "failed_proof": {
+    "method": "Synthetic negative control supplied to the actual compiler. No teacher call.",
+    "prompt": "A tank held 200 litres and increased by 10 percent. What is the new volume?",
+    "supplied_answer": "220 litres\n200 + 10 + 10 = 220 litres",
+    "decision": "rejected",
+    "reason": "No argument assignment proves this operation for varying base and rate"
+  },
+  "missing_oven_image": {
+    "source": "docs/experiments/2026-12-07-context-composition/oven/runs/M1-desktop.json",
+    "prompt": "What is the oven setting in Fahrenheit?",
+    "reason": "The oven setting requires an attached PNG",
+    "operations": [],
+    "execution_route": "ANPM → Inkling fallback",
+    "teacher_input_fields": [
+      "missing information or gate decision"
+    ],
+    "response": "The oven setting in Fahrenheit cannot be determined because the required attached PNG is missing.",
+    "qualifying_pathway": false,
+    "teacher_prompt_positions": 74,
+    "teacher_decode_positions": 135
+  },
+  "unreadable_oven_value": {
+    "source": "docs/experiments/2026-12-07-context-composition/oven/runs/C1-desktop.json",
+    "prompt": "What is the oven setting in Fahrenheit?",
+    "reason": "Unrecognized value or unit under SET TEMPERATURE",
+    "operations": [
+      "source_png",
+      "read_ocr"
+    ],
+    "execution_route": "ANPM → Inkling fallback + OCR",
+    "teacher_input_fields": [
+      "attachment",
+      "OCR from the attached PNG",
+      "missing information or gate decision"
+    ],
+    "response": "The oven setting in Fahrenheit is not available; the OCR shows “SET TEMPERATURE” but the value/unit is unrecognized or missing (only “ome” is visible).",
+    "qualifying_pathway": false,
+    "teacher_prompt_positions": 200,
+    "teacher_decode_positions": 176
+  }
+}

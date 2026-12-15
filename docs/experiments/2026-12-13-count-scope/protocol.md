@@ -1,0 +1,7 @@
+# When does a counting graph apply?
+
+The development data consists of the twelve previously published new-wording cases for ordered assignments with reuse and their twelve boundary controls. All twenty-four are training data for this experiment. Fresh questions for the final comparison are maintained independently of acquisition and publication.
+
+Inkling annotates four applicability requirements, supplies local source spans for the two operands, and independently solves the original. Identical arithmetic alone cannot qualify a record. For positive sources it drafts paired changes to an applicability condition. An allowed and a forbidden version each require independent annotation and solving. A third source review proposes the nouns referring to the alternatives, positions and completed outputs, and identifies lexical co-references that might pin an operand. An input may vary only after a native intervention changes that value alone and the verified count follows. Raw calls are persisted in the personal teaching evidence directory. A 10% free physical-memory reserve is enforced through acquisition.
+
+The deployment candidate learns fragments of annotated statements and typed noun substitutions. All fragments of a request must have a checked reading, all four requirements must be supported, operands must agree and conflicting readings defer. We will compare offline performance with the same numerical graph before applicability training. A false power on a boundary control fails the deployment gate.

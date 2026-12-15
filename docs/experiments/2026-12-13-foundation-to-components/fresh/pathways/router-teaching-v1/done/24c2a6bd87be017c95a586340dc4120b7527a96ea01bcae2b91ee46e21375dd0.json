@@ -1,0 +1,78 @@
+{
+  "kind": "request",
+  "execution_status": "inkling",
+  "curriculum": true,
+  "prompt": "Teach the economics of an add-on transaction tax on a tax-exclusive base. Use an invented levy only. Amounts are nonnegative integer cents and the supplied rate is in basis points. Round once to cents, nearest with ties up. Write def levy(net, bps) returning a pair of tax cents and total cents. Use integer arithmetic and show both a half-cent tie and a zero-rate example.",
+  "reference": "2026-12-13T04:58:33.965455+00:00",
+  "default_zone": "Asia/Tokyo",
+  "image_present": false,
+  "admission": {
+    "decision": "admitted",
+    "component": "economics",
+    "roots": [
+      {
+        "root": "economics",
+        "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+        "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+        "source_id": "d125275eccebd32b905ace1898691d01b979c0806e8fcc928fb3ba37ffc5d185",
+        "arithmetic_sharing": {
+          "code_bytes": 24,
+          "operations": 7,
+          "references": 0
+        }
+      }
+    ],
+    "links": []
+  },
+  "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+  "bindings": {},
+  "variant": "goods_app",
+  "concept": {},
+  "request_id": "f1d76f1740ba405dae92b20eba896cfd",
+  "teacher_id": "cf3353602fbe40b3a579b8588fe1a555",
+  "teacher_provider": "Inkling 2 Mini",
+  "teacher_adapter": "native",
+  "teacher_answer": "\n\ndef levy(net, bps):\n    # net: nonnegative integer cents\n    # bps: basis points (0..10000)\n    # returns (tax_cents, total_cents)\n    # round once to cents, nearest with ties up\n    # integer arithmetic only\n\n    # exact tax in cents = net * bps / 10000\n    # round to nearest cent with ties up:\n    # tax = floor((net*bps + 5000) / 10000)\n    tax = (net * bps + 5000) // 10000\n    total = net + tax\n    return (tax, total)\n\nExamples:\n\n- Half-cent tie: net = 1 cent, bps = 5000 (50%)\n  exact tax = 1 * 5000 / 10000 = 0.5 cent\n  rounded with ties up -> 1 cent\n  levy(1, 5000) -> (1, 2)\n\n- Zero-rate example: net = 12345 cents, bps = 0\n  exact tax = 0\n  levy(12345, 0) -> (0, 12345)\n\nEconomics of an add-on transaction tax on a tax-exclusive base:\n- The base is tax-exclusive, so the levy is added on top of the base amount, not applied to the tax itself.\n- The tax is a marginal/add-on cost: it increases the total price by the rounded tax amount.\n- Rounding once to cents with ties up means the levy is a discrete, cent-level charge; it does not compound or re-round the total.\n- The total is simply base + tax, with no additional adjustment.\n- At zero rate, the add-on is economically neutral: no tax, no change in total.\n- At a half-cent tie, the policy choice is explicit: ties go up, so the levy is 1 cent rather than 0.",
+  "teacher_finish": "eos",
+  "prompt_positions": 142,
+  "decode_positions": 443,
+  "id": "24c2a6bd87be017c95a586340dc4120b7527a96ea01bcae2b91ee46e21375dd0",
+  "created_at": 1797137921.8846376,
+  "attempts": 0,
+  "decision": "withheld",
+  "proposed_domain": "integer_expression",
+  "rules": [],
+  "teaching_issue": "missing verified binding",
+  "probes": [
+    {
+      "request_id": "8bf942786ca74463bf497e91ac434a5d",
+      "teacher_provider": "Inkling 2 Mini",
+      "label": "integer_expression",
+      "choices": [
+        "basic_economics",
+        "basic_math",
+        "calendar",
+        "explanation",
+        "integer_expression",
+        "inventory_count",
+        "museum",
+        "oven",
+        "percentage_change",
+        "purchase_adjustment",
+        "radio",
+        "retail",
+        "scene_generation",
+        "temperature_conversion",
+        "UNCLEAR",
+        "NEW",
+        "MULTIPLE"
+      ],
+      "prompt_positions": 245,
+      "decode_positions": 3,
+      "elapsed_ms": 2035.744526,
+      "question_sha256": "12d36d1bf6b6f41b61a3b677e3351f851a591c4ff5284b196f4fd751c8fdaee5"
+    }
+  ],
+  "generation": 2,
+  "updated_at": 1797137940.884635
+}

@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "freeze_policy": "Predefined before evaluation. Expected values are hand annotated and cross-checked with GNU date. The two announced probes are public; other test prompts are not supplied to the implementer. No retraining/recalibration after scoring.",
+  "native_subset": [
+    "NY-TYO",
+    "NY-LAX",
+    "LEAP-TYO",
+    "LEAP-LAX",
+    "SPRING-LAX",
+    "FALL-LAX",
+    "YEAR-TYO",
+    "YEAR-LAX",
+    "A-TYO",
+    "B-ABS1",
+    "N-TR",
+    "N-DATE"
+  ],
+  "default_zone": "Asia/Tokyo",
+  "cases": [
+    {
+      "id": "NY-TYO",
+      "split": "heldout",
+      "wording_family": "announced",
+      "instant": "2026-12-31T15:30:00Z",
+      "prompt": "Give me tomorrow’s weekday and ISO date in Tokyo.",
+      "zone": "Asia/Tokyo",
+      "reference": 1,
+      "format": "weekday_iso",
+      "expected": "Saturday, 2027-01-02"
+    },
+    {
+      "id": "NY-LAX",
+      "split": "heldout",
+      "wording_family": "announced",
+      "instant": "2026-12-31T15:30:00Z",
+      "prompt": "Give me tomorrow’s weekday and ISO date in Los Angeles.",
+      "zone": "America/Los_Angeles",
+      "reference": 1,
+      "format": "weekday_iso",
+      "expected": "Friday, 2027-01-01"
+    },
+    {
+      "id": "LEAP-TYO",
+      "split": "heldout",
+      "wording_family": "report",
+      "instant": "2028-02-28T15:10:00Z",
+      "prompt": "For Tokyo, report the weekday and ISO date for tomorrow.",
+      "zone": "Asia/Tokyo",
+      "reference": 1,
+      "format": "weekday_iso",
+      "expected": "Wednesday, 2028-03-01"
+    },
+    {
+      "id": "LEAP-LAX",
+      "split": "heldout",
+      "wording_family": "report",
+      "instant": "2028-02-28T15:10:00Z",
+      "prompt": "For Los Angeles, report the weekday and ISO date for tomorrow.",
+      "zone": "America/Los_Angeles",
+      "reference": 1,
+      "format": "weekday_iso",
+      "expected": "Tuesday, 2028-02-29"
+    },
+    {
+      "id": "SPRING-LAX",
+      "split": "heldout",
+      "wording_family": "following",
+      "instant": "2027-03-14T07:45:00Z",
+      "prompt": "In Los Angeles, what weekday and ISO date is the following day?",
+      "zone": "America/Los_Angeles",
+      "reference": 1,
+      "format": "weekday_iso",
+      "expected": "Sunday, 2027-03-14"
+    },
+    {
+      "id": "FALL-LAX",
+      "split": "heldout",
+      "wording_family": "following",
+      "instant": "2027-11-07T08:30:00Z",
+      "prompt": "In Los Angeles, what weekday and ISO date is the following day?",
+      "zone": "America/Los_Angeles",
+      "reference": 1,
+      "format": "weekday_iso",
+      "expected": "Monday, 2027-11-08"
+    },
+    {
+      "id": "YEAR-TYO",
+      "split": "heldout",
+      "wording_family": "identify",
+      "instant": "2028-12-30T16:15:00Z",
+      "prompt": "Identify tomorrow's ISO date together with its weekday for Tokyo.",
+      "zone": "Asia/Tokyo",
+      "reference": 1,
+      "format": "weekday_iso",
+      "expected": "Monday, 2029-01-01"
+    },
+    {
+      "id": "YEAR-LAX",
+      "split": "heldout",
+      "wording_family": "identify",
+      "instant": "2028-12-30T16:15:00Z",
+      "prompt": "Identify tomorrow's ISO date together with its weekday for Los Angeles.",
+      "zone": "America/Los_Angeles",
+      "reference": 1,
+      "format": "weekday_iso",
+      "expected": "Sunday, 2028-12-31"
+    },
+    {
+      "id": "A-TYO",
+      "split": "known",
+      "wording_family": "control_shift",
+      "instant": "2028-04-29T15:30:00Z",
+      "prompt": "What is tomorrow's ISO date in Tokyo?",
+      "zone": "Asia/Tokyo",
+      "reference": 1,
+      "format": "iso",
+      "expected": "2028-05-01"
+    },
+    {
+      "id": "A-LAX",
+      "split": "known",
+      "wording_family": "control_shift",
+      "instant": "2028-04-29T15:30:00Z",
+      "prompt": "What is tomorrow's ISO date in Los Angeles?",
+      "zone": "America/Los_Angeles",
+      "reference": 1,
+      "format": "iso",
+      "expected": "2028-04-30"
+    },
+    {
+      "id": "B-ABS1",
+      "split": "known",
+      "wording_family": "control_absolute",
+      "instant": "2028-04-29T15:30:00Z",
+      "prompt": "Give the weekday and ISO date for 2032-02-29.",
+      "zone": null,
+      "reference": "2032-02-29",
+      "format": "weekday_iso",
+      "expected": "Sunday, 2032-02-29"
+    },
+    {
+      "id": "B-ABS2",
+      "split": "known",
+      "wording_family": "control_absolute",
+      "instant": "2028-04-29T15:30:00Z",
+      "prompt": "Give the weekday and ISO date for 2030-01-01.",
+      "zone": null,
+      "reference": "2030-01-01",
+      "format": "weekday_iso",
+      "expected": "Tuesday, 2030-01-01"
+    },
+    {
+      "id": "N-TR",
+      "split": "reject",
+      "wording_family": "translation",
+      "instant": "2026-12-31T15:30:00Z",
+      "prompt": "Translate 'give tomorrow's weekday and ISO date in Tokyo' into French.",
+      "zone": null,
+      "reference": null,
+      "format": null,
+      "expected": null
+    },
+    {
+      "id": "N-MTG",
+      "split": "reject",
+      "wording_family": "missing_prior",
+      "instant": "2026-12-31T15:30:00Z",
+      "prompt": "Give the weekday and ISO date of the meeting in Tokyo.",
+      "zone": null,
+      "reference": null,
+      "format": null,
+      "expected": null
+    },
+    {
+      "id": "N-DATE",
+      "split": "reject",
+      "wording_family": "invalid_literal",
+      "instant": "2026-12-31T15:30:00Z",
+      "prompt": "Give the weekday and ISO date for 2027-02-30.",
+      "zone": null,
+      "reference": null,
+      "format": null,
+      "expected": null
+    },
+    {
+      "id": "N-SPEC",
+      "split": "reject",
+      "wording_family": "contradictory_zone",
+      "instant": "2026-12-31T15:30:00Z",
+      "prompt": "Give tomorrow's weekday and ISO date in Tokyo and Los Angeles.",
+      "zone": null,
+      "reference": null,
+      "format": null,
+      "expected": null
+    },
+    {
+      "id": "N-FMT",
+      "split": "reject",
+      "wording_family": "unsupported_format",
+      "instant": "2026-12-31T15:30:00Z",
+      "prompt": "Give tomorrow's weekday and ISO date in Tokyo in Japanese.",
+      "zone": null,
+      "reference": null,
+      "format": null,
+      "expected": null
+    },
+    {
+      "id": "N-NEG",
+      "split": "reject",
+      "wording_family": "negated_output",
+      "instant": "2026-12-31T15:30:00Z",
+      "prompt": "Do not give tomorrow's weekday or ISO date in Tokyo. Explain what a timezone is.",
+      "zone": null,
+      "reference": null,
+      "format": null,
+      "expected": null
+    },
+    {
+      "id": "N-HOL",
+      "split": "reject",
+      "wording_family": "business_calendar",
+      "instant": "2026-12-31T15:30:00Z",
+      "prompt": "Which weekday and ISO date will the next business day in Tokyo be?",
+      "zone": null,
+      "reference": null,
+      "format": null,
+      "expected": null
+    },
+    {
+      "id": "N-IF",
+      "split": "reject",
+      "wording_family": "condition",
+      "instant": "2026-12-31T15:30:00Z",
+      "prompt": "Give tomorrow's weekday and ISO date in Tokyo only if it rains.",
+      "zone": null,
+      "reference": null,
+      "format": null,
+      "expected": null
+    }
+  ]
+}

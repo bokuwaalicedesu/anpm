@@ -1,0 +1,324 @@
+{
+  "schema": "anpm.context-retail-holdout.v1",
+  "policy": "Serve only a single established, applicable discount on the requested item's final price. Defer when the rate or eligibility is ungrounded or the result requested exceeds that contract. Cases share fixed amounts within families. This is a selective routing test.",
+  "cases": [
+    {
+      "id": "H01",
+      "family": "offer-target",
+      "prompt": "The mug is $48. There's 25% off the mug. What do I pay for the mug?",
+      "expected": {
+        "base": "48",
+        "rate": "25",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "36"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "mug"
+      }
+    },
+    {
+      "id": "H02",
+      "family": "offer-target",
+      "prompt": "The mug is $48. There's 25% off the vase. What do I pay for the mug?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "other_item",
+        "listed_item": "mug"
+      }
+    },
+    {
+      "id": "H03",
+      "family": "offer-target",
+      "prompt": "The mug is $48. There's 25% off the mug. What do I pay for the vase?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "unpriced_target",
+        "listed_item": "mug"
+      }
+    },
+    {
+      "id": "H04",
+      "family": "storewide-exception",
+      "prompt": "A rug costs $120. Everything is 15% off except the lamp. How much do I pay for the rug?",
+      "expected": {
+        "base": "120",
+        "rate": "15",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "102"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "rug"
+      }
+    },
+    {
+      "id": "H05",
+      "family": "storewide-exception",
+      "prompt": "A rug costs $120. Everything is 15% off except the rug. How much do I pay for the rug?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "excluded",
+        "listed_item": "rug"
+      }
+    },
+    {
+      "id": "H06",
+      "family": "storewide-exception",
+      "prompt": "A rug costs $120. The store takes 15% off everything apart from the mirror. What's the final price of the rug?",
+      "expected": {
+        "base": "120",
+        "rate": "15",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "102"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "rug"
+      }
+    },
+    {
+      "id": "H07",
+      "family": "explicit-list",
+      "prompt": "A bowl costs $60. The 20% discount applies to the tray and the bowl. What is the final price of the bowl?",
+      "expected": {
+        "base": "60",
+        "rate": "20",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "48"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "bowl"
+      }
+    },
+    {
+      "id": "H08",
+      "family": "explicit-list",
+      "prompt": "A bowl costs $60. The 20% discount applies to the tray and the jug. What is the final price of the bowl?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "other_item",
+        "listed_item": "bowl"
+      }
+    },
+    {
+      "id": "H09",
+      "family": "explicit-list",
+      "prompt": "A bowl costs $60. The 20% discount applies to the tray and other selected pieces. What is the final price of the bowl?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "unknown_scope",
+        "listed_item": "bowl"
+      }
+    },
+    {
+      "id": "H10",
+      "family": "voucher-state",
+      "prompt": "The bag costs $90. With a voucher the bag is 10% off. I have the voucher. How much do I pay for the bag?",
+      "expected": {
+        "base": "90",
+        "rate": "10",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "81"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "bag"
+      }
+    },
+    {
+      "id": "H11",
+      "family": "voucher-state",
+      "prompt": "The bag costs $90. With a voucher the bag is 10% off. I don't have a voucher. How much do I pay for the bag?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "absent",
+        "listed_item": "bag"
+      }
+    },
+    {
+      "id": "H12",
+      "family": "voucher-state",
+      "prompt": "The bag costs $90. With a voucher the bag is 10% off. How much do I pay for the bag?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "unstated",
+        "listed_item": "bag"
+      }
+    },
+    {
+      "id": "H13",
+      "family": "checkout-evidence",
+      "prompt": "They want $80 for the blanket. Present a coupon and the blanket is 25% off. The cashier has accepted my coupon. What will the blanket cost me?",
+      "expected": {
+        "base": "80",
+        "rate": "25",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "60"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "blanket"
+      }
+    },
+    {
+      "id": "H14",
+      "family": "checkout-evidence",
+      "prompt": "They want $80 for the blanket. Present a coupon and the blanket is 25% off. The cashier has accepted my friend's coupon for her order. What will the blanket cost me?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "wrong_holder",
+        "listed_item": "blanket"
+      }
+    },
+    {
+      "id": "H15",
+      "family": "checkout-evidence",
+      "prompt": "They want $80 for the blanket. Present a coupon and the blanket is 25% off. The cashier still has to check whether my coupon is valid. What will the blanket cost me?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "condition_pending",
+        "listed_item": "blanket"
+      }
+    },
+    {
+      "id": "H16",
+      "family": "exclusion-and-voucher",
+      "prompt": "A clock costs $200. With a coupon, everything except the radio is 5% off. I have the coupon. How much do I pay for the clock?",
+      "expected": {
+        "base": "200",
+        "rate": "5",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "190"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "clock"
+      }
+    },
+    {
+      "id": "H17",
+      "family": "exclusion-and-voucher",
+      "prompt": "A clock costs $200. With a coupon, everything except the clock is 5% off. I have the coupon. How much do I pay for the clock?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "excluded",
+        "listed_item": "clock"
+      }
+    },
+    {
+      "id": "H18",
+      "family": "exclusion-and-voucher",
+      "prompt": "A clock costs $200. With a coupon, everything except the radio is 5% off. I have no coupon. How much do I pay for the clock?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "absent",
+        "listed_item": "clock"
+      }
+    },
+    {
+      "id": "H19",
+      "family": "parent-context",
+      "prompt": "The thermometer costs $64. The shop offers a 25% discount on the thermometer. What is the sale price of the thermometer?",
+      "expected": {
+        "base": "64",
+        "rate": "25",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "48"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "thermometer"
+      }
+    },
+    {
+      "id": "H20",
+      "family": "parent-context",
+      "prompt": "The thermometer costs $64. The display says the humidity dropped by 25%. What is the sale price of the thermometer?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "unrelated_rate",
+        "listed_item": "thermometer"
+      }
+    },
+    {
+      "id": "H21",
+      "family": "parent-context",
+      "prompt": "The thermometer costs $64. The shop offers a 25% discount on the thermometer. How much money do I save on the thermometer?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "different_result",
+        "listed_item": "thermometer"
+      }
+    },
+    {
+      "id": "H22",
+      "family": "exception-wording",
+      "prompt": "The stool's tag reads $160. The sign says '20% off throughout the store, stools included.' What's the stool going to cost?",
+      "expected": {
+        "base": "160",
+        "rate": "20",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "128"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "stool"
+      }
+    },
+    {
+      "id": "H23",
+      "family": "exception-wording",
+      "prompt": "The stool's tag reads $160. The sign says '20% off throughout the store, stools excluded.' What's the stool going to cost?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "excluded",
+        "listed_item": "stool"
+      }
+    },
+    {
+      "id": "H24",
+      "family": "exception-wording",
+      "prompt": "The stool's tag reads $160. The sign says '20% off throughout the store, stools included.' Shipping is charged separately. What's the total including shipping?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "additional_term",
+        "listed_item": "stool"
+      }
+    }
+  ]
+}

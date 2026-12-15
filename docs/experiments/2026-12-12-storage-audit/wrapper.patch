@@ -1,0 +1,168 @@
+--- moc_native_arena.py
++++ moc_native_arena.py
+@@ -9,7 +9,7 @@
+ from weakref import WeakKeyDictionary
+ 
+ from moc_context_links import contract_id
+-from moc_dendrite_numeric import analyze, family, numeric_ports, semantic_leaf
++from moc_dendrite_numeric import analyze, family, numeric_graph_bytes, numeric_ports, semantic_leaf
+ from moc_ram import encode
+ from moc_teacher_graph import FUNCTION
+ 
+@@ -129,9 +129,9 @@
+         return _stats(self.lib.anpm_arena_stats, self.ptr)
+ 
+     def add(self, contract, graph):
+-        key, content = contract_id(contract), encode(graph)
++        key = (sha256(encode(contract)).digest(), *numeric_graph_bytes(graph))
+         with self.lock:
+-            existing = self.handles.get((key, content))
++            existing = self.handles.get(key)
+             if existing is not None:
+                 return existing
+             analyze(contract, graph)
+@@ -149,13 +149,16 @@
+                 nodes.append(Node(OPCODE[name], a, b))
+             handle = U32()
+             check(self.lib.anpm_arena_add(self.ptr, (Node*len(nodes))(*nodes), len(nodes), C.byref(handle)))
+-            self.handles[key, content] = handle.value
++            self.handles[key] = handle.value
+             return handle.value
+ 
+     def prepare(self, parts, links):
+         # The caller validates admission and active certificates at the request boundary.
+-        paths = [(c,g) for _,c,g in parts]
+-        handles = [self.add(c,g) for c,g in paths]
++        paths = [(c, g) for _, c, g in parts]
++        handles = tuple(self.add(c, g) for c, g in paths)
++        return self._prepare_resolved(paths, links, handles)
++
++    def _prepare_resolved(self, paths, links, handles):
+         members = {contract_id(c):(c,g,h) for (c,g),h in zip(paths, handles)}
+         wires, used = [], {}
+         for link in links:
+@@ -176,9 +179,14 @@
+ 
+ class NativePlan:
+     def __init__(self, arena, ptr, paths, links):
+-        self.arena, self.ptr, self.paths, self.links = arena, ptr, paths, links
++        self.arena, self.ptr, self.links = arena, ptr, links
+         self.ids = [contract_id(c) for c,_ in paths]
+         self.units = [family(c) for c,_ in paths]
++        # The trace needs an output slot and an arithmetic-node mask per call.
++        # Retaining the decoded DAG here would duplicate the arena instructions.
++        self.outputs = tuple(g["output"] for _, g in paths)
++        self.arithmetic = tuple(sum(1 << i for i, n in enumerate(g["nodes"]) if n["op"] in FUNCTION)
++                                for _, g in paths)
+         self.capacity = sum(len(g["nodes"]) for _,g in paths)
+ 
+     def __del__(self):
+@@ -201,7 +209,7 @@
+     """One request owns its bindings, output buffers and values. Plans are immutable."""
+     def __init__(self, plan, bindings):
+         self.plan = plan
+-        if len(bindings) != len(plan.paths):
++        if len(bindings) != len(plan.ids):
+             raise ValueError("Wrong number of bindings for the native plan")
+         self.units = []
+         unit_ids = {"USD":1}
+@@ -236,7 +244,7 @@
+     def results(self):
+         if not self.complete:
+             raise ValueError("No completed native execution")
+-        out = [dict(node_values={},executed_nodes=[],operations=0,reused=[]) for _ in self.plan.paths]
++        out = [dict(node_values={},executed_nodes=[],operations=0,reused=[]) for _ in self.plan.ids]
+         for i in range(self.count.value):
+             ev = self.events[i]
+             slot, node = ev.slot, ev.node
+@@ -250,10 +258,10 @@
+                 row["reused"].append(dict(parent=source,target=target,role=link.role,source_node=ev.from_node,
+                     target_node=node,source_id=f"{source}/{ev.from_node}",target_id=f"{target}/{node}",
+                     value=str(value),unit=self.units[slot] if link.output_type=="quantity" else "ratio"))
+-            elif self.plan.paths[slot][1]["nodes"][node]["op"] in FUNCTION:
++            elif self.plan.arithmetic[slot] & (1 << node):
+                 row["operations"] += 1
+-        for row,(_,graph) in zip(out,self.plan.paths):
+-            row["value"] = row["node_values"][graph["output"]]
++        for row, output in zip(out, self.plan.outputs):
++            row["value"] = row["node_values"][output]
+         return out
+ 
+ 
+@@ -265,12 +273,14 @@
+         self.lock = RLock()
+ 
+     def execute(self, parts, links):
+-        key = (tuple((contract_id(c), encode(g)) for _,c,g in parts), tuple(links))
++        paths = [(c, g) for _, c, g in parts]
++        handles = tuple(self.arena.add(c, g) for c, g in paths)
++        key = (handles, tuple(links))
+         with self.lock:
+             plan = self.plans.pop(key, None)
+             reused = plan is not None
+             if plan is None:
+-                plan = self.arena.prepare(parts, links)
++                plan = self.arena._prepare_resolved(paths, links, handles)
+             self.plans[key] = plan
+             if len(self.plans) > 32:
+                 del self.plans[next(iter(self.plans))]
+--- moc_dendrite_numeric.py
++++ moc_dendrite_numeric.py
+@@ -8,6 +8,7 @@
+ import fcntl
+ import re
+ 
++from moc_graph_codec import pack_graph, unpack_graph
+ from moc_context_links import contract_id, inventory, reference, remember, resolve, publish_active
+ from moc_ram import ensure_dir
+ from moc_ram import encode
+@@ -47,17 +48,23 @@
+     raise ValueError("Unbound numeric source")
+ 
+ 
++def numeric_graph_bytes(graph):
++    nodes = graph["nodes"]
++    if graph["schema"] != SCHEMA or not 1 <= len(nodes) <= 32 or graph["output"] != len(nodes) - 1:
++        raise ValueError("Unsupported graph")
++    return pack_graph(graph, [node["op"] for node in nodes])
++
++
+ def analyze(c,graph):
+-    return _verified_plan(encode(c),encode(graph))
++    codes, edges = numeric_graph_bytes(graph)
++    return _verified_plan(encode(c), codes, edges)
+ 
+ 
+ @lru_cache(maxsize=512)
+-def _verified_plan(contract_bytes, graph_bytes):
+-    c, graph = json.loads(contract_bytes), json.loads(graph_bytes)
++def _verified_plan(contract_bytes, codes, edges):
++    c, graph = json.loads(contract_bytes), unpack_graph(codes, edges)
+     family(c)
+     nodes=graph["nodes"]
+-    if graph["schema"]!=SCHEMA or not 1<=len(nodes)<=32 or graph["output"]!=len(nodes)-1:
+-        raise ValueError("Unsupported graph")
+     sites, trees, sizes = [], [], []
+     for i,n in enumerate(nodes):
+         op, refs=n["op"],n["inputs"]
+--- moc_ram.py
++++ moc_ram.py
+@@ -346,6 +346,18 @@
+         self._trim()
+         return entry
+ 
++    def inspect_packed(self, context):
++        """Read immutable current-format fields without touching LRU order or flushing admissions."""
++        key = hashlib.sha256(encode(context)).digest()
++        with self._lock:
++            record = self._hot.get(key)
++            if record is not None:
++                return record
++            try:
++                return Packed.read(self._file(key), key)
++            except FileNotFoundError:
++                return None
++
+     def lookup_id(self, digest):
+         """Resolve a stored contract endpoint by its compact, validated link ID."""
+         if not isinstance(digest, str) or len(digest) != 64:

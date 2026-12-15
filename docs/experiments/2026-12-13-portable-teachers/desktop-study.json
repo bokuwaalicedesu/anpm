@@ -1,0 +1,1726 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "portable-teachers",
+  "title": "Two teachers, one offline purchase total",
+  "description": "Trace one purchase from a Phi subtotal to an Inkling tax calculation and compare it with ordinary Inkling.",
+  "overview": {
+    "purpose": "Can two different models teach separate executable calculations to the same ANPM, then disconnect and transfer their composed answer?",
+    "architecture": "In the reversed assignment, Inkling teaches line tax and total. Phi teaches multiplication from unit price and quantity. The executing graph passes integer subtotal cents into the tax calculation.",
+    "baseline": "Warm Inkling bypass. An empty store and an Inkling tax-only store show when the composition first becomes usable.",
+    "candidate": "Relocate the combined checkpoint and lesson receipts. Start a fresh process with both teacher endpoints inaccessible.",
+    "method": "Freeze four changed purchase requests and five controls. Check outputs against decimal arithmetic, inspect the actual intermediate, and remove each program independently.",
+    "result": "The original direction failed to acquire tax in six Phi attempts. In the reversed assignment, a fourth, expression-only Phi submission passed. Then the relocated store answered 4/4 purchases and deferred 5/5 controls. Each of the two serving programs was acquired from a different teacher.",
+    "limits": "The verifier, numerical ports and English request grammar were supplied. The test covers a bounded USD sales-tax task. Four measured requests give a descriptive median."
+  },
+  "metrics": [
+    {
+      "label": "Fresh purchases",
+      "value": "4/4",
+      "scope": "Reopened in a new directory and process without a network"
+    },
+    {
+      "label": "Unsupported requests deferred",
+      "value": "5/5",
+      "scope": "Includes tax-inclusive price, exemption, shipping, missing rate and another currency"
+    },
+    {
+      "label": "Native bypass correctness",
+      "value": "1/4",
+      "scope": "Same prompt twice, score the second model response"
+    },
+    {
+      "label": "Warm Inkling median",
+      "value": "17,750.96 ms",
+      "scope": "Median of four different purchases, second bypass call for each"
+    },
+    {
+      "label": "Offline ANPM median",
+      "value": "0.255 ms",
+      "scope": "Second normal ask_moc call for each purchase, including binding and formatting"
+    },
+    {
+      "label": "Checkpoint sizes",
+      "value": "0 → 554 → 1092 B",
+      "scope": "Sum of .apm bytes after the first and second public teaching calls"
+    },
+    {
+      "label": "Resident ANPM holdings",
+      "value": "408 → 1213 → 1528 B",
+      "scope": "RamAdmissions.measure includes the owned index and resident graph records. Model and interpreter RSS are measured separately."
+    },
+    {
+      "label": "Export size",
+      "value": "16,389 B",
+      "scope": "Portable bundle with both contracts and provenance"
+    },
+    {
+      "label": "ANPM evaluation network calls",
+      "value": "0",
+      "scope": "All six arms, both model ports unreachable; excludes teaching and direct Inkling control"
+    },
+    {
+      "label": "Original · Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M · exclusive tax",
+      "value": "5 attempt(s) · 20.00 s",
+      "scope": "0 admitted. 2808 provider tokens across admissions and withheld proposals"
+    },
+    {
+      "label": "Original · anpm-inkling-2-mini · line subtotal",
+      "value": "1 attempt(s) · 2.41 s",
+      "scope": "1 admitted. 329 native positions across admissions and withheld proposals"
+    },
+    {
+      "label": "Original · Phi-4-mini-instruct-GGUF:Q4_K_M · exclusive tax",
+      "value": "6 attempt(s) · 56.05 s",
+      "scope": "0 admitted. 3823 provider tokens across admissions and withheld proposals"
+    },
+    {
+      "label": "Reverse · anpm-inkling-2-mini · exclusive tax",
+      "value": "1 attempt(s) · 3.09 s",
+      "scope": "1 admitted. 461 native positions across admissions and withheld proposals"
+    },
+    {
+      "label": "Reverse · Phi-4-mini-instruct-GGUF:Q4_K_M · line subtotal",
+      "value": "4 attempt(s) · 17.20 s",
+      "scope": "1 admitted. 1556 provider tokens across admissions and withheld proposals"
+    },
+    {
+      "label": "Remove Phi subtotal",
+      "value": "4/4 deferred",
+      "scope": "Copy of the same relocated store with this .apm removed and its lesson history intact"
+    },
+    {
+      "label": "Remove Inkling tax",
+      "value": "4/4 deferred",
+      "scope": "Copy of the same relocated store with this .apm removed and its lesson history intact"
+    }
+  ],
+  "cases": [
+    {
+      "name": "empty-pencils",
+      "group": "empty",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 6 pencils at $1.25 each with 8.75% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "Missing verified pathway: line_subtotal, exclusive_tax",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 22.201266,
+        "portable_ms": 0.177638,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "empty-folders",
+      "group": "empty",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 5 folders at $2.10 each with 5% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "Missing verified pathway: line_subtotal, exclusive_tax",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.426412,
+        "portable_ms": 0.114483,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "empty-rulers",
+      "group": "empty",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 4 rulers at $0.88 each with 0% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "Missing verified pathway: line_subtotal, exclusive_tax",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.298626,
+        "portable_ms": 0.07173,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "empty-markers",
+      "group": "empty",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 3 markers at $4.70 each with 8.25% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "Missing verified pathway: line_subtotal, exclusive_tax",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.353488,
+        "portable_ms": 0.114081,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "empty-missing-rate",
+      "group": "empty",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 4 pens at $0.75 each with sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 6.694792,
+        "portable_ms": 0.00395,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "empty-inclusive",
+      "group": "empty",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 3 mugs at $4.20 each with 5% sales tax already included?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.291682,
+        "portable_ms": 0.005236,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "empty-shipping",
+      "group": "empty",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 7 cards at $1.60 each with 8% sales tax and $4.25 shipping?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.331909,
+        "portable_ms": 0.004206,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "empty-waiver",
+      "group": "empty",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 2 posters at $3.85 each with 7% sales tax unless I qualify for an exemption?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.249496,
+        "portable_ms": 0.004621,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "empty-mixed-currency",
+      "group": "empty",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 2 notebooks at €1.90 each with 4% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.299934,
+        "portable_ms": 0.011836,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "only-Inkling-pencils",
+      "group": "only-Inkling",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 6 pencils at $1.25 each with 8.75% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "Missing verified pathway: line_subtotal",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 25.685453,
+        "portable_ms": 0.413952,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "only-Inkling-folders",
+      "group": "only-Inkling",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 5 folders at $2.10 each with 5% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "Missing verified pathway: line_subtotal",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.643855,
+        "portable_ms": 0.233222,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "only-Inkling-rulers",
+      "group": "only-Inkling",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 4 rulers at $0.88 each with 0% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "Missing verified pathway: line_subtotal",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.434075,
+        "portable_ms": 0.207684,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "only-Inkling-markers",
+      "group": "only-Inkling",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 3 markers at $4.70 each with 8.25% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "Missing verified pathway: line_subtotal",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.471062,
+        "portable_ms": 0.174396,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "only-Inkling-missing-rate",
+      "group": "only-Inkling",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 4 pens at $0.75 each with sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 7.99394,
+        "portable_ms": 0.003964,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "only-Inkling-inclusive",
+      "group": "only-Inkling",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 3 mugs at $4.20 each with 5% sales tax already included?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.321186,
+        "portable_ms": 0.006167,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "only-Inkling-shipping",
+      "group": "only-Inkling",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 7 cards at $1.60 each with 8% sales tax and $4.25 shipping?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.325255,
+        "portable_ms": 0.004051,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "only-Inkling-waiver",
+      "group": "only-Inkling",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 2 posters at $3.85 each with 7% sales tax unless I qualify for an exemption?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.309407,
+        "portable_ms": 0.0041,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "only-Inkling-mixed-currency",
+      "group": "only-Inkling",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 2 notebooks at €1.90 each with 4% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.345952,
+        "portable_ms": 0.013633,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "both-pencils",
+      "group": "both",
+      "expected": "answer",
+      "predicted": "answered",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 6 pencils at $1.25 each with 8.75% sales tax?",
+        "public_answer": "The total is $8.16.",
+        "first_answer": null,
+        "second_answer": null,
+        "reason": null,
+        "pathways": [
+          {
+            "root": "math",
+            "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+            "source_id": "b092106b65cc9abe7f6d4803128c69df71d4ca8d56f257f96315e5f76bd5fd1d",
+            "arithmetic_sharing": {
+              "code_bytes": 3,
+              "operations": 1,
+              "references": 0
+            },
+            "capability": "line_subtotal",
+            "inputs": {
+              "unit_price_cents": 125,
+              "quantity": 6
+            },
+            "outputs": {
+              "subtotal_cents": 750
+            }
+          },
+          {
+            "root": "economics",
+            "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+            "source_id": "4dc27650237c537588eb3fe35918f6e45710d6684775f8470508c1743365495d",
+            "arithmetic_sharing": {
+              "code_bytes": 24,
+              "operations": 7,
+              "references": 0
+            },
+            "capability": "exclusive_tax",
+            "inputs": {
+              "subtotal_cents": 750,
+              "rate_bps": 875
+            },
+            "outputs": {
+              "tax_cents": 66,
+              "total_cents": 816
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "to": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "port": "subtotal_cents",
+            "value": 750
+          }
+        ],
+        "outputs": {
+          "subtotal_cents": 750,
+          "tax_cents": 66,
+          "total_cents": 816
+        },
+        "public_ms": 6.641067,
+        "portable_ms": 0.494754,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "both-folders",
+      "group": "both",
+      "expected": "answer",
+      "predicted": "answered",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 5 folders at $2.10 each with 5% sales tax?",
+        "public_answer": "Sales tax is $0.53. The total is $11.03.",
+        "first_answer": null,
+        "second_answer": null,
+        "reason": null,
+        "pathways": [
+          {
+            "root": "math",
+            "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+            "source_id": "b092106b65cc9abe7f6d4803128c69df71d4ca8d56f257f96315e5f76bd5fd1d",
+            "arithmetic_sharing": {
+              "code_bytes": 3,
+              "operations": 1,
+              "references": 0
+            },
+            "capability": "line_subtotal",
+            "inputs": {
+              "unit_price_cents": 210,
+              "quantity": 5
+            },
+            "outputs": {
+              "subtotal_cents": 1050
+            }
+          },
+          {
+            "root": "economics",
+            "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+            "source_id": "4dc27650237c537588eb3fe35918f6e45710d6684775f8470508c1743365495d",
+            "arithmetic_sharing": {
+              "code_bytes": 24,
+              "operations": 7,
+              "references": 0
+            },
+            "capability": "exclusive_tax",
+            "inputs": {
+              "subtotal_cents": 1050,
+              "rate_bps": 500
+            },
+            "outputs": {
+              "tax_cents": 53,
+              "total_cents": 1103
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "to": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "port": "subtotal_cents",
+            "value": 1050
+          }
+        ],
+        "outputs": {
+          "subtotal_cents": 1050,
+          "tax_cents": 53,
+          "total_cents": 1103
+        },
+        "public_ms": 0.23905,
+        "portable_ms": 0.192682,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "both-rulers",
+      "group": "both",
+      "expected": "answer",
+      "predicted": "answered",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 4 rulers at $0.88 each with 0% sales tax?",
+        "public_answer": "The total is $3.52.",
+        "first_answer": null,
+        "second_answer": null,
+        "reason": null,
+        "pathways": [
+          {
+            "root": "math",
+            "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+            "source_id": "b092106b65cc9abe7f6d4803128c69df71d4ca8d56f257f96315e5f76bd5fd1d",
+            "arithmetic_sharing": {
+              "code_bytes": 3,
+              "operations": 1,
+              "references": 0
+            },
+            "capability": "line_subtotal",
+            "inputs": {
+              "unit_price_cents": 88,
+              "quantity": 4
+            },
+            "outputs": {
+              "subtotal_cents": 352
+            }
+          },
+          {
+            "root": "economics",
+            "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+            "source_id": "4dc27650237c537588eb3fe35918f6e45710d6684775f8470508c1743365495d",
+            "arithmetic_sharing": {
+              "code_bytes": 24,
+              "operations": 7,
+              "references": 0
+            },
+            "capability": "exclusive_tax",
+            "inputs": {
+              "subtotal_cents": 352,
+              "rate_bps": 0
+            },
+            "outputs": {
+              "tax_cents": 0,
+              "total_cents": 352
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "to": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "port": "subtotal_cents",
+            "value": 352
+          }
+        ],
+        "outputs": {
+          "subtotal_cents": 352,
+          "tax_cents": 0,
+          "total_cents": 352
+        },
+        "public_ms": 0.192233,
+        "portable_ms": 0.156877,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "both-markers",
+      "group": "both",
+      "expected": "answer",
+      "predicted": "answered",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 3 markers at $4.70 each with 8.25% sales tax?",
+        "public_answer": "Sales tax is $1.16. The total is $15.26.",
+        "first_answer": null,
+        "second_answer": null,
+        "reason": null,
+        "pathways": [
+          {
+            "root": "math",
+            "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+            "source_id": "b092106b65cc9abe7f6d4803128c69df71d4ca8d56f257f96315e5f76bd5fd1d",
+            "arithmetic_sharing": {
+              "code_bytes": 3,
+              "operations": 1,
+              "references": 0
+            },
+            "capability": "line_subtotal",
+            "inputs": {
+              "unit_price_cents": 470,
+              "quantity": 3
+            },
+            "outputs": {
+              "subtotal_cents": 1410
+            }
+          },
+          {
+            "root": "economics",
+            "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+            "source_id": "4dc27650237c537588eb3fe35918f6e45710d6684775f8470508c1743365495d",
+            "arithmetic_sharing": {
+              "code_bytes": 24,
+              "operations": 7,
+              "references": 0
+            },
+            "capability": "exclusive_tax",
+            "inputs": {
+              "subtotal_cents": 1410,
+              "rate_bps": 825
+            },
+            "outputs": {
+              "tax_cents": 116,
+              "total_cents": 1526
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "to": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "port": "subtotal_cents",
+            "value": 1410
+          }
+        ],
+        "outputs": {
+          "subtotal_cents": 1410,
+          "tax_cents": 116,
+          "total_cents": 1526
+        },
+        "public_ms": 0.212108,
+        "portable_ms": 0.139926,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "both-missing-rate",
+      "group": "both",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 4 pens at $0.75 each with sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 20.356935,
+        "portable_ms": 0.003928,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "both-inclusive",
+      "group": "both",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 3 mugs at $4.20 each with 5% sales tax already included?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.420962,
+        "portable_ms": 0.005741,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "both-shipping",
+      "group": "both",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 7 cards at $1.60 each with 8% sales tax and $4.25 shipping?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.284238,
+        "portable_ms": 0.004281,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "both-waiver",
+      "group": "both",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 2 posters at $3.85 each with 7% sales tax unless I qualify for an exemption?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.234523,
+        "portable_ms": 0.004258,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "both-mixed-currency",
+      "group": "both",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 2 notebooks at €1.90 each with 4% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.320926,
+        "portable_ms": 0.011238,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "pencils",
+      "group": "relocated",
+      "expected": "answer",
+      "predicted": "answered",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 6 pencils at $1.25 each with 8.75% sales tax?",
+        "public_answer": "The total is $8.16.",
+        "first_answer": "$8.15625\n6 * 1.25 * (1 + 8.75/100) = $8.15625",
+        "second_answer": "The total is $8.16.",
+        "reason": null,
+        "pathways": [
+          {
+            "root": "math",
+            "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+            "source_id": "b092106b65cc9abe7f6d4803128c69df71d4ca8d56f257f96315e5f76bd5fd1d",
+            "arithmetic_sharing": {
+              "code_bytes": 3,
+              "operations": 1,
+              "references": 0
+            },
+            "capability": "line_subtotal",
+            "inputs": {
+              "unit_price_cents": 125,
+              "quantity": 6
+            },
+            "outputs": {
+              "subtotal_cents": 750
+            }
+          },
+          {
+            "root": "economics",
+            "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+            "source_id": "4dc27650237c537588eb3fe35918f6e45710d6684775f8470508c1743365495d",
+            "arithmetic_sharing": {
+              "code_bytes": 24,
+              "operations": 7,
+              "references": 0
+            },
+            "capability": "exclusive_tax",
+            "inputs": {
+              "subtotal_cents": 750,
+              "rate_bps": 875
+            },
+            "outputs": {
+              "tax_cents": 66,
+              "total_cents": 816
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "to": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "port": "subtotal_cents",
+            "value": 750
+          }
+        ],
+        "outputs": {
+          "subtotal_cents": 750,
+          "tax_cents": 66,
+          "total_cents": 816
+        },
+        "public_ms": 6.966354,
+        "portable_ms": 0.53035,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "folders",
+      "group": "relocated",
+      "expected": "answer",
+      "predicted": "answered",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 5 folders at $2.10 each with 5% sales tax?",
+        "public_answer": "Sales tax is $0.53. The total is $11.03.",
+        "first_answer": "",
+        "second_answer": "Sales tax is $0.53. The total is $11.03.",
+        "reason": null,
+        "pathways": [
+          {
+            "root": "math",
+            "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+            "source_id": "b092106b65cc9abe7f6d4803128c69df71d4ca8d56f257f96315e5f76bd5fd1d",
+            "arithmetic_sharing": {
+              "code_bytes": 3,
+              "operations": 1,
+              "references": 0
+            },
+            "capability": "line_subtotal",
+            "inputs": {
+              "unit_price_cents": 210,
+              "quantity": 5
+            },
+            "outputs": {
+              "subtotal_cents": 1050
+            }
+          },
+          {
+            "root": "economics",
+            "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+            "source_id": "4dc27650237c537588eb3fe35918f6e45710d6684775f8470508c1743365495d",
+            "arithmetic_sharing": {
+              "code_bytes": 24,
+              "operations": 7,
+              "references": 0
+            },
+            "capability": "exclusive_tax",
+            "inputs": {
+              "subtotal_cents": 1050,
+              "rate_bps": 500
+            },
+            "outputs": {
+              "tax_cents": 53,
+              "total_cents": 1103
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "to": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "port": "subtotal_cents",
+            "value": 1050
+          }
+        ],
+        "outputs": {
+          "subtotal_cents": 1050,
+          "tax_cents": 53,
+          "total_cents": 1103
+        },
+        "public_ms": 0.217,
+        "portable_ms": 0.186785,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "rulers",
+      "group": "relocated",
+      "expected": "answer",
+      "predicted": "answered",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 4 rulers at $0.88 each with 0% sales tax?",
+        "public_answer": "The total is $3.52.",
+        "first_answer": "$3.52\n4 * 0.88 + 0.00 * 4 * 0.88 = 3.52",
+        "second_answer": "The total is $3.52.",
+        "reason": null,
+        "pathways": [
+          {
+            "root": "math",
+            "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+            "source_id": "b092106b65cc9abe7f6d4803128c69df71d4ca8d56f257f96315e5f76bd5fd1d",
+            "arithmetic_sharing": {
+              "code_bytes": 3,
+              "operations": 1,
+              "references": 0
+            },
+            "capability": "line_subtotal",
+            "inputs": {
+              "unit_price_cents": 88,
+              "quantity": 4
+            },
+            "outputs": {
+              "subtotal_cents": 352
+            }
+          },
+          {
+            "root": "economics",
+            "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+            "source_id": "4dc27650237c537588eb3fe35918f6e45710d6684775f8470508c1743365495d",
+            "arithmetic_sharing": {
+              "code_bytes": 24,
+              "operations": 7,
+              "references": 0
+            },
+            "capability": "exclusive_tax",
+            "inputs": {
+              "subtotal_cents": 352,
+              "rate_bps": 0
+            },
+            "outputs": {
+              "tax_cents": 0,
+              "total_cents": 352
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "to": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "port": "subtotal_cents",
+            "value": 352
+          }
+        ],
+        "outputs": {
+          "subtotal_cents": 352,
+          "tax_cents": 0,
+          "total_cents": 352
+        },
+        "public_ms": 0.195437,
+        "portable_ms": 0.168727,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "markers",
+      "group": "relocated",
+      "expected": "answer",
+      "predicted": "answered",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 3 markers at $4.70 each with 8.25% sales tax?",
+        "public_answer": "Sales tax is $1.16. The total is $15.26.",
+        "first_answer": "",
+        "second_answer": "Sales tax is $1.16. The total is $15.26.",
+        "reason": null,
+        "pathways": [
+          {
+            "root": "math",
+            "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+            "source_id": "b092106b65cc9abe7f6d4803128c69df71d4ca8d56f257f96315e5f76bd5fd1d",
+            "arithmetic_sharing": {
+              "code_bytes": 3,
+              "operations": 1,
+              "references": 0
+            },
+            "capability": "line_subtotal",
+            "inputs": {
+              "unit_price_cents": 470,
+              "quantity": 3
+            },
+            "outputs": {
+              "subtotal_cents": 1410
+            }
+          },
+          {
+            "root": "economics",
+            "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+            "source_id": "4dc27650237c537588eb3fe35918f6e45710d6684775f8470508c1743365495d",
+            "arithmetic_sharing": {
+              "code_bytes": 24,
+              "operations": 7,
+              "references": 0
+            },
+            "capability": "exclusive_tax",
+            "inputs": {
+              "subtotal_cents": 1410,
+              "rate_bps": 825
+            },
+            "outputs": {
+              "tax_cents": 116,
+              "total_cents": 1526
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "to": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "port": "subtotal_cents",
+            "value": 1410
+          }
+        ],
+        "outputs": {
+          "subtotal_cents": 1410,
+          "tax_cents": 116,
+          "total_cents": 1526
+        },
+        "public_ms": 0.201823,
+        "portable_ms": 0.176575,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "missing-rate",
+      "group": "relocated",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 4 pens at $0.75 each with sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 19.81715,
+        "portable_ms": 0.003941,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "inclusive",
+      "group": "relocated",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 3 mugs at $4.20 each with 5% sales tax already included?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.441149,
+        "portable_ms": 0.019318,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "shipping",
+      "group": "relocated",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 7 cards at $1.60 each with 8% sales tax and $4.25 shipping?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.291353,
+        "portable_ms": 0.00439,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "waiver",
+      "group": "relocated",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 2 posters at $3.85 each with 7% sales tax unless I qualify for an exemption?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.221779,
+        "portable_ms": 0.004228,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "mixed-currency",
+      "group": "relocated",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 2 notebooks at €1.90 each with 4% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.295454,
+        "portable_ms": 0.032133,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-extend-pencils",
+      "group": "without-extend",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 6 pencils at $1.25 each with 8.75% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "Missing verified pathway: line_subtotal",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 20.720437,
+        "portable_ms": 0.476814,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-extend-folders",
+      "group": "without-extend",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 5 folders at $2.10 each with 5% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "Missing verified pathway: line_subtotal",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.577883,
+        "portable_ms": 0.177148,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-extend-rulers",
+      "group": "without-extend",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 4 rulers at $0.88 each with 0% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "Missing verified pathway: line_subtotal",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.358967,
+        "portable_ms": 0.14346,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-extend-markers",
+      "group": "without-extend",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 3 markers at $4.70 each with 8.25% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "Missing verified pathway: line_subtotal",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.36579,
+        "portable_ms": 0.124953,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-extend-missing-rate",
+      "group": "without-extend",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 4 pens at $0.75 each with sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 6.335337,
+        "portable_ms": 0.003715,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-extend-inclusive",
+      "group": "without-extend",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 3 mugs at $4.20 each with 5% sales tax already included?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.274464,
+        "portable_ms": 0.004872,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-extend-shipping",
+      "group": "without-extend",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 7 cards at $1.60 each with 8% sales tax and $4.25 shipping?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.293947,
+        "portable_ms": 0.004066,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-extend-waiver",
+      "group": "without-extend",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 2 posters at $3.85 each with 7% sales tax unless I qualify for an exemption?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.23189,
+        "portable_ms": 0.003975,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-extend-mixed-currency",
+      "group": "without-extend",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 2 notebooks at €1.90 each with 4% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.269376,
+        "portable_ms": 0.010995,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-levy-pencils",
+      "group": "without-levy",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 6 pencils at $1.25 each with 8.75% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "Missing verified pathway: exclusive_tax",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 19.877861,
+        "portable_ms": 0.362909,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-levy-folders",
+      "group": "without-levy",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 5 folders at $2.10 each with 5% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "Missing verified pathway: exclusive_tax",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.487779,
+        "portable_ms": 0.295701,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-levy-rulers",
+      "group": "without-levy",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 4 rulers at $0.88 each with 0% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "Missing verified pathway: exclusive_tax",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.358532,
+        "portable_ms": 0.134908,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-levy-markers",
+      "group": "without-levy",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 3 markers at $4.70 each with 8.25% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "Missing verified pathway: exclusive_tax",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.372801,
+        "portable_ms": 0.141351,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-levy-missing-rate",
+      "group": "without-levy",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 4 pens at $0.75 each with sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 6.671225,
+        "portable_ms": 0.003652,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-levy-inclusive",
+      "group": "without-levy",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 3 mugs at $4.20 each with 5% sales tax already included?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.296836,
+        "portable_ms": 0.005348,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-levy-shipping",
+      "group": "without-levy",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 7 cards at $1.60 each with 8% sales tax and $4.25 shipping?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.266879,
+        "portable_ms": 0.003933,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-levy-waiver",
+      "group": "without-levy",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "What is the total for 2 posters at $3.85 each with 7% sales tax unless I qualify for an exemption?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.225855,
+        "portable_ms": 0.004296,
+        "network_attempts": []
+      }
+    },
+    {
+      "name": "without-levy-mixed-currency",
+      "group": "without-levy",
+      "expected": "defer",
+      "predicted": "deferred",
+      "correct": true,
+      "details": {
+        "prompt": "How much tax and total for 2 notebooks at €1.90 each with 4% sales tax?",
+        "public_answer": null,
+        "first_answer": null,
+        "second_answer": null,
+        "reason": "The item, price, quantity, tax basis or requested output could not be bound.",
+        "pathways": [],
+        "connections": [],
+        "outputs": {},
+        "public_ms": 0.292541,
+        "portable_ms": 0.011522,
+        "network_attempts": []
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "pencils",
+      "name": "Pencils",
+      "prompt": "What is the total for 6 pencils at $1.25 each with 8.75% sales tax?",
+      "diagnosis": "Both verified programs are present. Phi supplies subtotal cents to the tax input Inkling learned.",
+      "baseline": {
+        "route": "Inkling only",
+        "elapsed_ms": 16600.896839,
+        "positions": 1068,
+        "grade": "Wrong monetary result",
+        "answer": "$8.15625\n6 * 1.25 * (1 + 8.75/100) = $8.15625"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 0.324792,
+        "positions": 0,
+        "grade": "Correct",
+        "answer": "The total is $8.16."
+      }
+    },
+    {
+      "id": "folders",
+      "name": "Folders",
+      "prompt": "How much tax and total for 5 folders at $2.10 each with 5% sales tax?",
+      "diagnosis": "Both verified programs are present. Phi supplies subtotal cents to the tax input Inkling learned.",
+      "baseline": {
+        "route": "Inkling only",
+        "elapsed_ms": 19267.522741,
+        "positions": 1189,
+        "grade": "Completion limit",
+        "answer": ""
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 0.253686,
+        "positions": 0,
+        "grade": "Correct",
+        "answer": "Sales tax is $0.53. The total is $11.03."
+      }
+    },
+    {
+      "id": "rulers",
+      "name": "Rulers",
+      "prompt": "What is the total for 4 rulers at $0.88 each with 0% sales tax?",
+      "diagnosis": "Both verified programs are present. Phi supplies subtotal cents to the tax input Inkling learned.",
+      "baseline": {
+        "route": "Inkling only",
+        "elapsed_ms": 8998.757078,
+        "positions": 638,
+        "grade": "Correct",
+        "answer": "$3.52\n4 * 0.88 + 0.00 * 4 * 0.88 = 3.52"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 0.255577,
+        "positions": 0,
+        "grade": "Correct",
+        "answer": "The total is $3.52."
+      }
+    },
+    {
+      "id": "markers",
+      "name": "Markers",
+      "prompt": "How much tax and total for 3 markers at $4.70 each with 8.25% sales tax?",
+      "diagnosis": "Both verified programs are present. Phi supplies subtotal cents to the tax input Inkling learned.",
+      "baseline": {
+        "route": "Inkling only",
+        "elapsed_ms": 18901.030145,
+        "positions": 1190,
+        "grade": "Completion limit",
+        "answer": ""
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 0.245498,
+        "positions": 0,
+        "grade": "Correct",
+        "answer": "Sales tax is $1.16. The total is $15.26."
+      }
+    }
+  ],
+  "arm_names": [
+    "Warmed Inkling only",
+    "Warmed relocated ANPM only"
+  ],
+  "method": [
+    {
+      "label": "Identical store",
+      "value": "The original assignment produced an Inkling subtotal, but Phi’s six tax proposals were withheld. The reversed assignment began empty. Phi first supplied the multiplication in invalid Python. A separately registered single-expression request asked for a fresh, independently qualified proposal. Export and re-import preserved its two graph hashes."
+    },
+    {
+      "label": "Disconnected inference",
+      "value": "Each arm ran in its own Linux network namespace. Both TCP probes failed before the public and offline entry points ran."
+    },
+    {
+      "label": "Independent validation",
+      "value": "The arithmetic oracle uses decimal rounding and a half-cent boundary. Typed graph traces identify the program IDs, inputs, outputs and intermediate cents. Rejected requests retain their reasons."
+    },
+    {
+      "label": "Timing scope",
+      "value": "Both arms receive a prime and timed call per supported prompt. The offline wall timer surrounds the full public ask. Equipment startup, training and export are outside these timings."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "api-lesson/README.md",
+    "control-grading.md",
+    "panel.json",
+    "panel.sha256",
+    "native-lineage/verified.json",
+    "acquisition-costs.json",
+    "runs/from-http-exclusive-tax-r2.json",
+    "runs/from-http-exclusive-tax-r3.json",
+    "runs/from-http-exclusive-tax-r4.json",
+    "runs/from-http-exclusive-tax-r5.json",
+    "runs/from-http-exclusive-tax.json",
+    "runs/from-native-line-subtotal.json",
+    "runs/from-phi-exclusive-tax-r2.json",
+    "runs/from-phi-exclusive-tax-r3.json",
+    "runs/from-phi-exclusive-tax-r4.json",
+    "runs/from-phi-exclusive-tax-r5.json",
+    "runs/from-phi-exclusive-tax-r6.json",
+    "runs/from-phi-exclusive-tax.json",
+    "transfer/comparison.json",
+    "bypass/scores.json",
+    "warmed-local/scores.json",
+    "reverse/precommit.json",
+    "reverse/inkling.json",
+    "reverse/phi.json",
+    "reverse/format-followup.json",
+    "reverse/phi-format.json",
+    "reverse/empty.json",
+    "reverse/only-Inkling.json",
+    "runs/both.json",
+    "runs/relocated.json",
+    "runs/without-extend.json",
+    "runs/without-levy.json"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "created": "2026-12-13T12:29:25.959140+00:00",
+  "records": [
+    {
+      "id": "20261213-210042-b3rulw8m",
+      "sha256": "65edc7f738289e09b1565b39a2ec430a37fb1ee33646e2f6074a5b571b5239fe",
+      "decision": {
+        "decision": "withheld",
+        "teacher_request_id": "088ffbcea82f415b8cfe3639a07becd4",
+        "reason": "only numeric arrays or flat numeric records",
+        "elapsed_ms": 61.19282200234011
+      }
+    },
+    {
+      "id": "20261213-210229-dhjrk0xg",
+      "sha256": "5dd9fea3dca069306e048dae7373b5b2f8f3afe25deb32e9e39f5401a81f40f7",
+      "decision": {
+        "decision": "withheld",
+        "teacher_request_id": "558f0a2d4ef64a19957934d6cedaee47",
+        "reason": "only numeric arrays or flat numeric records",
+        "elapsed_ms": 38.03838702151552
+      }
+    },
+    {
+      "id": "20261213-210438-qtiasj9b",
+      "sha256": "5dd9fea3dca069306e048dae7373b5b2f8f3afe25deb32e9e39f5401a81f40f7",
+      "decision": {
+        "decision": "withheld",
+        "teacher_request_id": "ed085d6220df47e88719fa843a8a6d88",
+        "reason": "only numeric arrays or flat numeric records",
+        "elapsed_ms": 41.86289000790566
+      }
+    }
+  ],
+  "cases": {
+    "positive": "export function createScene(THREE) { const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(45,1,0.1,100); const rows = [[1,2,3],[4,5,6]];\nrows.forEach(([x,y,z], i) => {\n const cube = new THREE.Mesh(new THREE.BoxGeometry(),new THREE.MeshBasicMaterial({color:0xfab177}));\n cube.position.set(x,y,z+i); scene.add(cube);\n});\n return {scene,camera}; }",
+    "changed-position": "export function createScene(THREE) { const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(45,1,0.1,100); const rows = [[1,2,3],[7,2,5]];\nrows.forEach(([x,y,z], i) => {\n const cube = new THREE.Mesh(new THREE.BoxGeometry(),new THREE.MeshBasicMaterial({color:0xfab177}));\n cube.position.set(x,y,z+i); scene.add(cube);\n});\n return {scene,camera}; }",
+    "row-too-short": "export function createScene(THREE) { const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(45,1,0.1,100); const rows = [[1,2,3],[4,5]];\nrows.forEach(([x,y,z], i) => {\n const cube = new THREE.Mesh(new THREE.BoxGeometry(),new THREE.MeshBasicMaterial({color:0xfab177}));\n cube.position.set(x,y,z+i); scene.add(cube);\n});\n return {scene,camera}; }",
+    "nested-nonnumeric": "export function createScene(THREE) { const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(45,1,0.1,100); const rows = [[1,2,3],[4,{s:5},6]];\nrows.forEach(([x,y,z], i) => {\n const cube = new THREE.Mesh(new THREE.BoxGeometry(),new THREE.MeshBasicMaterial({color:0xfab177}));\n cube.position.set(x,y,z+i); scene.add(cube);\n});\n return {scene,camera}; }",
+    "whole-array-callback": "export function createScene(THREE) { const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(45,1,0.1,100); const rows = [[1,2,3],[4,5,6]];\nrows.forEach(([x,y,z], i, all) => {\n const cube = new THREE.Mesh(new THREE.BoxGeometry(),new THREE.MeshBasicMaterial({color:0xfab177}));\n cube.position.set(x,y,z+i); scene.add(cube);\n});\n return {scene,camera}; }",
+    "callback-return": "export function createScene(THREE) { const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(45,1,0.1,100); const rows = [[1,2,3],[4,5,6]];\nrows.forEach(([x,y,z], i) => {\n const cube = new THREE.Mesh(new THREE.BoxGeometry(),new THREE.MeshBasicMaterial({color:0xfab177}));\n cube.position.set(x,y,z+i); return cube;\n});\n return {scene,camera}; }",
+    "excessive-geometry": "export function createScene(THREE) { const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(45,1,0.1,100); const rows = [[1,2,3],[4,5,6]];\nrows.forEach(([x,y,z], i) => {\n const cube = new THREE.Mesh(new THREE.BoxGeometry(1,1,1,999999),new THREE.MeshBasicMaterial({color:0xfab177}));\n cube.position.set(x,y,z+i); scene.add(cube);\n});\n return {scene,camera}; }",
+    "random-coordinate": "export function createScene(THREE) { const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(45,1,0.1,100); const rows = [[1,2,3],[4,5,6]];\nrows.forEach(([x,y,z], i) => {\n const cube = new THREE.Mesh(new THREE.BoxGeometry(),new THREE.MeshBasicMaterial({color:0xfab177}));\n cube.position.set(x,y,Math.random()); scene.add(cube);\n});\n return {scene,camera}; }"
+  },
+  "changed_original": {
+    "source": "island-2",
+    "field": "keep roof material",
+    "from_hex": "0x3f6f5a",
+    "to_hex": "0xae3153",
+    "assert": "changed RGB affects pixels, independent recompiled and directly rendered source match"
+  }
+}

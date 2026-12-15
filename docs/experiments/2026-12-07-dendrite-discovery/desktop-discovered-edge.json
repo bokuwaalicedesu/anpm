@@ -1,0 +1,213 @@
+{
+  "question": "A reservoir held 200 litres and lost 10 percent. How much was lost? || A tank held 200 litres and increased by 10 percent. What is the new volume?",
+  "route": "ANPM only",
+  "elapsed_ms": 1.2328140437602997,
+  "trace_export_ms": 3.458533901721239,
+  "request_id": "386522d4e394415ab552cdb1648130f3",
+  "answer": "1. 20 litres\n2. 220 litres",
+  "inkling_positions": 0,
+  "trace": {
+    "questions": [
+      "A reservoir held 200 litres and lost 10 percent. How much was lost?",
+      "A tank held 200 litres and increased by 10 percent. What is the new volume?"
+    ],
+    "answer": "1. 20 litres\n2. 220 litres",
+    "visits": [
+      {
+        "contract": {
+          "domain": "percentage_change",
+          "policy": "percentage-equation-v1",
+          "bank": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+          "operation": "increased_final",
+          "format": "worked_value",
+          "arguments": [
+            "base quantity",
+            "percent rate",
+            "unit"
+          ],
+          "graph_schema": "anpm.expression-dag.v1"
+        },
+        "contract_id": "860eb364bbc7a497a66231b78bf17dd4aa377284f23d184dfbad2c5574b86622",
+        "question_number": 2,
+        "nodes": [
+          {
+            "node": 0,
+            "node_id": "860eb364bbc7a497a66231b78bf17dd4aa377284f23d184dfbad2c5574b86622/0",
+            "operation": "base",
+            "operand_nodes": [],
+            "input_value": [],
+            "output_value": "200",
+            "candidate_only": false,
+            "question_number": 2,
+            "execution": "evaluated"
+          },
+          {
+            "node": 1,
+            "node_id": "860eb364bbc7a497a66231b78bf17dd4aa377284f23d184dfbad2c5574b86622/1",
+            "operation": "rate",
+            "operand_nodes": [],
+            "input_value": [],
+            "output_value": "10",
+            "candidate_only": false,
+            "question_number": 2,
+            "execution": "evaluated"
+          },
+          {
+            "node": 2,
+            "node_id": "860eb364bbc7a497a66231b78bf17dd4aa377284f23d184dfbad2c5574b86622/2",
+            "operation": "constant",
+            "operand_nodes": [],
+            "input_value": [],
+            "output_value": "100",
+            "candidate_only": false,
+            "question_number": 2,
+            "execution": "evaluated"
+          },
+          {
+            "node": 3,
+            "node_id": "860eb364bbc7a497a66231b78bf17dd4aa377284f23d184dfbad2c5574b86622/3",
+            "operation": "divide",
+            "operand_nodes": [
+              1,
+              2
+            ],
+            "input_value": [
+              "10",
+              "100"
+            ],
+            "output_value": "0.1",
+            "candidate_only": false,
+            "question_number": 2,
+            "execution": "evaluated"
+          },
+          {
+            "node": 4,
+            "node_id": "860eb364bbc7a497a66231b78bf17dd4aa377284f23d184dfbad2c5574b86622/4",
+            "operation": "multiply",
+            "operand_nodes": [
+              0,
+              3
+            ],
+            "input_value": [
+              "200",
+              "0.1"
+            ],
+            "output_value": "20",
+            "candidate_only": false,
+            "question_number": 2,
+            "execution": "evaluated"
+          },
+          {
+            "node": 5,
+            "node_id": "860eb364bbc7a497a66231b78bf17dd4aa377284f23d184dfbad2c5574b86622/5",
+            "operation": "add",
+            "operand_nodes": [
+              0,
+              4
+            ],
+            "input_value": [
+              "200",
+              "20"
+            ],
+            "output_value": "220",
+            "candidate_only": false,
+            "question_number": 2,
+            "execution": "evaluated"
+          }
+        ],
+        "operations": 3,
+        "bindings": {
+          "base": "200",
+          "rate": "10",
+          "unit": "litres",
+          "operation": "increased_final"
+        }
+      },
+      {
+        "contract": {
+          "domain": "percentage_change",
+          "policy": "percentage-equation-v1",
+          "bank": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+          "operation": "amount_lost",
+          "format": "worked_value",
+          "arguments": [
+            "base quantity",
+            "percent rate",
+            "unit"
+          ],
+          "graph_schema": "anpm.expression-dag.v1"
+        },
+        "contract_id": "b646498047caef5a9a9e160a4707ff988ad2cd40b18fcee76a4fe93360ad38f5",
+        "question_number": 1,
+        "nodes": [
+          {
+            "node": 4,
+            "node_id": "b646498047caef5a9a9e160a4707ff988ad2cd40b18fcee76a4fe93360ad38f5/4",
+            "operation": "multiply",
+            "operand_nodes": [
+              0,
+              3
+            ],
+            "input_value": [
+              "20"
+            ],
+            "output_value": "20",
+            "candidate_only": false,
+            "question_number": 1,
+            "execution": "received"
+          }
+        ],
+        "operations": 0,
+        "bindings": {
+          "base": "200",
+          "rate": "10",
+          "unit": "litres",
+          "operation": "amount_lost"
+        }
+      }
+    ],
+    "numeric_transfers": [
+      {
+        "parent": "860eb364bbc7a497a66231b78bf17dd4aa377284f23d184dfbad2c5574b86622",
+        "target": "b646498047caef5a9a9e160a4707ff988ad2cd40b18fcee76a4fe93360ad38f5",
+        "role": "expr.v1.4.4.ea917b2deb2d9baade22e933d3bb7705144fd2ddc32578b9c1960273e62631f8",
+        "source_node": 4,
+        "target_node": 4,
+        "source_id": "860eb364bbc7a497a66231b78bf17dd4aa377284f23d184dfbad2c5574b86622/4",
+        "target_id": "b646498047caef5a9a9e160a4707ff988ad2cd40b18fcee76a4fe93360ad38f5/4",
+        "value": "20",
+        "unit": "litres"
+      }
+    ],
+    "schedule": [
+      2,
+      1
+    ]
+  },
+  "clicked": [
+    391,
+    272
+  ],
+  "inspector": "Sending port\nTotal after increase  /  Multiply  (node 4)\n\nReceiving port\nAmount lost  /  Multiply  (node 4)\n\nShared calculation\nmultiply · recovered from matching typed operations and operand structure in both admitted graphs.\n\nConnection status\nUsed by the latest accepted request\n\nCarried value\n20 litres\n\nValue binding\nObserved common expression result delivered to the linked operation\n\nChild contract\nConsumes base,rate and returns quantity.\n\nConnection registration\nRecovered from a validated reference in the selected ANPM store.",
+  "source": "/home/david/.local/state/anpm/pathways",
+  "checkpoint_digests": {
+    "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754.apm": "6c46df89e9222371fba8b467e4a75aa24b2635304515f6a4f829428c9daa91ee",
+    "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867.apm": "db80f5949ad5581f05908504203bf2f9f6cc1a0f862911cf62f340c738f896f6",
+    "7dd0c92acdd6b14c890597a07c3cd1ff188b3f2ca188a4360ab3f7659c890b8a.apm": "0dd205bb921ac65f76ef30983b0bbc4f1f26536229f45e6233c15d6a532a00d9",
+    "860eb364bbc7a497a66231b78bf17dd4aa377284f23d184dfbad2c5574b86622.apm": "3299b8d84ce7d61bce490b83f3e0e1642eb64d0f2376a9159be85a4332744a43",
+    "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2.apm": "2e722ffb9df02248fc2848a427a1775153707ee187db658ab21ef55b1d526e4f",
+    "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b.apm": "90f329241dea909f9a9c142661ec6778347200c7a5c49cd7e25e066c4d9d0aab",
+    "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583.apm": "07d36cde17ad6b7c106df416e8f37cea64a1e66863e1ebeab055b7cab67d8874",
+    "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9.apm": "36095c121d182773017da2cd3ab0c20fc84927c19bea6adc3c6d142017cc0f03",
+    "b060fe9bfc1a4ccd3b07afebeabd0702f3f13eafbbcea5710260e98ce7c950cd.apm": "fe60f2b3a830f6a80d300e73b2a6e0fd91fa54cd377ca680c32c8933a54d1206",
+    "a6d88030352e536fc252f1ed7cc3cb85f67c010e78358bc86e7b0b5d70e04aaf.apm": "882f2b575872fddfd748b378f2d829dd628e4609f75b2a6060262cc642539316",
+    "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c.apm": "c95ec3bd76ce071a4cbe18d5250218174670b6d7f5ccdd8215a72c0af4188379",
+    "b646498047caef5a9a9e160a4707ff988ad2cd40b18fcee76a4fe93360ad38f5.apm": "aa87e4b3d443c2d7698cbb7a258acb81ae53973868e73bc42c6b70aec068fb09",
+    "context-links/30734074f46b067954572ad20cc4af63c1b0d8393f2b7a51498ac0214fad3558.acl": "30734074f46b067954572ad20cc4af63c1b0d8393f2b7a51498ac0214fad3558",
+    "context-links/7957bf70031aa7334ebd4b7ba793003f358b5348746ee5b6658cfe75d778f43a.acl": "7957bf70031aa7334ebd4b7ba793003f358b5348746ee5b6658cfe75d778f43a",
+    "context-links/eca0cbcddcabb2742bca74443963ac03d74f2360b3923c125c1c766f8536f0c9.acl": "eca0cbcddcabb2742bca74443963ac03d74f2360b3923c125c1c766f8536f0c9",
+    "context-links/1be1cd893521c19787b88134525fd1dcfc7e182e8a8aad14aa1cb33c9156b951.acl": "1be1cd893521c19787b88134525fd1dcfc7e182e8a8aad14aa1cb33c9156b951",
+    "context-links/e8dbfdd725bf42b66ac7e2563f88aeffa180ae77ec57eb3bfda130e2d5051296.acl": "e8dbfdd725bf42b66ac7e2563f88aeffa180ae77ec57eb3bfda130e2d5051296",
+    "context-links/b7f7d89bfeecb78c29c8c0ec3239231adf545fef625762bc6a7d4ad37e44c8f2.acl": "b7f7d89bfeecb78c29c8c0ec3239231adf545fef625762bc6a7d4ad37e44c8f2"
+  }
+}

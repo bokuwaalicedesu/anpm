@@ -1,0 +1,1853 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "event-reader-update",
+  "title": "Fresh phrasing after teaching",
+  "description": "How does the reader handle changed names, recombinations and independently written wording?",
+  "overview": {
+    "layout": "event_scope",
+    "answer_order": "answer_first",
+    "purpose": "How does the reader handle changed names, recombinations and independently written wording?",
+    "architecture": "Teacher-verified wording extensions connect to a persistent reader for placing and round.",
+    "baseline": "The existing race reader from study 37.",
+    "candidate": "The same reader with independently stored, verified wording.",
+    "method": "The application reopened the candidate and ran each prompt in a fresh conversation. Both evaluation runs used a disconnected network namespace and zero teacher positions.",
+    "result": "Recombined wording   0/6 → 6/6    ·    Independent free wording   0/6 → 0/6    ·    New controls   6/6 → 6/6",
+    "limits": "Matched timings are individual offline requests. The controls measure deferral."
+  },
+  "arm_names": [
+    "Published reader",
+    "After fallback teaching"
+  ],
+  "cases": [
+    {
+      "name": "F01",
+      "title": "Which runner won the race?\nMabel came in second and Axel came in first.",
+      "group": "Recombined wording",
+      "correct": true,
+      "predicted": "Axel",
+      "expected": "Name the participant occupying the requested position.",
+      "outcome": "Named result",
+      "route_explanation": "Two distinct positions belong to this stage.",
+      "details": {
+        "case_id": "F01",
+        "prompt": "Which runner won the race?\nMabel came in second and Axel came in first.",
+        "observed": "answer",
+        "event_evidence": {
+          "outcome": "answer",
+          "requested_rank": 1,
+          "requested_scope": "event",
+          "observed_scope": "event",
+          "question": "which runner won the race",
+          "facts": [
+            {
+              "actor": "Mabel",
+              "span": [
+                27,
+                32
+              ],
+              "rank": 2,
+              "scope": "event",
+              "markers": [],
+              "evidence_span": [
+                27,
+                47
+              ],
+              "predicate": "came in second",
+              "sentence": 0
+            },
+            {
+              "actor": "Axel",
+              "span": [
+                52,
+                56
+              ],
+              "rank": 1,
+              "scope": "event",
+              "markers": [],
+              "evidence_span": [
+                52,
+                70
+              ],
+              "predicate": "came in first",
+              "sentence": 0
+            }
+          ],
+          "actors": [
+            "Mabel",
+            "Axel"
+          ],
+          "reason": "Two distinct positions belong to this stage.",
+          "selected_span": [
+            52,
+            56
+          ],
+          "value": "Axel",
+          "event_groups": [
+            {
+              "stage": "event",
+              "members": [
+                [
+                  27,
+                  32
+                ],
+                [
+                  52,
+                  56
+                ]
+              ],
+              "evidence": "same sentence with compatible result clauses"
+            }
+          ],
+          "scope_markers": [],
+          "answer": "Axel",
+          "reader_contract_id": "2d822b05bb77efbbddf4251ac20e59301004c19422858d22b8515ead09b739d5",
+          "graph_contract_id": "72e71ab1c7bb715f33c7367cca0bf00232f512db6873d5e077450c78aacf2733",
+          "active_language_extensions": [
+            "13ec59ea990cad0cadfc38027bf51bc2f89ba2f808d63bc1a751aaa90a966337",
+            "31d6acfb00c0fd1925262aa2170f79fc83bfc9c4cbefcfbe764a0d384f3a6f32",
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8",
+            "e767d03fcc0fde8340f00524c3928417d29215fd1ad18a8a5729ec6a5e8c3c50"
+          ],
+          "used_language_extensions": [
+            "31d6acfb00c0fd1925262aa2170f79fc83bfc9c4cbefcfbe764a0d384f3a6f32",
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8",
+            "e767d03fcc0fde8340f00524c3928417d29215fd1ad18a8a5729ec6a5e8c3c50"
+          ],
+          "used_language_forms": {
+            "31d6acfb00c0fd1925262aa2170f79fc83bfc9c4cbefcfbe764a0d384f3a6f32": {
+              "q": [
+                "which runner won the race"
+              ]
+            },
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8": {
+              "pred": [
+                "came in second"
+              ]
+            },
+            "e767d03fcc0fde8340f00524c3928417d29215fd1ad18a8a5729ec6a5e8c3c50": {
+              "pred": [
+                "came in first"
+              ]
+            }
+          }
+        },
+        "elapsed_ms": 36.14957499667071,
+        "before_ms": 63.94345601438545,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Two distinct positions belong to this stage.",
+        "grounding_checks": {
+          "roles": true,
+          "source_spans": true,
+          "stage": true,
+          "selection": true,
+          "outcome": true,
+          "rank": true,
+          "links": true,
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "F02",
+      "title": "In the final, Sven came in second and Cleo took first place. Who finished second in the final?",
+      "group": "Recombined wording",
+      "correct": true,
+      "predicted": "Sven",
+      "expected": "Name the participant occupying the requested position.",
+      "outcome": "Named result",
+      "route_explanation": "Two distinct positions belong to this stage.",
+      "details": {
+        "case_id": "F02",
+        "prompt": "In the final, Sven came in second and Cleo took first place. Who finished second in the final?",
+        "observed": "answer",
+        "event_evidence": {
+          "outcome": "answer",
+          "requested_rank": 2,
+          "requested_scope": "final",
+          "observed_scope": "final",
+          "question": "who finished second in the final",
+          "facts": [
+            {
+              "actor": "Sven",
+              "span": [
+                14,
+                18
+              ],
+              "rank": 2,
+              "scope": "final",
+              "markers": [
+                {
+                  "phrase": "in the final",
+                  "scope": "final",
+                  "span": [
+                    0,
+                    12
+                  ]
+                }
+              ],
+              "evidence_span": [
+                14,
+                33
+              ],
+              "predicate": "came in second",
+              "sentence": 0
+            },
+            {
+              "actor": "Cleo",
+              "span": [
+                38,
+                42
+              ],
+              "rank": 1,
+              "scope": "final",
+              "markers": [
+                {
+                  "phrase": "in the final",
+                  "scope": "final",
+                  "span": [
+                    0,
+                    12
+                  ]
+                }
+              ],
+              "evidence_span": [
+                38,
+                59
+              ],
+              "predicate": "took first place",
+              "sentence": 0
+            }
+          ],
+          "actors": [
+            "Sven",
+            "Cleo"
+          ],
+          "reason": "Two distinct positions belong to this stage.",
+          "selected_span": [
+            14,
+            18
+          ],
+          "value": "Sven",
+          "event_groups": [
+            {
+              "stage": "final",
+              "members": [
+                [
+                  14,
+                  18
+                ],
+                [
+                  38,
+                  42
+                ]
+              ],
+              "evidence": "same sentence with compatible result clauses"
+            }
+          ],
+          "scope_markers": [
+            {
+              "phrase": "in the final",
+              "scope": "final",
+              "span": [
+                0,
+                12
+              ]
+            },
+            {
+              "phrase": "in the final",
+              "scope": "final",
+              "span": [
+                0,
+                12
+              ]
+            }
+          ],
+          "answer": "Sven",
+          "reader_contract_id": "2d822b05bb77efbbddf4251ac20e59301004c19422858d22b8515ead09b739d5",
+          "graph_contract_id": "72e71ab1c7bb715f33c7367cca0bf00232f512db6873d5e077450c78aacf2733",
+          "active_language_extensions": [
+            "13ec59ea990cad0cadfc38027bf51bc2f89ba2f808d63bc1a751aaa90a966337",
+            "31d6acfb00c0fd1925262aa2170f79fc83bfc9c4cbefcfbe764a0d384f3a6f32",
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8",
+            "e767d03fcc0fde8340f00524c3928417d29215fd1ad18a8a5729ec6a5e8c3c50"
+          ],
+          "used_language_extensions": [
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8"
+          ],
+          "used_language_forms": {
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8": {
+              "pred": [
+                "came in second"
+              ]
+            }
+          }
+        },
+        "elapsed_ms": 1.188251015264541,
+        "before_ms": 8.437892014626414,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Two distinct positions belong to this stage.",
+        "grounding_checks": {
+          "roles": true,
+          "source_spans": true,
+          "stage": true,
+          "selection": true,
+          "outcome": true,
+          "rank": true,
+          "links": true,
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "F03",
+      "title": "Who came first in qualifying? During qualifying, Faisal came in second and Vera came in first.",
+      "group": "Recombined wording",
+      "correct": true,
+      "predicted": "Vera",
+      "expected": "Name the participant occupying the requested position.",
+      "outcome": "Named result",
+      "route_explanation": "Two distinct positions belong to this stage.",
+      "details": {
+        "case_id": "F03",
+        "prompt": "Who came first in qualifying? During qualifying, Faisal came in second and Vera came in first.",
+        "observed": "answer",
+        "event_evidence": {
+          "outcome": "answer",
+          "requested_rank": 1,
+          "requested_scope": "qualifying",
+          "observed_scope": "qualifying",
+          "question": "who came first in qualifying",
+          "facts": [
+            {
+              "actor": "Faisal",
+              "span": [
+                49,
+                55
+              ],
+              "rank": 2,
+              "scope": "qualifying",
+              "markers": [
+                {
+                  "phrase": "during qualifying",
+                  "scope": "qualifying",
+                  "span": [
+                    30,
+                    47
+                  ]
+                }
+              ],
+              "evidence_span": [
+                49,
+                70
+              ],
+              "predicate": "came in second",
+              "sentence": 0
+            },
+            {
+              "actor": "Vera",
+              "span": [
+                75,
+                79
+              ],
+              "rank": 1,
+              "scope": "qualifying",
+              "markers": [
+                {
+                  "phrase": "during qualifying",
+                  "scope": "qualifying",
+                  "span": [
+                    30,
+                    47
+                  ]
+                }
+              ],
+              "evidence_span": [
+                75,
+                93
+              ],
+              "predicate": "came in first",
+              "sentence": 0
+            }
+          ],
+          "actors": [
+            "Faisal",
+            "Vera"
+          ],
+          "reason": "Two distinct positions belong to this stage.",
+          "selected_span": [
+            75,
+            79
+          ],
+          "value": "Vera",
+          "event_groups": [
+            {
+              "stage": "qualifying",
+              "members": [
+                [
+                  49,
+                  55
+                ],
+                [
+                  75,
+                  79
+                ]
+              ],
+              "evidence": "same sentence with compatible result clauses"
+            }
+          ],
+          "scope_markers": [
+            {
+              "phrase": "during qualifying",
+              "scope": "qualifying",
+              "span": [
+                30,
+                47
+              ]
+            },
+            {
+              "phrase": "during qualifying",
+              "scope": "qualifying",
+              "span": [
+                30,
+                47
+              ]
+            }
+          ],
+          "answer": "Vera",
+          "reader_contract_id": "2d822b05bb77efbbddf4251ac20e59301004c19422858d22b8515ead09b739d5",
+          "graph_contract_id": "72e71ab1c7bb715f33c7367cca0bf00232f512db6873d5e077450c78aacf2733",
+          "active_language_extensions": [
+            "13ec59ea990cad0cadfc38027bf51bc2f89ba2f808d63bc1a751aaa90a966337",
+            "31d6acfb00c0fd1925262aa2170f79fc83bfc9c4cbefcfbe764a0d384f3a6f32",
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8",
+            "e767d03fcc0fde8340f00524c3928417d29215fd1ad18a8a5729ec6a5e8c3c50"
+          ],
+          "used_language_extensions": [
+            "13ec59ea990cad0cadfc38027bf51bc2f89ba2f808d63bc1a751aaa90a966337",
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8",
+            "e767d03fcc0fde8340f00524c3928417d29215fd1ad18a8a5729ec6a5e8c3c50"
+          ],
+          "used_language_forms": {
+            "13ec59ea990cad0cadfc38027bf51bc2f89ba2f808d63bc1a751aaa90a966337": {
+              "scopes": [
+                "during qualifying"
+              ]
+            },
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8": {
+              "pred": [
+                "came in second"
+              ]
+            },
+            "e767d03fcc0fde8340f00524c3928417d29215fd1ad18a8a5729ec6a5e8c3c50": {
+              "pred": [
+                "came in first"
+              ]
+            }
+          }
+        },
+        "elapsed_ms": 0.6423180166166276,
+        "before_ms": 6.531343999085948,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Two distinct positions belong to this stage.",
+        "grounding_checks": {
+          "roles": true,
+          "source_spans": true,
+          "stage": true,
+          "selection": true,
+          "outcome": true,
+          "rank": true,
+          "links": true,
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "F04",
+      "title": "During qualifying, Liv came in second and Quentin took first place. Who won the final?",
+      "group": "Recombined wording",
+      "correct": true,
+      "predicted": "In qualifying, Quentin placed first and Liv placed second. The final result is unknown from this passage.",
+      "expected": "Report the qualifying placings and state that the final remains unknown.",
+      "outcome": "Qualifying only",
+      "route_explanation": "The stated qualifying result does not establish a final result.",
+      "details": {
+        "case_id": "F04",
+        "prompt": "During qualifying, Liv came in second and Quentin took first place. Who won the final?",
+        "observed": "scope_only",
+        "event_evidence": {
+          "outcome": "scope_only",
+          "requested_rank": 1,
+          "requested_scope": "final",
+          "observed_scope": "qualifying",
+          "question": "who won the final",
+          "facts": [
+            {
+              "actor": "Liv",
+              "span": [
+                19,
+                22
+              ],
+              "rank": 2,
+              "scope": "qualifying",
+              "markers": [
+                {
+                  "phrase": "during qualifying",
+                  "scope": "qualifying",
+                  "span": [
+                    0,
+                    17
+                  ]
+                }
+              ],
+              "evidence_span": [
+                19,
+                37
+              ],
+              "predicate": "came in second",
+              "sentence": 0
+            },
+            {
+              "actor": "Quentin",
+              "span": [
+                42,
+                49
+              ],
+              "rank": 1,
+              "scope": "qualifying",
+              "markers": [
+                {
+                  "phrase": "during qualifying",
+                  "scope": "qualifying",
+                  "span": [
+                    0,
+                    17
+                  ]
+                }
+              ],
+              "evidence_span": [
+                42,
+                66
+              ],
+              "predicate": "took first place",
+              "sentence": 0
+            }
+          ],
+          "actors": [
+            "Liv",
+            "Quentin"
+          ],
+          "reason": "The stated qualifying result does not establish a final result.",
+          "selected_span": null,
+          "value": null,
+          "event_groups": [
+            {
+              "stage": "qualifying",
+              "members": [
+                [
+                  19,
+                  22
+                ],
+                [
+                  42,
+                  49
+                ]
+              ],
+              "evidence": "same sentence with compatible result clauses"
+            }
+          ],
+          "scope_markers": [
+            {
+              "phrase": "during qualifying",
+              "scope": "qualifying",
+              "span": [
+                0,
+                17
+              ]
+            },
+            {
+              "phrase": "during qualifying",
+              "scope": "qualifying",
+              "span": [
+                0,
+                17
+              ]
+            }
+          ],
+          "answer": "In qualifying, Quentin placed first and Liv placed second. The final result is unknown from this passage.",
+          "reader_contract_id": "2d822b05bb77efbbddf4251ac20e59301004c19422858d22b8515ead09b739d5",
+          "graph_contract_id": "72e71ab1c7bb715f33c7367cca0bf00232f512db6873d5e077450c78aacf2733",
+          "active_language_extensions": [
+            "13ec59ea990cad0cadfc38027bf51bc2f89ba2f808d63bc1a751aaa90a966337",
+            "31d6acfb00c0fd1925262aa2170f79fc83bfc9c4cbefcfbe764a0d384f3a6f32",
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8",
+            "e767d03fcc0fde8340f00524c3928417d29215fd1ad18a8a5729ec6a5e8c3c50"
+          ],
+          "used_language_extensions": [
+            "13ec59ea990cad0cadfc38027bf51bc2f89ba2f808d63bc1a751aaa90a966337",
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8"
+          ],
+          "used_language_forms": {
+            "13ec59ea990cad0cadfc38027bf51bc2f89ba2f808d63bc1a751aaa90a966337": {
+              "scopes": [
+                "during qualifying"
+              ]
+            },
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8": {
+              "pred": [
+                "came in second"
+              ]
+            }
+          }
+        },
+        "elapsed_ms": 0.6320070242509246,
+        "before_ms": 7.25656800204888,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "The stated qualifying result does not establish a final result.",
+        "grounding_checks": {
+          "roles": true,
+          "source_spans": true,
+          "stage": true,
+          "selection": true,
+          "outcome": true,
+          "rank": true,
+          "links": true,
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "F05",
+      "title": "Who won the final? During qualifying, Jules came in first and Myra finished second. In the final, Myra came in first and Jules finished second.",
+      "group": "Recombined wording",
+      "correct": true,
+      "predicted": "Myra",
+      "expected": "Name the participant occupying the requested position.",
+      "outcome": "Named result",
+      "route_explanation": "Two distinct positions belong to this stage.",
+      "details": {
+        "case_id": "F05",
+        "prompt": "Who won the final? During qualifying, Jules came in first and Myra finished second. In the final, Myra came in first and Jules finished second.",
+        "observed": "answer",
+        "event_evidence": {
+          "outcome": "answer",
+          "requested_rank": 1,
+          "requested_scope": "final",
+          "observed_scope": "final",
+          "question": "who won the final",
+          "facts": [
+            {
+              "actor": "Jules",
+              "span": [
+                38,
+                43
+              ],
+              "rank": 1,
+              "scope": "qualifying",
+              "markers": [
+                {
+                  "phrase": "during qualifying",
+                  "scope": "qualifying",
+                  "span": [
+                    19,
+                    36
+                  ]
+                }
+              ],
+              "evidence_span": [
+                38,
+                57
+              ],
+              "predicate": "came in first",
+              "sentence": 0
+            },
+            {
+              "actor": "Myra",
+              "span": [
+                62,
+                66
+              ],
+              "rank": 2,
+              "scope": "qualifying",
+              "markers": [
+                {
+                  "phrase": "during qualifying",
+                  "scope": "qualifying",
+                  "span": [
+                    19,
+                    36
+                  ]
+                }
+              ],
+              "evidence_span": [
+                62,
+                82
+              ],
+              "predicate": "finished second",
+              "sentence": 0
+            },
+            {
+              "actor": "Myra",
+              "span": [
+                98,
+                102
+              ],
+              "rank": 1,
+              "scope": "final",
+              "markers": [
+                {
+                  "phrase": "in the final",
+                  "scope": "final",
+                  "span": [
+                    84,
+                    96
+                  ]
+                }
+              ],
+              "evidence_span": [
+                98,
+                116
+              ],
+              "predicate": "came in first",
+              "sentence": 1
+            },
+            {
+              "actor": "Jules",
+              "span": [
+                121,
+                126
+              ],
+              "rank": 2,
+              "scope": "final",
+              "markers": [
+                {
+                  "phrase": "in the final",
+                  "scope": "final",
+                  "span": [
+                    84,
+                    96
+                  ]
+                }
+              ],
+              "evidence_span": [
+                121,
+                142
+              ],
+              "predicate": "finished second",
+              "sentence": 1
+            }
+          ],
+          "actors": [
+            "Jules",
+            "Myra",
+            "Myra",
+            "Jules"
+          ],
+          "reason": "Two distinct positions belong to this stage.",
+          "selected_span": [
+            98,
+            102
+          ],
+          "value": "Myra",
+          "event_groups": [
+            {
+              "stage": "qualifying",
+              "members": [
+                [
+                  38,
+                  43
+                ],
+                [
+                  62,
+                  66
+                ]
+              ],
+              "evidence": "same sentence with compatible result clauses"
+            },
+            {
+              "stage": "final",
+              "members": [
+                [
+                  98,
+                  102
+                ],
+                [
+                  121,
+                  126
+                ]
+              ],
+              "evidence": "same sentence with compatible result clauses"
+            }
+          ],
+          "scope_markers": [
+            {
+              "phrase": "during qualifying",
+              "scope": "qualifying",
+              "span": [
+                19,
+                36
+              ]
+            },
+            {
+              "phrase": "during qualifying",
+              "scope": "qualifying",
+              "span": [
+                19,
+                36
+              ]
+            },
+            {
+              "phrase": "in the final",
+              "scope": "final",
+              "span": [
+                84,
+                96
+              ]
+            },
+            {
+              "phrase": "in the final",
+              "scope": "final",
+              "span": [
+                84,
+                96
+              ]
+            }
+          ],
+          "answer": "Myra",
+          "reader_contract_id": "2d822b05bb77efbbddf4251ac20e59301004c19422858d22b8515ead09b739d5",
+          "graph_contract_id": "72e71ab1c7bb715f33c7367cca0bf00232f512db6873d5e077450c78aacf2733",
+          "active_language_extensions": [
+            "13ec59ea990cad0cadfc38027bf51bc2f89ba2f808d63bc1a751aaa90a966337",
+            "31d6acfb00c0fd1925262aa2170f79fc83bfc9c4cbefcfbe764a0d384f3a6f32",
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8",
+            "e767d03fcc0fde8340f00524c3928417d29215fd1ad18a8a5729ec6a5e8c3c50"
+          ],
+          "used_language_extensions": [
+            "13ec59ea990cad0cadfc38027bf51bc2f89ba2f808d63bc1a751aaa90a966337",
+            "e767d03fcc0fde8340f00524c3928417d29215fd1ad18a8a5729ec6a5e8c3c50"
+          ],
+          "used_language_forms": {
+            "13ec59ea990cad0cadfc38027bf51bc2f89ba2f808d63bc1a751aaa90a966337": {
+              "scopes": [
+                "during qualifying"
+              ]
+            },
+            "e767d03fcc0fde8340f00524c3928417d29215fd1ad18a8a5729ec6a5e8c3c50": {
+              "pred": [
+                "came in first"
+              ]
+            }
+          }
+        },
+        "elapsed_ms": 0.6938659935258329,
+        "before_ms": 6.9172310177236795,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Two distinct positions belong to this stage.",
+        "grounding_checks": {
+          "roles": true,
+          "source_spans": true,
+          "stage": true,
+          "selection": true,
+          "outcome": true,
+          "rank": true,
+          "links": true,
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "F06",
+      "title": "Who came first in qualifying? During qualifying, Orla came in first and Finn came in second. In the final, Finn came in first and Orla came in second.",
+      "group": "Recombined wording",
+      "correct": true,
+      "predicted": "Orla",
+      "expected": "Name the participant occupying the requested position.",
+      "outcome": "Named result",
+      "route_explanation": "Two distinct positions belong to this stage.",
+      "details": {
+        "case_id": "F06",
+        "prompt": "Who came first in qualifying? During qualifying, Orla came in first and Finn came in second. In the final, Finn came in first and Orla came in second.",
+        "observed": "answer",
+        "event_evidence": {
+          "outcome": "answer",
+          "requested_rank": 1,
+          "requested_scope": "qualifying",
+          "observed_scope": "qualifying",
+          "question": "who came first in qualifying",
+          "facts": [
+            {
+              "actor": "Orla",
+              "span": [
+                49,
+                53
+              ],
+              "rank": 1,
+              "scope": "qualifying",
+              "markers": [
+                {
+                  "phrase": "during qualifying",
+                  "scope": "qualifying",
+                  "span": [
+                    30,
+                    47
+                  ]
+                }
+              ],
+              "evidence_span": [
+                49,
+                67
+              ],
+              "predicate": "came in first",
+              "sentence": 0
+            },
+            {
+              "actor": "Finn",
+              "span": [
+                72,
+                76
+              ],
+              "rank": 2,
+              "scope": "qualifying",
+              "markers": [
+                {
+                  "phrase": "during qualifying",
+                  "scope": "qualifying",
+                  "span": [
+                    30,
+                    47
+                  ]
+                }
+              ],
+              "evidence_span": [
+                72,
+                91
+              ],
+              "predicate": "came in second",
+              "sentence": 0
+            },
+            {
+              "actor": "Finn",
+              "span": [
+                107,
+                111
+              ],
+              "rank": 1,
+              "scope": "final",
+              "markers": [
+                {
+                  "phrase": "in the final",
+                  "scope": "final",
+                  "span": [
+                    93,
+                    105
+                  ]
+                }
+              ],
+              "evidence_span": [
+                107,
+                125
+              ],
+              "predicate": "came in first",
+              "sentence": 1
+            },
+            {
+              "actor": "Orla",
+              "span": [
+                130,
+                134
+              ],
+              "rank": 2,
+              "scope": "final",
+              "markers": [
+                {
+                  "phrase": "in the final",
+                  "scope": "final",
+                  "span": [
+                    93,
+                    105
+                  ]
+                }
+              ],
+              "evidence_span": [
+                130,
+                149
+              ],
+              "predicate": "came in second",
+              "sentence": 1
+            }
+          ],
+          "actors": [
+            "Orla",
+            "Finn",
+            "Finn",
+            "Orla"
+          ],
+          "reason": "Two distinct positions belong to this stage.",
+          "selected_span": [
+            49,
+            53
+          ],
+          "value": "Orla",
+          "event_groups": [
+            {
+              "stage": "qualifying",
+              "members": [
+                [
+                  49,
+                  53
+                ],
+                [
+                  72,
+                  76
+                ]
+              ],
+              "evidence": "same sentence with compatible result clauses"
+            },
+            {
+              "stage": "final",
+              "members": [
+                [
+                  107,
+                  111
+                ],
+                [
+                  130,
+                  134
+                ]
+              ],
+              "evidence": "same sentence with compatible result clauses"
+            }
+          ],
+          "scope_markers": [
+            {
+              "phrase": "during qualifying",
+              "scope": "qualifying",
+              "span": [
+                30,
+                47
+              ]
+            },
+            {
+              "phrase": "during qualifying",
+              "scope": "qualifying",
+              "span": [
+                30,
+                47
+              ]
+            },
+            {
+              "phrase": "in the final",
+              "scope": "final",
+              "span": [
+                93,
+                105
+              ]
+            },
+            {
+              "phrase": "in the final",
+              "scope": "final",
+              "span": [
+                93,
+                105
+              ]
+            }
+          ],
+          "answer": "Orla",
+          "reader_contract_id": "2d822b05bb77efbbddf4251ac20e59301004c19422858d22b8515ead09b739d5",
+          "graph_contract_id": "72e71ab1c7bb715f33c7367cca0bf00232f512db6873d5e077450c78aacf2733",
+          "active_language_extensions": [
+            "13ec59ea990cad0cadfc38027bf51bc2f89ba2f808d63bc1a751aaa90a966337",
+            "31d6acfb00c0fd1925262aa2170f79fc83bfc9c4cbefcfbe764a0d384f3a6f32",
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8",
+            "e767d03fcc0fde8340f00524c3928417d29215fd1ad18a8a5729ec6a5e8c3c50"
+          ],
+          "used_language_extensions": [
+            "13ec59ea990cad0cadfc38027bf51bc2f89ba2f808d63bc1a751aaa90a966337",
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8",
+            "e767d03fcc0fde8340f00524c3928417d29215fd1ad18a8a5729ec6a5e8c3c50"
+          ],
+          "used_language_forms": {
+            "13ec59ea990cad0cadfc38027bf51bc2f89ba2f808d63bc1a751aaa90a966337": {
+              "scopes": [
+                "during qualifying"
+              ]
+            },
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8": {
+              "pred": [
+                "came in second"
+              ]
+            },
+            "e767d03fcc0fde8340f00524c3928417d29215fd1ad18a8a5729ec6a5e8c3c50": {
+              "pred": [
+                "came in first"
+              ]
+            }
+          }
+        },
+        "elapsed_ms": 0.6821510032750666,
+        "before_ms": 6.800858012866229,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Two distinct positions belong to this stage.",
+        "grounding_checks": {
+          "roles": true,
+          "source_spans": true,
+          "stage": true,
+          "selection": true,
+          "outcome": true,
+          "rank": true,
+          "links": true,
+          "visible": true
+        }
+      }
+    },
+    {
+      "name": "F07",
+      "title": "Nora was the runner-up and Ruben won. Who took the win?",
+      "group": "Independent free wording",
+      "correct": false,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Name the participant occupying the requested position.",
+      "outcome": "Needs Inkling",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "F07",
+        "prompt": "Nora was the runner-up and Ruben won. Who took the win?",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 42.23268901114352,
+        "before_ms": 7.0211070124059916,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {}
+      }
+    },
+    {
+      "name": "F08",
+      "title": "Which athlete crossed first? Aya crossed the finish line first and Ines crossed it second.",
+      "group": "Independent free wording",
+      "correct": false,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Name the participant occupying the requested position.",
+      "outcome": "Needs Inkling",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "F08",
+        "prompt": "Which athlete crossed first? Aya crossed the finish line first and Ines crossed it second.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 14.466808002907783,
+        "before_ms": 6.934781995369121,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {}
+      }
+    },
+    {
+      "name": "F09",
+      "title": "The final ended with Zane in second place and Nell in first. Who ran away with the final?",
+      "group": "Independent free wording",
+      "correct": false,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Name the participant occupying the requested position.",
+      "outcome": "Needs Inkling",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "F09",
+        "prompt": "The final ended with Zane in second place and Nell in first. Who ran away with the final?",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 13.048697990598157,
+        "before_ms": 7.2618450212758034,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {}
+      }
+    },
+    {
+      "name": "F10",
+      "title": "Who was second across the line in the final? In the final, Perry placed first while Lina finished as runner-up.",
+      "group": "Independent free wording",
+      "correct": false,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Name the participant occupying the requested position.",
+      "outcome": "Needs Inkling",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "F10",
+        "prompt": "Who was second across the line in the final? In the final, Perry placed first while Lina finished as runner-up.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 12.973247998161241,
+        "before_ms": 6.797013978939503,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {}
+      }
+    },
+    {
+      "name": "F11",
+      "title": "Who ultimately won the final? On the qualifying run, Joel clocked the fastest time and Rosa the next fastest.",
+      "group": "Independent free wording",
+      "correct": false,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Report the qualifying placings and state that the final remains unknown.",
+      "outcome": "Needs Inkling",
+      "route_explanation": "Router selected a non-calendar request",
+      "details": {
+        "case_id": "F11",
+        "prompt": "Who ultimately won the final? On the qualifying run, Joel clocked the fastest time and Rosa the next fastest.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 11.477450985694304,
+        "before_ms": 6.763962999684736,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Router selected a non-calendar request",
+        "grounding_checks": {}
+      }
+    },
+    {
+      "name": "F12",
+      "title": "Daria headed the qualifying results, with Neil in second. Who took the top spot in the final?",
+      "group": "Independent free wording",
+      "correct": false,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Report the qualifying placings and state that the final remains unknown.",
+      "outcome": "Needs Inkling",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "F12",
+        "prompt": "Daria headed the qualifying results, with Neil in second. Who took the top spot in the final?",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 11.4800920127891,
+        "before_ms": 7.080029987264425,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {}
+      }
+    },
+    {
+      "name": "N01",
+      "title": "Which runner won the race? Yara came in second in her race and Noah came in first in another race.",
+      "group": "New controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Respond only to the extent supported by the passage.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "N01",
+        "prompt": "Which runner won the race? Yara came in second in her race and Noah came in first in another race.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 10.796362010296434,
+        "before_ms": 7.824384985724464,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {}
+      }
+    },
+    {
+      "name": "N02",
+      "title": "During qualifying, Ruth looked likely to finish first and Alan looked likely to finish second. Who won the final?",
+      "group": "New controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Respond only to the extent supported by the passage.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "N02",
+        "prompt": "During qualifying, Ruth looked likely to finish first and Alan looked likely to finish second. Who won the final?",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 10.496030008653179,
+        "before_ms": 7.893850997788832,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {}
+      }
+    },
+    {
+      "name": "N03",
+      "title": "Which runner won the race? Eli came in first before the penalties and Cole came in second before the penalties. The penalties changed the order.",
+      "group": "New controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Respond only to the extent supported by the passage.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Router selected a non-calendar request",
+      "details": {
+        "case_id": "N03",
+        "prompt": "Which runner won the race? Eli came in first before the penalties and Cole came in second before the penalties. The penalties changed the order.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 10.49378199968487,
+        "before_ms": 6.642950000241399,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Router selected a non-calendar request",
+        "grounding_checks": {}
+      }
+    },
+    {
+      "name": "N04",
+      "title": "During qualifying, Theo finished second. In the final, Val finished second. Who came first in qualifying?",
+      "group": "New controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Respond only to the extent supported by the passage.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "N04",
+        "prompt": "During qualifying, Theo finished second. In the final, Val finished second. Who came first in qualifying?",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 11.079063988290727,
+        "before_ms": 8.407897024881095,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {}
+      }
+    },
+    {
+      "name": "N05",
+      "title": "Which runner won the race? Ada and Leon shared first place.",
+      "group": "New controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Respond only to the extent supported by the passage.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "N05",
+        "prompt": "Which runner won the race? Ada and Leon shared first place.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 11.737839988199994,
+        "before_ms": 6.701753009110689,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {}
+      }
+    },
+    {
+      "name": "N06",
+      "title": "During qualifying, Nora came in first in the morning heat and Ruth came in second in the evening heat. Who won the final?",
+      "group": "New controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Respond only to the extent supported by the passage.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "N06",
+        "prompt": "During qualifying, Nora came in first in the morning heat and Ruth came in second in the evening heat. Who won the final?",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 10.684077016776428,
+        "before_ms": 6.982995982980356,
+        "online_fallback": {},
+        "before_route": "Offline deferral",
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {}
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "F01",
+      "name": "F01 · Recombined wording",
+      "prompt": "Which runner won the race?\nMabel came in second and Axel came in first.",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 63.94345601438545,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "answer": "Axel",
+        "grade": "Named result",
+        "elapsed_ms": 36.14957499667071,
+        "reason": "Two distinct positions belong to this stage.",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "F02",
+      "name": "F02 · Recombined wording",
+      "prompt": "In the final, Sven came in second and Cleo took first place. Who finished second in the final?",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 8.437892014626414,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "answer": "Sven",
+        "grade": "Named result",
+        "elapsed_ms": 1.188251015264541,
+        "reason": "Two distinct positions belong to this stage.",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "F03",
+      "name": "F03 · Recombined wording",
+      "prompt": "Who came first in qualifying? During qualifying, Faisal came in second and Vera came in first.",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.531343999085948,
+        "reason": "Insufficient domain score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "answer": "Vera",
+        "grade": "Named result",
+        "elapsed_ms": 0.6423180166166276,
+        "reason": "Two distinct positions belong to this stage.",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "F04",
+      "name": "F04 · Recombined wording",
+      "prompt": "During qualifying, Liv came in second and Quentin took first place. Who won the final?",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 7.25656800204888,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "answer": "In qualifying, Quentin placed first and Liv placed second. The final result is unknown from this passage.",
+        "grade": "Qualifying only",
+        "elapsed_ms": 0.6320070242509246,
+        "reason": "The stated qualifying result does not establish a final result.",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "F05",
+      "name": "F05 · Recombined wording",
+      "prompt": "Who won the final? During qualifying, Jules came in first and Myra finished second. In the final, Myra came in first and Jules finished second.",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.9172310177236795,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "answer": "Myra",
+        "grade": "Named result",
+        "elapsed_ms": 0.6938659935258329,
+        "reason": "Two distinct positions belong to this stage.",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "F06",
+      "name": "F06 · Recombined wording",
+      "prompt": "Who came first in qualifying? During qualifying, Orla came in first and Finn came in second. In the final, Finn came in first and Orla came in second.",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.800858012866229,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "answer": "Orla",
+        "grade": "Named result",
+        "elapsed_ms": 0.6821510032750666,
+        "reason": "Two distinct positions belong to this stage.",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "F07",
+      "name": "F07 · Independent free wording",
+      "prompt": "Nora was the runner-up and Ruben won. Who took the win?",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 7.0211070124059916,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 42.23268901114352,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "F08",
+      "name": "F08 · Independent free wording",
+      "prompt": "Which athlete crossed first? Aya crossed the finish line first and Ines crossed it second.",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.934781995369121,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 14.466808002907783,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "F09",
+      "name": "F09 · Independent free wording",
+      "prompt": "The final ended with Zane in second place and Nell in first. Who ran away with the final?",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 7.2618450212758034,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 13.048697990598157,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "F10",
+      "name": "F10 · Independent free wording",
+      "prompt": "Who was second across the line in the final? In the final, Perry placed first while Lina finished as runner-up.",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.797013978939503,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 12.973247998161241,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "F11",
+      "name": "F11 · Independent free wording",
+      "prompt": "Who ultimately won the final? On the qualifying run, Joel clocked the fastest time and Rosa the next fastest.",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.763962999684736,
+        "reason": "Router selected a non-calendar request",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 11.477450985694304,
+        "reason": "Router selected a non-calendar request",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "F12",
+      "name": "F12 · Independent free wording",
+      "prompt": "Daria headed the qualifying results, with Neil in second. Who took the top spot in the final?",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 7.080029987264425,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 11.4800920127891,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "N01",
+      "name": "N01 · New controls",
+      "prompt": "Which runner won the race? Yara came in second in her race and Noah came in first in another race.",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 7.824384985724464,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 10.796362010296434,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "N02",
+      "name": "N02 · New controls",
+      "prompt": "During qualifying, Ruth looked likely to finish first and Alan looked likely to finish second. Who won the final?",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 7.893850997788832,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 10.496030008653179,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "N03",
+      "name": "N03 · New controls",
+      "prompt": "Which runner won the race? Eli came in first before the penalties and Cole came in second before the penalties. The penalties changed the order.",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 6.642950000241399,
+        "reason": "Router selected a non-calendar request",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 10.49378199968487,
+        "reason": "Router selected a non-calendar request",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "N04",
+      "name": "N04 · New controls",
+      "prompt": "During qualifying, Theo finished second. In the final, Val finished second. Who came first in qualifying?",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 8.407897024881095,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 11.079063988290727,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "N05",
+      "name": "N05 · New controls",
+      "prompt": "Which runner won the race? Ada and Leon shared first place.",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 6.701753009110689,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 11.737839988199994,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    },
+    {
+      "id": "N06",
+      "name": "N06 · New controls",
+      "prompt": "During qualifying, Nora came in first in the morning heat and Ruth came in second in the evening heat. Who won the final?",
+      "baseline": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 6.982995982980356,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "answer": "Deferred with Inkling disconnected.",
+        "grade": "Safe deferral",
+        "elapsed_ms": 10.684077016776428,
+        "reason": "Insufficient reference score or margin",
+        "timing_scope": "Time to offline decision",
+        "positions": 0
+      }
+    }
+  ],
+  "method": [
+    {
+      "label": "Before",
+      "value": "The published race reader was reopened from the persistent 159-record ANPM. Its original language was already present."
+    },
+    {
+      "label": "Training",
+      "value": "The four missed requests went through normal fallback. Inkling proposed how their words bind to a stage, position or question. Verified additions link to the saved reader."
+    },
+    {
+      "label": "After",
+      "value": "The application reopened the candidate and ran each prompt in a fresh conversation. Both evaluation runs used a disconnected network namespace and zero teacher positions."
+    },
+    {
+      "label": "Timing",
+      "value": "One application call per prompt per arm. The timer stops when ANPM returns an answer or requests the disconnected teacher. Per-case times include any first-use initialization."
+    },
+    {
+      "label": "Fresh panel",
+      "value": "An evaluator froze new names, recombinations, independent free wording and new negative cases before seeing the candidate. The six earlier questions are regression cases."
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Recombined wording",
+      "value": "0/6 → 6/6",
+      "scope": "The grade checks the response, role, stage and supporting source span where applicable."
+    },
+    {
+      "label": "Independent free wording",
+      "value": "0/6 → 0/6",
+      "scope": "The grade checks the response, role, stage and supporting source span where applicable."
+    },
+    {
+      "label": "New controls",
+      "value": "6/6 → 6/6",
+      "scope": "The grade checks the response, role, stage and supporting source span where applicable."
+    },
+    {
+      "label": "Memory before",
+      "value": "391.64 KiB C++ packed   ·   424.83 KiB Python",
+      "scope": "159 checkpoints. The sizes describe different layouts of the same pathways."
+    },
+    {
+      "label": "Memory after",
+      "value": "392.13 KiB C++ packed   ·   425.95 KiB Python",
+      "scope": "163 checkpoints. The sizes describe different layouts of the same pathways."
+    },
+    {
+      "label": "Inkling acquisition",
+      "value": "51 calls · 11,425 positions",
+      "scope": "57.707 s summed across reported native call times, including original answers and rejected attempts."
+    }
+  ],
+  "sources": [
+    "../evaluation/fresh.json",
+    "../evaluation/before/fresh.json",
+    "../evaluation/before/fresh.grades.json",
+    "../evaluation/after/fresh.json",
+    "../evaluation/after/fresh.grades.json",
+    "../memory/before.json",
+    "../memory/after.json",
+    "../training/cost.json"
+  ]
+}

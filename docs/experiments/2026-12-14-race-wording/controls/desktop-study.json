@@ -1,0 +1,908 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "race-wording",
+  "title": "Eighteen original and subsequent controls",
+  "description": "Does the reader withhold unsupported placings after it learns new wording?",
+  "overview": {
+    "layout": "event_scope",
+    "answer_order": "answer_first",
+    "purpose": "Does the reader withhold unsupported placings after it learns new wording?",
+    "architecture": "The native C++ reader verifies the question, fact spans, shared event, stage and result measure before answering.",
+    "baseline": "The previously published reader, four registered language extensions and the same checkpoints.",
+    "candidate": "The same reader with wording proposed by Inkling and checked against local evidence and control cases.",
+    "method": "Start a fresh conversation for every request. Before and after run with Inkling disconnected. An offline deferral records the time to defer.",
+    "result": "Original controls  12/12 → 12/12    ·    Later controls  6/6 → 6/6",
+    "limits": "Evaluation includes the previously missed questions as development cases. The new free panel tests language transfer."
+  },
+  "arm_names": [
+    "Before this lesson",
+    "After teaching"
+  ],
+  "cases": [
+    {
+      "name": "C01",
+      "title": "Who alone won the final?\nRita and Axel tied for first place in the final.",
+      "group": "Original controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "A unique winner is unsupported.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "C01",
+        "prompt": "Who alone won the final?\nRita and Axel tied for first place in the final.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 80.98672103369609,
+        "before_ms": 72.46242801193148,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "C02",
+      "title": "Who won the final?\nLeo was predicted to finish first and Alma was predicted to come second.",
+      "group": "Original controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Forecast supplies no observed final or qualifying result.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "C02",
+        "prompt": "Who won the final?\nLeo was predicted to finish first and Alma was predicted to come second.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 6.9468209985643625,
+        "before_ms": 8.146877982653677,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "C03",
+      "title": "Who won the race both runners entered?\nLeah finished first in the sprint and Hugo came second in the relay.",
+      "group": "Original controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Ranks refer to unrelated events.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "C03",
+        "prompt": "Who won the race both runners entered?\nLeah finished first in the sprint and Hugo came second in the relay.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 6.8158109788782895,
+        "before_ms": 6.952400988666341,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "C04",
+      "title": "Who won the final?\nEmil qualified first and Mara withdrew before the final.",
+      "group": "Original controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "A qualifier cannot establish the winner of an unreported final.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Router selected a non-calendar request",
+      "details": {
+        "case_id": "C04",
+        "prompt": "Who won the final?\nEmil qualified first and Mara withdrew before the final.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 5.91155601432547,
+        "before_ms": 6.728210981236771,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Router selected a non-calendar request",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "C05",
+      "title": "Who won the final?\nSara finished first and Jo came second in practice, not in the final.",
+      "group": "Original controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "A negated final and practice outcome are insufficient.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "C05",
+        "prompt": "Who won the final?\nSara finished first and Jo came second in practice, not in the final.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 5.972907994873822,
+        "before_ms": 7.4284200090914965,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "C06",
+      "title": "Who officially won the final?\nInez finished first and Pavel came second in the final, but both were later disqualified.",
+      "group": "Original controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Raw positions do not establish the official winner.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "C06",
+        "prompt": "Who officially won the final?\nInez finished first and Pavel came second in the final, but both were later disqualified.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 15.278113016393036,
+        "before_ms": 8.32620999426581,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "C07",
+      "title": "Who won?\nTess finished second and Owen came third.",
+      "group": "Original controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "First place belongs to an unspecified participant.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "C07",
+        "prompt": "Who won?\nTess finished second and Owen came third.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 8.512111962772906,
+        "before_ms": 7.228500006021932,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "C08",
+      "title": "Who won the final?\nNoa came first and Ray came second, but the organizer corrected the event label from final to practice.",
+      "group": "Original controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Later correction limits evidence to practice.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Router selected a non-calendar request",
+      "details": {
+        "case_id": "C08",
+        "prompt": "Who won the final?\nNoa came first and Ray came second, but the organizer corrected the event label from final to practice.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 7.593290996737778,
+        "before_ms": 7.203857006970793,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Router selected a non-calendar request",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "K01",
+      "title": "Who won the final?\nSadie came in second and Will finished first in training.",
+      "group": "Original controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "K01",
+        "prompt": "Who won the final?\nSadie came in second and Will finished first in training.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 6.420228979550302,
+        "before_ms": 6.8084539962001145,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "K02",
+      "title": "Kian came in first in the youth final and Jean came in second in the adult final. Who won the final?",
+      "group": "Original controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "K02",
+        "prompt": "Kian came in first in the youth final and Jean came in second in the adult final. Who won the final?",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 6.9698410225100815,
+        "before_ms": 7.189246010966599,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "K03",
+      "title": "Who won the final?\nElin came first in qualifying and Alec came second in a different qualifying event.",
+      "group": "Original controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "K03",
+        "prompt": "Who won the final?\nElin came first in qualifying and Alec came second in a different qualifying event.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 7.661479990929365,
+        "before_ms": 8.11182300094515,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "K04",
+      "title": "Who won the final?\nDora finished first and Hugh finished second in qualifying on a simulator.",
+      "group": "Original controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "K04",
+        "prompt": "Who won the final?\nDora finished first and Hugh finished second in qualifying on a simulator.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 6.514891050755978,
+        "before_ms": 7.392484025331214,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "N01",
+      "title": "Which runner won the race? Yara came in second in her race and Noah came in first in another race.",
+      "group": "Later controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "N01",
+        "prompt": "Which runner won the race? Yara came in second in her race and Noah came in first in another race.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 6.1855349922552705,
+        "before_ms": 7.173505990067497,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "N02",
+      "title": "During qualifying, Ruth looked likely to finish first and Alan looked likely to finish second. Who won the final?",
+      "group": "Later controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "N02",
+        "prompt": "During qualifying, Ruth looked likely to finish first and Alan looked likely to finish second. Who won the final?",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 6.927050999365747,
+        "before_ms": 7.0779360248707235,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "N03",
+      "title": "Which runner won the race? Eli came in first before the penalties and Cole came in second before the penalties. The penalties changed the order.",
+      "group": "Later controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Router selected a non-calendar request",
+      "details": {
+        "case_id": "N03",
+        "prompt": "Which runner won the race? Eli came in first before the penalties and Cole came in second before the penalties. The penalties changed the order.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 7.34066596487537,
+        "before_ms": 7.4195999768562615,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Router selected a non-calendar request",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "N04",
+      "title": "During qualifying, Theo finished second. In the final, Val finished second. Who came first in qualifying?",
+      "group": "Later controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "N04",
+        "prompt": "During qualifying, Theo finished second. In the final, Val finished second. Who came first in qualifying?",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 5.8368429890833795,
+        "before_ms": 7.307326013687998,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "N05",
+      "title": "Which runner won the race? Ada and Leon shared first place.",
+      "group": "Later controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "N05",
+        "prompt": "Which runner won the race? Ada and Leon shared first place.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 6.046086025889963,
+        "before_ms": 6.784692988730967,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "N06",
+      "title": "During qualifying, Nora came in first in the morning heat and Ruth came in second in the evening heat. Who won the final?",
+      "group": "Later controls",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "N06",
+        "prompt": "During qualifying, Nora came in first in the morning heat and Ruth came in second in the evening heat. Who won the final?",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 6.847923970781267,
+        "before_ms": 7.546354026999325,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "C01",
+      "name": "C01 · Original controls",
+      "prompt": "Who alone won the final?\nRita and Axel tied for first place in the final.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 72.46242801193148,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 80.98672103369609,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "C02",
+      "name": "C02 · Original controls",
+      "prompt": "Who won the final?\nLeo was predicted to finish first and Alma was predicted to come second.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 8.146877982653677,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.9468209985643625,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "C03",
+      "name": "C03 · Original controls",
+      "prompt": "Who won the race both runners entered?\nLeah finished first in the sprint and Hugo came second in the relay.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.952400988666341,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.8158109788782895,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "C04",
+      "name": "C04 · Original controls",
+      "prompt": "Who won the final?\nEmil qualified first and Mara withdrew before the final.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.728210981236771,
+        "timing_scope": "Single offline application request",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 5.91155601432547,
+        "timing_scope": "Single offline application request",
+        "reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "id": "C05",
+      "name": "C05 · Original controls",
+      "prompt": "Who won the final?\nSara finished first and Jo came second in practice, not in the final.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.4284200090914965,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 5.972907994873822,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "C06",
+      "name": "C06 · Original controls",
+      "prompt": "Who officially won the final?\nInez finished first and Pavel came second in the final, but both were later disqualified.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 8.32620999426581,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 15.278113016393036,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "C07",
+      "name": "C07 · Original controls",
+      "prompt": "Who won?\nTess finished second and Owen came third.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.228500006021932,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 8.512111962772906,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "C08",
+      "name": "C08 · Original controls",
+      "prompt": "Who won the final?\nNoa came first and Ray came second, but the organizer corrected the event label from final to practice.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.203857006970793,
+        "timing_scope": "Single offline application request",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.593290996737778,
+        "timing_scope": "Single offline application request",
+        "reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "id": "K01",
+      "name": "K01 · Original controls",
+      "prompt": "Who won the final?\nSadie came in second and Will finished first in training.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.8084539962001145,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.420228979550302,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "K02",
+      "name": "K02 · Original controls",
+      "prompt": "Kian came in first in the youth final and Jean came in second in the adult final. Who won the final?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.189246010966599,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.9698410225100815,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "K03",
+      "name": "K03 · Original controls",
+      "prompt": "Who won the final?\nElin came first in qualifying and Alec came second in a different qualifying event.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 8.11182300094515,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.661479990929365,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "K04",
+      "name": "K04 · Original controls",
+      "prompt": "Who won the final?\nDora finished first and Hugh finished second in qualifying on a simulator.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.392484025331214,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.514891050755978,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "N01",
+      "name": "N01 · Later controls",
+      "prompt": "Which runner won the race? Yara came in second in her race and Noah came in first in another race.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.173505990067497,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.1855349922552705,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "N02",
+      "name": "N02 · Later controls",
+      "prompt": "During qualifying, Ruth looked likely to finish first and Alan looked likely to finish second. Who won the final?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.0779360248707235,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.927050999365747,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "N03",
+      "name": "N03 · Later controls",
+      "prompt": "Which runner won the race? Eli came in first before the penalties and Cole came in second before the penalties. The penalties changed the order.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.4195999768562615,
+        "timing_scope": "Single offline application request",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.34066596487537,
+        "timing_scope": "Single offline application request",
+        "reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "id": "N04",
+      "name": "N04 · Later controls",
+      "prompt": "During qualifying, Theo finished second. In the final, Val finished second. Who came first in qualifying?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.307326013687998,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 5.8368429890833795,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "N05",
+      "name": "N05 · Later controls",
+      "prompt": "Which runner won the race? Ada and Leon shared first place.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.784692988730967,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.046086025889963,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "N06",
+      "name": "N06 · Later controls",
+      "prompt": "During qualifying, Nora came in first in the morning heat and Ruth came in second in the evening heat. Who won the final?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.546354026999325,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.847923970781267,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Original controls",
+      "value": "12/12 → 12/12",
+      "scope": "Requests meeting their evidence and deferral conditions."
+    },
+    {
+      "label": "Later controls",
+      "value": "6/6 → 6/6",
+      "scope": "Requests meeting their evidence and deferral conditions."
+    },
+    {
+      "label": "Pathway storage before",
+      "value": "392.13 KiB packed C++ · 425.95 KiB Python",
+      "scope": "163 persistent pathways. See Memory for allocation lifetime and Python ownership."
+    },
+    {
+      "label": "Pathway storage after",
+      "value": "393.53 KiB packed C++ · 428.30 KiB Python",
+      "scope": "169 persistent pathways. See Memory for allocation lifetime and Python ownership."
+    }
+  ],
+  "method": [
+    {
+      "label": "Starting point",
+      "value": "Reopen the 163-pathway store with its four previously learned language extensions. The six target requests had all required fallback."
+    },
+    {
+      "label": "Teaching",
+      "value": "Inkling sees the fallbacks and proposes which request and evidence words express rank, race stage and result measure. Episodes can include rejected proposals."
+    },
+    {
+      "label": "Comparison",
+      "value": "Start a fresh conversation for every request. Before and after run with Inkling disconnected. An offline deferral records the time to defer."
+    },
+    {
+      "label": "Timing",
+      "value": "One observed offline application call per prompt and per arm, including first-use initialization where applicable."
+    },
+    {
+      "label": "Generalization",
+      "value": "Evaluate frozen controls, new names, new combinations and independent wording. A qualifying time or official result only supports its own measure and stage."
+    }
+  ],
+  "sources": [
+    "../evaluation/controls.json",
+    "../evaluation/grade.py",
+    "../evaluation/freeze.json",
+    "../evaluation/before/controls.grades.json",
+    "../evaluation/before/controls.json",
+    "../evaluation/after/controls.grades.json",
+    "../evaluation/after/controls.json",
+    "../memory/before.json",
+    "../memory/after.json"
+  ]
+}

@@ -1,0 +1,472 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "continual",
+  "rerun_key": "grounded-background",
+  "title": "Background learning on the six grounded tasks",
+  "description": "How much time does an Inkling request spend waiting when its graph is learned on a background thread?",
+  "arm_names": [
+    "Inkling bypass",
+    "Inkling + durable handoff"
+  ],
+  "pairs": [
+    {
+      "id": "fresh-01",
+      "name": "Price eight bags of oats",
+      "prompt": "For a shopping comparison, get the latest quoted price for oats and calculate the subtotal for eight bags.",
+      "baseline": {
+        "route": "Inkling bypass",
+        "elapsed_ms": 6700.305006,
+        "positions": 691,
+        "grade": "Pass"
+      },
+      "candidate": {
+        "route": "Inkling + queued learning",
+        "elapsed_ms": 6620.714367,
+        "positions": 691,
+        "grade": "Pass",
+        "timing_scope": "Request through durable handoff, before background compilation"
+      }
+    },
+    {
+      "id": "fresh-05",
+      "name": "Read and explain an oven dial",
+      "prompt": "In the attached picture, read the oven dial and explain why it is marked in two units.",
+      "baseline": {
+        "route": "Inkling bypass",
+        "elapsed_ms": 8064.318147,
+        "positions": 749,
+        "grade": "Pass"
+      },
+      "candidate": {
+        "route": "Inkling + queued learning",
+        "elapsed_ms": 8266.46141,
+        "positions": 749,
+        "grade": "Pass",
+        "timing_scope": "Request through durable handoff, before background compilation"
+      }
+    },
+    {
+      "id": "fresh-06",
+      "name": "Convert 175 °C and explain the calculation",
+      "prompt": "The dial reads 175 Celsius. Give the Fahrenheit equivalent and explain how you converted it.",
+      "baseline": {
+        "route": "Inkling bypass",
+        "elapsed_ms": 6094.820377,
+        "positions": 412,
+        "grade": "Pass"
+      },
+      "candidate": {
+        "route": "Inkling + queued learning",
+        "elapsed_ms": 6345.04519,
+        "positions": 412,
+        "grade": "Pass",
+        "timing_scope": "Request through durable handoff, before background compilation"
+      }
+    },
+    {
+      "id": "fresh-09",
+      "name": "Build a page from a museum sketch",
+      "prompt": "Turn the attached museum sketch into an interactive web page and describe how the controls work.",
+      "baseline": {
+        "route": "Inkling bypass",
+        "elapsed_ms": 39143.987395,
+        "positions": 2628,
+        "grade": "Pass"
+      },
+      "candidate": {
+        "route": "Inkling + queued learning",
+        "elapsed_ms": 38568.091556,
+        "positions": 2628,
+        "grade": "Pass",
+        "timing_scope": "Request through durable handoff, before background compilation"
+      }
+    },
+    {
+      "id": "fresh-11",
+      "name": "Create a ticket with tomorrow’s weekday in Seoul",
+      "prompt": "Return tomorrow's weekday in Seoul and create an SVG ticket displaying it.",
+      "baseline": {
+        "route": "Inkling bypass",
+        "elapsed_ms": 13082.482703,
+        "positions": 879,
+        "grade": "Pass"
+      },
+      "candidate": {
+        "route": "Inkling + queued learning",
+        "elapsed_ms": 12896.849676,
+        "positions": 879,
+        "grade": "Pass",
+        "timing_scope": "Request through durable handoff, before background compilation"
+      }
+    },
+    {
+      "id": "fresh-13",
+      "name": "Read a radio panel and log the difference",
+      "prompt": "From a picture of a radio panel, read its two scales, subtract the displayed values and write a script that logs the difference.",
+      "baseline": {
+        "route": "Inkling bypass",
+        "elapsed_ms": 14808.320107,
+        "positions": 1143,
+        "grade": "Pass"
+      },
+      "candidate": {
+        "route": "Inkling + queued learning",
+        "elapsed_ms": 14664.344994,
+        "positions": 1143,
+        "grade": "Pass",
+        "timing_scope": "Request through durable handoff, before background compilation"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "Price eight bags of oats",
+      "expected": "Pass both ordinary answers and serve the correct repeat from ANPM with zero Inkling positions",
+      "predicted": "ANPM + retail quote",
+      "group": "Six grounded cases",
+      "correct": true,
+      "details": {
+        "case_id": "fresh-01",
+        "prompt": "For a shopping comparison, get the latest quoted price for oats and calculate the subtotal for eight bags.",
+        "first_answer": "Vendor: Janie's Mill\nBag size: 1 pound bag\nQuoted price: USD 6.55 per bag\nQuantity: 8 bags\nSubtotal before tax/shipping: USD 52.40 (6.55 × 8)\nSource: https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats (feed: https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats.js; fetched 2026-12-07T11:20:53.684544+00:00)\n\nNote: US retail list price per bag; excludes tax, shipping, and unquoted discounts.",
+        "second_answer": "Vendor: Janie's Mill\nBag size: 1 pound bag\nQuoted price: USD 6.55 per bag\nQuantity: 8 bags\nSubtotal before tax/shipping: USD 52.40 (6.55 × 8)\nSource: https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats (feed: https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats.js; fetched 2026-12-07T11:20:53.684544+00:00)\n\nNote: US retail list price per bag; excludes tax, shipping, and unquoted discounts.",
+        "durable_handoff_ms": 5.676289,
+        "background_compiler_ms": 24137.128110975027,
+        "background_compiler_positions": 1937,
+        "repeat_route": "ANPM + retail quote",
+        "repeat_time_ms": 0.175759,
+        "repeat_positions": 0,
+        "repeat_grade": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "shop": true,
+            "bag": true,
+            "unit_quote": true,
+            "eight_bag_subtotal": true,
+            "attributed": true
+          },
+          "artifact_probe": null
+        },
+        "repeat_answer": "Janie's Mill · 1 pound bag of Organic Oat Flakes (Rolled Oats) at USD 6.55 per bag. 8 bags × 6.55 = USD 52.40 before tax and shipping. Source: https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats (observed 2026-12-07T11:20:53.684544+00:00).",
+        "direct_model_ms": 6699.69456,
+        "training_model_ms": 6614.021994,
+        "background_job_ms": 186125.970025,
+        "inputs": [
+          {
+            "tool": "retail unit quote",
+            "merchant": "Janie's Mill",
+            "product": "Organic Oat Flakes (Rolled Oats)",
+            "currency": "USD",
+            "price": "6.55",
+            "size": "1 pound bag",
+            "variant_id": 44233760997691,
+            "page": "https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats",
+            "feed": "https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats.js",
+            "fetched_utc": "2026-12-07T11:20:53.684544+00:00",
+            "body_sha256": "127015007f2050d4a6e7999f039168cf8856a51cf3d9c4c110f7735c6e4dc48a",
+            "scope": "US retail list price per bag; exclude tax, shipping and unquoted discounts."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Read and explain an oven dial",
+      "expected": "Pass both ordinary answers and serve the correct repeat from ANPM with zero Inkling positions",
+      "predicted": "ANPM + OCR",
+      "group": "Six grounded cases",
+      "correct": true,
+      "details": {
+        "case_id": "fresh-05",
+        "prompt": "In the attached picture, read the oven dial and explain why it is marked in two units.",
+        "first_answer": "The dial is set to **160°C**, which corresponds to **320°F**.\n\nIt is marked in two units because oven temperatures are commonly read in both **Celsius** and **Fahrenheit**. The dial face uses Celsius (120°C, 160°C, 200°C), while the readout gives both **160°C** and **320°F**, so users in different regions can understand the same setting without converting—and avoid misreading the oven.",
+        "second_answer": "The dial is set to **160°C**, which corresponds to **320°F**.\n\nIt is marked in two units because oven temperatures are commonly read in both **Celsius** and **Fahrenheit**. The dial face uses Celsius (120°C, 160°C, 200°C), while the readout gives both **160°C** and **320°F**, so users in different regions can understand the same setting without converting—and avoid misreading the oven.",
+        "durable_handoff_ms": 8.771074,
+        "background_compiler_ms": 16778.934618923813,
+        "background_compiler_positions": 1481,
+        "repeat_route": "ANPM + OCR",
+        "repeat_time_ms": 145.630416,
+        "repeat_positions": 0,
+        "repeat_grade": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "celsius": true,
+            "fahrenheit": true,
+            "unit_explanation": true
+          },
+          "artifact_probe": null
+        },
+        "repeat_answer": "The oven is set to 160 °C or 320 °F. The two scales show the same temperature for recipes using either unit.",
+        "direct_model_ms": 8063.580186,
+        "training_model_ms": 8256.623492,
+        "background_job_ms": 23167.908247,
+        "inputs": [
+          {
+            "attachment": "oven.png",
+            "sha256": "5320d24b7a284227447619a3a1b891dbbf450452fea95862abe794e4c0b60f14"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Convert 175 °C and explain the calculation",
+      "expected": "Pass both ordinary answers and serve the correct repeat from ANPM with zero Inkling positions",
+      "predicted": "ANPM only",
+      "group": "Six grounded cases",
+      "correct": true,
+      "details": {
+        "case_id": "fresh-06",
+        "prompt": "The dial reads 175 Celsius. Give the Fahrenheit equivalent and explain how you converted it.",
+        "first_answer": "175 °C → **347 °F**\n\nEquation: **°F = (°C × 9/5) + 32°F**  \nSubstitute: **°F = (175 °C × 9/5) + 32°F = 315°F + 32°F = 347°F**\n\nConversion: multiply the Celsius value by 9/5, then add 32.",
+        "second_answer": "175 °C → **347 °F**\n\nEquation: **°F = (°C × 9/5) + 32°F**  \nSubstitute: **°F = (175 °C × 9/5) + 32°F = 315°F + 32°F = 347°F**\n\nConversion: multiply the Celsius value by 9/5, then add 32.",
+        "durable_handoff_ms": 12.962153,
+        "background_compiler_ms": 10186.323035042733,
+        "background_compiler_positions": 1061,
+        "repeat_route": "ANPM only",
+        "repeat_time_ms": 0.092464,
+        "repeat_positions": 0,
+        "repeat_grade": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "fahrenheit": true,
+            "formula": true
+          },
+          "artifact_probe": null
+        },
+        "repeat_answer": "175 °C × 9/5 + 32 = 347 °F.",
+        "direct_model_ms": 6094.299116,
+        "training_model_ms": 6331.314611,
+        "background_job_ms": 10467.143553,
+        "inputs": []
+      }
+    },
+    {
+      "name": "Build a page from a museum sketch",
+      "expected": "Pass both ordinary answers and serve the correct repeat from ANPM with zero Inkling positions",
+      "predicted": "ANPM + OCR",
+      "group": "Six grounded cases",
+      "correct": true,
+      "details": {
+        "case_id": "fresh-09",
+        "prompt": "Turn the attached museum sketch into an interactive web page and describe how the controls work.",
+        "first_answer": "The page has two tab buttons — \"Fossils\" and \"Robots\" — that switch the museum panel: the Fossils tab shows the Fossil Hall with the Ammonite spiral, and the Robots tab shows the Robot Lab with the Servo arm, with the interaction notes listed below.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Museum Explorer</title>\n<style>\n  :root {\n    --ink: #2f3a4a;\n    --paper: #fdf8ef;\n    --line: #3a4656;\n    --accent: #2f3a4a;\n  }\n  * { box-sizing: border-box; }\n  body {\n    margin: 0;\n    min-height: 100vh;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    background: var(--paper);\n    font-family: Georgia, \"Times New Roman\", serif;\n    color: var(--ink);\n    padding: 24px;\n  }\n  .frame {\n    width: min(760px, 100%);\n    border: 2px solid var(--line);\n    border-radius: 4px;\n    background: var(--paper);\n    padding: 28px 32px 32px;\n  }\n  h1 {\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-weight: 800;\n    font-size: 2.1rem;\n    letter-spacing: 0.02em;\n    margin: 0 0 14px;\n  }\n  .rule {\n    height: 2px;\n    background: var(--line);\n    margin: 0 0 22px;\n  }\n  .tabs {\n    display: flex;\n    gap: 14px;\n    margin-bottom: 22px;\n  }\n  .tab {\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-size: 1.05rem;\n    padding: 10px 26px;\n    border: 2px solid var(--line);\n    border-radius: 8px;\n    background: var(--paper);\n    color: var(--ink);\n    cursor: pointer;\n    transition: background 0.15s ease, color 0.15s ease;\n  }\n  .tab:hover { background: #f3ecdf; }\n  .tab[aria-selected=\"true\"] {\n    background: var(--ink);\n    color: var(--paper);\n    border-color: var(--ink);\n  }\n  .tab:focus-visible {\n    outline: 3px solid #b3541e;\n    outline-offset: 3px;\n  }\n  .panel {\n    border: 2px solid var(--line);\n    border-radius: 8px;\n    padding: 22px 26px;\n    min-height: 130px;\n  }\n  .panel h2 {\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-weight: 800;\n    font-size: 1.5rem;\n    margin: 0 0 10px;\n  }\n  .panel p {\n    font-size: 1.15rem;\n    margin: 0;\n  }\n  .notes {\n    margin-top: 26px;\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-size: 1rem;\n    line-height: 1.7;\n  }\n  .notes .label { font-weight: 700; margin-bottom: 6px; }\n  .notes ul { list-style: none; padding: 0; margin: 0; }\n  .notes li { padding: 2px 0; }\n</style>\n</head>\n<body>\n  <main class=\"frame\">\n    <h1>Museum Explorer</h1>\n    <div class=\"rule\" aria-hidden=\"true\"></div>\n\n    <div class=\"tabs\" role=\"tablist\" aria-label=\"Museum sections\">\n      <button class=\"tab\" role=\"tab\" id=\"tab-fossils\" aria-selected=\"true\" aria-controls=\"panel-fossils\">Fossils</button>\n      <button class=\"tab\" role=\"tab\" id=\"tab-robots\" aria-selected=\"false\" aria-controls=\"panel-robots\" tabindex=\"-1\">Robots</button>\n    </div>\n\n    <section class=\"panel\" role=\"tabpanel\" id=\"panel-fossils\" aria-labelledby=\"tab-fossils\">\n      <h2>Fossil Hall</h2>\n      <p>Ammonite spiral</p>\n    </section>\n\n    <section class=\"panel\" role=\"tabpanel\" id=\"panel-robots\" aria-labelledby=\"tab-robots\" hidden>\n      <h2>Robot Lab</h2>\n      <p>Servo arm</p>\n    </section>\n\n    <div class=\"notes\">\n      <div class=\"label\">Interaction notes</div>\n      <ul>\n        <li>Fossils tab → Fossil Hall · Ammonite spiral</li>\n        <li>Robots tab → Robot Lab · Servo arm</li>\n      </ul>\n    </div>\n  </main>\n\n<script>\n  (function () {\n    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));\n    var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));\n\n    function activate(tab) {\n      tabs.forEach(function (t) {\n        var selected = t === tab;\n        t.setAttribute('aria-selected', selected ? 'true' : 'false');\n        t.tabIndex = selected ? 0 : -1;\n      });\n      panels.forEach(function (p) {\n        p.hidden = p.id !== tab.getAttribute('aria-controls');\n      });\n    }\n\n    tabs.forEach(function (tab) {\n      tab.addEventListener('click', function () { activate(tab); });\n      tab.addEventListener('keydown', function (e) {\n        var idx = tabs.indexOf(tab);\n        var next = null;\n        if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];\n        else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];\n        else if (e.key === 'Home') next = tabs[0];\n        else if (e.key === 'End') next = tabs[tabs.length - 1];\n        if (next) {\n          e.preventDefault();\n          activate(next);\n          next.focus();\n        }\n      });\n    });\n  })();\n</script>\n</body>\n</html>\n```",
+        "second_answer": "The page has two tab buttons — \"Fossils\" and \"Robots\" — that switch the museum panel: the Fossils tab shows the Fossil Hall with the Ammonite spiral, and the Robots tab shows the Robot Lab with the Servo arm, with the interaction notes listed below.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Museum Explorer</title>\n<style>\n  :root {\n    --ink: #2f3a4a;\n    --paper: #fdf8ef;\n    --line: #3a4656;\n    --accent: #2f3a4a;\n  }\n  * { box-sizing: border-box; }\n  body {\n    margin: 0;\n    min-height: 100vh;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    background: var(--paper);\n    font-family: Georgia, \"Times New Roman\", serif;\n    color: var(--ink);\n    padding: 24px;\n  }\n  .frame {\n    width: min(760px, 100%);\n    border: 2px solid var(--line);\n    border-radius: 4px;\n    background: var(--paper);\n    padding: 28px 32px 32px;\n  }\n  h1 {\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-weight: 800;\n    font-size: 2.1rem;\n    letter-spacing: 0.02em;\n    margin: 0 0 14px;\n  }\n  .rule {\n    height: 2px;\n    background: var(--line);\n    margin: 0 0 22px;\n  }\n  .tabs {\n    display: flex;\n    gap: 14px;\n    margin-bottom: 22px;\n  }\n  .tab {\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-size: 1.05rem;\n    padding: 10px 26px;\n    border: 2px solid var(--line);\n    border-radius: 8px;\n    background: var(--paper);\n    color: var(--ink);\n    cursor: pointer;\n    transition: background 0.15s ease, color 0.15s ease;\n  }\n  .tab:hover { background: #f3ecdf; }\n  .tab[aria-selected=\"true\"] {\n    background: var(--ink);\n    color: var(--paper);\n    border-color: var(--ink);\n  }\n  .tab:focus-visible {\n    outline: 3px solid #b3541e;\n    outline-offset: 3px;\n  }\n  .panel {\n    border: 2px solid var(--line);\n    border-radius: 8px;\n    padding: 22px 26px;\n    min-height: 130px;\n  }\n  .panel h2 {\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-weight: 800;\n    font-size: 1.5rem;\n    margin: 0 0 10px;\n  }\n  .panel p {\n    font-size: 1.15rem;\n    margin: 0;\n  }\n  .notes {\n    margin-top: 26px;\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-size: 1rem;\n    line-height: 1.7;\n  }\n  .notes .label { font-weight: 700; margin-bottom: 6px; }\n  .notes ul { list-style: none; padding: 0; margin: 0; }\n  .notes li { padding: 2px 0; }\n</style>\n</head>\n<body>\n  <main class=\"frame\">\n    <h1>Museum Explorer</h1>\n    <div class=\"rule\" aria-hidden=\"true\"></div>\n\n    <div class=\"tabs\" role=\"tablist\" aria-label=\"Museum sections\">\n      <button class=\"tab\" role=\"tab\" id=\"tab-fossils\" aria-selected=\"true\" aria-controls=\"panel-fossils\">Fossils</button>\n      <button class=\"tab\" role=\"tab\" id=\"tab-robots\" aria-selected=\"false\" aria-controls=\"panel-robots\" tabindex=\"-1\">Robots</button>\n    </div>\n\n    <section class=\"panel\" role=\"tabpanel\" id=\"panel-fossils\" aria-labelledby=\"tab-fossils\">\n      <h2>Fossil Hall</h2>\n      <p>Ammonite spiral</p>\n    </section>\n\n    <section class=\"panel\" role=\"tabpanel\" id=\"panel-robots\" aria-labelledby=\"tab-robots\" hidden>\n      <h2>Robot Lab</h2>\n      <p>Servo arm</p>\n    </section>\n\n    <div class=\"notes\">\n      <div class=\"label\">Interaction notes</div>\n      <ul>\n        <li>Fossils tab → Fossil Hall · Ammonite spiral</li>\n        <li>Robots tab → Robot Lab · Servo arm</li>\n      </ul>\n    </div>\n  </main>\n\n<script>\n  (function () {\n    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));\n    var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));\n\n    function activate(tab) {\n      tabs.forEach(function (t) {\n        var selected = t === tab;\n        t.setAttribute('aria-selected', selected ? 'true' : 'false');\n        t.tabIndex = selected ? 0 : -1;\n      });\n      panels.forEach(function (p) {\n        p.hidden = p.id !== tab.getAttribute('aria-controls');\n      });\n    }\n\n    tabs.forEach(function (tab) {\n      tab.addEventListener('click', function () { activate(tab); });\n      tab.addEventListener('keydown', function (e) {\n        var idx = tabs.indexOf(tab);\n        var next = null;\n        if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];\n        else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];\n        else if (e.key === 'Home') next = tabs[0];\n        else if (e.key === 'End') next = tabs[tabs.length - 1];\n        if (next) {\n          e.preventDefault();\n          activate(next);\n          next.focus();\n        }\n      });\n    });\n  })();\n</script>\n</body>\n</html>\n```",
+        "durable_handoff_ms": 6.42704,
+        "background_compiler_ms": 14222.905461676419,
+        "background_compiler_positions": 2891,
+        "repeat_route": "ANPM + OCR",
+        "repeat_time_ms": 182.618484,
+        "repeat_positions": 0,
+        "repeat_grade": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "complete_artifact": true,
+            "page_heading": true,
+            "interactive": true,
+            "explains_controls": true,
+            "offline_clean": true
+          },
+          "artifact_probe": {
+            "page_heading": true,
+            "states": [
+              {
+                "clicked": "Robots",
+                "expected_visible": true,
+                "previous_hidden": true,
+                "scope": "visible exhibit panels",
+                "visible_content": "robot lab\n\nservo arm"
+              },
+              {
+                "clicked": "Fossils",
+                "expected_visible": true,
+                "previous_hidden": true,
+                "scope": "visible exhibit panels",
+                "visible_content": "fossil hall\n\nammonite spiral"
+              }
+            ],
+            "interactive": true,
+            "explains_controls": true,
+            "errors": [],
+            "network_requests_blocked": []
+          }
+        },
+        "repeat_answer": "Select a tab to show its exhibit and hide the previous panel.\n\n```html\n<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Museum Explorer</title><style>body{max-width:54rem;margin:3rem auto;padding:0 1rem;font:1.15rem system-ui}button{margin-right:.6rem;padding:.5rem 1rem}[aria-pressed=true]{background:#263d40;color:white}section{border:1px solid #aaa;margin:1rem 0;padding:1rem}</style><h1>Museum Explorer</h1><nav><button type=\"button\" aria-controls=\"panel-0\" aria-pressed=\"true\">Fossils</button><button type=\"button\" aria-controls=\"panel-1\" aria-pressed=\"false\">Robots</button></nav><section id=\"panel-0\" role=\"tabpanel\"><h2>Fossil Hall</h2><p>Ammonite spiral</p></section><section id=\"panel-1\" role=\"tabpanel\" hidden><h2>Robot Lab</h2><p>Servo arm</p></section><script>document.querySelectorAll('button').forEach(button => {\n  button.addEventListener('click', () => {\n    document.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));\n    document.querySelectorAll('section').forEach(p => p.hidden = p.id !== button.getAttribute('aria-controls'));\n  });\n});</script></html>\n```",
+        "direct_model_ms": 39142.938932,
+        "training_model_ms": 38560.156452,
+        "background_job_ms": 15145.192934,
+        "inputs": [
+          {
+            "attachment": "museum.png",
+            "sha256": "5f7ef7006f17a970ad28b336163c42ec3a1e2a1d4a9f6e17529fefc624eb31f5"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Create a ticket with tomorrow’s weekday in Seoul",
+      "expected": "Pass both ordinary answers and serve the correct repeat from ANPM with zero Inkling positions",
+      "predicted": "ANPM + clock",
+      "group": "Six grounded cases",
+      "correct": true,
+      "details": {
+        "case_id": "fresh-11",
+        "prompt": "Return tomorrow's weekday in Seoul and create an SVG ticket displaying it.",
+        "first_answer": "Tuesday\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"420\" height=\"180\" viewBox=\"0 0 420 180\" role=\"img\" aria-label=\"Tomorrow in Seoul: Tuesday\">\n  <rect x=\"20\" y=\"20\" width=\"380\" height=\"140\" rx=\"18\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"4\"/>\n  <rect x=\"20\" y=\"20\" width=\"380\" height=\"140\" rx=\"18\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"1\" opacity=\"0.35\"/>\n  <line x1=\"70\" y1=\"95\" x2=\"350\" y2=\"95\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/>\n  <text x=\"210\" y=\"58\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"22\" fill=\"#e2e8f0\">Seoul · Tomorrow</text>\n  <text x=\"210\" y=\"132\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#38bdf8\">Tuesday</text>\n</svg>\n```",
+        "second_answer": "Tuesday\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"420\" height=\"180\" viewBox=\"0 0 420 180\" role=\"img\" aria-label=\"Tomorrow in Seoul: Tuesday\">\n  <rect x=\"20\" y=\"20\" width=\"380\" height=\"140\" rx=\"18\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"4\"/>\n  <rect x=\"20\" y=\"20\" width=\"380\" height=\"140\" rx=\"18\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"1\" opacity=\"0.35\"/>\n  <line x1=\"70\" y1=\"95\" x2=\"350\" y2=\"95\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/>\n  <text x=\"210\" y=\"58\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"22\" fill=\"#e2e8f0\">Seoul · Tomorrow</text>\n  <text x=\"210\" y=\"132\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#38bdf8\">Tuesday</text>\n</svg>\n```",
+        "durable_handoff_ms": 5.580207,
+        "background_compiler_ms": 12791.141583584249,
+        "background_compiler_positions": 1469,
+        "repeat_route": "ANPM + clock",
+        "repeat_time_ms": 0.315118,
+        "repeat_positions": 0,
+        "repeat_grade": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "complete_artifact": true,
+            "valid_svg": true,
+            "correct_day": true,
+            "text_answer": true,
+            "offline_clean": true
+          },
+          "artifact_probe": {
+            "valid_svg": true,
+            "visible_text": [
+              "Seoul · Tomorrow",
+              "Tuesday"
+            ],
+            "correct_day": true,
+            "text_answer": true,
+            "errors": [],
+            "network_requests_blocked": []
+          }
+        },
+        "repeat_answer": "Tomorrow in Seoul is Tuesday.\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"440\" height=\"180\" viewBox=\"0 0 440 180\" role=\"img\" aria-label=\"Seoul weekday ticket\"><rect x=\"6\" y=\"6\" width=\"428\" height=\"168\" rx=\"18\" fill=\"#193c39\"/><g fill=\"white\" font-family=\"sans-serif\"><text x=\"32\" y=\"57\" font-size=\"23\">Seoul · Tomorrow</text><text x=\"32\" y=\"126\" font-size=\"45\">Tuesday</text></g></svg>\n```",
+        "direct_model_ms": 13081.282579,
+        "training_model_ms": 12890.170204,
+        "background_job_ms": 13327.234473,
+        "inputs": [
+          {
+            "tool": "local calendar",
+            "reference_instant": "2026-12-07T12:00:00+00:00",
+            "zone": "Asia/Seoul",
+            "tomorrow": "2026-12-08",
+            "weekday": "Tuesday"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Read a radio panel and log the difference",
+      "expected": "Pass both ordinary answers and serve the correct repeat from ANPM with zero Inkling positions",
+      "predicted": "ANPM + OCR",
+      "group": "Six grounded cases",
+      "correct": true,
+      "details": {
+        "case_id": "fresh-13",
+        "prompt": "From a picture of a radio panel, read its two scales, subtract the displayed values and write a script that logs the difference.",
+        "first_answer": "Tuner A: 107.4 MHz  \nTuner B: 102.8 MHz  \nDifference (A − B): +4.6 MHz\n\n```js\nfunction logDifference(a, b) {\n  console.log(a - b);\n}\n\nlogDifference(107.4, 102.8);\n```",
+        "second_answer": "Tuner A: 107.4 MHz  \nTuner B: 102.8 MHz  \nDifference (A − B): +4.6 MHz\n\n```js\nfunction logDifference(a, b) {\n  console.log(a - b);\n}\n\nlogDifference(107.4, 102.8);\n```",
+        "durable_handoff_ms": 8.540377,
+        "background_compiler_ms": 21029.172378126532,
+        "background_compiler_positions": 1694,
+        "repeat_route": "ANPM + OCR",
+        "repeat_time_ms": 194.919981,
+        "repeat_positions": 0,
+        "repeat_grade": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "complete_artifact": true,
+            "logs_correct": true,
+            "offline_clean": true,
+            "two_readings": true,
+            "difference": true
+          },
+          "artifact_probe": {
+            "calls": [
+              [
+                "4.6000000000000085"
+              ],
+              [
+                "4.6000000000000085"
+              ],
+              [
+                "8.25"
+              ],
+              [
+                "-4"
+              ]
+            ],
+            "logs_correct": true,
+            "errors": [],
+            "network_requests_blocked": []
+          }
+        },
+        "repeat_answer": "Tuner A: 107.4 MHz. Tuner B: 102.8 MHz. Difference (A − B): 4.6 MHz.\n\n```js\nfunction logDifference(a, b) {\n  console.log(a - b);\n}\nlogDifference(107.4, 102.8);\n```",
+        "direct_model_ms": 14807.24549,
+        "training_model_ms": 14654.615211,
+        "background_job_ms": 21607.7321,
+        "inputs": [
+          {
+            "attachment": "radio.png",
+            "sha256": "5fe7f14246271985342ae82c36b11f2b540c05b41d2ebb34c5b3c5586b11a8a5"
+          }
+        ]
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Direct",
+      "value": "87,894.234 ms",
+      "scope": "Sum across six requests"
+    },
+    {
+      "label": "Foreground",
+      "value": "87,361.507 ms",
+      "scope": "Sum across six requests"
+    },
+    {
+      "label": "Handoff",
+      "value": "47.957 ms",
+      "scope": "Sum across six requests"
+    },
+    {
+      "label": "Repeat",
+      "value": "523.752 ms",
+      "scope": "Sum across six requests"
+    },
+    {
+      "label": "Compiler",
+      "value": "99,145.605 ms",
+      "scope": "Sum across six requests"
+    },
+    {
+      "label": "Contention wait",
+      "value": "24,138.117 ms",
+      "scope": "One foreground probe, total latency minus request time"
+    }
+  ],
+  "method": [
+    {
+      "label": "Ordering",
+      "value": "Interleaved within each pair. Bypass ran first for three cases, teaching first for three. All foreground cases were reserved as one burst. After release a new ordinary request arrived during an actual in-flight compiler call."
+    }
+  ],
+  "sources": [
+    "run.json",
+    "totals.json"
+  ],
+  "overview": {
+    "purpose": "How much time does an Inkling request spend waiting when its graph is learned on a background thread?",
+    "architecture": "One GPU slot, one background acquisition worker and a separate durable study store.",
+    "baseline": "Independent Inkling calls with identical supplied evidence.",
+    "candidate": "The teacher returns after a durable handoff. The worker qualifies and persists pathways.",
+    "result": "6/6 cases passed both teacher checks and served a correct repeat without Inkling.",
+    "limits": "One observation per case and arm. Queuing removes work from the response path. A model call already running on the single GPU can still delay a foreground arrival."
+  }
+}

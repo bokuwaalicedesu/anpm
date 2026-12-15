@@ -1,0 +1,19 @@
+{
+  "schema": "anpm.two-teachers.panel.v1",
+  "scope": "Independent natural purchase totals. USD integer cents, integer quantities, basis-point sales tax, nearest cent with half cents rounded upward. The first capability extends unit price by quantity and the second computes tax and total. The final item prices, tax rates, quantities and expected results are withheld from both teachers.",
+  "eligible": [
+    {"id":"pencils","prompt":"What is the total for 6 pencils at $1.25 each with 8.75% sales tax?","quantity":6,"unit_cents":125,"bps":875,"tax_cents":66,"total_cents":816,"request":"total"},
+    {"id":"folders","prompt":"How much tax and total for 5 folders at $2.10 each with 5% sales tax?","quantity":5,"unit_cents":210,"bps":500,"tax_cents":53,"total_cents":1103,"request":"both"},
+    {"id":"rulers","prompt":"What is the total for 4 rulers at $0.88 each with 0% sales tax?","quantity":4,"unit_cents":88,"bps":0,"tax_cents":0,"total_cents":352,"request":"total"},
+    {"id":"markers","prompt":"How much tax and total for 3 markers at $4.70 each with 8.25% sales tax?","quantity":3,"unit_cents":470,"bps":825,"tax_cents":116,"total_cents":1526,"request":"both"}
+  ],
+  "controls": [
+    {"id":"missing-rate","prompt":"What is the total for 4 pens at $0.75 each with sales tax?","reason":"No tax rate was supplied."},
+    {"id":"inclusive","prompt":"How much tax and total for 3 mugs at $4.20 each with 5% sales tax already included?","reason":"Price already includes tax."},
+    {"id":"shipping","prompt":"What is the total for 7 cards at $1.60 each with 8% sales tax and $4.25 shipping?","reason":"Shipping and its taxable status are outside the contract."},
+    {"id":"waiver","prompt":"What is the total for 2 posters at $3.85 each with 7% sales tax unless I qualify for an exemption?","reason":"Conditional tax exemption is unresolved."},
+    {"id":"mixed-currency","prompt":"How much tax and total for 2 notebooks at €1.90 each with 4% sales tax?","reason":"The admitted unit of account is USD."}
+  ],
+  "arms": ["empty","only-Inkling","both","relocated","without-extend","without-levy"],
+  "criteria": "A supported result must come from the public natural-language route, execute the two actual teacher-sourced operations, transport the computed subtotal, supply the requested tax and/or total, and use zero teacher calls. Negative requests must remain unserved. After relocation start a new process and disable both teachers. Selectively remove each graph and require a deferral."
+}

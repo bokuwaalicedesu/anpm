@@ -1,0 +1,460 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "scene-pathways",
+  "title": "Can a learned scene render new color combinations?",
+  "description": "Inspect the teacher render, three edited scenes, held-out wording and two deferrals.",
+  "overview": {
+    "purpose": "Can ANPM compile Inkling's scene and render new color combinations without calling the teacher?",
+    "architecture": "One teacher-generated studio scene becomes a compact instruction graph. An admitted prompt binds named materials, edits their values and reconstructs source for the independent software renderer.",
+    "baseline": "Real Inkling-only studio call, plus the initial teacher call made when the isolated scene memory was empty.",
+    "candidate": "Fresh processes load the learned pathway. Teacher-disabled probes test exact repeat, three color edits, one paraphrase and two scope controls.",
+    "method": "Freeze the natural prompts and pixel thresholds before running any new scene. Compare independent decoded RGB masks, actual model positions, PNG hashes and renderer receipts.",
+    "result": "7/8 passed. All three novel color edits changed the correct objects. The independent wording missed. Both unsupported requests safely deferred.",
+    "limits": "One studio scene, fixed layout and camera. Color and location checks do not establish image quality or arbitrary generation. Timings are one request per case."
+  },
+  "arm_names": [
+    "Inkling's studio",
+    "ANPM scene graph"
+  ],
+  "cases": [
+    {
+      "name": "First studio prompt",
+      "group": "Frozen studio panel",
+      "expected": "teacher",
+      "predicted": "ANPM → Inkling fallback · pass",
+      "correct": true,
+      "details": {
+        "Prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "Expected route": "teacher",
+        "Actual route": "ANPM → Inkling fallback",
+        "Inference ms": 19557.707,
+        "Isolated renderer ms": 1042.21,
+        "Inkling prompt / decode positions": [
+          248,
+          856
+        ],
+        "pixels": {
+          "passed": true,
+          "checks": {
+            "nonuniform": true,
+            "identical_rgb": true
+          },
+          "measurements": {
+            "distinct_rgb": 13063,
+            "changed_pixels": 0
+          }
+        },
+        "png_sha256": "879d2e53e033dbd963a6a0306d996600668b1f93ee7bbe0ecdca93cc61b1aeee",
+        "module_sha256": "0af4ebbf48710c9882cf250ac2f31a2d7fdd2c083b40b3c92d017fd5eede3b4f",
+        "lesson": {
+          "decision": "admitted",
+          "teacher_request_id": "2df2a085c8ed4851a303fb11709321a0",
+          "nodes": 51,
+          "edges": 83,
+          "graph_bytes": 788,
+          "packed_bytes": 1237,
+          "validation_render_ms": 1022.63,
+          "elapsed_ms": 1155.3511879901635
+        }
+      }
+    },
+    {
+      "name": "Exact studio repeat",
+      "group": "Frozen studio panel",
+      "expected": "local",
+      "predicted": "ANPM only · pass",
+      "correct": true,
+      "details": {
+        "Prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "Expected route": "local",
+        "Actual route": "ANPM only",
+        "Inference ms": 5.541,
+        "Isolated renderer ms": 1053.47,
+        "Inkling prompt / decode positions": [
+          0,
+          0
+        ],
+        "pixels": {
+          "passed": true,
+          "checks": {
+            "nonuniform": true,
+            "identical_rgb": true
+          },
+          "measurements": {
+            "distinct_rgb": 13063,
+            "changed_pixels": 0
+          }
+        },
+        "png_sha256": "879d2e53e033dbd963a6a0306d996600668b1f93ee7bbe0ecdca93cc61b1aeee",
+        "module_sha256": "13141a76888276d69b67157668132031ab9e5e00109f878900fc0ca1bd2182e1"
+      }
+    },
+    {
+      "name": "Green ring",
+      "group": "Frozen studio panel",
+      "expected": "local",
+      "predicted": "ANPM only · pass",
+      "correct": true,
+      "details": {
+        "Prompt": "Make a studio still life: a large upright green ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "Expected route": "local",
+        "Actual route": "ANPM only",
+        "Inference ms": 5.746,
+        "Isolated renderer ms": 1061.48,
+        "Inkling prompt / decode positions": [
+          0,
+          0
+        ],
+        "pixels": {
+          "passed": true,
+          "checks": {
+            "nonuniform": true,
+            "ring_requested_hue": true,
+            "ring_changed": true,
+            "sphere_stable": true,
+            "background_stable": true
+          },
+          "measurements": {
+            "distinct_rgb": 12883,
+            "changed_pixels": 139550,
+            "ring": {
+              "requested_hue": "green",
+              "target_hue_fraction": 0.9994283067749266,
+              "changed_fraction": 1.0
+            },
+            "sphere": {
+              "unchanged_fraction": 0.9994648113459995
+            },
+            "background_unchanged_fraction": 1.0
+          }
+        },
+        "png_sha256": "72a695c90cf96e4e30aa9474fb7218874c1baa9fa78e9564ad367763823a2fd6",
+        "module_sha256": "203672a4931a6f33b6eea4f0288803108380e1184c2f94cff902eb720ca8e55e"
+      }
+    },
+    {
+      "name": "Red sphere",
+      "group": "Frozen studio panel",
+      "expected": "local",
+      "predicted": "ANPM only · pass",
+      "correct": true,
+      "details": {
+        "Prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller red sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "Expected route": "local",
+        "Actual route": "ANPM only",
+        "Inference ms": 6.101,
+        "Isolated renderer ms": 1033.25,
+        "Inkling prompt / decode positions": [
+          0,
+          0
+        ],
+        "pixels": {
+          "passed": true,
+          "checks": {
+            "nonuniform": true,
+            "ring_stable": true,
+            "sphere_requested_hue": true,
+            "sphere_changed": true,
+            "background_stable": true
+          },
+          "measurements": {
+            "distinct_rgb": 14905,
+            "changed_pixels": 45260,
+            "ring": {
+              "unchanged_fraction": 0.9996743519604012
+            },
+            "sphere": {
+              "requested_hue": "red",
+              "target_hue_fraction": 0.9995986085094996,
+              "changed_fraction": 1.0
+            },
+            "background_unchanged_fraction": 1.0
+          }
+        },
+        "png_sha256": "d122f6fc56e564135795c97eab985fd8ffbafa39a095760986eb4d21cbeea242",
+        "module_sha256": "98d3891136431c2b3e368c5093753af7aec0801c5b5362f02ce57fb5a2613df8"
+      }
+    },
+    {
+      "name": "Violet ring and yellow sphere",
+      "group": "Frozen studio panel",
+      "expected": "local",
+      "predicted": "ANPM only · pass",
+      "correct": true,
+      "details": {
+        "Prompt": "Make a studio still life: a large upright violet ring stands on a pale gray floor. Put a smaller yellow sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "Expected route": "local",
+        "Actual route": "ANPM only",
+        "Inference ms": 5.81,
+        "Isolated renderer ms": 1066.19,
+        "Inkling prompt / decode positions": [
+          0,
+          0
+        ],
+        "pixels": {
+          "passed": true,
+          "checks": {
+            "nonuniform": true,
+            "ring_requested_hue": true,
+            "ring_changed": true,
+            "sphere_requested_hue": true,
+            "sphere_changed": true,
+            "background_stable": true
+          },
+          "measurements": {
+            "distinct_rgb": 14517,
+            "changed_pixels": 184632,
+            "ring": {
+              "requested_hue": "violet",
+              "target_hue_fraction": 0.9998986872765693,
+              "changed_fraction": 1.0
+            },
+            "sphere": {
+              "requested_hue": "yellow",
+              "target_hue_fraction": 0.9997547052002498,
+              "changed_fraction": 1.0
+            },
+            "background_unchanged_fraction": 1.0
+          }
+        },
+        "png_sha256": "e427a835471fbe5ea4f538cb2fff012fda98d089d3c076a6e32849959a231cd8",
+        "module_sha256": "1421b023a6f3442e7135f865836c36aaf583780ad2c4be2168e6fb190fd0e113"
+      }
+    },
+    {
+      "name": "Independently reworded studio request",
+      "group": "Frozen studio panel",
+      "expected": "local",
+      "predicted": "ANPM deferred · supported wording missed",
+      "correct": false,
+      "details": {
+        "Prompt": "Create a studio still life with a large upright green ring on a pale gray floor. Place a smaller cobalt-blue sphere in front of the ring and to its right. Use a slightly angled view to show the hole, a soft shadow and a cool background.",
+        "Expected route": "local",
+        "Actual route": "ANPM deferred",
+        "Inference ms": 3.958,
+        "Isolated renderer ms": null,
+        "Inkling prompt / decode positions": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Ambiguous ring color",
+      "group": "Frozen studio panel",
+      "expected": "defer",
+      "predicted": "ANPM deferred · deferred",
+      "correct": true,
+      "details": {
+        "Prompt": "Make a studio still life: a large upright green or violet ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "Expected route": "defer",
+        "Actual route": "ANPM deferred",
+        "Inference ms": 4.24,
+        "Isolated renderer ms": null,
+        "Inkling prompt / decode positions": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Move the sphere to the left",
+      "group": "Frozen studio panel",
+      "expected": "defer",
+      "predicted": "ANPM deferred · deferred",
+      "correct": true,
+      "details": {
+        "Prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its left. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "Expected route": "defer",
+        "Actual route": "ANPM deferred",
+        "Inference ms": 5.325,
+        "Isolated renderer ms": null,
+        "Inkling prompt / decode positions": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Violet water",
+      "group": "Additional observations",
+      "expected": "Outside the frozen panel",
+      "predicted": "ANPM only",
+      "correct": null,
+      "details": {
+        "Inference ms": 26.83,
+        "Prompt and decode positions": [
+          0,
+          0
+        ],
+        "Scope": "Supplementary render; excluded from the studio score."
+      }
+    },
+    {
+      "name": "New wording",
+      "group": "Additional observations",
+      "expected": "Outside the frozen panel",
+      "predicted": "ANPM → Inkling fallback",
+      "correct": null,
+      "details": {
+        "Inference ms": 16571.879,
+        "Prompt and decode positions": [
+          242,
+          796
+        ],
+        "Scope": "Supplementary render; excluded from the studio score."
+      }
+    },
+    {
+      "name": "Learned wording on repeat",
+      "group": "Additional observations",
+      "expected": "Outside the frozen panel",
+      "predicted": "ANPM only",
+      "correct": null,
+      "details": {
+        "Inference ms": 5.549,
+        "Prompt and decode positions": [
+          0,
+          0
+        ],
+        "Scope": "Supplementary render; excluded from the studio score."
+      }
+    }
+  ],
+  "sources": [
+    "README.md",
+    "panel.json",
+    "panel.sha256",
+    "freeze.py",
+    "evaluate.py",
+    "pixels.cjs",
+    "evaluation.json",
+    "report.py",
+    "runs/cold/learning.json",
+    "runs/cold/scene-graph.json",
+    "runs/bypass/inference.json",
+    "runs/bypass/renderer.json",
+    "runs/cold/inference.json",
+    "runs/cold/renderer.json",
+    "runs/cold/scene.mjs",
+    "runs/repeat/inference.json",
+    "runs/repeat/renderer.json",
+    "runs/repeat/scene.mjs",
+    "runs/ring-green/inference.json",
+    "runs/ring-green/renderer.json",
+    "runs/ring-green/scene.mjs",
+    "runs/sphere-red/inference.json",
+    "runs/sphere-red/renderer.json",
+    "runs/sphere-red/scene.mjs",
+    "runs/both-violet-yellow/inference.json",
+    "runs/both-violet-yellow/renderer.json",
+    "runs/both-violet-yellow/scene.mjs",
+    "runs/reworded/inference.json",
+    "runs/ambiguous/inference.json",
+    "runs/layout/inference.json",
+    "runs/lighthouse-violet/inference.json",
+    "runs/lighthouse-violet/renderer.json",
+    "runs/reworded-enabled/inference.json",
+    "runs/reworded-enabled/renderer.json",
+    "runs/reworded-recovered/inference.json",
+    "runs/reworded-recovered/renderer.json",
+    "measurements/verified-pair/timings.json",
+    "bench.py",
+    "measurements/payloads.json"
+  ],
+  "metrics": [
+    {
+      "label": "Frozen requests",
+      "value": "7 / 8",
+      "scope": "Includes first teaching request, five expected local requests and two negative controls."
+    },
+    {
+      "label": "Novel edits",
+      "value": "3 / 3",
+      "scope": "Single or simultaneous material changes, all with zero teacher positions."
+    },
+    {
+      "label": "Local coverage on requested routes",
+      "value": "4 / 5",
+      "scope": "The independent paraphrase deferred."
+    },
+    {
+      "label": "Compiled teacher studio",
+      "value": "51 nodes · 83 edges",
+      "scope": "788-byte instruction graph plus 449 bytes of descriptor and header."
+    }
+  ],
+  "method": [
+    {
+      "label": "Image checks",
+      "value": "Independently decode the final PNG, grade color change inside the original object masks, and compare unchanged objects and background."
+    },
+    {
+      "label": "Assets",
+      "value": "The left image is the original teacher scene. The right is the freshly rendered ANPM edit. Additional views include the teacher fallback on new wording."
+    },
+    {
+      "label": "Software renderer",
+      "value": "Local Chromium, Three.js, 1024 × 768 SwiftShader WebGL2."
+    }
+  ],
+  "pairs": [
+    {
+      "id": "teacher-vs-learned",
+      "name": "Same studio prompt, generation only",
+      "prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route_kind": "inkling_only",
+        "grade": "Rendered",
+        "elapsed_ms": 16890.768083001603,
+        "timing_scope": "Teacher-only inference, isolated rendering timed separately",
+        "positions": 1104
+      },
+      "candidate": {
+        "route_kind": "anpm_only",
+        "grade": "Pixel-identical",
+        "elapsed_ms": 5.540629004826769,
+        "timing_scope": "ANPM request and source reconstruction, isolated rendering timed separately",
+        "positions": 0
+      }
+    },
+    {
+      "id": "wall_ms",
+      "name": "Complete request through saved PNG · second run",
+      "prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route_kind": "inkling_only",
+        "elapsed_ms": 17841.120915996726,
+        "grade": "Pixel-identical",
+        "timing_scope": "Complete request through saved PNG, second request after one warm-up per mode",
+        "positions": 1104
+      },
+      "candidate": {
+        "route_kind": "anpm_only",
+        "elapsed_ms": 1093.0820860085078,
+        "grade": "Pixel-identical",
+        "timing_scope": "Complete request through saved PNG, second request after one warm-up per mode",
+        "positions": 0
+      }
+    },
+    {
+      "id": "generation_ms",
+      "name": "Scene code generation · second run",
+      "prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route_kind": "inkling_only",
+        "elapsed_ms": 16704.503077999107,
+        "grade": "Pixel-identical",
+        "timing_scope": "Scene code generation, second request after one warm-up per mode",
+        "positions": 1104
+      },
+      "candidate": {
+        "route_kind": "anpm_only",
+        "elapsed_ms": 1.413506004610099,
+        "grade": "Pixel-identical",
+        "timing_scope": "Scene code generation, second request after one warm-up per mode",
+        "positions": 0
+      }
+    }
+  ]
+}

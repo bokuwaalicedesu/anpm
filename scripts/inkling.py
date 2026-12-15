@@ -1,5 +1,6 @@
 """Run the local Inkling checkpoint with a dedicated, offline llama.cpp process."""
 import argparse
+import ctypes
 import datetime
 import hashlib
 import json
@@ -13,6 +14,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
@@ -37,15 +39,52 @@ def cli():
     parser.add_argument("--server", type=Path, help="path to llama-server (default: ANPM b12622 build)")
     parser.add_argument("--core24", action="store_true", help="use the Ubuntu Core 24 loader for a prebuilt runtime")
     parser.add_argument("--expected-commit", default=PIN, help="expected llama.cpp commit prefix")
-    parser.add_argument("--gpu-layers", type=int, default=0)
+    parser.add_argument("--gpu-layers", type=int, help="default: 99 for serve, 0 for smoke")
     parser.add_argument("--threads", type=int, default=4)
-    parser.add_argument("--ctx-size", type=int, default=512)
+    parser.add_argument("--ctx-size", type=int, help="default: 4096 for the native observer, 2048 for other serve modes, 512 for smoke")
     parser.add_argument("--max-tokens", type=int, default=128)
     parser.add_argument("--port", type=int, help="default: OS-selected for smoke, 18767 for serve")
+    backend_mode = parser.add_mutually_exclusive_group()
+    backend_mode.add_argument("--native-observer", action="store_true", help="serve ordinary inference with native counters on port 18769")
+    backend_mode.add_argument("--anpm-store", type=Path, help="archived exact-path experiment with an explicit store (default port 18770)")
+    parser.add_argument("--event-log", type=Path, help="native route and token observations (JSONL)")
+    parser.add_argument("--clock-date", type=datetime.date.fromisoformat, help="fixed YYYY-MM-DD date for a reproducible serve experiment")
     parser.add_argument("--token-check", action="store_true",
                         help="round-trip English, Japanese and Spanish text after the timed smoke")
     parser.add_argument("--output", type=Path, help="write smoke measurement to this JSON file")
+    profile = parser.add_mutually_exclusive_group()
+    profile.add_argument("--timezone", help="serve the current local date in this IANA zone (default: Asia/Tokyo)")
+    profile.add_argument("--raw-prompt", action="store_true", help="serve the original GGUF template without clock context")
     args = parser.parse_args()
+    if args.gpu_layers is None:
+        args.gpu_layers = 99 if args.mode == "serve" else 0
+    if (args.native_observer or args.anpm_store or args.event_log or args.clock_date) and args.mode != "serve":
+        parser.error("ANPM and clock options require serve mode")
+    if args.clock_date and args.raw_prompt:
+        parser.error("a clock fixture requires a clock-grounded template")
+    if args.event_log and not (args.native_observer or args.anpm_store):
+        parser.error("--event-log requires --native-observer or the archived --anpm-store")
+    if args.native_observer and args.port is None:
+        args.port = 18769
+    if args.anpm_store:
+        if args.port == 18769:
+            parser.error("port 18769 is reserved for the inference-only desktop backend")
+        if args.port is None:
+            args.port = 18770
+    if args.ctx_size is None:
+        if args.native_observer:
+            args.ctx_size = 4096
+        else:
+            args.ctx_size = 2048 if args.mode == "serve" else 512
+    if args.mode == "smoke" and (args.timezone is not None or args.raw_prompt):
+        parser.error("--timezone and --raw-prompt apply to serve")
+    if args.mode == "serve" and not args.raw_prompt:
+        args.timezone = "Asia/Tokyo" if args.timezone is None else args.timezone
+        try:
+            ZoneInfo(args.timezone)
+        except (ZoneInfoNotFoundError, ValueError) as exc:
+            parser.error(f"unknown IANA timezone {args.timezone!r}: {exc}")
+
     if not (0 <= args.gpu_layers <= 999 and 1 <= args.threads <= 128 and 128 <= args.ctx_size <= 32768):
         parser.error("gpu-layers must be 0..999, threads 1..128 and ctx-size 128..32768")
     if not (1 <= args.max_tokens <= args.ctx_size - 64):
@@ -58,6 +97,10 @@ def cli():
         parser.error("expected-commit must be a 7 to 40 digit lowercase hexadecimal Git commit prefix")
     backend = "cuda" if args.gpu_layers else "cpu"
     default = DATA / "build" / ("llama.cpp-b12622-" + backend) / "bin/llama-server"
+    if args.native_observer:
+        default = DATA / "build/inkling-observer/bin/llama-server"
+    elif args.anpm_store:
+        default = DATA / "build/anpm-native/bin/llama-server"
     args.server = (args.server or Path(os.getenv("ANPM_INKLING_SERVER", default))).expanduser().resolve()
     args.model = args.model.expanduser().resolve()
     if args.output and args.output.resolve() in (args.model, args.server):
@@ -70,6 +113,8 @@ def runtime(args):
         raise RuntimeError("Missing server or checkpoint. Checked %s and %s" % (args.server, args.model))
     # Environment flags can override host, port, model, download and API settings.
     env = {k: v for k, v in os.environ.items() if not k.startswith(("LLAMA_", "HF_"))}
+    for key in ("ANPM_STORE", "ANPM_PROFILE", "ANPM_EVENTS"):
+        env.pop(key, None)
     libdirs = [str(args.server.parent), "/usr/lib/wsl/lib"]
     cmd = []
     if args.core24:
@@ -93,9 +138,50 @@ def runtime(args):
     return cmd, env, version
 
 
+def calendar_template(args):
+    """Read only the GGUF metadata and prepend one system message to the native template."""
+    # gguf.h accepts a by-value gguf_init_params and leaves all tensor data on disk
+    # when the output ggml_context pointer is null.
+    class InitParams(ctypes.Structure):
+        _fields_ = [("no_alloc", ctypes.c_bool), ("ctx", ctypes.c_void_p)]
+
+    library = args.server.parent / "libggml-base.so"
+    if args.core24:
+        # The packaged binary uses a newer loader; read GGUF with the native WSL build.
+        library = DATA / "build/llama.cpp-b12622-cpu/bin/libggml-base.so"
+    gguf = ctypes.CDLL(str(library))
+    ptr, string, key_id = ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int64
+    open_file = ctypes.CFUNCTYPE(ptr, string, InitParams)(("gguf_init_from_file", gguf))
+    find_key = ctypes.CFUNCTYPE(key_id, ptr, string)(("gguf_find_key", gguf))
+    value_type = ctypes.CFUNCTYPE(ctypes.c_int, ptr, key_id)(("gguf_get_kv_type", gguf))
+    get_string = ctypes.CFUNCTYPE(string, ptr, key_id)(("gguf_get_val_str", gguf))
+    close = ctypes.CFUNCTYPE(None, ptr)(("gguf_free", gguf))
+    ctx = open_file(os.fsencode(args.model), InitParams(True, None))
+    if not ctx:
+        raise ValueError(f"Unable to read GGUF metadata from {args.model}")
+    try:
+        key = find_key(ctx, b"tokenizer.chat_template")
+        if key < 0 or value_type(ctx, key) != 8:  # GGUF_TYPE_STRING
+            raise ValueError("The model needs an embedded string chat template for clock grounding")
+        original = get_string(ctx, key).decode("utf-8")
+    finally:
+        close(ctx)
+    label = json.dumps(f"Current local calendar date in {args.timezone}: ")
+    if args.clock_date:
+        value = json.dumps(args.clock_date.strftime("%A, %Y-%m-%d"))
+    else:
+        value = "strftime_now('%A, %Y-%m-%d')"
+    return ("{%- if not (anpm_clock_supplied is defined and anpm_clock_supplied) -%}{%- set messages = [{'role': 'system', 'content': " + label +
+            " ~ " + value + "}] + messages -%}{%- endif -%}" + original)
+
+
 def free_port(requested):
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+        # Probe the same way as a restarting TCP server. An active listener
+        # must fail, but a closed connection in TIME_WAIT can reuse the port.
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         sock.bind(("127.0.0.1", requested or 0))
+        sock.listen(1)
         return sock.getsockname()[1]
 
 
@@ -250,6 +336,40 @@ def main(args):
             "--no-context-shift", "--offline", "--no-mmproj", "--jinja", "--reasoning", "off",
             "--chat-template-kwargs", '{"reasoning_effort":"none","enable_thinking":false}']
     if args.mode == "serve":
+        if args.native_observer:
+            state = Path(os.getenv("XDG_STATE_HOME", Path.home()/".local/state"))/"anpm"
+            events = (args.event_log or state/"native-events.jsonl").expanduser().resolve()
+            if events in (args.model, args.server):
+                raise ValueError("Choose a separate event journal")
+            events.parent.mkdir(parents=True, exist_ok=True)
+            env["ANPM_EVENTS"] = str(events)
+            print("Inkling ordinary-inference observation journal " + str(events), flush=True)
+        elif args.anpm_store:
+            store = args.anpm_store.expanduser().resolve()
+            state = Path(os.getenv("XDG_STATE_HOME", Path.home() / ".local/state")) / "anpm"
+            events = (args.event_log or state / "native-events.jsonl").expanduser().resolve()
+            if store == events or {store, events} & {args.model, args.server}:
+                raise ValueError("Choose distinct files for the model, binary, graph and event journal")
+            store.parent.mkdir(parents=True, exist_ok=True)
+            events.parent.mkdir(parents=True, exist_ok=True)
+            # Prompt IDs bind the rendered date. The engine fingerprint binds numerical behavior.
+            binaries = {file.resolve() for file in args.server.parent.glob("*.so*") if file.is_file()}
+            binaries.add(args.server)
+            identity = {
+                "model_sha256": sha256(args.model),
+                "binaries": {file.name: sha256(file) for file in sorted(binaries)},
+                "settings": cmd[cmd.index("--device"):],
+                "backend_env": {k: v for k, v in env.items() if k.startswith(("GGML_", "CUDA_", "NVIDIA_"))},
+                "gpu": subprocess.check_output(["/usr/lib/wsl/lib/nvidia-smi",
+                        "--query-gpu=uuid,driver_version,name", "--format=csv,noheader"], text=True).strip(),
+            }
+            profile = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+            env.update(ANPM_PROFILE=profile, ANPM_STORE=str(store), ANPM_EVENTS=str(events))
+            print("ANPM runtime " + json.dumps({"store": str(store), "events": str(events), "profile": profile,
+                                                "identity": identity}, sort_keys=True), flush=True)
+        if not args.raw_prompt:
+            env["TZ"] = args.timezone
+            cmd.extend(["--chat-template", calendar_template(args)])
         print("Serving %s at http://127.0.0.1:%d/v1 (Ctrl-C to stop)" % (ALIAS, port), flush=True)
         os.chdir(args.server.parent)
         os.execvpe(cmd[0], cmd, env)

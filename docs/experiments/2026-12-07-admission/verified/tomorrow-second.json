@@ -1,0 +1,413 @@
+{
+  "id": "5b2997e9d0cf48ff9ef8ce85282931aa",
+  "created_at": "2026-12-07T18:13:04.325+09:00",
+  "prompt": "Give me tomorrow’s weekday and ISO date in Los Angeles.",
+  "instant": "2026-12-31T15:30:00+00:00",
+  "clock_source": "fixture",
+  "default_zone": "Asia/Tokyo",
+  "variant": "teacher_first",
+  "artifact_sha256": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+  "graph": {
+    "primitives": {
+      "explicit_date": {
+        "input_type": "frame",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 32,
+        "example_id": "demo-049"
+      },
+      "iso": {
+        "input_type": "date",
+        "output_type": "text",
+        "provenance": "supplied calendar primitive",
+        "training_count": 64,
+        "example_id": "demo-001"
+      },
+      "local_date": {
+        "input_type": "frame",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 54,
+        "example_id": "demo-001"
+      },
+      "shift_days": {
+        "input_type": "date",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 32,
+        "example_id": "demo-017"
+      },
+      "weekday_iso": {
+        "input_type": "date",
+        "output_type": "text",
+        "provenance": "supplied calendar primitive",
+        "training_count": 22,
+        "example_id": "demo-065"
+      }
+    },
+    "training_programs": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days",
+        "iso"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ]
+    ],
+    "training_junctions": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ],
+      [
+        "shift_days",
+        "iso"
+      ]
+    ]
+  },
+  "training_junctions": [
+    [
+      "explicit_date",
+      "iso"
+    ],
+    [
+      "explicit_date",
+      "weekday_iso"
+    ],
+    [
+      "local_date",
+      "iso"
+    ],
+    [
+      "local_date",
+      "shift_days"
+    ],
+    [
+      "local_date",
+      "weekday_iso"
+    ],
+    [
+      "shift_days",
+      "iso"
+    ]
+  ],
+  "new_junctions": [
+    [
+      "shift_days",
+      "weekday_iso"
+    ]
+  ],
+  "route": "moc",
+  "accepted": true,
+  "answer": "Friday, 2027-01-01",
+  "reason": null,
+  "bindings": {
+    "reference": "tomorrow",
+    "zone": "America/Los_Angeles",
+    "offset_days": 1,
+    "format": "weekday_iso",
+    "literal_date": null
+  },
+  "router_work": {
+    "router": "linear_ngram",
+    "features": 19,
+    "score_additions": 44,
+    "softmax_exp": 8,
+    "neural_macs": 0
+  },
+  "program": [
+    "local_date",
+    "shift_days",
+    "weekday_iso"
+  ],
+  "candidate_program": [],
+  "prompt_rows": 0,
+  "decode_rows": 0,
+  "stages": [
+    {
+      "name": "normalize",
+      "label": "Normalize request",
+      "status": "ok",
+      "details": {
+        "source": "Give me tomorrow’s weekday and ISO date in Los Angeles.",
+        "normalized": "give me tomorrow s weekday and iso date in zone",
+        "clock_in_router_input": false
+      },
+      "elapsed_us": 8.818
+    },
+    {
+      "name": "route",
+      "label": "Recognize context and fields",
+      "status": "ok",
+      "details": {
+        "winners": {
+          "domain": "calendar",
+          "reference": "tomorrow",
+          "format": "weekday_iso"
+        },
+        "scores": {
+          "domain": {
+            "calendar": 0.6924954960478175,
+            "other": 0.30750450395218265
+          },
+          "format": {
+            "iso": 0.03773448564871534,
+            "weekday_iso": 0.9622655143512847
+          },
+          "reference": {
+            "today": 0.1494376149563867,
+            "tomorrow": 0.7044236949048754,
+            "yesterday": 0.07096998310502536,
+            "explicit": 0.07516870703371238
+          }
+        },
+        "margins": {
+          "domain": 0.3849909920956348,
+          "reference": 0.5549860799484887,
+          "format": 0.9245310287025694
+        },
+        "work": {
+          "router": "linear_ngram",
+          "features": 19,
+          "score_additions": 44,
+          "softmax_exp": 8,
+          "neural_macs": 0
+        },
+        "score_kind": "classifier output; uncalibrated"
+      },
+      "elapsed_us": 54.469
+    },
+    {
+      "name": "bind",
+      "label": "Validate arguments",
+      "status": "ok",
+      "details": {
+        "reference": "tomorrow",
+        "zone": "America/Los_Angeles",
+        "offset_days": 1,
+        "format": "weekday_iso",
+        "literal_date": null
+      },
+      "elapsed_us": 572.313
+    },
+    {
+      "name": "admission",
+      "label": "Previously validated procedure",
+      "status": "ok",
+      "details": {
+        "decision": "hit",
+        "contract": {
+          "policy": "calendar-teacher-v1",
+          "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+          "domain": "calendar",
+          "reference": "tomorrow",
+          "offset_days": 1,
+          "format": "weekday_iso",
+          "arguments": [
+            "utc_instant",
+            "iana_zone"
+          ]
+        },
+        "changed_inputs": [
+          {
+            "instant": "2028-02-28T15:30:00+00:00",
+            "literal_date": null,
+            "zone": "Asia/Tokyo"
+          },
+          {
+            "instant": "2026-12-31T15:30:00+00:00",
+            "literal_date": null,
+            "zone": "America/Los_Angeles"
+          }
+        ],
+        "oracle": "GNU date, C locale",
+        "request_check": "passed",
+        "teacher_answer_sha256": "5184ba666c22db68b5f2a20e4a986a5a5cafbc0d291a12266ca7ff857ccf84c8",
+        "teacher_finish": "eos",
+        "teacher_request_id": "a544420492e740769313d3df0834e1e8",
+        "validated_at_utc": "2026-12-07T09:13:04.259544+00:00"
+      },
+      "elapsed_us": 253.34
+    },
+    {
+      "name": "plan",
+      "label": "Load admitted procedure",
+      "status": "ok",
+      "details": {
+        "program": [
+          "local_date",
+          "shift_days",
+          "weekday_iso"
+        ],
+        "candidate_only": false,
+        "new_junctions": [
+          [
+            "shift_days",
+            "weekday_iso"
+          ]
+        ],
+        "training_junctions": [
+          [
+            "explicit_date",
+            "iso"
+          ],
+          [
+            "explicit_date",
+            "weekday_iso"
+          ],
+          [
+            "local_date",
+            "iso"
+          ],
+          [
+            "local_date",
+            "shift_days"
+          ],
+          [
+            "local_date",
+            "weekday_iso"
+          ],
+          [
+            "shift_days",
+            "iso"
+          ]
+        ],
+        "source": "persistent admission store"
+      },
+      "elapsed_us": 4.76
+    },
+    {
+      "name": "local_date",
+      "label": "Local Date",
+      "status": "ok",
+      "details": {
+        "primitive": "local_date",
+        "source": "supplied calendar primitive",
+        "input_type": "frame",
+        "input_value": {
+          "instant": "2026-12-31T15:30:00+00:00",
+          "zone": "America/Los_Angeles"
+        },
+        "output_type": "date",
+        "output_value": "2026-12-31",
+        "candidate_only": false
+      },
+      "elapsed_us": 40.51
+    },
+    {
+      "name": "shift_days",
+      "label": "Shift Days",
+      "status": "ok",
+      "details": {
+        "primitive": "shift_days",
+        "source": "supplied calendar primitive",
+        "input_type": "date",
+        "input_value": {
+          "date": "2026-12-31",
+          "offset_days": 1
+        },
+        "output_type": "date",
+        "output_value": "2027-01-01",
+        "candidate_only": false
+      },
+      "elapsed_us": 6.747
+    },
+    {
+      "name": "weekday_iso",
+      "label": "Weekday Iso",
+      "status": "ok",
+      "details": {
+        "primitive": "weekday_iso",
+        "source": "supplied calendar primitive",
+        "input_type": "date",
+        "input_value": "2027-01-01",
+        "output_type": "text",
+        "output_value": "Friday, 2027-01-01",
+        "candidate_only": false
+      },
+      "elapsed_us": 3.487
+    },
+    {
+      "name": "finish",
+      "label": "Answer from admitted procedure",
+      "status": "ok",
+      "details": {
+        "answer": "Friday, 2027-01-01"
+      },
+      "elapsed_us": 1.008
+    },
+    {
+      "name": "native",
+      "label": "Inkling inference",
+      "status": "skipped",
+      "details": {
+        "execution": "Admitted procedure served this request."
+      },
+      "elapsed_us": 0.351
+    }
+  ],
+  "admission": {
+    "decision": "hit",
+    "contract": {
+      "policy": "calendar-teacher-v1",
+      "bank": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+      "domain": "calendar",
+      "reference": "tomorrow",
+      "offset_days": 1,
+      "format": "weekday_iso",
+      "arguments": [
+        "utc_instant",
+        "iana_zone"
+      ]
+    },
+    "changed_inputs": [
+      {
+        "instant": "2028-02-28T15:30:00+00:00",
+        "literal_date": null,
+        "zone": "Asia/Tokyo"
+      },
+      {
+        "instant": "2026-12-31T15:30:00+00:00",
+        "literal_date": null,
+        "zone": "America/Los_Angeles"
+      }
+    ],
+    "oracle": "GNU date, C locale",
+    "request_check": "passed",
+    "teacher_answer_sha256": "5184ba666c22db68b5f2a20e4a986a5a5cafbc0d291a12266ca7ff857ccf84c8",
+    "teacher_finish": "eos",
+    "teacher_request_id": "a544420492e740769313d3df0834e1e8",
+    "validated_at_utc": "2026-12-07T09:13:04.259544+00:00"
+  },
+  "elapsed_ms": 1.152985
+}

@@ -1,0 +1,402 @@
+[
+  {
+    "expected": "shortage",
+    "gap": 16,
+    "passed": true,
+    "run": {
+      "id": "24a919a318a7487a89617564794946b9",
+      "created_at": "2026-12-13T13:21:57.325+09:00",
+      "prompt": "The installation needs 46 GB of disk space. I have 30 GB of available disk space. Would more space help?",
+      "instant": "2026-12-13T04:21:57.325643+00:00",
+      "clock_source": "live",
+      "default_zone": "Asia/Tokyo",
+      "variant": "capacity_comparison",
+      "graph": {
+        "primitives": {}
+      },
+      "training_junctions": [],
+      "new_junctions": [],
+      "route": "moc",
+      "accepted": true,
+      "answer": "Available disk space: 30 GB. Total requirement: 46 GB. The shortfall is 16 GB. Extra capacity could ease this constraint. Sufficient additional free space could allow the data to fit. Installation can also have other requirements.",
+      "reason": null,
+      "bindings": {
+        "resource": "disk space",
+        "capacity": "30 GB",
+        "demand": "46 GB",
+        "contract_id": "bd14309edb3cab6a7961c1d5776a15fd9b933e98e22ae9932009ab02b8711c77"
+      },
+      "router_work": {},
+      "program": [
+        "read_capacity",
+        "read_requirement",
+        "compare_capacity",
+        "choose_effect_012",
+        "mechanism_install"
+      ],
+      "candidate_program": [],
+      "prompt_rows": 0,
+      "decode_rows": 0,
+      "stages": [
+        {
+          "name": "capacity_bind",
+          "label": "Bind stated supply and simultaneous demand",
+          "status": "ok",
+          "details": {
+            "resource": "disk space",
+            "capacity": "30 GB",
+            "demand": "46 GB",
+            "contract_id": "bd14309edb3cab6a7961c1d5776a15fd9b933e98e22ae9932009ab02b8711c77"
+          },
+          "elapsed_us": 217.416
+        },
+        {
+          "name": "admission",
+          "label": "Use the verified capacity relationship",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "capacity_comparison",
+              "operation": "resource_fit",
+              "resource": "disk space",
+              "dimension": "bytes",
+              "policy": "role-contrast-v1"
+            },
+            "resource": "disk space",
+            "capacity": "30 GB",
+            "demand": "46 GB",
+            "contract_id": "bd14309edb3cab6a7961c1d5776a15fd9b933e98e22ae9932009ab02b8711c77",
+            "result": "SHORTAGE",
+            "gap": "16 GB",
+            "effect": "HELP",
+            "node_ids": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "elapsed_us": 42.571
+        },
+        {
+          "name": "read_capacity",
+          "label": "Execute read capacity",
+          "status": "ok",
+          "details": {
+            "node": 0,
+            "output": "30 GB",
+            "operands": []
+          },
+          "elapsed_us": 3.705
+        },
+        {
+          "name": "read_requirement",
+          "label": "Execute read requirement",
+          "status": "ok",
+          "details": {
+            "node": 1,
+            "output": "46 GB",
+            "operands": []
+          },
+          "elapsed_us": 1.071
+        },
+        {
+          "name": "compare_capacity",
+          "label": "Execute compare capacity",
+          "status": "ok",
+          "details": {
+            "node": 2,
+            "output": -1,
+            "operands": [
+              0,
+              1
+            ]
+          },
+          "elapsed_us": 0.724
+        },
+        {
+          "name": "choose_effect_012",
+          "label": "Execute choose effect 012",
+          "status": "ok",
+          "details": {
+            "node": 3,
+            "output": "HELP",
+            "operands": [
+              2
+            ]
+          },
+          "elapsed_us": 0.805
+        },
+        {
+          "name": "mechanism_install",
+          "label": "Execute mechanism install",
+          "status": "ok",
+          "details": {
+            "node": 4,
+            "output": "mechanism_install",
+            "operands": [
+              3
+            ]
+          },
+          "elapsed_us": 0.574
+        },
+        {
+          "name": "native",
+          "label": "Teacher inference",
+          "status": "skipped",
+          "details": {
+            "teacher_positions": 0
+          },
+          "elapsed_us": 2.003
+        }
+      ],
+      "foreground_teacher_calls": [],
+      "skill": "capacity_comparison",
+      "capacity_comparison": {
+        "resource": "disk space",
+        "capacity": "30 GB",
+        "demand": "46 GB",
+        "contract_id": "bd14309edb3cab6a7961c1d5776a15fd9b933e98e22ae9932009ab02b8711c77",
+        "result": "SHORTAGE",
+        "gap": "16 GB",
+        "effect": "HELP",
+        "node_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "admission": {
+        "decision": "hit",
+        "contract": {
+          "domain": "capacity_comparison",
+          "operation": "resource_fit",
+          "resource": "disk space",
+          "dimension": "bytes",
+          "policy": "role-contrast-v1"
+        },
+        "resource": "disk space",
+        "capacity": "30 GB",
+        "demand": "46 GB",
+        "contract_id": "bd14309edb3cab6a7961c1d5776a15fd9b933e98e22ae9932009ab02b8711c77",
+        "result": "SHORTAGE",
+        "gap": "16 GB",
+        "effect": "HELP",
+        "node_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "route_kind": "anpm_only",
+      "execution_route": "ANPM only",
+      "elapsed_ms": 0.278248
+    }
+  },
+  {
+    "expected": "headroom",
+    "gap": 75,
+    "passed": true,
+    "run": {
+      "id": "d5a92fa92e9e4f7c89d4de8b09b081c3",
+      "created_at": "2026-12-13T13:21:57.326+09:00",
+      "prompt": "I have 120 GB of available disk space. The installation needs 45 GB of disk space. Would more disk space help?",
+      "instant": "2026-12-13T04:21:57.326215+00:00",
+      "clock_source": "live",
+      "default_zone": "Asia/Tokyo",
+      "variant": "capacity_comparison",
+      "graph": {
+        "primitives": {}
+      },
+      "training_junctions": [],
+      "new_junctions": [],
+      "route": "moc",
+      "accepted": true,
+      "answer": "Available disk space: 120 GB. Total requirement: 45 GB. There is 75 GB of spare capacity. For the stated demand, extra capacity is unnecessary.",
+      "reason": null,
+      "bindings": {
+        "resource": "disk space",
+        "capacity": "120 GB",
+        "demand": "45 GB",
+        "contract_id": "bd14309edb3cab6a7961c1d5776a15fd9b933e98e22ae9932009ab02b8711c77"
+      },
+      "router_work": {},
+      "program": [
+        "read_capacity",
+        "read_requirement",
+        "compare_capacity",
+        "choose_effect_012",
+        "mechanism_install"
+      ],
+      "candidate_program": [],
+      "prompt_rows": 0,
+      "decode_rows": 0,
+      "stages": [
+        {
+          "name": "capacity_bind",
+          "label": "Bind stated supply and simultaneous demand",
+          "status": "ok",
+          "details": {
+            "resource": "disk space",
+            "capacity": "120 GB",
+            "demand": "45 GB",
+            "contract_id": "bd14309edb3cab6a7961c1d5776a15fd9b933e98e22ae9932009ab02b8711c77"
+          },
+          "elapsed_us": 110.571
+        },
+        {
+          "name": "admission",
+          "label": "Use the verified capacity relationship",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "capacity_comparison",
+              "operation": "resource_fit",
+              "resource": "disk space",
+              "dimension": "bytes",
+              "policy": "role-contrast-v1"
+            },
+            "resource": "disk space",
+            "capacity": "120 GB",
+            "demand": "45 GB",
+            "contract_id": "bd14309edb3cab6a7961c1d5776a15fd9b933e98e22ae9932009ab02b8711c77",
+            "result": "SPARE",
+            "gap": "75 GB",
+            "effect": "UNNEEDED",
+            "node_ids": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "elapsed_us": 29.417
+        },
+        {
+          "name": "read_capacity",
+          "label": "Execute read capacity",
+          "status": "ok",
+          "details": {
+            "node": 0,
+            "output": "120 GB",
+            "operands": []
+          },
+          "elapsed_us": 2.311
+        },
+        {
+          "name": "read_requirement",
+          "label": "Execute read requirement",
+          "status": "ok",
+          "details": {
+            "node": 1,
+            "output": "45 GB",
+            "operands": []
+          },
+          "elapsed_us": 0.751
+        },
+        {
+          "name": "compare_capacity",
+          "label": "Execute compare capacity",
+          "status": "ok",
+          "details": {
+            "node": 2,
+            "output": 1,
+            "operands": [
+              0,
+              1
+            ]
+          },
+          "elapsed_us": 0.656
+        },
+        {
+          "name": "choose_effect_012",
+          "label": "Execute choose effect 012",
+          "status": "ok",
+          "details": {
+            "node": 3,
+            "output": "UNNEEDED",
+            "operands": [
+              2
+            ]
+          },
+          "elapsed_us": 0.561
+        },
+        {
+          "name": "mechanism_install",
+          "label": "Execute mechanism install",
+          "status": "ok",
+          "details": {
+            "node": 4,
+            "output": "mechanism_install",
+            "operands": [
+              3
+            ]
+          },
+          "elapsed_us": 0.475
+        },
+        {
+          "name": "native",
+          "label": "Teacher inference",
+          "status": "skipped",
+          "details": {
+            "teacher_positions": 0
+          },
+          "elapsed_us": 1.49
+        }
+      ],
+      "foreground_teacher_calls": [],
+      "skill": "capacity_comparison",
+      "capacity_comparison": {
+        "resource": "disk space",
+        "capacity": "120 GB",
+        "demand": "45 GB",
+        "contract_id": "bd14309edb3cab6a7961c1d5776a15fd9b933e98e22ae9932009ab02b8711c77",
+        "result": "SPARE",
+        "gap": "75 GB",
+        "effect": "UNNEEDED",
+        "node_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "admission": {
+        "decision": "hit",
+        "contract": {
+          "domain": "capacity_comparison",
+          "operation": "resource_fit",
+          "resource": "disk space",
+          "dimension": "bytes",
+          "policy": "role-contrast-v1"
+        },
+        "resource": "disk space",
+        "capacity": "120 GB",
+        "demand": "45 GB",
+        "contract_id": "bd14309edb3cab6a7961c1d5776a15fd9b933e98e22ae9932009ab02b8711c77",
+        "result": "SPARE",
+        "gap": "75 GB",
+        "effect": "UNNEEDED",
+        "node_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "route_kind": "anpm_only",
+      "execution_route": "ANPM only",
+      "elapsed_ms": 0.152832
+    }
+  }
+]

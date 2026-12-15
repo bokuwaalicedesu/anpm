@@ -1,0 +1,365 @@
+{
+  "status": "complete",
+  "started": "2026-12-07T11:48:38.611834+00:00",
+  "frozen_sha256": "983a304f59874deb4656b2cd8cfb99892f1c69dae58d11883a14f724161a4569",
+  "checkpoint_hashes": {
+    "7dd0c92acdd6b14c890597a07c3cd1ff188b3f2ca188a4360ab3f7659c890b8a.apm": "0dd205bb921ac65f76ef30983b0bbc4f1f26536229f45e6233c15d6a532a00d9",
+    "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2.apm": "2e722ffb9df02248fc2848a427a1775153707ee187db658ab21ef55b1d526e4f",
+    "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b.apm": "90f329241dea909f9a9c142661ec6778347200c7a5c49cd7e25e066c4d9d0aab",
+    "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583.apm": "07d36cde17ad6b7c106df416e8f37cea64a1e66863e1ebeab055b7cab67d8874",
+    "b060fe9bfc1a4ccd3b07afebeabd0702f3f13eafbbcea5710260e98ce7c950cd.apm": "fe60f2b3a830f6a80d300e73b2a6e0fd91fa54cd377ca680c32c8933a54d1206",
+    "a6d88030352e536fc252f1ed7cc3cb85f67c010e78358bc86e7b0b5d70e04aaf.apm": "882f2b575872fddfd748b378f2d829dd628e4609f75b2a6060262cc642539316"
+  },
+  "source_sha256": {
+    "moc_grounded.py": "8e618c5081e63b6219af0ffb349a4fc14c287ca7bea7dc4de728aee08e6aa1a3",
+    "moc_grounded_ops.py": "a5199323a76c8f8fa068a1ad638df85b8640225211c0946f3d2e25bcb56805c8",
+    "moc_grounded_vision.py": "0769ff95065150f26b0b2a07b68edd773c34cf30ca01d581093c13cca84518c9",
+    "check-grounded-heldout.py": "864cd0d610814c7de125757b73f453a0e47ffb26757c92d74b64165519c35316",
+    "check-grounded-transfer.py": "779b56d97bb78794921ce37b22816b46506992651400529573f3f2c77654f7e5"
+  },
+  "cases": [
+    {
+      "domain": "retail",
+      "prompt": "For a shopping comparison, get the latest quoted price for oats and calculate the subtotal for seven bags.",
+      "evidence": {
+        "synthetic_quote": {
+          "merchant": "Transfer quote",
+          "currency": "USD",
+          "size": "1 pound bag",
+          "product": "Rolled oats",
+          "price": "3.71",
+          "fetched_utc": "2026-12-01T00:00:00+00:00",
+          "page": "https://example.org/frozen-quote"
+        }
+      },
+      "elapsed_ms": 0.20026881247758865,
+      "reason": "Executed the admitted teacher-proposed graph with the current inputs",
+      "trace": [
+        {
+          "node": 0,
+          "op": "bag_count",
+          "inputs": [],
+          "output": "7"
+        },
+        {
+          "node": 1,
+          "op": "retail_quote",
+          "inputs": [],
+          "output": {
+            "merchant": "Transfer quote",
+            "price": "3.71",
+            "currency": "USD",
+            "size": "1 pound bag"
+          }
+        },
+        {
+          "node": 2,
+          "op": "unit_price",
+          "inputs": [
+            1
+          ],
+          "output": "3.71"
+        },
+        {
+          "node": 3,
+          "op": "multiply_price",
+          "inputs": [
+            2,
+            0
+          ],
+          "output": "25.97"
+        },
+        {
+          "node": 4,
+          "op": "quote_receipt",
+          "inputs": [
+            1,
+            0,
+            3
+          ],
+          "output": "Transfer quote · 1 pound bag of Rolled oats at USD 3.71 per bag. 7 bags × 3.71 = USD 25.97 before tax and shipping. Source: https://example.org/frozen-quote (observed 2026-12-01T00:00:00+00:00)."
+        }
+      ],
+      "answer": "Transfer quote · 1 pound bag of Rolled oats at USD 3.71 per bag. 7 bags × 3.71 = USD 25.97 before tax and shipping. Source: https://example.org/frozen-quote (observed 2026-12-01T00:00:00+00:00).",
+      "status": "passed",
+      "inkling_positions": 0,
+      "checks": {
+        "unit_price": true,
+        "subtotal": true,
+        "quantity": true,
+        "merchant": true,
+        "attribution": true
+      }
+    },
+    {
+      "domain": "oven",
+      "prompt": "In the attached picture, read the oven dial and explain why it is marked in two units.",
+      "evidence": {
+        "filename": "oven.png",
+        "sha256": "4945a9a9da5608b5fa16eec0cb4946a259c1ab2bbf4777da2359b1e6819f6861"
+      },
+      "elapsed_ms": 217.79704513028264,
+      "reason": "Executed the admitted teacher-proposed graph with the current inputs",
+      "trace": [
+        {
+          "node": 0,
+          "op": "source_png",
+          "inputs": [],
+          "output": "docs/experiments/2026-12-07-grounded-pairs/heldout/oven.png"
+        },
+        {
+          "node": 1,
+          "op": "read_ocr",
+          "inputs": [
+            0
+          ],
+          "output": [
+            "OVEN TEMPERATURE",
+            "95°C",
+            "SET TEMPERATURE",
+            "95 °C",
+            "120°C",
+            "200°C",
+            "203 °F"
+          ]
+        },
+        {
+          "node": 2,
+          "op": "oven_readout",
+          "inputs": [
+            1
+          ],
+          "output": "(Decimal('95'), Decimal('203'))"
+        },
+        {
+          "node": 3,
+          "op": "equivalent_scales",
+          "inputs": [
+            2
+          ],
+          "output": "The oven is set to 95 °C or 203 °F. The two scales show the same temperature for recipes using either unit."
+        }
+      ],
+      "answer": "The oven is set to 95 °C or 203 °F. The two scales show the same temperature for recipes using either unit.",
+      "status": "passed",
+      "inkling_positions": 0,
+      "checks": {
+        "values": true,
+        "explains": true
+      }
+    },
+    {
+      "domain": "temperature",
+      "prompt": "The dial reads -11.5 Celsius. Give the Fahrenheit equivalent and explain how you converted it.",
+      "evidence": {
+        "input_celsius": "-11.5"
+      },
+      "elapsed_ms": 0.10477099567651749,
+      "reason": "Executed the admitted teacher-proposed graph with the current inputs",
+      "trace": [
+        {
+          "node": 0,
+          "op": "source_celsius",
+          "inputs": [],
+          "output": "-11.5"
+        },
+        {
+          "node": 1,
+          "op": "scale_nine_fifths",
+          "inputs": [
+            0
+          ],
+          "output": "-20.7"
+        },
+        {
+          "node": 2,
+          "op": "plus_32",
+          "inputs": [
+            1
+          ],
+          "output": "11.3"
+        },
+        {
+          "node": 3,
+          "op": "worked_conversion",
+          "inputs": [
+            0,
+            2
+          ],
+          "output": "-11.5 °C × 9/5 + 32 = 11.3 °F."
+        }
+      ],
+      "answer": "-11.5 °C × 9/5 + 32 = 11.3 °F.",
+      "status": "passed",
+      "inkling_positions": 0,
+      "checks": {
+        "result": true,
+        "equation": true
+      }
+    },
+    {
+      "domain": "museum",
+      "prompt": "Turn the attached museum sketch into an interactive web page and describe how the controls work.",
+      "evidence": {
+        "filename": "museum.png",
+        "sha256": "7415503c5443992ab371244c6f7bdf4491453f719bb44840d98281039b8d1314"
+      },
+      "elapsed_ms": 213.41002825647593,
+      "reason": "Input or graph guard: Unrecognized sketch instruction",
+      "trace": [],
+      "answer": null,
+      "status": "abstained",
+      "inkling_positions": 0
+    },
+    {
+      "domain": "calendar",
+      "prompt": "Return tomorrow's weekday in London and create an SVG ticket displaying it.",
+      "evidence": {
+        "instant": "2026-12-31T23:45:00+00:00"
+      },
+      "elapsed_ms": 1.1118468828499317,
+      "reason": "Executed the admitted teacher-proposed graph with the current inputs",
+      "trace": [
+        {
+          "node": 0,
+          "op": "reference_instant",
+          "inputs": [],
+          "output": "2026-12-31 23:45:00+00:00"
+        },
+        {
+          "node": 1,
+          "op": "request_zone",
+          "inputs": [],
+          "output": "Europe/London"
+        },
+        {
+          "node": 2,
+          "op": "local_date",
+          "inputs": [
+            0,
+            1
+          ],
+          "output": "2026-12-31"
+        },
+        {
+          "node": 3,
+          "op": "add_one_day",
+          "inputs": [
+            2
+          ],
+          "output": "2027-01-01"
+        },
+        {
+          "node": 4,
+          "op": "weekday",
+          "inputs": [
+            3
+          ],
+          "output": "Friday"
+        },
+        {
+          "node": 5,
+          "op": "svg_ticket",
+          "inputs": [
+            1,
+            4
+          ],
+          "output": "Tomorrow in London is Friday."
+        }
+      ],
+      "answer": "Tomorrow in London is Friday.\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"440\" height=\"180\" viewBox=\"0 0 440 180\" role=\"img\" aria-label=\"London weekday ticket\"><rect x=\"6\" y=\"6\" width=\"428\" height=\"168\" rx=\"18\" fill=\"#193c39\"/><g fill=\"white\" font-family=\"sans-serif\"><text x=\"32\" y=\"57\" font-size=\"23\">London · Tomorrow</text><text x=\"32\" y=\"126\" font-size=\"45\">Friday</text></g></svg>\n```",
+      "status": "passed",
+      "inkling_positions": 0,
+      "checks": {
+        "weekday": true,
+        "city": true
+      }
+    },
+    {
+      "domain": "radio",
+      "prompt": "From a picture of a radio panel, read its two scales, subtract the displayed values and write a script that logs the difference.",
+      "evidence": {
+        "filename": "radio.png",
+        "sha256": "f9cf17dacb19d6a744e1d88c075dd87033da179d3271c1dc13ff55d904748e88"
+      },
+      "elapsed_ms": 218.85149739682674,
+      "reason": "Executed the admitted teacher-proposed graph with the current inputs",
+      "trace": [
+        {
+          "node": 0,
+          "op": "source_png",
+          "inputs": [],
+          "output": "docs/experiments/2026-12-07-grounded-pairs/heldout/radio.png"
+        },
+        {
+          "node": 1,
+          "op": "read_ocr",
+          "inputs": [
+            0
+          ],
+          "output": [
+            "BENCH RADIO - DUAL TUNER",
+            "TUNER A",
+            "TUNER B",
+            "94.6 MHz",
+            "108.2 MHz",
+            "Difference = Tuner A — Tuner B"
+          ]
+        },
+        {
+          "node": 2,
+          "op": "tuner_readouts",
+          "inputs": [
+            1
+          ],
+          "output": "('A', Decimal('94.6'), 'B', Decimal('108.2'))"
+        },
+        {
+          "node": 3,
+          "op": "first_operand",
+          "inputs": [
+            2
+          ],
+          "output": "94.6"
+        },
+        {
+          "node": 4,
+          "op": "second_operand",
+          "inputs": [
+            2
+          ],
+          "output": "108.2"
+        },
+        {
+          "node": 5,
+          "op": "subtract_mhz",
+          "inputs": [
+            3,
+            4
+          ],
+          "output": "-13.6"
+        },
+        {
+          "node": 6,
+          "op": "render_logger",
+          "inputs": [
+            2,
+            5
+          ],
+          "output": "Tuner A: 94.6 MHz. Tuner B: 108.2 MHz. Difference (A − B): -13.6 MHz."
+        }
+      ],
+      "answer": "Tuner A: 94.6 MHz. Tuner B: 108.2 MHz. Difference (A − B): -13.6 MHz.\n\n```js\nfunction logDifference(a, b) {\n  console.log(a - b);\n}\nlogDifference(94.6, 108.2);\n```",
+      "status": "passed",
+      "inkling_positions": 0,
+      "checks": {
+        "readings": true,
+        "signed_value": true,
+        "initial_console": true,
+        "changed_console": true
+      }
+    }
+  ],
+  "method": "Changed prompts/evidence from frozen manifest, fresh recovered records, one execution per prompt and fixed independent checks. Only PNG pixels are passed to the OCR executor.",
+  "checkpoints_unchanged": true
+}

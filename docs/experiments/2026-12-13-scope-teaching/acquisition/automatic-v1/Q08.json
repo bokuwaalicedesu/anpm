@@ -1,0 +1,303 @@
+{
+  "case": {
+    "id": "Q08",
+    "title": "Count a different unit",
+    "prompt": "A full box of biscuits contains 1,800 calories. Each biscuit contains 60 calories. I ate one third of the box. How many biscuits did I eat?",
+    "group": "New quantity probes"
+  },
+  "response": {
+    "id": "846c7c03e1104858b3aba9229396fa31",
+    "route": "inkling",
+    "variant": "part_quantity",
+    "answer": "30 biscuits total; one third is 10 biscuits. You ate **10 biscuits**.",
+    "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship.",
+    "admission": {
+      "decision": "miss",
+      "contract": {
+        "domain": "basic_math",
+        "operation": "count_units_in_share",
+        "policy": "grounded-part-quantity-v1"
+      },
+      "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship."
+    },
+    "bindings": {
+      "inputs": {
+        "whole": "1800",
+        "per_unit": "60",
+        "share": "1/3"
+      },
+      "count_unit": "biscuit",
+      "measure": "calorie",
+      "entity": "box of biscuit",
+      "per_unit_measure_source": "explicit",
+      "source_spans": {
+        "whole": [
+          32,
+          37
+        ],
+        "per_unit": [
+          70,
+          72
+        ],
+        "share": [
+          89,
+          98
+        ]
+      },
+      "scope_relation": {
+        "container": "box",
+        "contents": "biscuit",
+        "count_unit": "biscuit",
+        "reference": "container"
+      }
+    },
+    "prompt_rows": 91,
+    "decode_rows": 145,
+    "foreground_teacher_calls": [
+      {
+        "request_id": "9ef45479137d48e9ac5fa057f50ddb2d",
+        "engine_timings": {
+          "cache_n": 0,
+          "prompt_n": 91,
+          "prompt_ms": 665.323,
+          "prompt_per_token_ms": 7.311241758241758,
+          "prompt_per_second": 136.77567136563746,
+          "predicted_n": 146,
+          "predicted_ms": 2746.915,
+          "predicted_per_token_ms": 18.944241379310345,
+          "predicted_per_second": 52.786489571027865
+        },
+        "teacher_provider": "Inkling 2 Mini"
+      }
+    ],
+    "router_feedback": {
+      "decision": "queued",
+      "id": "d3acf7e98377c3618deb382078ef53256e8edb1e398eb8029e94faa81d0a7bc8",
+      "work_id": "d3acf7e98377c3618deb382078ef53256e8edb1e398eb8029e94faa81d0a7bc8"
+    },
+    "stages": [
+      {
+        "name": "bind",
+        "label": "Bind whole measure, measure per unit and requested share",
+        "status": "ok",
+        "details": {
+          "inputs": {
+            "whole": "1800",
+            "per_unit": "60",
+            "share": "1/3"
+          },
+          "count_unit": "biscuit",
+          "measure": "calorie",
+          "entity": "box of biscuit",
+          "per_unit_measure_source": "explicit",
+          "source_spans": {
+            "whole": [
+              32,
+              37
+            ],
+            "per_unit": [
+              70,
+              72
+            ],
+            "share": [
+              89,
+              98
+            ]
+          },
+          "scope_relation": {
+            "container": "box",
+            "contents": "biscuit",
+            "count_unit": "biscuit",
+            "reference": "container"
+          }
+        },
+        "elapsed_us": 22857.189
+      },
+      {
+        "name": "scope",
+        "label": "Resolve the selected share to its measured whole",
+        "status": "miss",
+        "details": {
+          "contract_id": "9869f708b7efcabb2e6af95c4096596a2846e3838b068bd4651852e067629a06",
+          "container": "box",
+          "contents": "biscuit",
+          "count_unit": "biscuit",
+          "reference": "container",
+          "admitted": false
+        },
+        "elapsed_us": 147.245
+      },
+      {
+        "name": "admission",
+        "label": "Unit-count graph requires a teacher",
+        "status": "miss",
+        "details": {
+          "decision": "miss",
+          "contract": {
+            "domain": "basic_math",
+            "operation": "count_units_in_share",
+            "policy": "grounded-part-quantity-v1"
+          },
+          "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship."
+        },
+        "elapsed_us": 2.118
+      },
+      {
+        "name": "native",
+        "label": "Teacher answers the original quantity question",
+        "status": "executed",
+        "details": {
+          "request_id": "9ef45479137d48e9ac5fa057f50ddb2d",
+          "stop": "eos"
+        },
+        "elapsed_us": 3422359.902
+      },
+      {
+        "name": "router_feedback",
+        "label": "Offer ordinary fallback to the offline router trainer",
+        "status": "queued",
+        "details": {
+          "decision": "queued",
+          "id": "d3acf7e98377c3618deb382078ef53256e8edb1e398eb8029e94faa81d0a7bc8",
+          "work_id": "d3acf7e98377c3618deb382078ef53256e8edb1e398eb8029e94faa81d0a7bc8"
+        },
+        "elapsed_us": 6461.269
+      },
+      {
+        "name": "conversation",
+        "label": "Resolve conversation context",
+        "status": "ok",
+        "details": {
+          "id": "a0f8dbed4b724fedac8615826b120016",
+          "turn": 1,
+          "before": {},
+          "after": {},
+          "committed": false,
+          "steps": [
+            {
+              "kind": "ordinary",
+              "question": "A full box of biscuits contains 1,800 calories. Each biscuit contains 60 calories. I ate one third of the box. How many biscuits did I eat?",
+              "route": "inkling"
+            }
+          ],
+          "clarification": null,
+          "prior_turns_sent_to_teacher": [],
+          "explanation_subject": null
+        },
+        "elapsed_us": 3461951.971
+      }
+    ],
+    "contract_id": null,
+    "program": []
+  },
+  "elapsed_ms": 3461.9969629857223,
+  "returned_utc": "2026-12-13T08:10:59.914304+00:00",
+  "review": {
+    "kind": "request",
+    "execution_status": "inkling",
+    "curriculum": false,
+    "prompt": "A full box of biscuits contains 1,800 calories. Each biscuit contains 60 calories. I ate one third of the box. How many biscuits did I eat?",
+    "reference": "2026-12-13T08:10:56.460915+00:00",
+    "default_zone": "Asia/Tokyo",
+    "image_present": false,
+    "admission": {
+      "decision": "miss",
+      "contract": {
+        "domain": "basic_math",
+        "operation": "count_units_in_share",
+        "policy": "grounded-part-quantity-v1"
+      },
+      "reason": "The share names a container or its contents. This reference needs a teacher-verified relationship."
+    },
+    "reason": "An additional count is unsupported by the whole-unit arithmetic.",
+    "bindings": {
+      "inputs": {
+        "whole": "1800",
+        "per_unit": "60",
+        "share": "1/3"
+      },
+      "count_unit": "biscuit",
+      "measure": "calorie",
+      "entity": "box of biscuit",
+      "per_unit_measure_source": "explicit",
+      "source_spans": {
+        "whole": [
+          32,
+          37
+        ],
+        "per_unit": [
+          70,
+          72
+        ],
+        "share": [
+          89,
+          98
+        ]
+      },
+      "scope_relation": {
+        "container": "box",
+        "contents": "biscuit",
+        "count_unit": "biscuit",
+        "reference": "container"
+      }
+    },
+    "variant": "part_quantity",
+    "concept": {},
+    "request_id": "846c7c03e1104858b3aba9229396fa31",
+    "teacher_id": "9ef45479137d48e9ac5fa057f50ddb2d",
+    "teacher_provider": "Inkling 2 Mini",
+    "teacher_adapter": "native",
+    "teacher_answer": "30 biscuits total; one third is 10 biscuits. You ate **10 biscuits**.",
+    "teacher_finish": "eos",
+    "prompt_positions": 91,
+    "decode_positions": 145,
+    "id": "d3acf7e98377c3618deb382078ef53256e8edb1e398eb8029e94faa81d0a7bc8",
+    "created_at": 1797149459.9084692,
+    "attempts": 0,
+    "proposed_domain": "basic_math",
+    "rules": [],
+    "quantity_probes": [],
+    "decision": "withheld",
+    "teaching_issue": "missing verified binding",
+    "probes": [
+      {
+        "request_id": "a4bdcd7a9b4b443daaaa23b82382a9d0",
+        "teacher_provider": "Inkling 2 Mini",
+        "label": "basic_math",
+        "choices": [
+          "basic_economics",
+          "basic_math",
+          "calendar",
+          "capacity_comparison",
+          "capacity_wording",
+          "clarification",
+          "explanation",
+          "explanation_boundary",
+          "induced_count",
+          "integer_expression",
+          "inventory_count",
+          "museum",
+          "oven",
+          "percentage_change",
+          "purchase_adjustment",
+          "python_coding",
+          "radio",
+          "retail",
+          "scene_generation",
+          "temperature",
+          "temperature_conversion",
+          "UNCLEAR",
+          "NEW",
+          "MULTIPLE"
+        ],
+        "prompt_positions": 223,
+        "decode_positions": 3,
+        "elapsed_ms": 1441.275577,
+        "question_sha256": "24084edfd02cbc82b8b463622a58fce7ced0acbee4cd2b2145d926bc7bf7d387"
+      }
+    ],
+    "generation": 35,
+    "updated_at": 1797149473.8126676
+  },
+  "ms_from_answer_to_review": 13898.363590240479
+}

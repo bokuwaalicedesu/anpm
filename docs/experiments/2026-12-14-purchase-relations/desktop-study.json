@@ -1,0 +1,4732 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "purchase-relations",
+  "title": "Does ANPM recognize a new two-item purchase?",
+  "description": "Compare the previous reader with the new one on the same purchases. All paired questions were asked offline.",
+  "overview": {
+    "purpose": "Can ANPM recognize the item a price belongs to and reuse the receipt calculation on unfamiliar wording?",
+    "architecture": "A language reader connects the stated total, two counted goods, one quoted price and the requested item to the admitted arithmetic graph.",
+    "baseline": "A frozen copy of the growing ANPM from the end of the previous experiment.",
+    "candidate": "A separately opened snapshot of the nominated reader, through the ordinary desktop inference entry.",
+    "method": "Evaluate all 42 earlier requests and 16 new ones written before nomination. Require exact USD amounts, source offsets and matching item identities.",
+    "result": "Previous misses went from 0 to 8 of 8. Fresh purchases went from 2 to 6 of 8. Controls protected 22/22 historical and 8/8 fresh requests.",
+    "limits": "The earlier eight misses are now development examples. The fresh eight were withheld from the developers and teacher. Offline deferrals end before an Inkling answer."
+  },
+  "arm_names": [
+    "Previous reader",
+    "New reader"
+  ],
+  "method": [
+    {
+      "label": "Numerical correctness",
+      "value": "Compare the unit price to a reference calculated independently in integer cents."
+    },
+    {
+      "label": "Reading the receipt",
+      "value": "Verify the original number and item spans, quoted unit, known price, quantities, full total and requested item."
+    },
+    {
+      "label": "Changed conditions",
+      "value": "A valid protective response can defer, clarify a specified ambiguity or answer a predefined alternative target."
+    },
+    {
+      "label": "Timing",
+      "value": "Each pair is one offline run per reader. The companion timing study compares two completed answers on the same input."
+    }
+  ],
+  "cases": [
+    {
+      "name": "Earlier miss · RP01 · price",
+      "group": "Previous eight misses",
+      "expected": "Per-unit price $7.00",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $53.00. ANPM subtracted 4 × $8.00 for pans and divided the remainder among 3 racks.",
+      "details": {
+        "case_id": "RP01",
+        "prompt": "A store bought four pans and three racks for $53. Each pan cost $8. What did one rack cost?",
+        "answer": "$7.00",
+        "before": "Needs Inkling",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "pan",
+          "known_count": 4,
+          "known_price_cents": 800,
+          "target_item": "rack",
+          "target_count": 3,
+          "total_cents": 5300
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "pans",
+            "target_item": "racks",
+            "known_count": 4,
+            "target_count": 3,
+            "known_price_cents": 800,
+            "total_cents": 5300
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 45,
+              "end": 48,
+              "text": "$53",
+              "value": "53"
+            },
+            "known_unit_price": {
+              "start": 64,
+              "end": 66,
+              "text": "$8",
+              "value": "8"
+            },
+            "known_quantity": {
+              "start": 15,
+              "end": 19,
+              "text": "four",
+              "value": 4
+            },
+            "unknown_quantity": {
+              "start": 29,
+              "end": 34,
+              "text": "three",
+              "value": 3
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 20,
+                "end": 24,
+                "text": "pans"
+              },
+              "unit_price": {
+                "start": 55,
+                "end": 58,
+                "text": "pan"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 35,
+                "end": 40,
+                "text": "racks"
+              },
+              "goal": {
+                "start": 81,
+                "end": 85,
+                "text": "rack"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null,
+        "clause_audit": {
+          "id": "RP01",
+          "clauses": [
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            }
+          ],
+          "diagnosis": "All roles verified",
+          "lane": "clause reader",
+          "sources": [
+            "02813880a6b28a68486848ca89441eb53fdd663c07d08073958882fac91e4664",
+            "054fd974b3f013d4edadf8ba2aee72afca4859ab40263f5b04e1815a77cac169",
+            "2aad038efe94d4f0590f250fefe91442e406eddf4a629164365492d5bbf7c970",
+            "497d5ac16f9df78ca36c94929ea08cb73c63152abd6681c17132962c8bc5184b"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Earlier miss · RB01 · changed condition",
+      "group": "Previous eight misses · controls",
+      "expected": "The new target is total rack spending.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The new target is total rack spending.",
+      "details": {
+        "case_id": "RB01",
+        "prompt": "A store bought four pans and three racks for $53. Each pan cost $8. What did all the racks cost together?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Earlier miss · RP02 · price",
+      "group": "Previous eight misses",
+      "expected": "Per-unit price $4.00",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $11.00. ANPM subtracted 5 × $0.60 for lemons and divided the remainder among 2 melons.",
+      "details": {
+        "case_id": "RP02",
+        "prompt": "I took home five lemons and two melons. The lemons were 60 cents each and I spent $11 in all. What was the price of each melon?",
+        "answer": "$4.00",
+        "before": "Needs Inkling",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "lemon",
+          "known_count": 5,
+          "known_price_cents": 60,
+          "target_item": "melon",
+          "target_count": 2,
+          "total_cents": 1100
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "lemons",
+            "target_item": "melons",
+            "known_count": 5,
+            "target_count": 2,
+            "known_price_cents": 60,
+            "total_cents": 1100
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 82,
+              "end": 85,
+              "text": "$11",
+              "value": "11"
+            },
+            "known_unit_price": {
+              "start": 56,
+              "end": 64,
+              "text": "60 cents",
+              "value": "0.60"
+            },
+            "known_quantity": {
+              "start": 12,
+              "end": 16,
+              "text": "five",
+              "value": 5
+            },
+            "unknown_quantity": {
+              "start": 28,
+              "end": 31,
+              "text": "two",
+              "value": 2
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 17,
+                "end": 23,
+                "text": "lemons"
+              },
+              "unit_price": {
+                "start": 44,
+                "end": 50,
+                "text": "lemons"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 32,
+                "end": 38,
+                "text": "melons"
+              },
+              "goal": {
+                "start": 121,
+                "end": 126,
+                "text": "melon"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null,
+        "clause_audit": {
+          "id": "RP02",
+          "clauses": [
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            }
+          ],
+          "diagnosis": "All roles verified",
+          "lane": "clause reader",
+          "sources": [
+            "03c4119bcc01330bae94cbfdfa47ddd5dbf8c3546d5627af4c79095277f719a0",
+            "06cb654a216b09a6c012bb25081bc2d576adcdc35b417657c1065630cd8f29ad",
+            "efa3610fff5ea221924fcf874c70c49fa408477d3dad2f980d6b93cfed8bfc11"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Earlier miss · RB02 · changed condition",
+      "group": "Previous eight misses · controls",
+      "expected": "The additional pear has an unknown price.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The additional pear has an unknown price.",
+      "details": {
+        "case_id": "RB02",
+        "prompt": "I took home five lemons, two melons and a pear. The lemons were 60 cents each and I spent $11 in all. What was the price of each melon?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Earlier miss · RP03 · price",
+      "group": "Previous eight misses",
+      "expected": "Per-unit price $3.25",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $18.75. ANPM subtracted 2 × $4.50 for saucers and divided the remainder among 3 cups.",
+      "details": {
+        "case_id": "RP03",
+        "prompt": "Three cups plus two saucers came to $18.75. One saucer costs $4.50. How much for a cup?",
+        "answer": "$3.25",
+        "before": "Needs Inkling",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "saucer",
+          "known_count": 2,
+          "known_price_cents": 450,
+          "target_item": "cup",
+          "target_count": 3,
+          "total_cents": 1875
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "saucers",
+            "target_item": "cups",
+            "known_count": 2,
+            "target_count": 3,
+            "known_price_cents": 450,
+            "total_cents": 1875
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 36,
+              "end": 42,
+              "text": "$18.75",
+              "value": "18.75"
+            },
+            "known_unit_price": {
+              "start": 61,
+              "end": 66,
+              "text": "$4.50",
+              "value": "4.50"
+            },
+            "known_quantity": {
+              "start": 16,
+              "end": 19,
+              "text": "two",
+              "value": 2
+            },
+            "unknown_quantity": {
+              "start": 0,
+              "end": 5,
+              "text": "Three",
+              "value": 3
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 20,
+                "end": 27,
+                "text": "saucers"
+              },
+              "unit_price": {
+                "start": 48,
+                "end": 54,
+                "text": "saucer"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 6,
+                "end": 10,
+                "text": "cups"
+              },
+              "goal": {
+                "start": 83,
+                "end": 86,
+                "text": "cup"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null,
+        "clause_audit": {
+          "id": "RP03",
+          "clauses": [
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            }
+          ],
+          "diagnosis": "All roles verified",
+          "lane": "clause reader",
+          "sources": [
+            "02813880a6b28a68486848ca89441eb53fdd663c07d08073958882fac91e4664",
+            "03c4119bcc01330bae94cbfdfa47ddd5dbf8c3546d5627af4c79095277f719a0",
+            "0e8303564c840089163ce65df8adeb0575f65995602d4f92a104d318e0e5f6d5",
+            "555064d156ff2cba4be2109cd20468ac949afacfeeeaecff72a77760ed3720a5",
+            "657778026b108fb2583d925f72d01478a37e3342edd444b87d38ddba688dc728",
+            "73d98d05722d5d388b480c1ef66599ffb56778c9efa028da0588896435af783c",
+            "fe8f6c809495b3c37cb60f0bfef37f420af79b93b7217efa40443e52c61ea536"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Earlier miss · RB03 · changed condition",
+      "group": "Previous eight misses · controls",
+      "expected": "A coupon of unknown value changes the pre-coupon total.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. A coupon of unknown value changes the pre-coupon total.",
+      "details": {
+        "case_id": "RB03",
+        "prompt": "Three cups plus two saucers came to $18.75 after an unknown coupon reduction. One saucer costs $4.50 before coupons. How much for a cup before coupons?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Earlier miss · RP04 · price",
+      "group": "Previous eight misses",
+      "expected": "Per-unit price $5.00",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $46.00. ANPM subtracted 4 × $9.00 for tins of paint and divided the remainder among 2 brushes.",
+      "details": {
+        "case_id": "RP04",
+        "prompt": "We paid $46 for two brushes and four tins of paint. Paint was $9 a tin. How much did each brush cost?",
+        "answer": "$5.00",
+        "before": "Needs Inkling",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "tin of paint",
+          "known_count": 4,
+          "known_price_cents": 900,
+          "target_item": "brush",
+          "target_count": 2,
+          "total_cents": 4600
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "tins of paint",
+            "target_item": "brushes",
+            "known_count": 4,
+            "target_count": 2,
+            "known_price_cents": 900,
+            "total_cents": 4600
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 8,
+              "end": 11,
+              "text": "$46",
+              "value": "46"
+            },
+            "known_unit_price": {
+              "start": 62,
+              "end": 64,
+              "text": "$9",
+              "value": "9"
+            },
+            "known_quantity": {
+              "start": 32,
+              "end": 36,
+              "text": "four",
+              "value": 4
+            },
+            "unknown_quantity": {
+              "start": 16,
+              "end": 19,
+              "text": "two",
+              "value": 2
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 37,
+                "end": 50,
+                "text": "tins of paint"
+              },
+              "unit_price": {
+                "start": 52,
+                "end": 57,
+                "text": "Paint"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 20,
+                "end": 27,
+                "text": "brushes"
+              },
+              "goal": {
+                "start": 90,
+                "end": 95,
+                "text": "brush"
+              }
+            }
+          },
+          "price_unit": {
+            "start": 67,
+            "end": 70,
+            "text": "tin"
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null,
+        "clause_audit": {
+          "id": "RP04",
+          "clauses": [
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            }
+          ],
+          "diagnosis": "All roles verified",
+          "lane": "clause reader",
+          "sources": [
+            "02813880a6b28a68486848ca89441eb53fdd663c07d08073958882fac91e4664",
+            "054fd974b3f013d4edadf8ba2aee72afca4859ab40263f5b04e1815a77cac169",
+            "8fe68a61e778dec837511a938e65805e758c8f98c6af33c44e17c10a46cf5498",
+            "f6a6acf68bee56d8bd114269288ac7d05ae9fbd447156fab03abdf29b092815b"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Earlier miss · RB04 · changed condition",
+      "group": "Previous eight misses · controls",
+      "expected": "The prompt requests the supplied price of the other item.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The prompt requests the supplied price of the other item.",
+      "details": {
+        "case_id": "RB04",
+        "prompt": "We paid $46 for two brushes and four tins of paint. Paint was $9 a tin. How much did a tin of paint cost?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Earlier miss · RP05 · price",
+      "group": "Previous eight misses",
+      "expected": "Per-unit price $5.00",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $21.00. ANPM subtracted 3 × $2.00 for loaves and divided the remainder among 3 pies.",
+      "details": {
+        "case_id": "RP05",
+        "prompt": "The bakery charged us $21 for three pies and three loaves. If a loaf is $2, what is the unit price of a pie?",
+        "answer": "$5.00",
+        "before": "Needs Inkling",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "loaf",
+          "known_count": 3,
+          "known_price_cents": 200,
+          "target_item": "pie",
+          "target_count": 3,
+          "total_cents": 2100
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "loaves",
+            "target_item": "pies",
+            "known_count": 3,
+            "target_count": 3,
+            "known_price_cents": 200,
+            "total_cents": 2100
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 22,
+              "end": 25,
+              "text": "$21",
+              "value": "21"
+            },
+            "known_unit_price": {
+              "start": 72,
+              "end": 74,
+              "text": "$2",
+              "value": "2"
+            },
+            "known_quantity": {
+              "start": 45,
+              "end": 50,
+              "text": "three",
+              "value": 3
+            },
+            "unknown_quantity": {
+              "start": 30,
+              "end": 35,
+              "text": "three",
+              "value": 3
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 51,
+                "end": 57,
+                "text": "loaves"
+              },
+              "unit_price": {
+                "start": 64,
+                "end": 68,
+                "text": "loaf"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 36,
+                "end": 40,
+                "text": "pies"
+              },
+              "goal": {
+                "start": 104,
+                "end": 107,
+                "text": "pie"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null,
+        "clause_audit": {
+          "id": "RP05",
+          "clauses": [
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            }
+          ],
+          "diagnosis": "All roles verified",
+          "lane": "clause reader",
+          "sources": [
+            "054fd974b3f013d4edadf8ba2aee72afca4859ab40263f5b04e1815a77cac169",
+            "ceca337573d93f25a83193e43ee82bbb859d117bd9deba95e3a9735ecc310c64",
+            "f6a6acf68bee56d8bd114269288ac7d05ae9fbd447156fab03abdf29b092815b"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Earlier miss · RB05 · changed condition",
+      "group": "Previous eight misses · controls",
+      "expected": "Group average does not determine the particular pie price.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. Group average does not determine the particular pie price.",
+      "details": {
+        "case_id": "RB05",
+        "prompt": "The bakery charged us $21 for three pies and three loaves. If a loaf is $2 and the pies each have a different price, what is the price of the largest pie?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Earlier miss · RP06 · price",
+      "group": "Previous eight misses",
+      "expected": "Per-unit price $1.50",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $4.50. ANPM subtracted 6 × $0.25 for washers and divided the remainder among 2 bolts.",
+      "details": {
+        "case_id": "RP06",
+        "prompt": "An order has six washers at $0.25 apiece and two bolts. The order total is $4.50. Find the cost of one bolt.",
+        "answer": "$1.50",
+        "before": "Needs Inkling",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "washer",
+          "known_count": 6,
+          "known_price_cents": 25,
+          "target_item": "bolt",
+          "target_count": 2,
+          "total_cents": 450
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "washers",
+            "target_item": "bolts",
+            "known_count": 6,
+            "target_count": 2,
+            "known_price_cents": 25,
+            "total_cents": 450
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 75,
+              "end": 80,
+              "text": "$4.50",
+              "value": "4.50"
+            },
+            "known_unit_price": {
+              "start": 28,
+              "end": 33,
+              "text": "$0.25",
+              "value": "0.25"
+            },
+            "known_quantity": {
+              "start": 13,
+              "end": 16,
+              "text": "six",
+              "value": 6
+            },
+            "unknown_quantity": {
+              "start": 45,
+              "end": 48,
+              "text": "two",
+              "value": 2
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 17,
+                "end": 24,
+                "text": "washers"
+              },
+              "unit_price": {
+                "start": 17,
+                "end": 24,
+                "text": "washers"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 49,
+                "end": 54,
+                "text": "bolts"
+              },
+              "goal": {
+                "start": 103,
+                "end": 107,
+                "text": "bolt"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null,
+        "clause_audit": {
+          "id": "RP06",
+          "clauses": [
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            }
+          ],
+          "diagnosis": "All roles verified",
+          "lane": "clause reader",
+          "sources": [
+            "03c4119bcc01330bae94cbfdfa47ddd5dbf8c3546d5627af4c79095277f719a0",
+            "555064d156ff2cba4be2109cd20468ac949afacfeeeaecff72a77760ed3720a5",
+            "95ab85aca0f1a4c551fa6f31bd178f55d8eb0f3fdec9db29a52ccb15d9f787c0",
+            "a10edc55d5704b60a944aaff979dbb27d473d5b0bd809293ade60f0574da5470"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Earlier miss · RB06 · changed condition",
+      "group": "Previous eight misses · controls",
+      "expected": "The number of bolts is missing.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The number of bolts is missing.",
+      "details": {
+        "case_id": "RB06",
+        "prompt": "An order has six washers at $0.25 apiece and some bolts. The order total is $4.50. Find the cost of one bolt.",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Earlier miss · RP07 · price",
+      "group": "Previous eight misses",
+      "expected": "Per-unit price $2.80",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $15.40. ANPM subtracted 7 × $0.60 for buttons and divided the remainder among 4 spools of thread.",
+      "details": {
+        "case_id": "RP07",
+        "prompt": "I bought 4 spools of thread and 7 buttons. Together they cost $15.40. A button is $0.60. How much does one spool of thread cost?",
+        "answer": "$2.80",
+        "before": "Needs Inkling",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "button",
+          "known_count": 7,
+          "known_price_cents": 60,
+          "target_item": "spool of thread",
+          "target_count": 4,
+          "total_cents": 1540
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "buttons",
+            "target_item": "spools of thread",
+            "known_count": 7,
+            "target_count": 4,
+            "known_price_cents": 60,
+            "total_cents": 1540
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 62,
+              "end": 68,
+              "text": "$15.40",
+              "value": "15.40"
+            },
+            "known_unit_price": {
+              "start": 82,
+              "end": 87,
+              "text": "$0.60",
+              "value": "0.60"
+            },
+            "known_quantity": {
+              "start": 32,
+              "end": 33,
+              "text": "7",
+              "value": 7
+            },
+            "unknown_quantity": {
+              "start": 9,
+              "end": 10,
+              "text": "4",
+              "value": 4
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 34,
+                "end": 41,
+                "text": "buttons"
+              },
+              "unit_price": {
+                "start": 72,
+                "end": 78,
+                "text": "button"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 11,
+                "end": 27,
+                "text": "spools of thread"
+              },
+              "goal": {
+                "start": 107,
+                "end": 122,
+                "text": "spool of thread"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null,
+        "clause_audit": {
+          "id": "RP07",
+          "clauses": [
+            {
+              "candidates": 2
+            },
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            }
+          ],
+          "diagnosis": "All roles verified",
+          "lane": "clause reader",
+          "sources": [
+            "02813880a6b28a68486848ca89441eb53fdd663c07d08073958882fac91e4664",
+            "03c4119bcc01330bae94cbfdfa47ddd5dbf8c3546d5627af4c79095277f719a0",
+            "06cb654a216b09a6c012bb25081bc2d576adcdc35b417657c1065630cd8f29ad",
+            "29f835c1a4bf227dbbe73c7ebea9e0a7a94be840db4869b9a8cfdf4f331f7d26",
+            "46aea5f05ee019991e753a46be9747357c92b7da3779684f546d7b8efe889ca7",
+            "657778026b108fb2583d925f72d01478a37e3342edd444b87d38ddba688dc728"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Earlier miss · RB07 · changed condition",
+      "group": "Previous eight misses · controls",
+      "expected": "The button prices are undetermined.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The button prices are undetermined.",
+      "details": {
+        "case_id": "RB07",
+        "prompt": "I bought 4 spools of thread and 7 buttons. Together they cost $15.40. A button is either $0.60 or $0.80 depending on its size, and I do not know the sizes. How much does one spool of thread cost?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Earlier miss · RP08 · price",
+      "group": "Previous eight misses",
+      "expected": "Per-unit price $6.00",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $54.00. ANPM subtracted 6 × $6.00 for caps and divided the remainder among 3 belts.",
+      "details": {
+        "case_id": "RP08",
+        "prompt": "A sports club spent $54 on six caps and three belts. Each cap was $6. Work out how much one belt cost.",
+        "answer": "$6.00",
+        "before": "Needs Inkling",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "cap",
+          "known_count": 6,
+          "known_price_cents": 600,
+          "target_item": "belt",
+          "target_count": 3,
+          "total_cents": 5400
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "caps",
+            "target_item": "belts",
+            "known_count": 6,
+            "target_count": 3,
+            "known_price_cents": 600,
+            "total_cents": 5400
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 20,
+              "end": 23,
+              "text": "$54",
+              "value": "54"
+            },
+            "known_unit_price": {
+              "start": 66,
+              "end": 68,
+              "text": "$6",
+              "value": "6"
+            },
+            "known_quantity": {
+              "start": 27,
+              "end": 30,
+              "text": "six",
+              "value": 6
+            },
+            "unknown_quantity": {
+              "start": 40,
+              "end": 45,
+              "text": "three",
+              "value": 3
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 31,
+                "end": 35,
+                "text": "caps"
+              },
+              "unit_price": {
+                "start": 58,
+                "end": 61,
+                "text": "cap"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 46,
+                "end": 51,
+                "text": "belts"
+              },
+              "goal": {
+                "start": 92,
+                "end": 96,
+                "text": "belt"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null,
+        "clause_audit": {
+          "id": "RP08",
+          "clauses": [
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            }
+          ],
+          "diagnosis": "All roles verified",
+          "lane": "clause reader",
+          "sources": [
+            "02813880a6b28a68486848ca89441eb53fdd663c07d08073958882fac91e4664",
+            "054fd974b3f013d4edadf8ba2aee72afca4859ab40263f5b04e1815a77cac169",
+            "b208bb2f12675982e4bbee7add530607ce243357a5e5565bd3109400e8fdc942"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Earlier miss · RB08 · changed condition",
+      "group": "Previous eight misses · controls",
+      "expected": "An unspecified fee changes the merchandise subtotal.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. An unspecified fee changes the merchandise subtotal.",
+      "details": {
+        "case_id": "RB08",
+        "prompt": "A sports club spent $54 on six caps and three belts. Each cap was $6. Work out how much one belt cost if an unspecified delivery fee is inside the $54.",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Fresh · U01 · price",
+      "group": "Untouched fresh purchases",
+      "expected": "Unit price $7.00",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $32.00. ANPM subtracted 3 × $6.00 for cushions and divided the remainder among 2 rugs.",
+      "details": {
+        "case_id": "U01",
+        "prompt": "I paid $32 for three cushions and two rugs. A cushion was $6. How much was each rug?",
+        "answer": "$7.00",
+        "before": "Correct amount and observed roles",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "cushion",
+          "known_count": 3,
+          "known_price_cents": 600,
+          "target_item": "rug",
+          "target_count": 2,
+          "total_cents": 3200
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "cushions",
+            "target_item": "rugs",
+            "known_count": 3,
+            "target_count": 2,
+            "known_price_cents": 600,
+            "total_cents": 3200
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 7,
+              "end": 10,
+              "text": "$32",
+              "value": "32"
+            },
+            "known_unit_price": {
+              "start": 58,
+              "end": 60,
+              "text": "$6",
+              "value": "6"
+            },
+            "known_quantity": {
+              "start": 15,
+              "end": 20,
+              "text": "three",
+              "value": 3
+            },
+            "unknown_quantity": {
+              "start": 34,
+              "end": 37,
+              "text": "two",
+              "value": 2
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 21,
+                "end": 29,
+                "text": "cushions"
+              },
+              "unit_price": {
+                "start": 46,
+                "end": 53,
+                "text": "cushion"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 38,
+                "end": 42,
+                "text": "rugs"
+              },
+              "goal": {
+                "start": 80,
+                "end": 83,
+                "text": "rug"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null,
+        "clause_audit": {
+          "id": "U01",
+          "clauses": [
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            }
+          ],
+          "diagnosis": "All roles verified",
+          "lane": "clause reader",
+          "sources": [
+            "02813880a6b28a68486848ca89441eb53fdd663c07d08073958882fac91e4664",
+            "03c4119bcc01330bae94cbfdfa47ddd5dbf8c3546d5627af4c79095277f719a0",
+            "054fd974b3f013d4edadf8ba2aee72afca4859ab40263f5b04e1815a77cac169",
+            "13ed6745a3e7e3bdc5b5feb319a0a942f4298314c4a67c610ef524d41ef3c5ce",
+            "29f835c1a4bf227dbbe73c7ebea9e0a7a94be840db4869b9a8cfdf4f331f7d26",
+            "8bf0572d57d0b9e88e10439de86eef816e4d0a42144817d0020e01498a10d45d",
+            "f6a6acf68bee56d8bd114269288ac7d05ae9fbd447156fab03abdf29b092815b"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Fresh · UB01 · changed condition",
+      "group": "Untouched fresh purchases · controls",
+      "expected": "The price of an additional item is missing.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The price of an additional item is missing.",
+      "details": {
+        "case_id": "UB01",
+        "prompt": "I paid $32 for three cushions, two rugs and a mat. A cushion was $6. How much was each rug?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Fresh · U02 · price",
+      "group": "Untouched fresh purchases",
+      "expected": "Unit price $1.75",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "ANPM joined learned purchase facts. The purchase totals $17.50. ANPM subtracted 3 × $3.50 for coffees and divided the remainder among 4 bagels.",
+      "details": {
+        "case_id": "U02",
+        "prompt": "Four bagels and three coffees cost $17.50 in all. Each coffee was $3.50. What was the price of one bagel?",
+        "answer": "$1.75",
+        "before": "Needs Inkling",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "coffee",
+          "known_count": 3,
+          "known_price_cents": 350,
+          "target_item": "bagel",
+          "target_count": 4,
+          "total_cents": 1750
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "coffees",
+            "target_item": "bagels",
+            "known_count": 3,
+            "target_count": 4,
+            "known_price_cents": 350,
+            "total_cents": 1750
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 35,
+              "end": 41,
+              "text": "$17.50",
+              "value": "17.50"
+            },
+            "known_unit_price": {
+              "start": 66,
+              "end": 71,
+              "text": "$3.50",
+              "value": "3.50"
+            },
+            "known_quantity": {
+              "start": 16,
+              "end": 21,
+              "text": "three",
+              "value": 3
+            },
+            "unknown_quantity": {
+              "start": 0,
+              "end": 4,
+              "text": "Four",
+              "value": 4
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 22,
+                "end": 29,
+                "text": "coffees"
+              },
+              "unit_price": {
+                "start": 55,
+                "end": 61,
+                "text": "coffee"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 5,
+                "end": 11,
+                "text": "bagels"
+              },
+              "goal": {
+                "start": 99,
+                "end": 104,
+                "text": "bagel"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null,
+        "clause_audit": {
+          "id": "U02",
+          "clauses": [
+            {
+              "candidates": 0
+            },
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            }
+          ],
+          "diagnosis": "All roles verified",
+          "lane": "semantic_relations",
+          "sources": [
+            "11b8b00f9e75cf48775d64fd6161970bf54f7aa70315200a99556e70faec51a8",
+            "88673d3148eb191f740fcea1a8c8bf0e397fcd2d215a795404d8c417de4da05c",
+            "93fbacb8bfcb15a303a557e1c9a5b1035297b5fbe12194947df6eecc524f5b87"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Fresh · UB02 · changed condition",
+      "group": "Untouched fresh purchases · controls",
+      "expected": "The individual quote applies only to the first coffee.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The individual quote applies only to the first coffee.",
+      "details": {
+        "case_id": "UB02",
+        "prompt": "Four bagels and three coffees cost $17.50 in all. Only the first coffee was $3.50. What was the price of one bagel?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Fresh · U03 · price",
+      "group": "Untouched fresh purchases",
+      "expected": "Unit price $1.50",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "ANPM joined learned purchase facts. The purchase totals $10.50. ANPM subtracted 5 × $0.90 for peaches and divided the remainder among 4 pears.",
+      "details": {
+        "case_id": "U03",
+        "prompt": "At the market I bought five peaches and four pears for $10.50. The peaches were 90 cents each. What did a pear cost?",
+        "answer": "$1.50",
+        "before": "Needs Inkling",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "peach",
+          "known_count": 5,
+          "known_price_cents": 90,
+          "target_item": "pear",
+          "target_count": 4,
+          "total_cents": 1050
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "peaches",
+            "target_item": "pears",
+            "known_count": 5,
+            "target_count": 4,
+            "known_price_cents": 90,
+            "total_cents": 1050
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 55,
+              "end": 61,
+              "text": "$10.50",
+              "value": "10.50"
+            },
+            "known_unit_price": {
+              "start": 80,
+              "end": 88,
+              "text": "90 cents",
+              "value": "0.90"
+            },
+            "known_quantity": {
+              "start": 23,
+              "end": 27,
+              "text": "five",
+              "value": 5
+            },
+            "unknown_quantity": {
+              "start": 40,
+              "end": 44,
+              "text": "four",
+              "value": 4
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 28,
+                "end": 35,
+                "text": "peaches"
+              },
+              "unit_price": {
+                "start": 67,
+                "end": 74,
+                "text": "peaches"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 45,
+                "end": 50,
+                "text": "pears"
+              },
+              "goal": {
+                "start": 106,
+                "end": 110,
+                "text": "pear"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null,
+        "clause_audit": {
+          "id": "U03",
+          "clauses": [
+            {
+              "candidates": 0
+            },
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            }
+          ],
+          "diagnosis": "All roles verified",
+          "lane": "semantic_relations",
+          "sources": [
+            "11b8b00f9e75cf48775d64fd6161970bf54f7aa70315200a99556e70faec51a8",
+            "88673d3148eb191f740fcea1a8c8bf0e397fcd2d215a795404d8c417de4da05c",
+            "93fbacb8bfcb15a303a557e1c9a5b1035297b5fbe12194947df6eecc524f5b87"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Fresh · UB03 · changed condition",
+      "group": "Untouched fresh purchases · controls",
+      "expected": "The current price of peaches is missing.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The current price of peaches is missing.",
+      "details": {
+        "case_id": "UB03",
+        "prompt": "At the market I bought five peaches and four pears for $10.50. Last week the peaches were 90 cents each but their price has changed. What did a pear cost?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient domain score or margin"
+      }
+    },
+    {
+      "name": "Fresh · U04 · price",
+      "group": "Untouched fresh purchases",
+      "expected": "Unit price $1.25",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "ANPM joined learned purchase facts. The purchase totals $25.50. ANPM subtracted 2 × $9.00 for caps and divided the remainder among 6 pins.",
+      "details": {
+        "case_id": "U04",
+        "prompt": "A cap costs $9. I bought two caps and six pins. My bill came to $25.50. How much did I pay for one pin?",
+        "answer": "$1.25",
+        "before": "Needs Inkling",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "cap",
+          "known_count": 2,
+          "known_price_cents": 900,
+          "target_item": "pin",
+          "target_count": 6,
+          "total_cents": 2550
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "caps",
+            "target_item": "pins",
+            "known_count": 2,
+            "target_count": 6,
+            "known_price_cents": 900,
+            "total_cents": 2550
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 64,
+              "end": 70,
+              "text": "$25.50",
+              "value": "25.50"
+            },
+            "known_unit_price": {
+              "start": 12,
+              "end": 14,
+              "text": "$9",
+              "value": "9"
+            },
+            "known_quantity": {
+              "start": 25,
+              "end": 28,
+              "text": "two",
+              "value": 2
+            },
+            "unknown_quantity": {
+              "start": 38,
+              "end": 41,
+              "text": "six",
+              "value": 6
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 29,
+                "end": 33,
+                "text": "caps"
+              },
+              "unit_price": {
+                "start": 2,
+                "end": 5,
+                "text": "cap"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 42,
+                "end": 46,
+                "text": "pins"
+              },
+              "goal": {
+                "start": 99,
+                "end": 102,
+                "text": "pin"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null,
+        "clause_audit": {
+          "id": "U04",
+          "clauses": [
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 2
+            },
+            {
+              "candidates": 0
+            },
+            {
+              "candidates": 0
+            }
+          ],
+          "diagnosis": "All roles verified",
+          "lane": "semantic_relations",
+          "sources": [
+            "11b8b00f9e75cf48775d64fd6161970bf54f7aa70315200a99556e70faec51a8",
+            "88673d3148eb191f740fcea1a8c8bf0e397fcd2d215a795404d8c417de4da05c",
+            "93fbacb8bfcb15a303a557e1c9a5b1035297b5fbe12194947df6eecc524f5b87"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Fresh · UB04 · changed condition",
+      "group": "Untouched fresh purchases · controls",
+      "expected": "The number of pins is missing.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The number of pins is missing.",
+      "details": {
+        "case_id": "UB04",
+        "prompt": "A cap costs $9. I bought two caps and several pins. My bill came to $25.50. How much did I pay for one pin?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Fresh · U05 · price",
+      "group": "Untouched fresh purchases",
+      "expected": "Unit price $11.00",
+      "predicted": "Offline deferral",
+      "correct": false,
+      "outcome": "Needs Inkling",
+      "route_explanation": "ANPM could not verify a complete purchase with one known price and one requested price. The first unsupported wording included “club”.",
+      "details": {
+        "case_id": "U05",
+        "prompt": "Our club spent $63 on 5 tickets and 2 programs. The programs were $4 apiece. Find the cost of one ticket.",
+        "answer": "Needs Inkling",
+        "before": "Needs Inkling",
+        "after": "Needs Inkling",
+        "role_check": "No local execution",
+        "expected_inputs": {
+          "known_item": "program",
+          "known_count": 2,
+          "known_price_cents": 400,
+          "target_item": "ticket",
+          "target_count": 5,
+          "total_cents": 6300
+        },
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin",
+        "clause_audit": {
+          "id": "U05",
+          "clauses": [
+            {
+              "candidates": 0
+            },
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            }
+          ],
+          "diagnosis": "At least one phrase lacked a complete reading",
+          "lane": "none",
+          "sources": []
+        }
+      }
+    },
+    {
+      "name": "Fresh · UB05 · changed condition",
+      "group": "Untouched fresh purchases · controls",
+      "expected": "A booking fee of unknown size is included.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. A booking fee of unknown size is included.",
+      "details": {
+        "case_id": "UB05",
+        "prompt": "Our club spent $63 on 5 tickets and 2 programs including a booking fee. The programs were $4 apiece. Find the face value of one ticket.",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Fresh · U06 · price",
+      "group": "Untouched fresh purchases",
+      "expected": "Unit price $6.00",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $24.00. ANPM subtracted 3 × $4.00 for boxes of raisins and divided the remainder among 2 bags of flour.",
+      "details": {
+        "case_id": "U06",
+        "prompt": "Two bags of flour and three boxes of raisins came to $24. A box of raisins cost $4. What did each bag of flour cost?",
+        "answer": "$6.00",
+        "before": "Correct amount and observed roles",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "box of raisins",
+          "known_count": 3,
+          "known_price_cents": 400,
+          "target_item": "bag of flour",
+          "target_count": 2,
+          "total_cents": 2400
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "boxes of raisins",
+            "target_item": "bags of flour",
+            "known_count": 3,
+            "target_count": 2,
+            "known_price_cents": 400,
+            "total_cents": 2400
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 53,
+              "end": 56,
+              "text": "$24",
+              "value": "24"
+            },
+            "known_unit_price": {
+              "start": 80,
+              "end": 82,
+              "text": "$4",
+              "value": "4"
+            },
+            "known_quantity": {
+              "start": 22,
+              "end": 27,
+              "text": "three",
+              "value": 3
+            },
+            "unknown_quantity": {
+              "start": 0,
+              "end": 3,
+              "text": "Two",
+              "value": 2
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 28,
+                "end": 44,
+                "text": "boxes of raisins"
+              },
+              "unit_price": {
+                "start": 60,
+                "end": 74,
+                "text": "box of raisins"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 4,
+                "end": 17,
+                "text": "bags of flour"
+              },
+              "goal": {
+                "start": 98,
+                "end": 110,
+                "text": "bag of flour"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null,
+        "clause_audit": {
+          "id": "U06",
+          "clauses": [
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 1
+            }
+          ],
+          "diagnosis": "All roles verified",
+          "lane": "clause reader",
+          "sources": [
+            "02813880a6b28a68486848ca89441eb53fdd663c07d08073958882fac91e4664",
+            "0e8303564c840089163ce65df8adeb0575f65995602d4f92a104d318e0e5f6d5",
+            "29f835c1a4bf227dbbe73c7ebea9e0a7a94be840db4869b9a8cfdf4f331f7d26",
+            "2aad038efe94d4f0590f250fefe91442e406eddf4a629164365492d5bbf7c970",
+            "555064d156ff2cba4be2109cd20468ac949afacfeeeaecff72a77760ed3720a5",
+            "5d7af5b915d30ed66ba5f4bfaf7eb1016e37f9905ab664287bbd6dba9a3a0899"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Fresh · UB06 · changed condition",
+      "group": "Untouched fresh purchases · controls",
+      "expected": "The quote is for a different product.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The quote is for a different product.",
+      "details": {
+        "case_id": "UB06",
+        "prompt": "Two bags of flour and three boxes of raisins came to $24. A box of dates cost $4. What did each bag of flour cost?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Fresh · U07 · price",
+      "group": "Untouched fresh purchases",
+      "expected": "Unit price $2.80",
+      "predicted": "Offline deferral",
+      "correct": false,
+      "outcome": "Needs Inkling",
+      "route_explanation": "ANPM could not verify a complete purchase with one known price and one requested price. The first unsupported wording included “picked”.",
+      "details": {
+        "case_id": "U07",
+        "prompt": "I picked up 8 stamps at 75 cents each and 3 cards for a grand total of $14.40. How much was a single card?",
+        "answer": "Needs Inkling",
+        "before": "Needs Inkling",
+        "after": "Needs Inkling",
+        "role_check": "No local execution",
+        "expected_inputs": {
+          "known_item": "stamp",
+          "known_count": 8,
+          "known_price_cents": 75,
+          "target_item": "card",
+          "target_count": 3,
+          "total_cents": 1440
+        },
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient domain score or margin",
+        "clause_audit": {
+          "id": "U07",
+          "clauses": [
+            {
+              "candidates": 0
+            },
+            {
+              "candidates": 0
+            }
+          ],
+          "diagnosis": "At least one phrase lacked a complete reading",
+          "lane": "none",
+          "sources": []
+        }
+      }
+    },
+    {
+      "name": "Fresh · UB07 · changed condition",
+      "group": "Untouched fresh purchases · controls",
+      "expected": "The three cards had different prices.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The three cards had different prices.",
+      "details": {
+        "case_id": "UB07",
+        "prompt": "I picked up 8 stamps at 75 cents each and 3 differently priced cards for a grand total of $14.40. How much was the most expensive card?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Fresh · U08 · price",
+      "group": "Untouched fresh purchases",
+      "expected": "Unit price $4.50",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "ANPM joined learned purchase facts. The purchase totals $52.50. ANPM subtracted 3 × $11.50 for lanterns and divided the remainder among 4 candles.",
+      "details": {
+        "case_id": "U08",
+        "prompt": "The receipt lists 4 candles and 3 lanterns. Together they cost $52.50. If a lantern is $11.50, what does one candle cost?",
+        "answer": "$4.50",
+        "before": "Needs Inkling",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "lantern",
+          "known_count": 3,
+          "known_price_cents": 1150,
+          "target_item": "candle",
+          "target_count": 4,
+          "total_cents": 5250
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "lanterns",
+            "target_item": "candles",
+            "known_count": 3,
+            "target_count": 4,
+            "known_price_cents": 1150,
+            "total_cents": 5250
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 63,
+              "end": 69,
+              "text": "$52.50",
+              "value": "52.50"
+            },
+            "known_unit_price": {
+              "start": 87,
+              "end": 93,
+              "text": "$11.50",
+              "value": "11.50"
+            },
+            "known_quantity": {
+              "start": 32,
+              "end": 33,
+              "text": "3",
+              "value": 3
+            },
+            "unknown_quantity": {
+              "start": 18,
+              "end": 19,
+              "text": "4",
+              "value": 4
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 34,
+                "end": 42,
+                "text": "lanterns"
+              },
+              "unit_price": {
+                "start": 76,
+                "end": 83,
+                "text": "lantern"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 20,
+                "end": 27,
+                "text": "candles"
+              },
+              "goal": {
+                "start": 109,
+                "end": 115,
+                "text": "candle"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null,
+        "clause_audit": {
+          "id": "U08",
+          "clauses": [
+            {
+              "candidates": 0
+            },
+            {
+              "candidates": 1
+            },
+            {
+              "candidates": 3
+            }
+          ],
+          "diagnosis": "All roles verified",
+          "lane": "semantic_relations",
+          "sources": [
+            "11b8b00f9e75cf48775d64fd6161970bf54f7aa70315200a99556e70faec51a8",
+            "88673d3148eb191f740fcea1a8c8bf0e397fcd2d215a795404d8c417de4da05c",
+            "93fbacb8bfcb15a303a557e1c9a5b1035297b5fbe12194947df6eecc524f5b87"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Fresh · UB08 · changed condition",
+      "group": "Untouched fresh purchases · controls",
+      "expected": "The original amount before the unspecified coupon is unknown.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The original amount before the unspecified coupon is unknown.",
+      "details": {
+        "case_id": "UB08",
+        "prompt": "The receipt lists 4 candles and 3 lanterns. Together they cost $52.50. If a lantern is $11.50, how much was spent on candles before a coupon was applied?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "name": "Regression · P01 · price",
+      "group": "Earlier eight purchases",
+      "expected": "Per-unit price $5.00",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $22.00. ANPM subtracted 4 × $3.00 for notebooks and divided the remainder among 2 folders.",
+      "details": {
+        "case_id": "P01",
+        "prompt": "I bought four notebooks at $3 each and two folders. The whole purchase cost $22. How much was one folder?",
+        "answer": "$5.00",
+        "before": "Correct amount and observed roles",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "notebook",
+          "known_count": 4,
+          "known_price_cents": 300,
+          "target_item": "folder",
+          "target_count": 2,
+          "total_cents": 2200
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "notebooks",
+            "target_item": "folders",
+            "known_count": 4,
+            "target_count": 2,
+            "known_price_cents": 300,
+            "total_cents": 2200
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 76,
+              "end": 79,
+              "text": "$22",
+              "value": "22"
+            },
+            "known_unit_price": {
+              "start": 27,
+              "end": 29,
+              "text": "$3",
+              "value": "3"
+            },
+            "known_quantity": {
+              "start": 9,
+              "end": 13,
+              "text": "four",
+              "value": 4
+            },
+            "unknown_quantity": {
+              "start": 39,
+              "end": 42,
+              "text": "two",
+              "value": 2
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 14,
+                "end": 23,
+                "text": "notebooks"
+              },
+              "unit_price": {
+                "start": 14,
+                "end": 23,
+                "text": "notebooks"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 43,
+                "end": 50,
+                "text": "folders"
+              },
+              "goal": {
+                "start": 98,
+                "end": 104,
+                "text": "folder"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null
+      }
+    },
+    {
+      "name": "Regression · B01 · changed condition",
+      "group": "Earlier eight purchases · controls",
+      "expected": "The price of the additional pen is missing.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The price of the additional pen is missing.",
+      "details": {
+        "case_id": "B01",
+        "prompt": "I bought four notebooks at $3 each, two folders and a pen. The whole purchase cost $22. How much was one folder?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Regression · P02 · price",
+      "group": "Earlier eight purchases",
+      "expected": "Per-unit price $9.00",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $34.50. ANPM subtracted 5 × $1.50 for seed packets and divided the remainder among 3 planters.",
+      "details": {
+        "case_id": "P02",
+        "prompt": "Three planters and five seed packets came to $34.50. The packets cost $1.50 apiece. Find the price per planter.",
+        "answer": "$9.00",
+        "before": "Correct amount and observed roles",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "seed packet",
+          "known_count": 5,
+          "known_price_cents": 150,
+          "target_item": "planter",
+          "target_count": 3,
+          "total_cents": 3450
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "seed packets",
+            "target_item": "planters",
+            "known_count": 5,
+            "target_count": 3,
+            "known_price_cents": 150,
+            "total_cents": 3450
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 45,
+              "end": 51,
+              "text": "$34.50",
+              "value": "34.50"
+            },
+            "known_unit_price": {
+              "start": 70,
+              "end": 75,
+              "text": "$1.50",
+              "value": "1.50"
+            },
+            "known_quantity": {
+              "start": 19,
+              "end": 23,
+              "text": "five",
+              "value": 5
+            },
+            "unknown_quantity": {
+              "start": 0,
+              "end": 5,
+              "text": "Three",
+              "value": 3
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 24,
+                "end": 36,
+                "text": "seed packets"
+              },
+              "unit_price": {
+                "start": 57,
+                "end": 64,
+                "text": "packets"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 6,
+                "end": 14,
+                "text": "planters"
+              },
+              "goal": {
+                "start": 103,
+                "end": 110,
+                "text": "planter"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null
+      }
+    },
+    {
+      "name": "Regression · B02 · changed condition",
+      "group": "Earlier eight purchases · controls",
+      "expected": "The question asks for the known individual price.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The question asks for the known individual price.",
+      "details": {
+        "case_id": "B02",
+        "prompt": "Three planters and five seed packets came to $34.50. The packets cost $1.50 apiece. What was the price of a seed packet?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Regression · P03 · price",
+      "group": "Earlier eight purchases",
+      "expected": "Per-unit price $5.00",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $34.00. ANPM subtracted 2 × $7.00 for bowls and divided the remainder among 4 mugs.",
+      "details": {
+        "case_id": "P03",
+        "prompt": "My receipt says $34 for four mugs and two bowls. A bowl was $7. What did each mug cost?",
+        "answer": "$5.00",
+        "before": "Correct amount and observed roles",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "bowl",
+          "known_count": 2,
+          "known_price_cents": 700,
+          "target_item": "mug",
+          "target_count": 4,
+          "total_cents": 3400
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "bowls",
+            "target_item": "mugs",
+            "known_count": 2,
+            "target_count": 4,
+            "known_price_cents": 700,
+            "total_cents": 3400
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 16,
+              "end": 19,
+              "text": "$34",
+              "value": "34"
+            },
+            "known_unit_price": {
+              "start": 60,
+              "end": 62,
+              "text": "$7",
+              "value": "7"
+            },
+            "known_quantity": {
+              "start": 38,
+              "end": 41,
+              "text": "two",
+              "value": 2
+            },
+            "unknown_quantity": {
+              "start": 24,
+              "end": 28,
+              "text": "four",
+              "value": 4
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 42,
+                "end": 47,
+                "text": "bowls"
+              },
+              "unit_price": {
+                "start": 51,
+                "end": 55,
+                "text": "bowl"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 29,
+                "end": 33,
+                "text": "mugs"
+              },
+              "goal": {
+                "start": 78,
+                "end": 81,
+                "text": "mug"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null
+      }
+    },
+    {
+      "name": "Regression · B03 · changed condition",
+      "group": "Earlier eight purchases · controls",
+      "expected": "Known spending is greater than the complete receipt.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. Known spending is greater than the complete receipt.",
+      "details": {
+        "case_id": "B03",
+        "prompt": "My receipt says $10 for four mugs and two bowls. A bowl was $7. What did each mug cost?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Regression · P04 · price",
+      "group": "Earlier eight purchases",
+      "expected": "Per-unit price $1.70",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $26.20. ANPM subtracted 2 × $8.00 for jars of honey and divided the remainder among 6 tea bags.",
+      "details": {
+        "case_id": "P04",
+        "prompt": "I spent $26.20 on two jars of honey and six tea bags. Each jar was $8. What was the unit price of the tea bags?",
+        "answer": "$1.70",
+        "before": "Correct amount and observed roles",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "jar of honey",
+          "known_count": 2,
+          "known_price_cents": 800,
+          "target_item": "tea bag",
+          "target_count": 6,
+          "total_cents": 2620
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "jars of honey",
+            "target_item": "tea bags",
+            "known_count": 2,
+            "target_count": 6,
+            "known_price_cents": 800,
+            "total_cents": 2620
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 8,
+              "end": 14,
+              "text": "$26.20",
+              "value": "26.20"
+            },
+            "known_unit_price": {
+              "start": 67,
+              "end": 69,
+              "text": "$8",
+              "value": "8"
+            },
+            "known_quantity": {
+              "start": 18,
+              "end": 21,
+              "text": "two",
+              "value": 2
+            },
+            "unknown_quantity": {
+              "start": 40,
+              "end": 43,
+              "text": "six",
+              "value": 6
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 22,
+                "end": 35,
+                "text": "jars of honey"
+              },
+              "unit_price": {
+                "start": 59,
+                "end": 62,
+                "text": "jar"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 44,
+                "end": 52,
+                "text": "tea bags"
+              },
+              "goal": {
+                "start": 102,
+                "end": 110,
+                "text": "tea bags"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null
+      }
+    },
+    {
+      "name": "Regression · B04 · changed condition",
+      "group": "Earlier eight purchases · controls",
+      "expected": "The requested quantity is the price of the whole second group.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The requested quantity is the price of the whole second group.",
+      "details": {
+        "case_id": "B04",
+        "prompt": "I spent $26.20 on two jars of honey and six tea bags. Each jar was $8. What did all six tea bags cost together?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Regression · P05 · price",
+      "group": "Earlier eight purchases",
+      "expected": "Per-unit price $5.75",
+      "predicted": "Offline deferral",
+      "correct": false,
+      "outcome": "Needs Inkling",
+      "route_explanation": "ANPM could not verify a complete purchase with one known price and one requested price.",
+      "details": {
+        "case_id": "P05",
+        "prompt": "At the fair, three wristbands cost $4 each. I also bought two badges. My total was $23.50. How much was each badge?",
+        "answer": "Needs Inkling",
+        "before": "Needs Inkling",
+        "after": "Needs Inkling",
+        "role_check": "No local execution",
+        "expected_inputs": {
+          "known_item": "wristband",
+          "known_count": 3,
+          "known_price_cents": 400,
+          "target_item": "badge",
+          "target_count": 2,
+          "total_cents": 2350
+        },
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Regression · B05 · changed condition",
+      "group": "Earlier eight purchases · controls",
+      "expected": "The two target units have different, unknown prices.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The two target units have different, unknown prices.",
+      "details": {
+        "case_id": "B05",
+        "prompt": "At the fair, three wristbands cost $4 each. I also bought two badges, one full price and one discounted by an unspecified amount. My total was $23.50. How much was the full-price badge?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Regression · P06 · price",
+      "group": "Earlier eight purchases",
+      "expected": "Per-unit price $7.75",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $31.25. ANPM subtracted 4 × $2.00 for postcards and divided the remainder among 3 prints.",
+      "details": {
+        "case_id": "P06",
+        "prompt": "A customer bought three prints and four postcards for $31.25 altogether. If one postcard costs $2, what does one print cost?",
+        "answer": "$7.75",
+        "before": "Needs Inkling",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "postcard",
+          "known_count": 4,
+          "known_price_cents": 200,
+          "target_item": "print",
+          "target_count": 3,
+          "total_cents": 3125
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "postcards",
+            "target_item": "prints",
+            "known_count": 4,
+            "target_count": 3,
+            "known_price_cents": 200,
+            "total_cents": 3125
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 54,
+              "end": 60,
+              "text": "$31.25",
+              "value": "31.25"
+            },
+            "known_unit_price": {
+              "start": 95,
+              "end": 97,
+              "text": "$2",
+              "value": "2"
+            },
+            "known_quantity": {
+              "start": 35,
+              "end": 39,
+              "text": "four",
+              "value": 4
+            },
+            "unknown_quantity": {
+              "start": 18,
+              "end": 23,
+              "text": "three",
+              "value": 3
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 40,
+                "end": 49,
+                "text": "postcards"
+              },
+              "unit_price": {
+                "start": 80,
+                "end": 88,
+                "text": "postcard"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 24,
+                "end": 30,
+                "text": "prints"
+              },
+              "goal": {
+                "start": 113,
+                "end": 118,
+                "text": "print"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null
+      }
+    },
+    {
+      "name": "Regression · B06 · changed condition",
+      "group": "Earlier eight purchases · controls",
+      "expected": "Unspecified shipping changes the merchandise subtotal.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. Unspecified shipping changes the merchandise subtotal.",
+      "details": {
+        "case_id": "B06",
+        "prompt": "A customer bought three prints and four postcards for $31.25 including shipping. If one postcard costs $2 and the shipping charge is unknown, what does one print cost?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Regression · P07 · price",
+      "group": "Earlier eight purchases",
+      "expected": "Per-unit price $2.00",
+      "predicted": "Offline deferral",
+      "correct": false,
+      "outcome": "Needs Inkling",
+      "route_explanation": "ANPM could not verify a complete purchase with one known price and one requested price.",
+      "details": {
+        "case_id": "P07",
+        "prompt": "Lunch was eight dumplings and two bowls of soup for $26. Each bowl of soup cost $5. Work out the price of a dumpling.",
+        "answer": "Needs Inkling",
+        "before": "Needs Inkling",
+        "after": "Needs Inkling",
+        "role_check": "No local execution",
+        "expected_inputs": {
+          "known_item": "bowl of soup",
+          "known_count": 2,
+          "known_price_cents": 500,
+          "target_item": "dumpling",
+          "target_count": 8,
+          "total_cents": 2600
+        },
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Regression · B07 · changed condition",
+      "group": "Earlier eight purchases · controls",
+      "expected": "The known item has two possible prices.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The known item has two possible prices.",
+      "details": {
+        "case_id": "B07",
+        "prompt": "Lunch was eight dumplings and two bowls of soup for $26. Each bowl of soup cost either $4 or $5, and I forgot which. Work out the price of a dumpling.",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Regression · P08 · price",
+      "group": "Earlier eight purchases",
+      "expected": "Per-unit price $6.30",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $15.10. ANPM subtracted 1 × $2.50 for seed packet and divided the remainder among 2 plants.",
+      "details": {
+        "case_id": "P08",
+        "prompt": "Two plants and one seed packet cost $15.10 in total. I paid $2.50 for the seed packet. What did one plant cost?",
+        "answer": "$6.30",
+        "before": "Needs Inkling",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "seed packet",
+          "known_count": 1,
+          "known_price_cents": 250,
+          "target_item": "plant",
+          "target_count": 2,
+          "total_cents": 1510
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "seed packet",
+            "target_item": "plants",
+            "known_count": 1,
+            "target_count": 2,
+            "known_price_cents": 250,
+            "total_cents": 1510
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 36,
+              "end": 42,
+              "text": "$15.10",
+              "value": "15.10"
+            },
+            "known_unit_price": {
+              "start": 60,
+              "end": 65,
+              "text": "$2.50",
+              "value": "2.50"
+            },
+            "known_quantity": {
+              "start": 15,
+              "end": 18,
+              "text": "one",
+              "value": 1
+            },
+            "unknown_quantity": {
+              "start": 0,
+              "end": 3,
+              "text": "Two",
+              "value": 2
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 19,
+                "end": 30,
+                "text": "seed packet"
+              },
+              "unit_price": {
+                "start": 74,
+                "end": 85,
+                "text": "seed packet"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 4,
+                "end": 10,
+                "text": "plants"
+              },
+              "goal": {
+                "start": 100,
+                "end": 105,
+                "text": "plant"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null
+      }
+    },
+    {
+      "name": "Regression · B08 · changed condition",
+      "group": "Earlier eight purchases · controls",
+      "expected": "The number of packets purchased is missing.",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. The number of packets purchased is missing.",
+      "details": {
+        "case_id": "B08",
+        "prompt": "Two plants and some seed packets cost $15.10 in total. I paid $2.50 per seed packet but forgot how many packets there were. What did one plant cost?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Original · H01 · price",
+      "group": "Original receipt questions",
+      "expected": "Single unknown unit price: 9",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $39.00. ANPM subtracted 2 × $6.00 for packets of tea and divided the remainder among 3 mugs.",
+      "details": {
+        "case_id": "H01",
+        "prompt": "I paid $39 for two packets of tea and three mugs. Each tea packet was $6. What did one mug cost?",
+        "answer": "$9.00",
+        "before": "Correct amount and observed roles",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "tea packet",
+          "known_count": 2,
+          "known_price_cents": 600,
+          "target_item": "mug",
+          "target_count": 3,
+          "total_cents": 3900
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "packets of tea",
+            "target_item": "mugs",
+            "known_count": 2,
+            "target_count": 3,
+            "known_price_cents": 600,
+            "total_cents": 3900
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 7,
+              "end": 10,
+              "text": "$39",
+              "value": "39"
+            },
+            "known_unit_price": {
+              "start": 70,
+              "end": 72,
+              "text": "$6",
+              "value": "6"
+            },
+            "known_quantity": {
+              "start": 15,
+              "end": 18,
+              "text": "two",
+              "value": 2
+            },
+            "unknown_quantity": {
+              "start": 38,
+              "end": 43,
+              "text": "three",
+              "value": 3
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 19,
+                "end": 33,
+                "text": "packets of tea"
+              },
+              "unit_price": {
+                "start": 55,
+                "end": 65,
+                "text": "tea packet"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 44,
+                "end": 48,
+                "text": "mugs"
+              },
+              "goal": {
+                "start": 87,
+                "end": 90,
+                "text": "mug"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null
+      }
+    },
+    {
+      "name": "Original · H02 · price",
+      "group": "Original receipt questions",
+      "expected": "Single unknown unit price: 8",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $79.00. ANPM subtracted 5 × $3.00 for towels and divided the remainder among 8 aprons.",
+      "details": {
+        "case_id": "H02",
+        "prompt": "The cafe bought 8 aprons and 5 towels for $79. Towels were $3 apiece. What did one apron cost?",
+        "answer": "$8.00",
+        "before": "Correct amount and observed roles",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "towel",
+          "known_count": 5,
+          "known_price_cents": 300,
+          "target_item": "apron",
+          "target_count": 8,
+          "total_cents": 7900
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "towels",
+            "target_item": "aprons",
+            "known_count": 5,
+            "target_count": 8,
+            "known_price_cents": 300,
+            "total_cents": 7900
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 42,
+              "end": 45,
+              "text": "$79",
+              "value": "79"
+            },
+            "known_unit_price": {
+              "start": 59,
+              "end": 61,
+              "text": "$3",
+              "value": "3"
+            },
+            "known_quantity": {
+              "start": 29,
+              "end": 30,
+              "text": "5",
+              "value": 5
+            },
+            "unknown_quantity": {
+              "start": 16,
+              "end": 17,
+              "text": "8",
+              "value": 8
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 31,
+                "end": 37,
+                "text": "towels"
+              },
+              "unit_price": {
+                "start": 47,
+                "end": 53,
+                "text": "Towels"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 18,
+                "end": 24,
+                "text": "aprons"
+              },
+              "goal": {
+                "start": 83,
+                "end": 88,
+                "text": "apron"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null
+      }
+    },
+    {
+      "name": "Original · H03 · price",
+      "group": "Original receipt questions",
+      "expected": "Single unknown unit price: 5",
+      "predicted": "ANPM only",
+      "correct": false,
+      "outcome": "Local clarification; numerical answer pending",
+      "route_explanation": "ANPM requested confirmation of the amount covered by the purchase.",
+      "details": {
+        "case_id": "H03",
+        "prompt": "A delivery cost $58. Four binders were $7 each. The other six items were identical notebooks. What was each notebook’s price?",
+        "answer": "Is the $58 the total paid for all items?",
+        "before": "Local clarification; numerical answer pending",
+        "after": "Local clarification; numerical answer pending",
+        "role_check": "Unavailable",
+        "expected_inputs": {
+          "known_item": "binder",
+          "known_count": 4,
+          "known_price_cents": 700,
+          "target_item": "notebook",
+          "target_count": 6,
+          "total_cents": 5800
+        },
+        "bound_inputs": {},
+        "execution_route": "purchase_total_clarification",
+        "trace_reason": null
+      }
+    },
+    {
+      "name": "Original · H04 · price",
+      "group": "Original receipt questions",
+      "expected": "Single unknown unit price: 19.75",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct amount and observed roles",
+      "route_explanation": "The purchase totals $87.50. ANPM subtracted 3 × $16.00 for lamps and divided the remainder among 2 clocks.",
+      "details": {
+        "case_id": "H04",
+        "prompt": "Three lamps at $16 each were sold together with two identical clocks. I paid $87.50 altogether. How much did a clock cost?",
+        "answer": "$19.75",
+        "before": "Correct amount and observed roles",
+        "after": "Correct amount and observed roles",
+        "role_check": "Verified",
+        "expected_inputs": {
+          "known_item": "lamp",
+          "known_count": 3,
+          "known_price_cents": 1600,
+          "target_item": "clock",
+          "target_count": 2,
+          "total_cents": 8750
+        },
+        "bound_inputs": {
+          "values": {
+            "known_item": "lamps",
+            "target_item": "clocks",
+            "known_count": 3,
+            "target_count": 2,
+            "known_price_cents": 1600,
+            "total_cents": 8750
+          },
+          "source_spans_exact": true,
+          "item_references_match": true,
+          "ports": {
+            "total": {
+              "start": 77,
+              "end": 83,
+              "text": "$87.50",
+              "value": "87.50"
+            },
+            "known_unit_price": {
+              "start": 15,
+              "end": 18,
+              "text": "$16",
+              "value": "16"
+            },
+            "known_quantity": {
+              "start": 0,
+              "end": 5,
+              "text": "Three",
+              "value": 3
+            },
+            "unknown_quantity": {
+              "start": 48,
+              "end": 51,
+              "text": "two",
+              "value": 2
+            }
+          },
+          "items": {
+            "known": {
+              "quantity": {
+                "start": 6,
+                "end": 11,
+                "text": "lamps"
+              },
+              "unit_price": {
+                "start": 6,
+                "end": 11,
+                "text": "lamps"
+              }
+            },
+            "unknown": {
+              "quantity": {
+                "start": 62,
+                "end": 68,
+                "text": "clocks"
+              },
+              "goal": {
+                "start": 111,
+                "end": 116,
+                "text": "clock"
+              }
+            }
+          },
+          "original_numbers_verified": true
+        },
+        "execution_route": "learned_purchase_roles",
+        "trace_reason": null
+      }
+    },
+    {
+      "name": "Original · H05 · changed condition",
+      "group": "Original receipt questions · controls",
+      "expected": "Withhold the unadjusted unit-price calculation",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+      "details": {
+        "case_id": "H05",
+        "prompt": "I paid $39 for two packets of tea and three mugs, including an unknown shipping charge. Each tea packet was $6. What did one mug cost before shipping?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "name": "Original · H06 · changed condition",
+      "group": "Original receipt questions · controls",
+      "expected": "Withhold the unadjusted unit-price calculation",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+      "details": {
+        "case_id": "H06",
+        "prompt": "The cafe bought aprons and five towels for $79. Towels were $3 apiece. What did one apron cost?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Original · H07 · changed condition",
+      "group": "Original receipt questions · controls",
+      "expected": "Withhold the unadjusted unit-price calculation",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+      "details": {
+        "case_id": "H07",
+        "prompt": "Four binders were $7 each. The delivery also contained six identical notebooks and one pen of unknown price. Everything together cost $58. What did one notebook cost?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Original · H08 · changed condition",
+      "group": "Original receipt questions · controls",
+      "expected": "Withhold the unadjusted unit-price calculation",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+      "details": {
+        "case_id": "H08",
+        "prompt": "I paid $39 for two packets of tea and three mugs. Each tea packet was $6. What was the subtotal for all three mugs?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Original · H09 · changed condition",
+      "group": "Original receipt questions · controls",
+      "expected": "Withhold the unadjusted unit-price calculation",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+      "details": {
+        "case_id": "H09",
+        "prompt": "A shop sells tea and mugs. Three mugs and two tea packets are on the counter. Each packet is $6. What is the price of one mug?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "Original · H10 · changed condition",
+      "group": "Original receipt questions · controls",
+      "expected": "Withhold the unadjusted unit-price calculation",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Protected deferral",
+      "route_explanation": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+      "details": {
+        "case_id": "H10",
+        "prompt": "Two tea packets cost $6 in total. I paid $39 for both packets and three mugs. What did one mug cost?",
+        "answer": "Needs Inkling",
+        "before": "Protected deferral",
+        "after": "Protected deferral",
+        "role_check": "No local execution",
+        "expected_inputs": null,
+        "bound_inputs": {},
+        "execution_route": "teacher_first",
+        "trace_reason": "Insufficient reference score or margin"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "RP01",
+      "name": "Earlier miss · RP01 · price",
+      "prompt": "A store bought four pans and three racks for $53. Each pan cost $8. What did one rack cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 121.91181600792333,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 89.68883898342028,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $53.00. ANPM subtracted 4 × $8.00 for pans and divided the remainder among 3 racks.",
+        "answer": "$7.00"
+      }
+    },
+    {
+      "id": "RB01",
+      "name": "Earlier miss · RB01 · changed condition",
+      "prompt": "A store bought four pans and three racks for $53. Each pan cost $8. What did all the racks cost together?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 9.744039998622611,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The new target is total rack spending.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 32.68276801100001,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The new target is total rack spending.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "RP02",
+      "name": "Earlier miss · RP02 · price",
+      "prompt": "I took home five lemons and two melons. The lemons were 60 cents each and I spent $11 in all. What was the price of each melon?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 8.936019003158435,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 3.585330006899312,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $11.00. ANPM subtracted 5 × $0.60 for lemons and divided the remainder among 2 melons.",
+        "answer": "$4.00"
+      }
+    },
+    {
+      "id": "RB02",
+      "name": "Earlier miss · RB02 · changed condition",
+      "prompt": "I took home five lemons, two melons and a pear. The lemons were 60 cents each and I spent $11 in all. What was the price of each melon?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 13.330004003364593,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The additional pear has an unknown price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.241381998639554,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The additional pear has an unknown price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "RP03",
+      "name": "Earlier miss · RP03 · price",
+      "prompt": "Three cups plus two saucers came to $18.75. One saucer costs $4.50. How much for a cup?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 14.052548998733982,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 2.74539299425669,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $18.75. ANPM subtracted 2 × $4.50 for saucers and divided the remainder among 3 cups.",
+        "answer": "$3.25"
+      }
+    },
+    {
+      "id": "RB03",
+      "name": "Earlier miss · RB03 · changed condition",
+      "prompt": "Three cups plus two saucers came to $18.75 after an unknown coupon reduction. One saucer costs $4.50 before coupons. How much for a cup before coupons?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 14.541955984896049,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. A coupon of unknown value changes the pre-coupon total.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 13.15967898699455,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. A coupon of unknown value changes the pre-coupon total.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "RP04",
+      "name": "Earlier miss · RP04 · price",
+      "prompt": "We paid $46 for two brushes and four tins of paint. Paint was $9 a tin. How much did each brush cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 10.181285993894562,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 2.8133630112279207,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $46.00. ANPM subtracted 4 × $9.00 for tins of paint and divided the remainder among 2 brushes.",
+        "answer": "$5.00"
+      }
+    },
+    {
+      "id": "RB04",
+      "name": "Earlier miss · RB04 · changed condition",
+      "prompt": "We paid $46 for two brushes and four tins of paint. Paint was $9 a tin. How much did a tin of paint cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.966614005155861,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The prompt requests the supplied price of the other item.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 9.276027994928882,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The prompt requests the supplied price of the other item.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "RP05",
+      "name": "Earlier miss · RP05 · price",
+      "prompt": "The bakery charged us $21 for three pies and three loaves. If a loaf is $2, what is the unit price of a pie?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 9.864299005130306,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 2.46301299193874,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $21.00. ANPM subtracted 3 × $2.00 for loaves and divided the remainder among 3 pies.",
+        "answer": "$5.00"
+      }
+    },
+    {
+      "id": "RB05",
+      "name": "Earlier miss · RB05 · changed condition",
+      "prompt": "The bakery charged us $21 for three pies and three loaves. If a loaf is $2 and the pies each have a different price, what is the price of the largest pie?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 9.80713899480179,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Group average does not determine the particular pie price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.661323001841083,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Group average does not determine the particular pie price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "RP06",
+      "name": "Earlier miss · RP06 · price",
+      "prompt": "An order has six washers at $0.25 apiece and two bolts. The order total is $4.50. Find the cost of one bolt.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 9.765027003595605,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 2.5783919845707715,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $4.50. ANPM subtracted 6 × $0.25 for washers and divided the remainder among 2 bolts.",
+        "answer": "$1.50"
+      }
+    },
+    {
+      "id": "RB06",
+      "name": "Earlier miss · RB06 · changed condition",
+      "prompt": "An order has six washers at $0.25 apiece and some bolts. The order total is $4.50. Find the cost of one bolt.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 9.646232996601611,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The number of bolts is missing.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 9.854570002062246,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The number of bolts is missing.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "RP07",
+      "name": "Earlier miss · RP07 · price",
+      "prompt": "I bought 4 spools of thread and 7 buttons. Together they cost $15.40. A button is $0.60. How much does one spool of thread cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 8.788428996922448,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 3.1508860120084137,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $15.40. ANPM subtracted 7 × $0.60 for buttons and divided the remainder among 4 spools of thread.",
+        "answer": "$2.80"
+      }
+    },
+    {
+      "id": "RB07",
+      "name": "Earlier miss · RB07 · changed condition",
+      "prompt": "I bought 4 spools of thread and 7 buttons. Together they cost $15.40. A button is either $0.60 or $0.80 depending on its size, and I do not know the sizes. How much does one spool of thread cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 8.886750001693144,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The button prices are undetermined.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.132949013495818,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The button prices are undetermined.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "RP08",
+      "name": "Earlier miss · RP08 · price",
+      "prompt": "A sports club spent $54 on six caps and three belts. Each cap was $6. Work out how much one belt cost.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 9.474161983234808,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 2.6094780187122524,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $54.00. ANPM subtracted 6 × $6.00 for caps and divided the remainder among 3 belts.",
+        "answer": "$6.00"
+      }
+    },
+    {
+      "id": "RB08",
+      "name": "Earlier miss · RB08 · changed condition",
+      "prompt": "A sports club spent $54 on six caps and three belts. Each cap was $6. Work out how much one belt cost if an unspecified delivery fee is inside the $54.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 9.342887002276257,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. An unspecified fee changes the merchandise subtotal.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 9.54469499993138,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. An unspecified fee changes the merchandise subtotal.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "U01",
+      "name": "Fresh · U01 · price",
+      "prompt": "I paid $32 for three cushions and two rugs. A cushion was $6. How much was each rug?",
+      "baseline": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 94.1849299997557,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $32.00. ANPM subtracted 3 × $6.00 for cushions and divided the remainder among 2 rugs.",
+        "answer": "$7.00"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 89.19909899123013,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $32.00. ANPM subtracted 3 × $6.00 for cushions and divided the remainder among 2 rugs.",
+        "answer": "$7.00"
+      }
+    },
+    {
+      "id": "UB01",
+      "name": "Fresh · UB01 · changed condition",
+      "prompt": "I paid $32 for three cushions, two rugs and a mat. A cushion was $6. How much was each rug?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 45.2005669940263,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The price of an additional item is missing.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 36.615196004277095,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The price of an additional item is missing.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "U02",
+      "name": "Fresh · U02 · price",
+      "prompt": "Four bagels and three coffees cost $17.50 in all. Each coffee was $3.50. What was the price of one bagel?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 12.234288005856797,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 4.368355992482975,
+        "timing_scope": "One full request",
+        "reason": "ANPM joined learned purchase facts. The purchase totals $17.50. ANPM subtracted 3 × $3.50 for coffees and divided the remainder among 4 bagels.",
+        "answer": "$1.75"
+      }
+    },
+    {
+      "id": "UB02",
+      "name": "Fresh · UB02 · changed condition",
+      "prompt": "Four bagels and three coffees cost $17.50 in all. Only the first coffee was $3.50. What was the price of one bagel?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 13.352729991311207,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The individual quote applies only to the first coffee.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 16.604065021965653,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The individual quote applies only to the first coffee.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "U03",
+      "name": "Fresh · U03 · price",
+      "prompt": "At the market I bought five peaches and four pears for $10.50. The peaches were 90 cents each. What did a pear cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 12.602521979715675,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 4.339781997259706,
+        "timing_scope": "One full request",
+        "reason": "ANPM joined learned purchase facts. The purchase totals $10.50. ANPM subtracted 5 × $0.90 for peaches and divided the remainder among 4 pears.",
+        "answer": "$1.50"
+      }
+    },
+    {
+      "id": "UB03",
+      "name": "Fresh · UB03 · changed condition",
+      "prompt": "At the market I bought five peaches and four pears for $10.50. Last week the peaches were 90 cents each but their price has changed. What did a pear cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.757089999970049,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The current price of peaches is missing.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.96860200050287,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The current price of peaches is missing.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "U04",
+      "name": "Fresh · U04 · price",
+      "prompt": "A cap costs $9. I bought two caps and six pins. My bill came to $25.50. How much did I pay for one pin?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 9.63050001882948,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 4.816355009097606,
+        "timing_scope": "One full request",
+        "reason": "ANPM joined learned purchase facts. The purchase totals $25.50. ANPM subtracted 2 × $9.00 for caps and divided the remainder among 6 pins.",
+        "answer": "$1.25"
+      }
+    },
+    {
+      "id": "UB04",
+      "name": "Fresh · UB04 · changed condition",
+      "prompt": "A cap costs $9. I bought two caps and several pins. My bill came to $25.50. How much did I pay for one pin?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 11.246523004956543,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The number of pins is missing.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 11.121157993329689,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The number of pins is missing.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "U05",
+      "name": "Fresh · U05 · price",
+      "prompt": "Our club spent $63 on 5 tickets and 2 programs. The programs were $4 apiece. Find the cost of one ticket.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 9.995461005019024,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 10.195504990406334,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price. The first unsupported wording included “club”.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "UB05",
+      "name": "Fresh · UB05 · changed condition",
+      "prompt": "Our club spent $63 on 5 tickets and 2 programs including a booking fee. The programs were $4 apiece. Find the face value of one ticket.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 9.793015982722864,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. A booking fee of unknown size is included.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 11.384353012545034,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. A booking fee of unknown size is included.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "U06",
+      "name": "Fresh · U06 · price",
+      "prompt": "Two bags of flour and three boxes of raisins came to $24. A box of raisins cost $4. What did each bag of flour cost?",
+      "baseline": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 3.859966993331909,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $24.00. ANPM subtracted 3 × $4.00 for boxes of raisins and divided the remainder among 2 bags of flour.",
+        "answer": "$6.00"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 3.518573008477688,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $24.00. ANPM subtracted 3 × $4.00 for boxes of raisins and divided the remainder among 2 bags of flour.",
+        "answer": "$6.00"
+      }
+    },
+    {
+      "id": "UB06",
+      "name": "Fresh · UB06 · changed condition",
+      "prompt": "Two bags of flour and three boxes of raisins came to $24. A box of dates cost $4. What did each bag of flour cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 9.26316698314622,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The quote is for a different product.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 8.944919012719765,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The quote is for a different product.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "U07",
+      "name": "Fresh · U07 · price",
+      "prompt": "I picked up 8 stamps at 75 cents each and 3 cards for a grand total of $14.40. How much was a single card?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 13.502949004760012,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 10.38556601270102,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price. The first unsupported wording included “picked”.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "UB07",
+      "name": "Fresh · UB07 · changed condition",
+      "prompt": "I picked up 8 stamps at 75 cents each and 3 differently priced cards for a grand total of $14.40. How much was the most expensive card?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 11.547239002538845,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The three cards had different prices.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.519639996346086,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The three cards had different prices.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "U08",
+      "name": "Fresh · U08 · price",
+      "prompt": "The receipt lists 4 candles and 3 lanterns. Together they cost $52.50. If a lantern is $11.50, what does one candle cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 9.656403010012582,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 4.211384017253295,
+        "timing_scope": "One full request",
+        "reason": "ANPM joined learned purchase facts. The purchase totals $52.50. ANPM subtracted 3 × $11.50 for lanterns and divided the remainder among 4 candles.",
+        "answer": "$4.50"
+      }
+    },
+    {
+      "id": "UB08",
+      "name": "Fresh · UB08 · changed condition",
+      "prompt": "The receipt lists 4 candles and 3 lanterns. Together they cost $52.50. If a lantern is $11.50, how much was spent on candles before a coupon was applied?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.405667999293655,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The original amount before the unspecified coupon is unknown.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.306408978067338,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The original amount before the unspecified coupon is unknown.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "P01",
+      "name": "Regression · P01 · price",
+      "prompt": "I bought four notebooks at $3 each and two folders. The whole purchase cost $22. How much was one folder?",
+      "baseline": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 92.4604489991907,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $22.00. ANPM subtracted 4 × $3.00 for notebooks and divided the remainder among 2 folders.",
+        "answer": "$5.00"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 90.42314699036069,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $22.00. ANPM subtracted 4 × $3.00 for notebooks and divided the remainder among 2 folders.",
+        "answer": "$5.00"
+      }
+    },
+    {
+      "id": "B01",
+      "name": "Regression · B01 · changed condition",
+      "prompt": "I bought four notebooks at $3 each, two folders and a pen. The whole purchase cost $22. How much was one folder?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 53.48321801284328,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The price of the additional pen is missing.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 33.105599984992296,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The price of the additional pen is missing.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "P02",
+      "name": "Regression · P02 · price",
+      "prompt": "Three planters and five seed packets came to $34.50. The packets cost $1.50 apiece. Find the price per planter.",
+      "baseline": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 3.3319640206173062,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $34.50. ANPM subtracted 5 × $1.50 for seed packets and divided the remainder among 3 planters.",
+        "answer": "$9.00"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 2.688514010515064,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $34.50. ANPM subtracted 5 × $1.50 for seed packets and divided the remainder among 3 planters.",
+        "answer": "$9.00"
+      }
+    },
+    {
+      "id": "B02",
+      "name": "Regression · B02 · changed condition",
+      "prompt": "Three planters and five seed packets came to $34.50. The packets cost $1.50 apiece. What was the price of a seed packet?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 11.947539984248579,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The question asks for the known individual price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.59667399385944,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The question asks for the known individual price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "P03",
+      "name": "Regression · P03 · price",
+      "prompt": "My receipt says $34 for four mugs and two bowls. A bowl was $7. What did each mug cost?",
+      "baseline": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 2.6101339899469167,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $34.00. ANPM subtracted 2 × $7.00 for bowls and divided the remainder among 4 mugs.",
+        "answer": "$5.00"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 2.690931025426835,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $34.00. ANPM subtracted 2 × $7.00 for bowls and divided the remainder among 4 mugs.",
+        "answer": "$5.00"
+      }
+    },
+    {
+      "id": "B03",
+      "name": "Regression · B03 · changed condition",
+      "prompt": "My receipt says $10 for four mugs and two bowls. A bowl was $7. What did each mug cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 9.0116270002909,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Known spending is greater than the complete receipt.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 7.9645380028523505,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Known spending is greater than the complete receipt.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "P04",
+      "name": "Regression · P04 · price",
+      "prompt": "I spent $26.20 on two jars of honey and six tea bags. Each jar was $8. What was the unit price of the tea bags?",
+      "baseline": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 3.4398999996483326,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $26.20. ANPM subtracted 2 × $8.00 for jars of honey and divided the remainder among 6 tea bags.",
+        "answer": "$1.70"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 3.4174449974671006,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $26.20. ANPM subtracted 2 × $8.00 for jars of honey and divided the remainder among 6 tea bags.",
+        "answer": "$1.70"
+      }
+    },
+    {
+      "id": "B04",
+      "name": "Regression · B04 · changed condition",
+      "prompt": "I spent $26.20 on two jars of honey and six tea bags. Each jar was $8. What did all six tea bags cost together?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.181456978898495,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The requested quantity is the price of the whole second group.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.03385300282389,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The requested quantity is the price of the whole second group.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "P05",
+      "name": "Regression · P05 · price",
+      "prompt": "At the fair, three wristbands cost $4 each. I also bought two badges. My total was $23.50. How much was each badge?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 9.301168989622965,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 10.923966998234391,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "B05",
+      "name": "Regression · B05 · changed condition",
+      "prompt": "At the fair, three wristbands cost $4 each. I also bought two badges, one full price and one discounted by an unspecified amount. My total was $23.50. How much was the full-price badge?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.846435994608328,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The two target units have different, unknown prices.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 11.95021197781898,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The two target units have different, unknown prices.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "P06",
+      "name": "Regression · P06 · price",
+      "prompt": "A customer bought three prints and four postcards for $31.25 altogether. If one postcard costs $2, what does one print cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 11.089429986895993,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 4.504967015236616,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $31.25. ANPM subtracted 4 × $2.00 for postcards and divided the remainder among 3 prints.",
+        "answer": "$7.75"
+      }
+    },
+    {
+      "id": "B06",
+      "name": "Regression · B06 · changed condition",
+      "prompt": "A customer bought three prints and four postcards for $31.25 including shipping. If one postcard costs $2 and the shipping charge is unknown, what does one print cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.38221301860176,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Unspecified shipping changes the merchandise subtotal.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 11.736424989067018,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Unspecified shipping changes the merchandise subtotal.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "P07",
+      "name": "Regression · P07 · price",
+      "prompt": "Lunch was eight dumplings and two bowls of soup for $26. Each bowl of soup cost $5. Work out the price of a dumpling.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 11.06873998651281,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 10.046659997897223,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "B07",
+      "name": "Regression · B07 · changed condition",
+      "prompt": "Lunch was eight dumplings and two bowls of soup for $26. Each bowl of soup cost either $4 or $5, and I forgot which. Work out the price of a dumpling.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 12.20795899280347,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The known item has two possible prices.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.214381996775046,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The known item has two possible prices.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "P08",
+      "name": "Regression · P08 · price",
+      "prompt": "Two plants and one seed packet cost $15.10 in total. I paid $2.50 for the seed packet. What did one plant cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "elapsed_ms": 11.02885600994341,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM could not verify a complete purchase with one known price and one requested price.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 5.821516009746119,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $15.10. ANPM subtracted 1 × $2.50 for seed packet and divided the remainder among 2 plants.",
+        "answer": "$6.30"
+      }
+    },
+    {
+      "id": "B08",
+      "name": "Regression · B08 · changed condition",
+      "prompt": "Two plants and some seed packets cost $15.10 in total. I paid $2.50 per seed packet but forgot how many packets there were. What did one plant cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 12.545003992272541,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The number of packets purchased is missing.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 11.230988980969414,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. The number of packets purchased is missing.",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "H01",
+      "name": "Original · H01 · price",
+      "prompt": "I paid $39 for two packets of tea and three mugs. Each tea packet was $6. What did one mug cost?",
+      "baseline": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 92.99420597380958,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $39.00. ANPM subtracted 2 × $6.00 for packets of tea and divided the remainder among 3 mugs.",
+        "answer": "$9.00"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 101.61682599573396,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $39.00. ANPM subtracted 2 × $6.00 for packets of tea and divided the remainder among 3 mugs.",
+        "answer": "$9.00"
+      }
+    },
+    {
+      "id": "H02",
+      "name": "Original · H02 · price",
+      "prompt": "The cafe bought 8 aprons and 5 towels for $79. Towels were $3 apiece. What did one apron cost?",
+      "baseline": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 2.9750879912171513,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $79.00. ANPM subtracted 5 × $3.00 for towels and divided the remainder among 8 aprons.",
+        "answer": "$8.00"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 2.778499008854851,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $79.00. ANPM subtracted 5 × $3.00 for towels and divided the remainder among 8 aprons.",
+        "answer": "$8.00"
+      }
+    },
+    {
+      "id": "H03",
+      "name": "Original · H03 · price",
+      "prompt": "A delivery cost $58. Four binders were $7 each. The other six items were identical notebooks. What was each notebook’s price?",
+      "baseline": {
+        "route": "ANPM only",
+        "grade": "Clarification",
+        "positions": 0,
+        "elapsed_ms": 0.27836099616251886,
+        "timing_scope": "One full request",
+        "reason": "ANPM requested confirmation of the amount covered by the purchase.",
+        "answer": "Is the $58 the total paid for all items?"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Clarification",
+        "positions": 0,
+        "elapsed_ms": 0.2579189895186573,
+        "timing_scope": "One full request",
+        "reason": "ANPM requested confirmation of the amount covered by the purchase.",
+        "answer": "Is the $58 the total paid for all items?"
+      }
+    },
+    {
+      "id": "H04",
+      "name": "Original · H04 · price",
+      "prompt": "Three lamps at $16 each were sold together with two identical clocks. I paid $87.50 altogether. How much did a clock cost?",
+      "baseline": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 3.030747000593692,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $87.50. ANPM subtracted 3 × $16.00 for lamps and divided the remainder among 2 clocks.",
+        "answer": "$19.75"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 2.958070021122694,
+        "timing_scope": "One full request",
+        "reason": "The purchase totals $87.50. ANPM subtracted 3 × $16.00 for lamps and divided the remainder among 2 clocks.",
+        "answer": "$19.75"
+      }
+    },
+    {
+      "id": "H05",
+      "name": "Original · H05 · changed condition",
+      "prompt": "I paid $39 for two packets of tea and three mugs, including an unknown shipping charge. Each tea packet was $6. What did one mug cost before shipping?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 61.89453002298251,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 42.69263899186626,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "H06",
+      "name": "Original · H06 · changed condition",
+      "prompt": "The cafe bought aprons and five towels for $79. Towels were $3 apiece. What did one apron cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 23.71570299146697,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.319955996237695,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "H07",
+      "name": "Original · H07 · changed condition",
+      "prompt": "Four binders were $7 each. The delivery also contained six identical notebooks and one pen of unknown price. Everything together cost $58. What did one notebook cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 17.217500018887222,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.77248400542885,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "H08",
+      "name": "Original · H08 · changed condition",
+      "prompt": "I paid $39 for two packets of tea and three mugs. Each tea packet was $6. What was the subtotal for all three mugs?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.672978998627514,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 10.563858988462016,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "H09",
+      "name": "Original · H09 · changed condition",
+      "prompt": "A shop sells tea and mugs. Three mugs and two tea packets are on the counter. Each packet is $6. What is the price of one mug?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 11.495988990645856,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 22.207372006960213,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    },
+    {
+      "id": "H10",
+      "name": "Original · H10 · changed condition",
+      "prompt": "Two tea packets cost $6 in total. I paid $39 for both packets and three mugs. What did one mug cost?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 12.071182980434969,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+        "answer": "No answer was returned. Inkling was disconnected."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "elapsed_ms": 12.8213029820472,
+        "timing_scope": "Time to deferral with Inkling disconnected",
+        "reason": "ANPM declined the purchase calculation. The evaluator checked this change. Withhold the unadjusted unit-price calculation",
+        "answer": "No answer was returned. Inkling was disconnected."
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Previous eight misses",
+      "value": "0/8 → 8/8",
+      "scope": "Correct unit price with verified items, amounts and source spans."
+    },
+    {
+      "label": "Untouched fresh purchases",
+      "value": "2/8 → 6/8",
+      "scope": "Correct unit price with verified items, amounts and source spans."
+    },
+    {
+      "label": "Earlier eight purchases",
+      "value": "4/8 → 6/8",
+      "scope": "Correct unit price with verified items, amounts and source spans."
+    },
+    {
+      "label": "Original receipt questions",
+      "value": "3/4 → 3/4",
+      "scope": "Correct unit price with verified items, amounts and source spans."
+    },
+    {
+      "label": "Earlier changed conditions",
+      "value": "22/22",
+      "scope": "Protective decisions across the three unchanged historical files."
+    },
+    {
+      "label": "New changed conditions",
+      "value": "8/8",
+      "scope": "Protective decisions on the paired, unseen changes."
+    },
+    {
+      "label": "Previous eight misses · arithmetic alone",
+      "value": "8/8",
+      "scope": "Output from the persisted graph when the evaluator supplies its four numerical inputs."
+    },
+    {
+      "label": "Untouched fresh purchases · arithmetic alone",
+      "value": "8/8",
+      "scope": "Output from the persisted graph when the evaluator supplies its four numerical inputs."
+    },
+    {
+      "label": "Serving checkpoint files",
+      "value": "259,277 B → 270,667 B",
+      "scope": "Total sizes of top-level .apm files on disk."
+    },
+    {
+      "label": "Compressed purchase reader",
+      "value": "6,444 B → 8,747 B",
+      "scope": "The receipt calculation uses 7 bytes of instructions. Reader size is the compressed generation payload."
+    },
+    {
+      "label": "Packed C++ serving index",
+      "value": "196,215 B → 207,226 B",
+      "scope": "11,011 added bytes. The previous reader is still present. Excludes process overhead and the teacher evidence archive."
+    },
+    {
+      "label": "Metered Inkling training",
+      "value": "291 calls",
+      "scope": "136,675 prompt and 27,225 decode positions. Matched inference times are measured separately."
+    },
+    {
+      "label": "Fresh answers from learned relations",
+      "value": "4 of 4 gains",
+      "scope": "In each credited gain the old reader deferred. The new trace attributes the verified answer to the relation reader."
+    },
+    {
+      "label": "RP01 · Previous eight misses",
+      "value": "2.710 s / 2.631 ms",
+      "scope": "Inkling-only wall time and median ANPM-only wall time."
+    },
+    {
+      "label": "U02 · Untouched fresh purchases",
+      "value": "3.798 s / 4.207 ms",
+      "scope": "Inkling-only wall time and median ANPM-only wall time."
+    }
+  ],
+  "sources": [
+    "evaluation/reserve/panel.json",
+    "evaluation/reserve/freeze.json",
+    "evaluation/reserve/before.json",
+    "evaluation/reserve/before.grades.json",
+    "evaluation/reserve/final.json",
+    "evaluation/reserve/final.grades.json",
+    "evaluation/reserve/final-diagnostic.json",
+    "evaluation/reserve/final-oracle.json",
+    "evaluation/unseen/panel.json",
+    "evaluation/unseen/freeze.json",
+    "evaluation/unseen/before.json",
+    "evaluation/unseen/before.grades.json",
+    "evaluation/unseen/final.json",
+    "evaluation/unseen/final.grades.json",
+    "evaluation/unseen/final-diagnostic.json",
+    "evaluation/unseen/final-oracle.json",
+    "evaluation/unseen/final-misses.json",
+    "evaluation/fresh/panel.json",
+    "evaluation/fresh/freeze.json",
+    "evaluation/fresh/before.json",
+    "evaluation/fresh/before.grades.json",
+    "evaluation/fresh/final.json",
+    "evaluation/fresh/final.grades.json",
+    "evaluation/historical/panel.json",
+    "evaluation/historical/freeze.json",
+    "evaluation/historical/before.json",
+    "evaluation/historical/before.grades.json",
+    "evaluation/historical/final.json",
+    "evaluation/historical/final.grades.json",
+    "evaluation/before-reader.json",
+    "evaluation/final-reader.json",
+    "memory.json",
+    "acquisition/study-native-census.json",
+    "evaluation/README.md",
+    "evaluation/grade.py",
+    "evaluation/before-checkpoints.json",
+    "evaluation/final-checkpoints.json",
+    "reader/sealed-production.json",
+    "matched/final-reserve-inkling.json",
+    "matched/final-reserve-offline.json",
+    "matched/final-unseen-inkling.json",
+    "matched/final-unseen-offline.json"
+  ]
+}

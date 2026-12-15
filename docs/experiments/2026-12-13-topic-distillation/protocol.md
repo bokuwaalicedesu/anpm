@@ -1,0 +1,23 @@
+# Topic distillation protocol
+
+The source capability is Inkling 2 Mini running locally in llama.cpp. This experiment begins with the owner's validated seven-items-per-tessel pathway and its separately learned price consumer. We ask whether teaching can extend the language that reaches those pathways, then whether a topic-directed stream of lessons can create further independently useful knowledge.
+
+## Phase 1 · Teach missed wording
+
+1. Freeze an independent evaluation before any teaching. Preserve the earlier six purchase questions and their eight historical controls. Separately seal fresh wording and numbers, matched per-strip prices and further unsupported scopes. Never include these new cases or their answers in acquisition. The two previously missed questions are now development cases. A 6/6 result on that panel measures repair.
+2. Reopen a copy of real admitted knowledge and score both the local HTTP and ordinary desktop paths with Inkling unavailable. Save each route, result, graph IDs, typed quantity edge, positions and elapsed time. In this experiment a per-strip question requires deferral because no separately qualified container-price answer is offered.
+3. Let only Inkling observe the training misses and provide source-grounded wording examples. Let a shared learner bind quantity, price and price basis and persist eligible evidence. Change number values and the unit being priced to check a candidate. Serving may use a verified binding to call the same two numerical graphs. A programmer cannot supply a learned phrase, whitelist a missed sentence or add a special-case route for the word tessel.
+4. Freeze the candidate. Test the original and fresh panels once, showing before and after for every question. Check the intermediate loose-item quantity, final integer cents, and the identities of both graphs. A confident wrong purchase is a false acceptance. A correct deferral and an unnecessary deferral are separate outcomes. Preserve any failure in the archive.
+5. The gate for promotion to the shared growing store is six correct original purchases, no regressions on previously correct purchases, all scope controls deferred, no wrong prices on either panel and a gain on fresh purchases. Changes made after seeing a held-out result require a different sealed panel. Retain the existing graphs and use the normal durable admission path. Verify from a fresh process with teacher access disabled.
+
+## Phase 2 · Explore one topic within a measured budget
+
+Start with unit pricing. Ask Inkling to propose different relationships and exceptions, such as the priced unit, the counted unit, numerical boundaries, missing inputs, and multi-step requests. Keep generated material separate from evaluation. Establish arithmetic oracles and negative controls independently of the teacher. Count unique, validated behaviors as well as duplicate proposals. Give a newly qualified relationship an opportunity to compose with the existing graph. Report separately what was proposed, what was admissible, and what actually ran with the teacher offline. Keep unsupported cases as the next batch's evidence.
+
+For each subsequent topic, register its question distribution, limits on teacher positions or time, a held-out sample from another author, and the antecedent state of the same growing store. Reuse admission evidence across restarts. Respect the existing 10% available-memory floor. Schedule consolidation separately from foreground inference. Measure marginal gain before moving the sampling budget to the next topic.
+
+## Reporting and limits
+
+Record coverage as correct ANPM-only answers divided by all supported held-out requests; give counts for wrong accepts and unnecessary deferrals. Report the numerator and denominator for new correct held-out answers per 1,000 teacher positions. Count prompt and decode positions, evidence bytes on disk, resident memory when measured, and the end-to-end serving time. Show fallback or offline deferral explicitly. A scored model-only comparison should use the same question, the fictional definition where necessary and a warm control, with sampling settings recorded. If no such control was measured, omit a speedup claim.
+
+The long-term target is the share of an explicitly specified workload that ANPM can execute correctly on its own. Record both teacher agreement and external correctness where a trustworthy oracle exists. Native positions are a workload proxy. Actual avoided neural operations need layer/expert instrumentation or a justified operation-count model. Interactions expose behavior and can teach an equivalent procedure; they do not by themselves identify the original transformations in the weights or establish coverage of all possible prompts.

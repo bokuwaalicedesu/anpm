@@ -1,0 +1,235 @@
+{
+  "id": "c6b0640f31664e9b859fe2f3b1c56bbd",
+  "created_at": "2026-12-13T13:19:50.024+09:00",
+  "prompt": "I have 64 GB of installed RAM. My total peak working set is 20 GB. Would adding RAM help?",
+  "instant": "2026-12-13T04:19:50.023999+00:00",
+  "clock_source": "live",
+  "default_zone": "Asia/Tokyo",
+  "variant": "capacity_comparison",
+  "graph": {
+    "primitives": {}
+  },
+  "training_junctions": [],
+  "new_junctions": [],
+  "route": "moc",
+  "accepted": true,
+  "answer": "Installed RAM: 64 GB. Total requirement: 20 GB. There is 44 GB of spare capacity. For the stated demand, extra capacity is unnecessary. This comparison uses installed capacity. Hardware reservations can reduce usable RAM.",
+  "reason": null,
+  "bindings": {
+    "resource": "ram",
+    "capacity": "64 GB",
+    "demand": "20 GB",
+    "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416"
+  },
+  "router_work": {},
+  "program": [
+    "read_capacity",
+    "read_requirement",
+    "compare_capacity",
+    "choose_effect_012",
+    "mechanism_paging"
+  ],
+  "candidate_program": [],
+  "prompt_rows": 0,
+  "decode_rows": 0,
+  "stages": [
+    {
+      "name": "capacity_bind",
+      "label": "Bind stated supply and simultaneous demand",
+      "status": "ok",
+      "details": {
+        "resource": "ram",
+        "capacity": "64 GB",
+        "demand": "20 GB",
+        "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416"
+      },
+      "elapsed_us": 460.758
+    },
+    {
+      "name": "admission",
+      "label": "Use the verified capacity relationship",
+      "status": "ok",
+      "details": {
+        "decision": "hit",
+        "contract": {
+          "domain": "capacity_comparison",
+          "operation": "resource_fit",
+          "resource": "ram",
+          "dimension": "bytes",
+          "policy": "role-contrast-v1"
+        },
+        "resource": "ram",
+        "capacity": "64 GB",
+        "demand": "20 GB",
+        "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416",
+        "result": "SPARE",
+        "gap": "44 GB",
+        "effect": "UNNEEDED",
+        "node_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "elapsed_us": 97.227
+    },
+    {
+      "name": "read_capacity",
+      "label": "Execute read capacity",
+      "status": "ok",
+      "details": {
+        "node": 0,
+        "output": "64 GB",
+        "operands": []
+      },
+      "elapsed_us": 3.581
+    },
+    {
+      "name": "read_requirement",
+      "label": "Execute read requirement",
+      "status": "ok",
+      "details": {
+        "node": 1,
+        "output": "20 GB",
+        "operands": []
+      },
+      "elapsed_us": 1.412
+    },
+    {
+      "name": "compare_capacity",
+      "label": "Execute compare capacity",
+      "status": "ok",
+      "details": {
+        "node": 2,
+        "output": 1,
+        "operands": [
+          0,
+          1
+        ]
+      },
+      "elapsed_us": 0.836
+    },
+    {
+      "name": "choose_effect_012",
+      "label": "Execute choose effect 012",
+      "status": "ok",
+      "details": {
+        "node": 3,
+        "output": "UNNEEDED",
+        "operands": [
+          2
+        ]
+      },
+      "elapsed_us": 0.592
+    },
+    {
+      "name": "mechanism_paging",
+      "label": "Execute mechanism paging",
+      "status": "ok",
+      "details": {
+        "node": 4,
+        "output": "mechanism_paging",
+        "operands": [
+          3
+        ]
+      },
+      "elapsed_us": 0.557
+    },
+    {
+      "name": "native",
+      "label": "Teacher inference",
+      "status": "skipped",
+      "details": {
+        "teacher_positions": 0
+      },
+      "elapsed_us": 1.572
+    },
+    {
+      "name": "conversation",
+      "label": "Resolve conversation context",
+      "status": "ok",
+      "details": {
+        "id": "606e19d70f434b3c81d870e5df359478",
+        "turn": 1,
+        "before": {},
+        "after": {},
+        "committed": false,
+        "steps": [
+          {
+            "kind": "ordinary",
+            "question": "I have 64 GB of installed RAM. My total peak working set is 20 GB. Would adding RAM help?",
+            "route": "moc"
+          }
+        ],
+        "clarification": null,
+        "prior_turns_sent_to_teacher": [],
+        "explanation_subject": null
+      },
+      "elapsed_us": 623.059
+    }
+  ],
+  "foreground_teacher_calls": [],
+  "skill": "capacity_comparison",
+  "capacity_comparison": {
+    "resource": "ram",
+    "capacity": "64 GB",
+    "demand": "20 GB",
+    "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416",
+    "result": "SPARE",
+    "gap": "44 GB",
+    "effect": "UNNEEDED",
+    "node_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "admission": {
+    "decision": "hit",
+    "contract": {
+      "domain": "capacity_comparison",
+      "operation": "resource_fit",
+      "resource": "ram",
+      "dimension": "bytes",
+      "policy": "role-contrast-v1"
+    },
+    "resource": "ram",
+    "capacity": "64 GB",
+    "demand": "20 GB",
+    "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416",
+    "result": "SPARE",
+    "gap": "44 GB",
+    "effect": "UNNEEDED",
+    "node_ids": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "route_kind": "anpm_only",
+  "execution_route": "ANPM only",
+  "elapsed_ms": 0.625199,
+  "conversation": {
+    "id": "606e19d70f434b3c81d870e5df359478",
+    "turn": 1,
+    "before": {},
+    "after": {},
+    "committed": false,
+    "steps": [
+      {
+        "kind": "ordinary",
+        "question": "I have 64 GB of installed RAM. My total peak working set is 20 GB. Would adding RAM help?",
+        "route": "moc"
+      }
+    ],
+    "clarification": null,
+    "prior_turns_sent_to_teacher": [],
+    "explanation_subject": null
+  }
+}

@@ -1,0 +1,866 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "count-meaning",
+  "title": "How does a clarification unlock a count?",
+  "description": "Compare asking the original badge and thread questions and answering the follow-up.",
+  "overview": {
+    "purpose": "See what additional information changes a numerical answer.",
+    "architecture": "A grounded clarification points to the independently verified power graph after the user supplies the missing interpretation.",
+    "baseline": "The 81-record personal store before this teaching session.",
+    "candidate": "The later personal store with both teacher-grounded clarification contracts.",
+    "method": "Separate two-turn conversations on both stores with the teacher disconnected. Each initial question appears only once in the display.",
+    "result": "Confirmed wheel mapping gives 121. Six distinct thread choices give 36, seven give 49. Rejecting the mapping or supplying eight choices produces no unconditional count.",
+    "limits": "Bare yes/no and integer replies exercise the documented options. Source cases are teaching examples."
+  },
+  "arm_names": [
+    "Before learning · offline",
+    "After learning · offline"
+  ],
+  "cases": [
+    {
+      "name": "Ask about wheel-to-field binding",
+      "group": "Wheel and field",
+      "expected": "Clarification",
+      "predicted": "ANPM clarification",
+      "outcome": "Targeted question",
+      "correct": null,
+      "details": {
+        "prompt": "Every badge has two mandatory numbered fields. Both wheels can independently receive any of eleven symbols. Using one symbol leaves the other wheel's options intact. How many finished badges are there?",
+        "parent": "Every badge has two mandatory numbered fields. Both wheels can independently receive any of eleven symbols. Using one symbol leaves the other wheel's options intact. How many finished badges are there?",
+        "answer": "Do the wheels correspond one-to-one to the fields, with each choice determining its own field? Reply yes or no.",
+        "elapsed_ms": 0.34308,
+        "disconnected": true,
+        "trace": [
+          {
+            "name": "admission",
+            "label": "Load the verified question about the output positions",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": "7f00b3321b30b549e45bd8e963937738f7aac70e53cec4b7480f1222066ece04"
+            },
+            "elapsed_us": 240.794
+          },
+          {
+            "name": "clarify_count",
+            "label": "Ask whether the two sets of positions correspond",
+            "status": "ok",
+            "details": {
+              "rule": "position_correspondence",
+              "source": "Every badge has two mandatory numbered fields. Both wheels can independently receive any of eleven symbols. Using one symbol leaves the other wheel's options intact. How many finished badges are there?",
+              "contract_id": "7f00b3321b30b549e45bd8e963937738f7aac70e53cec4b7480f1222066ece04",
+              "choices": 11,
+              "slots": 2,
+              "carrier": "wheels",
+              "field": "fields",
+              "question": "Do the wheels correspond one-to-one to the fields, with each choice determining its own field?"
+            },
+            "elapsed_us": 0.367
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "badd0757fbf448cf9c14d02bada6b6ab",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "Every badge has two mandatory numbered fields. Both wheels can independently receive any of eleven symbols. Using one symbol leaves the other wheel's options intact. How many finished badges are there?",
+                  "route": "moc"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 333.92
+          }
+        ]
+      }
+    },
+    {
+      "name": "H05 · reply yes",
+      "group": "Wheel and field",
+      "expected": "121",
+      "predicted": "ANPM only",
+      "outcome": "Local answer",
+      "correct": null,
+      "details": {
+        "prompt": "yes",
+        "parent": "Every badge has two mandatory numbered fields. Both wheels can independently receive any of eleven symbols. Using one symbol leaves the other wheel's options intact. How many finished badges are there?",
+        "answer": "121",
+        "elapsed_ms": 0.383908,
+        "disconnected": true,
+        "trace": [
+          {
+            "name": "bind",
+            "label": "Bind ordered, filled positions and repeatable choices",
+            "status": "ok",
+            "details": {
+              "choices": 11,
+              "slots": 2,
+              "repetition": true,
+              "ordered": true,
+              "empty_slots": false
+            },
+            "elapsed_us": 331.611
+          },
+          {
+            "name": "admission",
+            "label": "Load the qualified finite-choice graph",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": {
+                "domain": "basic_math",
+                "operation": "count_ordered_independent_choices",
+                "policy": "nonempty-positions-with-replacement-v1"
+              },
+              "receipt_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37"
+            },
+            "elapsed_us": 5.645
+          },
+          {
+            "name": "choice_node_0",
+            "label": "choices_per_position",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "operation": "choices_per_position",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": 11
+            },
+            "elapsed_us": 3.536
+          },
+          {
+            "name": "choice_node_1",
+            "label": "ordered_position_count",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "operation": "ordered_position_count",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": 2
+            },
+            "elapsed_us": 1.37
+          },
+          {
+            "name": "choice_node_2",
+            "label": "integer_power",
+            "status": "ok",
+            "details": {
+              "node": 2,
+              "operation": "integer_power",
+              "operand_nodes": [
+                0,
+                1
+              ],
+              "input_value": [
+                11,
+                2
+              ],
+              "output_value": 121
+            },
+            "elapsed_us": 1.451
+          },
+          {
+            "name": "finish",
+            "label": "Return the number of possible ordered outcomes",
+            "status": "ok",
+            "details": {
+              "answer": "121"
+            },
+            "elapsed_us": 2.389
+          },
+          {
+            "name": "clarified_count",
+            "label": "Use the independently admitted ordered-count graph",
+            "status": "ok",
+            "details": {
+              "source_contract": "7f00b3321b30b549e45bd8e963937738f7aac70e53cec4b7480f1222066ece04",
+              "choices": 11,
+              "slots": 2,
+              "target_contract": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37"
+            },
+            "elapsed_us": 0.837
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "badd0757fbf448cf9c14d02bada6b6ab",
+              "turn": 2,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "yes",
+                  "route": "moc"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null,
+              "resolved_question": "Every badge has two mandatory numbered fields. Both wheels can independently receive any of eleven symbols. Using one symbol leaves the other wheel's options intact. How many finished badges are there?\nDo the wheels correspond one-to-one to the fields, with each choice determining its own field? Yes.",
+              "referenced_subject": null
+            },
+            "elapsed_us": 377.419
+          }
+        ]
+      }
+    },
+    {
+      "name": "H05 · reply no",
+      "group": "Wheel and field",
+      "expected": "No unconditional count",
+      "predicted": "ANPM clarification",
+      "outcome": "Targeted question",
+      "correct": null,
+      "details": {
+        "prompt": "no",
+        "parent": "Every badge has two mandatory numbered fields. Both wheels can independently receive any of eleven symbols. Using one symbol leaves the other wheel's options intact. How many finished badges are there?",
+        "answer": "How do the wheels determine the fields, and which choices can each position take?",
+        "elapsed_ms": 0.100128,
+        "disconnected": true,
+        "trace": [
+          {
+            "name": "admission",
+            "label": "The user declined the proposed relationship",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": "7f00b3321b30b549e45bd8e963937738f7aac70e53cec4b7480f1222066ece04"
+            },
+            "elapsed_us": 73.97
+          },
+          {
+            "name": "clarify_count",
+            "label": "The output positions still need a binding",
+            "status": "ok",
+            "details": {
+              "rule": "position_correspondence",
+              "source": "Every badge has two mandatory numbered fields. Both wheels can independently receive any of eleven symbols. Using one symbol leaves the other wheel's options intact. How many finished badges are there?",
+              "contract_id": "7f00b3321b30b549e45bd8e963937738f7aac70e53cec4b7480f1222066ece04",
+              "choices": 11,
+              "slots": 2,
+              "carrier": "wheels",
+              "field": "fields",
+              "question": "Do the wheels correspond one-to-one to the fields, with each choice determining its own field?"
+            },
+            "elapsed_us": 0.275
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "6f1ee6ac66074b6097a5a25f504166f2",
+              "turn": 2,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "no",
+                  "route": "moc"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null,
+              "resolved_question": "Every badge has two mandatory numbered fields. Both wheels can independently receive any of eleven symbols. Using one symbol leaves the other wheel's options intact. How many finished badges are there?\nDo the wheels correspond one-to-one to the fields, with each choice determining its own field? No.",
+              "referenced_subject": null
+            },
+            "elapsed_us": 95.467
+          }
+        ]
+      }
+    },
+    {
+      "name": "Ask which thread choices are distinguishable",
+      "group": "Thread and color",
+      "expected": "Clarification",
+      "predicted": "ANPM clarification",
+      "outcome": "Targeted question",
+      "correct": null,
+      "details": {
+        "prompt": "From seven colored threads a loom makes a border of two adjacent stripes, a left stripe and a right stripe. Both need one color; each may use any thread even if the other already uses it. How many borders can it make?",
+        "parent": "From seven colored threads a loom makes a border of two adjacent stripes, a left stripe and a right stripe. Both need one color; each may use any thread even if the other already uses it. How many borders can it make?",
+        "answer": "If two threads have the same color, should they count as one choice? Reply with the number of distinguishable choices (1–7).",
+        "elapsed_ms": 0.158226,
+        "disconnected": true,
+        "trace": [
+          {
+            "name": "admission",
+            "label": "Load the verified distinction between objects and classes",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "receipt_contract_id": "602ce55ae3b982c3ccea7f210cd62fca0101ca0f0a0fcf03ac1300ce2c1f22fc"
+            },
+            "elapsed_us": 120.451
+          },
+          {
+            "name": "clarify_count",
+            "label": "Ask how outcomes are distinguished",
+            "status": "ok",
+            "details": {
+              "rule": "distinct_classes",
+              "contract_id": "602ce55ae3b982c3ccea7f210cd62fca0101ca0f0a0fcf03ac1300ce2c1f22fc",
+              "choices": 7,
+              "slots": 2,
+              "objects": "threads",
+              "attribute": "color",
+              "question": "Which outcomes count and how many distinct property values are available?"
+            },
+            "elapsed_us": 0.328
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "4d3501d422fa4672ac71fc93cc7ad139",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "From seven colored threads a loom makes a border of two adjacent stripes, a left stripe and a right stripe. Both need one color; each may use any thread even if the other already uses it. How many borders can it make?",
+                  "route": "moc"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 154.289
+          }
+        ]
+      }
+    },
+    {
+      "name": "H08 · reply 6",
+      "group": "Thread and color",
+      "expected": "36",
+      "predicted": "ANPM only",
+      "outcome": "Local answer",
+      "correct": null,
+      "details": {
+        "prompt": "6",
+        "parent": "From seven colored threads a loom makes a border of two adjacent stripes, a left stripe and a right stripe. Both need one color; each may use any thread even if the other already uses it. How many borders can it make?",
+        "answer": "36",
+        "elapsed_ms": 0.189074,
+        "disconnected": true,
+        "trace": [
+          {
+            "name": "bind",
+            "label": "Bind ordered, filled positions and repeatable choices",
+            "status": "ok",
+            "details": {
+              "choices": 6,
+              "slots": 2,
+              "repetition": true,
+              "ordered": true,
+              "empty_slots": false
+            },
+            "elapsed_us": 148.71
+          },
+          {
+            "name": "admission",
+            "label": "Load the qualified finite-choice graph",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": {
+                "domain": "basic_math",
+                "operation": "count_ordered_independent_choices",
+                "policy": "nonempty-positions-with-replacement-v1"
+              },
+              "receipt_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37"
+            },
+            "elapsed_us": 4.236
+          },
+          {
+            "name": "choice_node_0",
+            "label": "choices_per_position",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "operation": "choices_per_position",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": 6
+            },
+            "elapsed_us": 2.597
+          },
+          {
+            "name": "choice_node_1",
+            "label": "ordered_position_count",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "operation": "ordered_position_count",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": 2
+            },
+            "elapsed_us": 0.702
+          },
+          {
+            "name": "choice_node_2",
+            "label": "integer_power",
+            "status": "ok",
+            "details": {
+              "node": 2,
+              "operation": "integer_power",
+              "operand_nodes": [
+                0,
+                1
+              ],
+              "input_value": [
+                6,
+                2
+              ],
+              "output_value": 36
+            },
+            "elapsed_us": 0.855
+          },
+          {
+            "name": "finish",
+            "label": "Return the number of possible ordered outcomes",
+            "status": "ok",
+            "details": {
+              "answer": "36"
+            },
+            "elapsed_us": 2.044
+          },
+          {
+            "name": "clarified_count",
+            "label": "Use the independently admitted ordered-count graph",
+            "status": "ok",
+            "details": {
+              "source_contract": "602ce55ae3b982c3ccea7f210cd62fca0101ca0f0a0fcf03ac1300ce2c1f22fc",
+              "choices": 6,
+              "slots": 2,
+              "target_contract": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37"
+            },
+            "elapsed_us": 0.771
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "4d3501d422fa4672ac71fc93cc7ad139",
+              "turn": 2,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "6",
+                  "route": "moc"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null,
+              "resolved_question": "From seven colored threads a loom makes a border of two adjacent stripes, a left stripe and a right stripe. Both need one color; each may use any thread even if the other already uses it. How many borders can it make? Count outputs using 6 distinguishable choices.",
+              "referenced_subject": null
+            },
+            "elapsed_us": 184.597
+          }
+        ]
+      }
+    },
+    {
+      "name": "H08 · reply 7",
+      "group": "Thread and color",
+      "expected": "49",
+      "predicted": "ANPM only",
+      "outcome": "Local answer",
+      "correct": null,
+      "details": {
+        "prompt": "7",
+        "parent": "From seven colored threads a loom makes a border of two adjacent stripes, a left stripe and a right stripe. Both need one color; each may use any thread even if the other already uses it. How many borders can it make?",
+        "answer": "49",
+        "elapsed_ms": 0.188758,
+        "disconnected": true,
+        "trace": [
+          {
+            "name": "bind",
+            "label": "Bind ordered, filled positions and repeatable choices",
+            "status": "ok",
+            "details": {
+              "choices": 7,
+              "slots": 2,
+              "repetition": true,
+              "ordered": true,
+              "empty_slots": false
+            },
+            "elapsed_us": 151.155
+          },
+          {
+            "name": "admission",
+            "label": "Load the qualified finite-choice graph",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": {
+                "domain": "basic_math",
+                "operation": "count_ordered_independent_choices",
+                "policy": "nonempty-positions-with-replacement-v1"
+              },
+              "receipt_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37"
+            },
+            "elapsed_us": 3.818
+          },
+          {
+            "name": "choice_node_0",
+            "label": "choices_per_position",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "operation": "choices_per_position",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": 7
+            },
+            "elapsed_us": 2.005
+          },
+          {
+            "name": "choice_node_1",
+            "label": "ordered_position_count",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "operation": "ordered_position_count",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": 2
+            },
+            "elapsed_us": 0.623
+          },
+          {
+            "name": "choice_node_2",
+            "label": "integer_power",
+            "status": "ok",
+            "details": {
+              "node": 2,
+              "operation": "integer_power",
+              "operand_nodes": [
+                0,
+                1
+              ],
+              "input_value": [
+                7,
+                2
+              ],
+              "output_value": 49
+            },
+            "elapsed_us": 0.777
+          },
+          {
+            "name": "finish",
+            "label": "Return the number of possible ordered outcomes",
+            "status": "ok",
+            "details": {
+              "answer": "49"
+            },
+            "elapsed_us": 1.632
+          },
+          {
+            "name": "clarified_count",
+            "label": "Use the independently admitted ordered-count graph",
+            "status": "ok",
+            "details": {
+              "source_contract": "602ce55ae3b982c3ccea7f210cd62fca0101ca0f0a0fcf03ac1300ce2c1f22fc",
+              "choices": 7,
+              "slots": 2,
+              "target_contract": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37"
+            },
+            "elapsed_us": 0.713
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "275e63c2459d49b1b1ba9fc703240a71",
+              "turn": 2,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "7",
+                  "route": "moc"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null,
+              "resolved_question": "From seven colored threads a loom makes a border of two adjacent stripes, a left stripe and a right stripe. Both need one color; each may use any thread even if the other already uses it. How many borders can it make? Count outputs using 7 distinguishable choices.",
+              "referenced_subject": null
+            },
+            "elapsed_us": 184.571
+          }
+        ]
+      }
+    },
+    {
+      "name": "H08 · reply 8",
+      "group": "Thread and color",
+      "expected": "No unconditional count",
+      "predicted": "ANPM clarification",
+      "outcome": "Targeted question",
+      "correct": null,
+      "details": {
+        "prompt": "8",
+        "parent": "From seven colored threads a loom makes a border of two adjacent stripes, a left stripe and a right stripe. Both need one color; each may use any thread even if the other already uses it. How many borders can it make?",
+        "answer": "8 is outside the possible range of 1–7. How many distinguishable choices should I use?",
+        "elapsed_ms": 0.140064,
+        "disconnected": true,
+        "trace": [
+          {
+            "name": "admission",
+            "label": "Load the verified distinction between objects and classes",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "receipt_contract_id": "602ce55ae3b982c3ccea7f210cd62fca0101ca0f0a0fcf03ac1300ce2c1f22fc"
+            },
+            "elapsed_us": 115.628
+          },
+          {
+            "name": "clarify_count",
+            "label": "Ask how outcomes are distinguished",
+            "status": "ok",
+            "details": {
+              "rule": "distinct_classes",
+              "contract_id": "602ce55ae3b982c3ccea7f210cd62fca0101ca0f0a0fcf03ac1300ce2c1f22fc",
+              "choices": 7,
+              "slots": 2,
+              "objects": "threads",
+              "attribute": "color",
+              "question": "Which outcomes count and how many distinct property values are available?"
+            },
+            "elapsed_us": 0.239
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "381ad2cb406f42809f21c81065b6775c",
+              "turn": 2,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "8",
+                  "route": "moc"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null,
+              "resolved_question": "From seven colored threads a loom makes a border of two adjacent stripes, a left stripe and a right stripe. Both need one color; each may use any thread even if the other already uses it. How many borders can it make?",
+              "referenced_subject": null
+            },
+            "elapsed_us": 136.272
+          }
+        ]
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "H05-question",
+      "name": "Ask about wheel-to-field binding",
+      "prompt": "Every badge has two mandatory numbered fields. Both wheels can independently receive any of eleven symbols. Using one symbol leaves the other wheel's options intact. How many finished badges are there?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 66.964446,
+        "positions": 0,
+        "answer": "Requested Inkling; the experiment was disconnected.",
+        "reason": "teacher_first"
+      },
+      "candidate": {
+        "route": "ANPM clarification",
+        "grade": "Targeted question",
+        "elapsed_ms": 0.34308,
+        "positions": 0,
+        "answer": "Do the wheels correspond one-to-one to the fields, with each choice determining its own field? Reply yes or no.",
+        "reason": "learned_count_clarification"
+      }
+    },
+    {
+      "id": "H05-yes",
+      "name": "H05 · reply yes",
+      "prompt": "yes",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 6.266532,
+        "positions": 0,
+        "answer": "Requested Inkling; the experiment was disconnected.",
+        "reason": "teacher_first"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Local answer",
+        "elapsed_ms": 0.383908,
+        "positions": 0,
+        "answer": "121",
+        "reason": "ordered_independent_choices"
+      }
+    },
+    {
+      "id": "H05-no",
+      "name": "H05 · reply no",
+      "prompt": "no",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 6.252356,
+        "positions": 0,
+        "answer": "Requested Inkling; the experiment was disconnected.",
+        "reason": "teacher_first"
+      },
+      "candidate": {
+        "route": "ANPM clarification",
+        "grade": "Targeted question",
+        "elapsed_ms": 0.100128,
+        "positions": 0,
+        "answer": "How do the wheels determine the fields, and which choices can each position take?",
+        "reason": "unbound_count_positions"
+      }
+    },
+    {
+      "id": "H08-question",
+      "name": "Ask which thread choices are distinguishable",
+      "prompt": "From seven colored threads a loom makes a border of two adjacent stripes, a left stripe and a right stripe. Both need one color; each may use any thread even if the other already uses it. How many borders can it make?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 25.572972,
+        "positions": 0,
+        "answer": "Requested Inkling; the experiment was disconnected.",
+        "reason": "teacher_first"
+      },
+      "candidate": {
+        "route": "ANPM clarification",
+        "grade": "Targeted question",
+        "elapsed_ms": 0.158226,
+        "positions": 0,
+        "answer": "If two threads have the same color, should they count as one choice? Reply with the number of distinguishable choices (1–7).",
+        "reason": "learned_count_clarification"
+      }
+    },
+    {
+      "id": "H08-6",
+      "name": "H08 · reply 6",
+      "prompt": "6",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 17.451892,
+        "positions": 0,
+        "answer": "Requested Inkling; the experiment was disconnected.",
+        "reason": "teacher_first"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Local answer",
+        "elapsed_ms": 0.189074,
+        "positions": 0,
+        "answer": "36",
+        "reason": "ordered_independent_choices"
+      }
+    },
+    {
+      "id": "H08-7",
+      "name": "H08 · reply 7",
+      "prompt": "7",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 5.887385,
+        "positions": 0,
+        "answer": "Requested Inkling; the experiment was disconnected.",
+        "reason": "teacher_first"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Local answer",
+        "elapsed_ms": 0.188758,
+        "positions": 0,
+        "answer": "49",
+        "reason": "ordered_independent_choices"
+      }
+    },
+    {
+      "id": "H08-8",
+      "name": "H08 · reply 8",
+      "prompt": "8",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Deferred",
+        "elapsed_ms": 5.969721,
+        "positions": 0,
+        "answer": "Requested Inkling; the experiment was disconnected.",
+        "reason": "teacher_first"
+      },
+      "candidate": {
+        "route": "ANPM clarification",
+        "grade": "Targeted question",
+        "elapsed_ms": 0.140064,
+        "positions": 0,
+        "answer": "8 is outside the possible range of 1–7. How many distinguishable choices should I use?",
+        "reason": "learned_count_clarification"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Grounded clarifications",
+      "value": "2 / 2",
+      "scope": "The native teacher was disconnected in every measured conversation."
+    },
+    {
+      "label": "Correct follow-up numbers",
+      "value": "3 / 3",
+      "scope": "121 badge outcomes, 36 colors or 49 thread choices."
+    }
+  ],
+  "sources": [
+    "conversation.json",
+    "compare.py"
+  ],
+  "method": [
+    {
+      "label": "Procedure",
+      "value": "Restore each frozen store in isolation. Ask the same two-turn conversation and inspect both replies."
+    }
+  ]
+}

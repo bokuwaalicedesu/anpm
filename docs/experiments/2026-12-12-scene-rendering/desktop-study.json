@@ -1,0 +1,129 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "automatic-sleep",
+  "title": "Rendering model-written Three.js scenes",
+  "description": "Compare two inference modes on the same headless renderer.",
+  "overview": {
+    "purpose": "Can the existing inference harness generate executable scene code, and can we compare both modes with the same isolated renderer?",
+    "architecture": "The growing ANPM and teacher are unchanged in these trials. A separate Linux job evaluates model-written Three.js code and captures the canvas.",
+    "baseline": "Inkling alone generates JavaScript.",
+    "candidate": "The same wrapped prompt goes to the normal ANPM request handler on a disposable copy of 15 learned pathways.",
+    "method": "Use a newline to open the visible answer channel. Render both modules through identically configured offline Chromium with local Three.js. Read the measured route and inspect the delivered image.",
+    "result": "Both modes produced pixel-identical PNG files for each of two scenes. Both ANPM-enabled requests used Inkling fallback.",
+    "limits": "One observation per arm per scene. The lighthouse needed a larger generation budget. Image equivalence verifies reproducibility and does not establish ANPM scene competence."
+  },
+  "metrics": [
+    {
+      "label": "Published outputs",
+      "value": "4 PNGs · 2 distinct scenes",
+      "scope": "Both modes for each scene"
+    },
+    {
+      "label": "Actual rendering backend",
+      "value": "SwiftShader WebGL2",
+      "scope": "The hardware-permitted probe also returned software."
+    }
+  ],
+  "cases": [
+    {
+      "name": "Studio still life",
+      "group": "Inkling only",
+      "expected": "Valid nonuniform PNG",
+      "predicted": "1024 × 768 software WebGL2 PNG",
+      "correct": true,
+      "details": {
+        "Inference ms": 18105.43,
+        "Isolated render ms": 1076.91,
+        "Inference route": "Inkling only",
+        "Prompt / decode positions": "248 / 856",
+        "Geometry": "3 meshes",
+        "PNG SHA-256": "879d2e53e033dbd963a6a0306d996600668b1f93ee7bbe0ecdca93cc61b1aeee"
+      }
+    },
+    {
+      "name": "Studio still life",
+      "group": "ANPM → Inkling fallback",
+      "expected": "Valid nonuniform PNG",
+      "predicted": "1024 × 768 software WebGL2 PNG",
+      "correct": true,
+      "details": {
+        "Inference ms": 17575.71,
+        "Isolated render ms": 1080.14,
+        "Inference route": "ANPM → Inkling fallback",
+        "Prompt / decode positions": "248 / 856",
+        "Geometry": "3 meshes",
+        "PNG SHA-256": "879d2e53e033dbd963a6a0306d996600668b1f93ee7bbe0ecdca93cc61b1aeee"
+      }
+    },
+    {
+      "name": "Lighthouse",
+      "group": "Inkling only",
+      "expected": "Valid nonuniform PNG",
+      "predicted": "1024 × 768 software WebGL2 PNG",
+      "correct": true,
+      "details": {
+        "Inference ms": 24806.34,
+        "Isolated render ms": 1024.65,
+        "Inference route": "Inkling only",
+        "Prompt / decode positions": "241 / 1205",
+        "Geometry": "13 meshes",
+        "PNG SHA-256": "699fa3852f3da52b5450a3f96df5bddacd072b5a2723b17e98b053ff5fae0f98"
+      }
+    },
+    {
+      "name": "Lighthouse",
+      "group": "ANPM → Inkling fallback",
+      "expected": "Valid nonuniform PNG",
+      "predicted": "1024 × 768 software WebGL2 PNG",
+      "correct": true,
+      "details": {
+        "Inference ms": 25875.0,
+        "Isolated render ms": 1001.68,
+        "Inference route": "ANPM → Inkling fallback",
+        "Prompt / decode positions": "241 / 1205",
+        "Geometry": "13 meshes",
+        "PNG SHA-256": "699fa3852f3da52b5450a3f96df5bddacd072b5a2723b17e98b053ff5fae0f98"
+      }
+    }
+  ],
+  "arm_names": [
+    "Inkling only",
+    "ANPM enabled"
+  ],
+  "method": [
+    {
+      "label": "Model contract",
+      "value": "The model supplies createScene(THREE), builds all geometry and materials and returns a scene and camera."
+    },
+    {
+      "label": "Rendering",
+      "value": "1024 × 768, antialiasing and shadows, no external network, no GPU devices in software mode."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "prompts.json",
+    "report.py",
+    "all-module-tests.log",
+    "sandbox-checks.json",
+    "safety-test.log",
+    "probe-hardware/renderer.json",
+    "probe-software/renderer.json",
+    "studio-inkling-only/renderer.json",
+    "studio-inkling-only/inference.json",
+    "studio-inkling-only/scene.mjs",
+    "studio-inkling-only/answer.txt",
+    "studio-anpm-enabled/renderer.json",
+    "studio-anpm-enabled/inference.json",
+    "studio-anpm-enabled/scene.mjs",
+    "studio-anpm-enabled/answer.txt",
+    "island-1728-inkling-only/renderer.json",
+    "island-1728-inkling-only/inference.json",
+    "island-1728-inkling-only/scene.mjs",
+    "island-1728-inkling-only/answer.txt",
+    "island-1728-anpm-enabled/renderer.json",
+    "island-1728-anpm-enabled/inference.json",
+    "island-1728-anpm-enabled/scene.mjs",
+    "island-1728-anpm-enabled/answer.txt"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schema": "anpm.public-binding-training.v1",
+  "selection": "Shortest distinct eligible question in each shared lexical stratum, breaking ties by train index. Source wording and choice parsing were explored during design. No evaluation data, model responses, arithmetic outcomes or admission results were used to rank questions.",
+  "sources": {
+    "gsm8k": {
+      "repository": "openai/grade-school-math",
+      "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+      "file": "grade_school_math/data/train.jsonl",
+      "split": "train",
+      "license": "MIT",
+      "url": "https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/train.jsonl",
+      "scanned_rows": 7473,
+      "prefix_bytes": 4166206,
+      "prefix_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "candidate_counts": {
+        "price language": 9,
+        "quantity reduction": 2,
+        "addition language": 8,
+        "change amount question": 2
+      }
+    },
+    "aqua": {
+      "repository": "google-deepmind/AQuA",
+      "revision": "26b64ed1f22208c6742f47df547dfd65088ec30d",
+      "file": "train.json",
+      "split": "train",
+      "license": "Apache-2.0",
+      "url": "https://raw.githubusercontent.com/google-deepmind/AQuA/26b64ed1f22208c6742f47df547dfd65088ec30d/train.json",
+      "scanned_rows": 25000,
+      "prefix_bytes": 12300496,
+      "prefix_sha256": "51fd8294238b2f4d194ebbad7b776745aa4b211242f2391e79ce7fe752eca367",
+      "candidate_counts": {
+        "price language": 4,
+        "quantity reduction": 4,
+        "addition language": 20,
+        "change amount question": 1
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "gsm8k-04470",
+      "source": "gsm8k",
+      "split": "train",
+      "row_index": 4470,
+      "prompt": "Tim buys a cabinet for $1200 and gets a 15% discount.  How much did he pay?",
+      "expected_scalar": "1020",
+      "prompt_sha256": "cebe3700b44fd7c0ded97e43977a82a2cfe5f7335259b61e867532e23532e71d",
+      "source_row_sha256": "728679b31ae12d3679d06d734d0d65cb143024b5f338cafe882d12fe34e07005",
+      "sampling_stratum": "price language"
+    },
+    {
+      "id": "gsm8k-02497",
+      "source": "gsm8k",
+      "split": "train",
+      "row_index": 2497,
+      "prompt": "Tim won a $100 raffle.  He gave away 20% to his friend.  How much did he keep?",
+      "expected_scalar": "80",
+      "prompt_sha256": "79b98f2408c338283092e32fe6e3bb755ba9d8e15cf53a620c2d368f92766767",
+      "source_row_sha256": "d2db18e4c94e64028b741d02713bec298486ff024004212c7b85bd125e24200f",
+      "sampling_stratum": "quantity reduction"
+    },
+    {
+      "id": "gsm8k-00538",
+      "source": "gsm8k",
+      "split": "train",
+      "row_index": 538,
+      "prompt": "A luxury bag costs $3000. A reseller wants to get a 15% profit. How much should she sell the bag?",
+      "expected_scalar": "3450",
+      "prompt_sha256": "23b6535ef0ae198b7077982f2eca2bf7132d23752b0e47571f8e27a001d185ef",
+      "source_row_sha256": "4bcdec52264a8feb8ab53083bd964c9152a45e4599a5be1e99a1f20ab28ab3d0",
+      "sampling_stratum": "addition language"
+    },
+    {
+      "id": "gsm8k-02091",
+      "source": "gsm8k",
+      "split": "train",
+      "row_index": 2091,
+      "prompt": "A store has an 8% discount on all items. If Shara paid $184 for a pair of shoes, how much did Shara save?",
+      "expected_scalar": "16",
+      "prompt_sha256": "ebe5a29b817bf756c7ed367684adee9df842c2190736d3bd4bdc1850a38b2dc4",
+      "source_row_sha256": "7f540263a59d1467e2fce58741f433ef27c83a785dc72556e0b428f35f417140",
+      "sampling_stratum": "change amount question"
+    },
+    {
+      "id": "aqua-11659",
+      "source": "aqua",
+      "split": "train",
+      "row_index": 11659,
+      "prompt": "How much to pay for a pair of jeans of $89 when discounted by 60 percent?",
+      "expected_scalar": "35.6",
+      "prompt_sha256": "82d0edae526a6087f9e699268cbd1c4455502b95a42ad1a3c99a8485c0afee51",
+      "source_row_sha256": "611825f907e326e9095544c23071bfe38f6930252e15574623fd16dd31b33d37",
+      "sampling_stratum": "price language"
+    },
+    {
+      "id": "aqua-13860",
+      "source": "aqua",
+      "split": "train",
+      "row_index": 13860,
+      "prompt": "A man buys s cycle for $100 and sells it at a loss of 50%. What is the selling price of the cycle?",
+      "expected_scalar": "50",
+      "prompt_sha256": "fd15f867a97a51d0d1828d5dc34c95799aa3626e36f8707b1b227343f04e4cc7",
+      "source_row_sha256": "e89842fb39f1960bd6d6334f04f60da526b48d1751a76f087e7489939895ab12",
+      "sampling_stratum": "quantity reduction"
+    },
+    {
+      "id": "aqua-00010",
+      "source": "aqua",
+      "split": "train",
+      "row_index": 10,
+      "prompt": "If Tim had lunch at $50 and he gave 20% tip, how much did he spend?",
+      "expected_scalar": "60.00",
+      "prompt_sha256": "fc10da44793f9324efb3446ffce6656f1b4b2b4bcfd58dc15c059784a48f5458",
+      "source_row_sha256": "93b835bd45f00e7387afd94ea630158be7183d16ad87ab28ba899d76b9d75c7c",
+      "sampling_stratum": "addition language"
+    },
+    {
+      "id": "aqua-15888",
+      "source": "aqua",
+      "split": "train",
+      "row_index": 15888,
+      "prompt": "Ben earns $12,800 a year. About 15% is taken out for taxes.\nHow much is taken out for taxes?",
+      "expected_scalar": "1920",
+      "prompt_sha256": "6f351f22dd75ecc017eabf0093e22c07a1b4d1cf7e7dc9b7856ccefc24826b74",
+      "source_row_sha256": "af7e3f49629023bdac23c0dc450c846e1ac38b4c68846b098f1dcee5f04dec68",
+      "sampling_stratum": "change amount question"
+    }
+  ]
+}

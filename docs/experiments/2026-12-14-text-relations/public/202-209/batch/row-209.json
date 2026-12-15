@@ -1,0 +1,134 @@
+{
+  "ordinal": 209,
+  "source_id": "6c4e14c6c38f29356aebc2c6e68cc42ebce87041d3bbcce1c3e32f925053bc99",
+  "source": "self-oss-instruct",
+  "prompt": "Design a Python function to return a random selection of n poker hands from a deck of 52 cards. Each hand consists of 5 cards, which are represented as tuples of (rank, suit) pairs. The rank is a number between 1 and 13 (inclusive), and the suit is one of 'Clubs', 'Diamonds', 'Hearts', or 'Spades'.\n\nThe function should generate all possible combinations of 5 cards from the deck, then randomly select n of them. For example, if the n is 3, it should return a list of 3 hands, where each hand is a list of 5 cards.\n\nThe function should also factor out the logic for selecting a random hand into a separate function.",
+  "id": "865563d508c54d2b947add32ad0ee155",
+  "answer": "\n\nBelow is a Python design that factors out the random-hand selection logic.\n\n```python\nimport random\nfrom itertools import combinations\n\nRANKS = list(range(1, 14))\nSUITS = ['Clubs', 'Diamonds', 'Hearts', 'Spades']\n\ndef generate_all_hands():\n    deck = [(rank, suit) for rank in RANKS for suit in SUITS]\n    return list(combinations(deck, 5))\n\ndef select_random_hand(hands):\n    return random.choice(hands)\n\ndef random_poker_hands(n):\n    hands = generate_all_hands()\n    return [select_random_hand(hands) for _ in range(n)]\n```\n\nExample usage:\n\n```python\nprint(random_poker_hands(3))\n```\n\nImportant note: this is a correct but computationally expensive approach. The number of 5-card combinations from a 52-card deck is:\n\n`52 choose 5 = 2,598,960`\n\nSo `generate_all_hands()` creates a list of all possible hands, which is large and slow. A more efficient version would generate random hands directly without storing all combinations:\n\n```python\nimport random\n\nRANKS = list(range(1, 14))\nSUITS = ['Clubs', 'Diamonds', 'Hearts', 'Spades']\n\ndef generate_all_hands():\n    deck = [(rank, suit) for rank in RANKS for suit in SUITS]\n    return list(combinations(deck, 5))\n\ndef select_random_hand(hands):\n    return random.choice(hands)\n\ndef random_poker_hands(n):\n    hands = generate_all_hands()\n    return [select_random_hand(hands) for _ in range(n)]\n```\n\nIf you want, I can also provide a version that avoids generating all combinations and instead samples directly from the deck.",
+  "route": "inkling",
+  "variant": "teacher_first",
+  "answer_ms": 80560.02506098594,
+  "returned_utc": "2026-12-14T02:12:34.112676+00:00",
+  "finish": "eos",
+  "admission": {
+    "decision": "unrecognized",
+    "reason": "Router selected a non-calendar request"
+  },
+  "reason": "Router selected a non-calendar request",
+  "prompt_rows": 463,
+  "decode_rows": 4314,
+  "native_request": "c86c014226bd4ebbae37cf247c993a47",
+  "foreground_teacher_calls": [
+    {
+      "request_id": "12958c5a29564a04b08c5f2d3eac8a12",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 230,
+        "prompt_ms": 829.046,
+        "prompt_per_token_ms": 3.604547826086957,
+        "prompt_per_second": 277.42730801427183,
+        "predicted_n": 3858,
+        "predicted_ms": 67117.591,
+        "predicted_per_token_ms": 17.40150142597874,
+        "predicted_per_second": 57.46630566642358
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    },
+    {
+      "request_id": "c86c014226bd4ebbae37cf247c993a47",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 233,
+        "prompt_ms": 806.906,
+        "prompt_per_token_ms": 3.463115879828326,
+        "prompt_per_second": 288.7573025854313,
+        "predicted_n": 458,
+        "predicted_ms": 7615.574,
+        "predicted_per_token_ms": 16.664275711159735,
+        "predicted_per_second": 60.00860867480245
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    }
+  ],
+  "router_feedback": {
+    "decision": "queued",
+    "id": "f8ac3176e4d8149149ce429264b267de9d0b40f9efbf5730a3e5146e75532703",
+    "work_id": "f8ac3176e4d8149149ce429264b267de9d0b40f9efbf5730a3e5146e75532703"
+  },
+  "review": {
+    "kind": "request",
+    "execution_status": "inkling",
+    "curriculum": false,
+    "prompt": "Design a Python function to return a random selection of n poker hands from a deck of 52 cards. Each hand consists of 5 cards, which are represented as tuples of (rank, suit) pairs. The rank is a number between 1 and 13 (inclusive), and the suit is one of 'Clubs', 'Diamonds', 'Hearts', or 'Spades'.\n\nThe function should generate all possible combinations of 5 cards from the deck, then randomly select n of them. For example, if the n is 3, it should return a list of 3 hands, where each hand is a list of 5 cards.\n\nThe function should also factor out the logic for selecting a random hand into a separate function.",
+    "reference": "2026-12-14T02:11:17.291580+00:00",
+    "default_zone": "Asia/Tokyo",
+    "image_present": false,
+    "admission": {
+      "decision": "unrecognized",
+      "reason": "Router selected a non-calendar request"
+    },
+    "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+    "bindings": {},
+    "variant": "teacher_first",
+    "count_scope_nomination": null,
+    "concept": {},
+    "request_id": "865563d508c54d2b947add32ad0ee155",
+    "teacher_id": "c86c014226bd4ebbae37cf247c993a47",
+    "teacher_provider": "Inkling 2 Mini",
+    "teacher_adapter": "native",
+    "teacher_answer": "\n\nBelow is a Python design that factors out the random-hand selection logic.\n\n```python\nimport random\nfrom itertools import combinations\n\nRANKS = list(range(1, 14))\nSUITS = ['Clubs', 'Diamonds', 'Hearts', 'Spades']\n\ndef generate_all_hands():\n    deck = [(rank, suit) for rank in RANKS for suit in SUITS]\n    return list(combinations(deck, 5))\n\ndef select_random_hand(hands):\n    return random.choice(hands)\n\ndef random_poker_hands(n):\n    hands = generate_all_hands()\n    return [select_random_hand(hands) for _ in range(n)]\n```\n\nExample usage:\n\n```python\nprint(random_poker_hands(3))\n```\n\nImportant note: this is a correct but computationally expensive approach. The number of 5-card combinations from a 52-card deck is:\n\n`52 choose 5 = 2,598,960`\n\nSo `generate_all_hands()` creates a list of all possible hands, which is large and slow. A more efficient version would generate random hands directly without storing all combinations:\n\n```python\nimport random\n\nRANKS = list(range(1, 14))\nSUITS = ['Clubs', 'Diamonds', 'Hearts', 'Spades']\n\ndef generate_all_hands():\n    deck = [(rank, suit) for rank in RANKS for suit in SUITS]\n    return list(combinations(deck, 5))\n\ndef select_random_hand(hands):\n    return random.choice(hands)\n\ndef random_poker_hands(n):\n    hands = generate_all_hands()\n    return [select_random_hand(hands) for _ in range(n)]\n```\n\nIf you want, I can also provide a version that avoids generating all combinations and instead samples directly from the deck.",
+    "teacher_finish": "eos",
+    "prompt_positions": 463,
+    "decode_positions": 4314,
+    "id": "f8ac3176e4d8149149ce429264b267de9d0b40f9efbf5730a3e5146e75532703",
+    "created_at": 1797214354.1048498,
+    "attempts": 0,
+    "decision": "withheld",
+    "proposed_domain": "python_coding",
+    "rules": [],
+    "teaching_issue": "missing verified binding",
+    "probes": [
+      {
+        "request_id": "e87d565620f1468b86d8237c6fa0f3ad",
+        "teacher_provider": "Inkling 2 Mini",
+        "label": "python_coding",
+        "choices": [
+          "basic_economics",
+          "basic_math",
+          "calendar",
+          "capacity_comparison",
+          "capacity_wording",
+          "clarification",
+          "counting_clarification",
+          "explanation",
+          "explanation_boundary",
+          "induced_count",
+          "integer_expression",
+          "inventory_count",
+          "museum",
+          "oven",
+          "percentage_change",
+          "purchase_adjustment",
+          "purchase_clarification",
+          "python_coding",
+          "quantity_reference",
+          "radio",
+          "retail",
+          "scene_generation",
+          "temperature",
+          "temperature_conversion",
+          "UNCLEAR",
+          "NEW",
+          "MULTIPLE"
+        ],
+        "prompt_positions": 360,
+        "decode_positions": 3,
+        "elapsed_ms": 2243.882501,
+        "question_sha256": "1f2e01bc4eb83a710d7dbd7f9855f917ab3619fd82953e82a3414ccefd42aa14"
+      }
+    ],
+    "generation": 41,
+    "updated_at": 1797214356.9271917
+  },
+  "review_wait_ms": 2814.5158290863037
+}

@@ -1,0 +1,5 @@
+# Preservation study protocol
+
+Both historical development observations used “Make the ring navy. Leave the sphere just as it is.” on different sealed parents. Record each ordinary request using the pre-training personal bank, preserve its connected teacher identity and tuple of proposed roles, and allow the default worker to qualify that observation. The edited noun must already have its own separately learned paint authorization. The preserved noun must resolve to a distinct uniquely owned diffuse material and mesh.
+
+Use a teacher proposal for the second clause, then probe changed colors and exchanged roles, a conditional, a contradictory edit, and independent source geometry. Record all votes and preserve withheld observations. The runtime rule contains slotted wording and a typed preserve edge, with no stored prompt or image. Compare against the previous bank on the historical cases. Independent evaluators hold additional sealed language/scene controls and a prospective separately authorized target.

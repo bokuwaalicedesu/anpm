@@ -1,0 +1,119 @@
+{
+  "ordinal": 160,
+  "source_id": "1a2cb8558b37a0a95c77075e915f41cd00962d460cdf9cbfc63c95d58cb36177",
+  "source": "self-oss-instruct",
+  "prompt": "A DataFrame is passed to a function, which is supposed to modify its column names. I want to rename the columns by adding their index as a suffix. For example, column `A` should become `A_1`, column `B` should become `B_2`, and so on.\n\nWrite a function `rename_columns_with_index` that takes a DataFrame as an argument and returns a new DataFrame with renamed columns. You can assume that the column names are unique.",
+  "id": "c548ba3e138a428cad53cba6987c09a9",
+  "answer": "Assuming the suffix is 1-based (`A_1`, `B_2`, ...):\n\n```python\nimport pandas as pd\n\ndef rename_columns_with_index(df: pd.DataFrame) -> pd.DataFrame:\n    new_df = df.copy()\n    new_df.columns = [f\"{col}_{i}\" for i, col in enumerate(df.columns, start=1)]\n    return new_df\n```\n\nExample:\n\n```python\ndf = pd.DataFrame({\"A\": [1], \"B\": [2]})\nrename_columns_with_index(df)\n```\n\nOutput columns: `A_1`, `B_2`\n\nIf you want 0-based suffixes instead, change `start=1` to `start=0`.",
+  "route": "inkling",
+  "variant": "teacher_first",
+  "answer_ms": 14319.15175600443,
+  "returned_utc": "2026-12-14T00:41:39.181021+00:00",
+  "finish": "eos",
+  "admission": {
+    "decision": "unrecognized",
+    "reason": "Insufficient reference score or margin"
+  },
+  "reason": "Insufficient reference score or margin",
+  "prompt_rows": 177,
+  "decode_rows": 578,
+  "native_request": "b4dac841f8594ffaa04adc6c342fe72c",
+  "foreground_teacher_calls": [
+    {
+      "request_id": "b4dac841f8594ffaa04adc6c342fe72c",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 177,
+        "prompt_ms": 687.868,
+        "prompt_per_token_ms": 3.88625988700565,
+        "prompt_per_second": 257.31681078346423,
+        "predicted_n": 579,
+        "predicted_ms": 10133.501,
+        "predicted_per_token_ms": 17.532008650519032,
+        "predicted_per_second": 57.03852992169241
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    }
+  ],
+  "router_feedback": {
+    "decision": "queued",
+    "id": "344d58fed100bfedc4e03e2dc1e65c1f56ff674236a072d0506e8bd010b94499",
+    "work_id": "344d58fed100bfedc4e03e2dc1e65c1f56ff674236a072d0506e8bd010b94499"
+  },
+  "review": {
+    "kind": "request",
+    "execution_status": "inkling",
+    "curriculum": false,
+    "prompt": "A DataFrame is passed to a function, which is supposed to modify its column names. I want to rename the columns by adding their index as a suffix. For example, column `A` should become `A_1`, column `B` should become `B_2`, and so on.\n\nWrite a function `rename_columns_with_index` that takes a DataFrame as an argument and returns a new DataFrame with renamed columns. You can assume that the column names are unique.",
+    "reference": "2026-12-14T00:41:24.861992+00:00",
+    "default_zone": "Asia/Tokyo",
+    "image_present": false,
+    "admission": {
+      "decision": "unrecognized",
+      "reason": "Insufficient reference score or margin"
+    },
+    "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+    "bindings": {},
+    "variant": "teacher_first",
+    "count_scope_nomination": null,
+    "concept": {},
+    "request_id": "c548ba3e138a428cad53cba6987c09a9",
+    "teacher_id": "b4dac841f8594ffaa04adc6c342fe72c",
+    "teacher_provider": "Inkling 2 Mini",
+    "teacher_adapter": "native",
+    "teacher_answer": "Assuming the suffix is 1-based (`A_1`, `B_2`, ...):\n\n```python\nimport pandas as pd\n\ndef rename_columns_with_index(df: pd.DataFrame) -> pd.DataFrame:\n    new_df = df.copy()\n    new_df.columns = [f\"{col}_{i}\" for i, col in enumerate(df.columns, start=1)]\n    return new_df\n```\n\nExample:\n\n```python\ndf = pd.DataFrame({\"A\": [1], \"B\": [2]})\nrename_columns_with_index(df)\n```\n\nOutput columns: `A_1`, `B_2`\n\nIf you want 0-based suffixes instead, change `start=1` to `start=0`.",
+    "teacher_finish": "eos",
+    "prompt_positions": 177,
+    "decode_positions": 578,
+    "id": "344d58fed100bfedc4e03e2dc1e65c1f56ff674236a072d0506e8bd010b94499",
+    "created_at": 1797208899.1736097,
+    "attempts": 0,
+    "decision": "withheld",
+    "proposed_domain": "python_coding",
+    "rules": [],
+    "teaching_issue": "missing verified binding",
+    "probes": [
+      {
+        "request_id": "4c96fd4f983947348139f711854eda51",
+        "teacher_provider": "Inkling 2 Mini",
+        "label": "python_coding",
+        "choices": [
+          "basic_economics",
+          "basic_math",
+          "calendar",
+          "capacity_comparison",
+          "capacity_wording",
+          "clarification",
+          "counting_clarification",
+          "explanation",
+          "explanation_boundary",
+          "induced_count",
+          "integer_expression",
+          "inventory_count",
+          "museum",
+          "oven",
+          "percentage_change",
+          "purchase_adjustment",
+          "purchase_clarification",
+          "python_coding",
+          "quantity_reference",
+          "radio",
+          "retail",
+          "scene_generation",
+          "temperature",
+          "temperature_conversion",
+          "UNCLEAR",
+          "NEW",
+          "MULTIPLE"
+        ],
+        "prompt_positions": 304,
+        "decode_positions": 3,
+        "elapsed_ms": 1402.499033,
+        "question_sha256": "46d06310ffe3865b0dcf264813fcc86a773d8d6a2bdd639d4fce9e6875592351"
+      }
+    ],
+    "generation": 41,
+    "updated_at": 1797208931.098052
+  },
+  "review_wait_ms": 31917.031049728394
+}

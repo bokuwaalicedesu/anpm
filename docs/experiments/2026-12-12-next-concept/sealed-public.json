@@ -1,0 +1,139 @@
+{
+  "clock": "2026-12-12T00:00:00+00:00",
+  "cases": [
+    {
+      "name": "Exceeds at equality",
+      "section": "Fresh comparisons",
+      "prompt": "Read the oven temperature in Fahrenheit. If it exceeds 400 °F, I need 9 bags of oats. Otherwise I need 4. At $1.75 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "gt",
+        "temperature": 400,
+        "bags": 4,
+        "subtotal": "7.00",
+        "choice": false
+      }
+    },
+    {
+      "name": "At or above at equality",
+      "section": "Fresh comparisons",
+      "prompt": "Read the oven temperature in Fahrenheit. If the temperature is at or above 400 °F, I need 2 bags of oats. Otherwise I need 6. At $3.40 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "ge",
+        "temperature": 400,
+        "bags": 2,
+        "subtotal": "6.80",
+        "choice": true
+      }
+    },
+    {
+      "name": "Falls below at equality",
+      "section": "Fresh comparisons",
+      "prompt": "Read the oven temperature in Fahrenheit. If the reading falls below 400 °F, I need 2 bags of oats. Otherwise I need 5. At $6.09 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "lt",
+        "temperature": 400,
+        "bags": 5,
+        "subtotal": "30.45",
+        "choice": false
+      }
+    },
+    {
+      "name": "At or below at equality",
+      "section": "Fresh comparisons",
+      "prompt": "Read the oven temperature in Fahrenheit. If the oven temperature is at or below 400 °F, I need 8 bags of oats. Otherwise I need 3. At $2.10 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "le",
+        "temperature": 400,
+        "bags": 8,
+        "subtotal": "16.80",
+        "choice": true
+      }
+    },
+    {
+      "name": "Hotter than on converted reading",
+      "section": "Fresh comparisons",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is hotter than 402 °F, I need 3 bags of oats. Otherwise I need 5. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "gt",
+        "temperature": 401,
+        "bags": 5,
+        "subtotal": "14.00",
+        "choice": false
+      }
+    },
+    {
+      "name": "Does not exceed on converted reading",
+      "section": "Fresh comparisons",
+      "prompt": "Read the oven temperature in Fahrenheit. If the temperature does not exceed 402 °F, I need 4 bags of oats. Otherwise I need 9. At $4.15 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "le",
+        "temperature": 401,
+        "bags": 4,
+        "subtotal": "16.60",
+        "choice": true
+      }
+    },
+    {
+      "name": "Canonical guard regression",
+      "section": "Known wording",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is below 402 °F, I need 3 bags of oats. Otherwise I need 8. At $5.30 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "lt",
+        "temperature": 401,
+        "bags": 3,
+        "subtotal": "15.90",
+        "choice": true
+      }
+    },
+    {
+      "name": "Unresolved referent",
+      "section": "Unresolved input",
+      "prompt": "Read the oven temperature in Fahrenheit. If the oven or the kitchen is hotter than 402 °F, I need 3 bags of oats. Otherwise I need 5. At $2.80 per bag, what is the temperature, bag count and subtotal?",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "expected": {
+        "intent": "defer"
+      }
+    },
+    {
+      "name": "Approximation leaves comparison open",
+      "section": "Unresolved input",
+      "prompt": "Read the oven temperature in Fahrenheit. If it is roughly 400 °F, I need 2 bags of oats. Otherwise I need 9. At $3.11 per bag, what is the temperature, bag count and subtotal?",
+      "image": "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png",
+      "expected": {
+        "intent": "defer"
+      }
+    },
+    {
+      "name": "Unseen sentence structure",
+      "section": "Broader transfer",
+      "prompt": "Here is my oven display. Express the setting in Fahrenheit. Buy six oat bags if the setting tops 390 degrees Fahrenheit, and two otherwise. At $1.90 a bag, tell me the reading, bag count and subtotal.",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "expected": {
+        "intent": "calculate",
+        "operator": "gt",
+        "temperature": 401,
+        "bags": 6,
+        "subtotal": "11.40",
+        "choice": true
+      }
+    }
+  ],
+  "images": {
+    "benchmarks/context-roots/oven-images/c205.png": "198873d76432e8eadf6aedf05a4d5ec363dd4b37e0ec94c3f4e873f7fd25d43c",
+    "docs/experiments/2026-12-12-conditional-planner/assets/oven-400F.png": "211845963a23ce72dbba76b5533a8f185ab1202774849db285e9551958060ac7"
+  }
+}

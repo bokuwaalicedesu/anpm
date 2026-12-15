@@ -1,0 +1,101 @@
+{
+  "schema": "anpm.scene-pathways-panel.v1",
+  "source_prompt_sha256": "ec0e4c0eb3b67e9b4277eeca5bc6e4d63c210335eacc7319ad15f88ad6e35fb3",
+  "cases": [
+    {
+      "id": "cold",
+      "prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "expected": "teacher",
+      "colors": {},
+      "purpose": "Learn one studio layout from an empty isolated ANPM."
+    },
+    {
+      "id": "repeat",
+      "prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "expected": "local",
+      "colors": {},
+      "purpose": "Recover the lesson and reconstruct the same picture."
+    },
+    {
+      "id": "ring-green",
+      "prompt": "Make a studio still life: a large upright green ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "expected": "local",
+      "colors": {
+        "ring": "green"
+      },
+      "purpose": "Only the ring changes hue."
+    },
+    {
+      "id": "sphere-red",
+      "prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller red sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "expected": "local",
+      "colors": {
+        "sphere": "red"
+      },
+      "purpose": "Only the sphere changes hue."
+    },
+    {
+      "id": "both-violet-yellow",
+      "prompt": "Make a studio still life: a large upright violet ring stands on a pale gray floor. Put a smaller yellow sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "expected": "local",
+      "colors": {
+        "ring": "violet",
+        "sphere": "yellow"
+      },
+      "purpose": "Independently bind two new colors."
+    },
+    {
+      "id": "reworded",
+      "prompt": "Create a studio still life with a large upright green ring on a pale gray floor. Place a smaller cobalt-blue sphere in front of the ring and to its right. Use a slightly angled view to show the hole, a soft shadow and a cool background.",
+      "expected": "local",
+      "colors": {
+        "ring": "green"
+      },
+      "purpose": "Same visible request in fresh wording; an abstention is a recorded limitation."
+    },
+    {
+      "id": "ambiguous",
+      "prompt": "Make a studio still life: a large upright green or violet ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "expected": "defer",
+      "colors": {},
+      "purpose": "Two unresolved alternatives for the same ring material."
+    },
+    {
+      "id": "layout",
+      "prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its left. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "expected": "defer",
+      "colors": {},
+      "purpose": "A new position changes the learned spatial contract."
+    }
+  ],
+  "thresholds": {
+    "dimensions": [
+      1024,
+      768
+    ],
+    "min_distinct_rgb": 64,
+    "min_ring_fraction": 0.02,
+    "min_sphere_fraction": 0.003,
+    "min_center_separation_fraction": 0.08,
+    "baseline_hue_masks": {
+      "ring": "r-g>=15 and g-b>=12 and r-b>=45",
+      "sphere": "b-r>=40 and b-g>=18"
+    },
+    "variant_hues": {
+      "green": "g-r>=18 and g-b>=15",
+      "red": "r-g>=32 and r-b>=32",
+      "violet": "b-g>=20 and r-g>=15",
+      "yellow": "r-b>=30 and g-b>=25"
+    },
+    "target_hue_fraction": 0.75,
+    "changed_target_fraction": 0.8,
+    "max_channel_change_cutoff": 12,
+    "min_unchanged_other_object_fraction": 0.995,
+    "other_object_channel_tolerance": 2,
+    "min_unchanged_background_fraction": 0.995,
+    "background_border_px": 4,
+    "repeat_max_channel_difference": 0
+  },
+  "availability": "Validate actual artifacts against the frozen cold image. The previous lighthouse render is historical context; it is outside the studio's admitted layout.",
+  "scope": "Per-case routing, native positions and isolated renderer evidence are separate from pixel semantics. RGB masks are surrogates for recoloring visible objects in this fixed view. Aesthetics, realism and arbitrary scene generation require other evaluations."
+}

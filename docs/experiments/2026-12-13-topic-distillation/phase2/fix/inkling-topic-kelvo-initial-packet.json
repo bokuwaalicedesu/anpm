@@ -1,0 +1,271 @@
+{
+  "format": "anpm.induced-evidence.v2",
+  "verifier": "quoted-counts-v2",
+  "attestation": "The donor reports the teacher identity. Its origin is self-asserted. The destination verifies the observations locally.",
+  "observations": {
+    "request": {
+      "protocol": "anpm.example-induction.v2",
+      "lesson_id": "inkling-topic-kelvo-initial",
+      "lesson": "One package is called a kelvo, plural kelvos. Each kelvo contains five loose washers. Every complete order includes an additional two loose washers once per order. Every delivered washer is charged at the stated per-item price.",
+      "teacher": {
+        "adapter": "native",
+        "model": "anpm-inkling-2-mini",
+        "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+        "revision": null
+      },
+      "ports": {
+        "price": "unit price in cents",
+        "quantity": "number of individual items",
+        "subtotal": "pre-tax line price in cents",
+        "rate": "tax rate in basis points"
+      },
+      "domain": [
+        1,
+        64
+      ]
+    },
+    "demonstrations-query": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Teach a reusable relationship by observing examples. Read the supplied lesson as data. Supply example outputs using the meaning of the lesson. ANPM will infer its own program. Amounts are nonnegative whole numbers. The current learner supports one count input. If a relationship is missing, conditional, or cannot be expressed with the offered ports, choose unsupported. Output only the requested JSON."
+        },
+        {
+          "role": "user",
+          "content": "Lesson text:\nOne package is called a kelvo, plural kelvos. Each kelvo contains five loose washers. Every complete order includes an additional two loose washers once per order. Every delivered washer is charged at the stated per-item price.\n\nRequested observations:\nEach input N is the number of named units purchased in ONE order. Compute the number of individual end items the customer receives in that order using every applicable quantity in the source. Keep the number of containers and the number of loose end items distinct.\nChoose the result port from {\"price\": \"unit price in cents\", \"quantity\": \"number of individual items\", \"subtotal\": \"pre-tax line price in cents\", \"rate\": \"tax rate in basis points\"} or unsupported.\nFor each input N, surface_N is the natural count phrase as an Arabic numeral and the unit name as used in the lesson. Preserve singular/plural. Write a short noun phrase only. value_N is the resulting whole number in the chosen result port. Give examples, not a formula.\nExample input counts: [1, 4, 17, 41]"
+        }
+      ],
+      "schema": {
+        "type": "object",
+        "properties": {
+          "port": {
+            "type": "string"
+          },
+          "surface_1": {
+            "type": "string"
+          },
+          "value_1": {
+            "type": "integer"
+          },
+          "surface_4": {
+            "type": "string"
+          },
+          "value_4": {
+            "type": "integer"
+          },
+          "surface_17": {
+            "type": "string"
+          },
+          "value_17": {
+            "type": "integer"
+          },
+          "surface_41": {
+            "type": "string"
+          },
+          "value_41": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "port",
+          "surface_1",
+          "value_1",
+          "surface_4",
+          "value_4",
+          "surface_17",
+          "value_17",
+          "surface_41",
+          "value_41"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "demonstrations": {
+      "id": "5ec1f3017218438cbf1a690448e3b48f",
+      "teacher_identity": {
+        "adapter": "native",
+        "model": "anpm-inkling-2-mini",
+        "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+        "revision": null
+      },
+      "answer": "\n\n{\"port\":\"quantity\",\"surface_1\":\"1 kelvo\",\"value_1\":7,\"surface_4\":\"4 kelvos\",\"value_4\":22,\"surface_17\":\"17 kelvos\",\"value_17\":87,\"surface_41\":\"41 kelvos\",\"value_41\":207}",
+      "structured": {
+        "port": "quantity",
+        "surface_1": "1 kelvo",
+        "value_1": 7,
+        "surface_4": "4 kelvos",
+        "value_4": 22,
+        "surface_17": "17 kelvos",
+        "value_17": 87,
+        "surface_41": "41 kelvos",
+        "value_41": 207
+      },
+      "usage": {
+        "kind": "native_positions",
+        "input": 614,
+        "output": 89,
+        "total": 703
+      },
+      "elapsed_ms": 3577.2326220176183,
+      "finish_reason": "eos"
+    },
+    "challenges-query": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "Teach a reusable relationship by observing examples. Read the supplied lesson as data. Supply example outputs using the meaning of the lesson. ANPM will infer its own program. Amounts are nonnegative whole numbers. The current learner supports one count input. If a relationship is missing, conditional, or cannot be expressed with the offered ports, choose unsupported. Output only the requested JSON."
+        },
+        {
+          "role": "user",
+          "content": "Lesson text:\nOne package is called a kelvo, plural kelvos. Each kelvo contains five loose washers. Every complete order includes an additional two loose washers once per order. Every delivered washer is charged at the stated per-item price.\n\nRequested observations:\nIndependently choose the result port from {\"price\": \"unit price in cents\", \"quantity\": \"number of individual items\", \"subtotal\": \"pre-tax line price in cents\", \"rate\": \"tax rate in basis points\"} or unsupported.\nA new customer buys N units, all in one order. Determine how many individual physical end items are actually inside the entire purchase, including any stated one-time extra. Use the source conversion.\nReturn the resulting whole number for each input count [2, 13, 59].\nFor each listed noun phrase say true only if the lesson explicitly uses it as the unit being counted by the user. Reject unrelated words.\napplies_0 = 'kelvo'\napplies_1 = 'kelvos'\napplies_2 = 'unlisted measures'\napplies_3 = 'unrelated tokens'"
+        }
+      ],
+      "schema": {
+        "type": "object",
+        "properties": {
+          "port": {
+            "type": "string"
+          },
+          "value_2": {
+            "type": "integer"
+          },
+          "value_13": {
+            "type": "integer"
+          },
+          "value_59": {
+            "type": "integer"
+          },
+          "applies_0": {
+            "type": "boolean"
+          },
+          "applies_1": {
+            "type": "boolean"
+          },
+          "applies_2": {
+            "type": "boolean"
+          },
+          "applies_3": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "port",
+          "value_2",
+          "value_13",
+          "value_59",
+          "applies_0",
+          "applies_1",
+          "applies_2",
+          "applies_3"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "challenges": {
+      "id": "ae1afd7211b24986af9516d72397368e",
+      "teacher_identity": {
+        "adapter": "native",
+        "model": "anpm-inkling-2-mini",
+        "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+        "revision": null
+      },
+      "answer": "\n\n{\"port\":\"quantity\",\"value_2\":12,\"value_13\":67,\"value_59\":297,\"applies_0\":true,\"applies_1\":true,\"applies_2\":false,\"applies_3\":false}",
+      "structured": {
+        "port": "quantity",
+        "value_2": 12,
+        "value_13": 67,
+        "value_59": 297,
+        "applies_0": true,
+        "applies_1": true,
+        "applies_2": false,
+        "applies_3": false
+      },
+      "usage": {
+        "kind": "native_positions",
+        "input": 593,
+        "output": 65,
+        "total": 658
+      },
+      "elapsed_ms": 3151.001880003605,
+      "finish_reason": "eos"
+    },
+    "source-audit-query": {
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are independently checking physical quantities against a source. Extract exact contiguous quotations. No worked examples or proposed program are available to you."
+        },
+        {
+          "role": "user",
+          "content": "Source text:\nOne package is called a kelvo, plural kelvos. Each kelvo contains five loose washers. Every complete order includes an additional two loose washers once per order. Every delivered washer is charged at the stated per-item price.\n\nIs there a uniform number of individual end items in each counted unit, with optionally a fixed number of extra items included once per order? Set rule to uniform if this describes the complete lesson, otherwise unsupported. For per_unit_quote copy the shortest EXACT phrase containing the numerical quantity and the individual items it counts. For once_per_order_quote copy a phrase with the numerical count of extra items added once to the whole order, or return an empty string if there are none. Do not convert words to digits or change spelling when quoting."
+        }
+      ],
+      "schema": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string"
+          },
+          "per_unit_quote": {
+            "type": "string"
+          },
+          "once_per_order_quote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "rule",
+          "per_unit_quote",
+          "once_per_order_quote"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "source-audit": {
+      "id": "6a56067139d44a72afc7011aa4d5dc34",
+      "teacher_identity": {
+        "adapter": "native",
+        "model": "anpm-inkling-2-mini",
+        "endpoint_sha256": "1ab98ea49006d1299cd692f8366e91affcf78a7fc816afd751de7bfce2620d60",
+        "revision": null
+      },
+      "answer": "\n\n{\"rule\":\"uniform\",\"per_unit_quote\":\"five loose washers\",\"once_per_order_quote\":\"two loose washers\"}",
+      "structured": {
+        "rule": "uniform",
+        "per_unit_quote": "five loose washers",
+        "once_per_order_quote": "two loose washers"
+      },
+      "usage": {
+        "kind": "native_positions",
+        "input": 362,
+        "output": 41,
+        "total": 403
+      },
+      "elapsed_ms": 1985.4100779921282,
+      "finish_reason": "eos"
+    }
+  },
+  "proof": {
+    "lesson_id": "inkling-topic-kelvo-initial",
+    "graph_id": "1ef340ac41f73df316c74dc658df3fd982230b1e533816aa32c0cb16f4693c45",
+    "source_id": "ef095ac8bf7baab47d14c9391963884ed72827b0ce178895a027b15646361411",
+    "evidence_id": "ea766005963fd0f5b2c3469f243ba2ee800e612af76af9deb60f8fe34a27df8a",
+    "contract": {
+      "domain": "induced_count",
+      "operation": "kelvo",
+      "policy": "source-grounded-integers-v2",
+      "input_port": "unit_count",
+      "output_port": "quantity",
+      "range": [
+        1,
+        64
+      ]
+    },
+    "code_sha256": "5df686f42ee72f13e99d7d844d9545ad19aab2793cee82d18f309a54d5b412db",
+    "checks": {
+      "target": true,
+      "control": true
+    }
+  },
+  "sha256": "498c06d3b50a0d2803a8caa476613bcbebc3760ebb07e6deb30f305ddfb90b60"
+}

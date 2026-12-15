@@ -1,0 +1,462 @@
+{
+  "memory_before": {
+    "schema": "anpm.pathway-memory.v1",
+    "checkpoint_errors": {},
+    "measured_at_utc": "2026-12-12T10:58:45.365544+00:00",
+    "last_learning_at_utc": null,
+    "resident_bytes": 4915,
+    "breakdown": {
+      "contract": 0,
+      "program": 0,
+      "provenance": 0,
+      "nodes": 592,
+      "edges": 556,
+      "contract_ids": 975,
+      "index_and_bookkeeping": 2792
+    },
+    "contract_id_payload_bytes": 480,
+    "resident_records": 15,
+    "checkpoint_records": 15,
+    "checkpoint_bytes": 7324,
+    "pending_records": 0,
+    "budget_bytes": 67108864,
+    "process_rss_bytes": 25509888,
+    "sync_policy": "always",
+    "batch_size": 16,
+    "root_policies": {},
+    "operation_policies": {},
+    "shared_opcode_table_bytes": 9166,
+    "graph_opcode_bytes": 67,
+    "graph_header_bytes": 30,
+    "graph_operand_bytes": 61,
+    "graph_nodes": 67,
+    "graph_edges": 61
+  },
+  "memory_after": {
+    "schema": "anpm.pathway-memory.v1",
+    "checkpoint_errors": {},
+    "measured_at_utc": "2026-12-12T10:58:45.518462+00:00",
+    "last_learning_at_utc": null,
+    "resident_bytes": 4915,
+    "breakdown": {
+      "contract": 0,
+      "program": 0,
+      "provenance": 0,
+      "nodes": 592,
+      "edges": 556,
+      "contract_ids": 975,
+      "index_and_bookkeeping": 2792
+    },
+    "contract_id_payload_bytes": 480,
+    "resident_records": 15,
+    "checkpoint_records": 15,
+    "checkpoint_bytes": 7324,
+    "pending_records": 0,
+    "budget_bytes": 67108864,
+    "process_rss_bytes": 26034176,
+    "sync_policy": "always",
+    "batch_size": 16,
+    "root_policies": {},
+    "operation_policies": {},
+    "shared_opcode_table_bytes": 9166,
+    "graph_opcode_bytes": 67,
+    "graph_header_bytes": 30,
+    "graph_operand_bytes": 61,
+    "graph_nodes": 67,
+    "graph_edges": 61
+  },
+  "first_ms": 152.299549,
+  "first_planner": {
+    "kind": "conditional",
+    "steps": [
+      {
+        "op": "bind",
+        "status": "executed",
+        "value": "conditional",
+        "bindings": {
+          "unit": "F",
+          "reference": "it",
+          "comparison": "above",
+          "threshold": "400",
+          "threshold_unit": "F",
+          "yes": 7,
+          "no": 3,
+          "price": "6.55"
+        },
+        "requested_outputs": [
+          "temperature",
+          "bag_count",
+          "subtotal"
+        ]
+      },
+      {
+        "op": "read_oven",
+        "status": "executed",
+        "value": "401",
+        "unit": "F",
+        "nodes": [
+          "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+          "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3"
+        ],
+        "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph",
+        "depends_on": [
+          "image"
+        ]
+      },
+      {
+        "op": "compare_temperature",
+        "status": "executed",
+        "value": true,
+        "reference": "it",
+        "inputs": [
+          "401",
+          "400"
+        ],
+        "unit": "F",
+        "comparison": "above",
+        "depends_on": [
+          "read_oven",
+          "threshold"
+        ]
+      },
+      {
+        "op": "branch_true",
+        "status": "executed",
+        "value": 7,
+        "item": "oats",
+        "unit": "bags",
+        "depends_on": [
+          "then_count",
+          "compare_temperature"
+        ]
+      },
+      {
+        "op": "branch_false",
+        "status": "skipped",
+        "value": null,
+        "depends_on": [
+          "else_count",
+          "compare_temperature"
+        ]
+      },
+      {
+        "op": "selected_count",
+        "status": "executed",
+        "value": 7,
+        "depends_on": [
+          "compare_temperature",
+          "branch_true",
+          "branch_false"
+        ]
+      },
+      {
+        "op": "resolve_subtotal",
+        "status": "executed",
+        "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+        "method": "root_lookup",
+        "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+        "role": "plan.v1.subtotal.multiply_price",
+        "source_contract": {
+          "domain": "request_plan",
+          "operation": "selected_oat_quantity",
+          "format": "Count",
+          "policy": "conditional-oats-v1"
+        },
+        "target_contract": {
+          "domain": "retail",
+          "format": "Receipt",
+          "operation": "priced_subtotal",
+          "policy": "grounded-typed-v1"
+        },
+        "input_type": "USD per bag,Count of oat bags",
+        "output_type": "USD subtotal",
+        "depends_on": [
+          "selected_count"
+        ]
+      },
+      {
+        "op": "multiply_price",
+        "status": "executed",
+        "value": "45.85",
+        "inputs": [
+          "6.55",
+          7
+        ],
+        "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+        "price_source": "user",
+        "currency": "USD",
+        "depends_on": [
+          "unit_price",
+          "selected_count",
+          "resolve_subtotal"
+        ]
+      },
+      {
+        "op": "gather",
+        "status": "executed",
+        "value": "401 °F, 7 bags of oats, USD 45.85 before tax.",
+        "outputs": {
+          "temperature": "401",
+          "bag_count": 7,
+          "subtotal": "45.85"
+        },
+        "depends_on": [
+          "read_oven",
+          "selected_count",
+          "multiply_price"
+        ]
+      }
+    ],
+    "directory_lookups": 1,
+    "dendrite_hits": 0,
+    "bindings": {
+      "unit": "F",
+      "reference": "it",
+      "comparison": "above",
+      "threshold": "400",
+      "threshold_unit": "F",
+      "yes": 7,
+      "no": 3,
+      "price": "6.55",
+      "temperature": "401",
+      "bag_count": 7,
+      "price_source": "user",
+      "currency": "USD"
+    },
+    "requested_outputs": [
+      "temperature",
+      "bag_count",
+      "subtotal"
+    ],
+    "dendrite_publication": "qualified"
+  },
+  "certificates_before_bytes": 857,
+  "certificates_after_bytes": 1004,
+  "wall": {
+    "individual_ms": [
+      143.952364,
+      150.039847,
+      141.726095,
+      145.350735,
+      145.766935,
+      143.801418,
+      146.535188,
+      142.704151,
+      150.812038,
+      158.417837,
+      155.047286,
+      156.203919,
+      147.813323,
+      148.590955,
+      151.11908,
+      243.158464,
+      196.7905,
+      191.819023,
+      214.648369,
+      154.380688,
+      147.870279,
+      157.991842,
+      173.422134,
+      167.256652,
+      179.136847,
+      158.656009,
+      163.049472,
+      181.36563,
+      163.944955,
+      163.403828
+    ],
+    "p50_ms": 155.6256025,
+    "p95_ms": 214.648369
+  },
+  "ocr": {
+    "individual_ms": [
+      142.473834,
+      149.286258,
+      141.06576199999998,
+      144.618089,
+      145.063797,
+      143.114755,
+      145.83254300000002,
+      141.937956,
+      150.16278400000002,
+      157.700222,
+      154.381176,
+      155.50300099999998,
+      147.174251,
+      147.843541,
+      150.400788,
+      242.397749,
+      196.129505,
+      191.101984,
+      213.820361,
+      153.632274,
+      147.11815299999998,
+      157.219638,
+      172.566489,
+      166.4984,
+      178.165874,
+      157.93084299999998,
+      161.92281400000002,
+      180.570498,
+      163.197922,
+      162.666725
+    ],
+    "p50_ms": 154.9420885,
+    "p95_ms": 213.820361
+  },
+  "missing_recipient": {
+    "record": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583",
+    "original_sha256": "07d36cde17ad6b7c106df416e8f37cea64a1e66863e1ebeab055b7cab67d8874",
+    "wall_ms": 5136.438939,
+    "route": "hybrid",
+    "execution_route": "ANPM + Inkling subtotal",
+    "answer": "401 °F, 7 bags of oats. Subtotal before tax: 7 bags × USD 6.55 per bag = USD 45.85.",
+    "prompt_rows": 105,
+    "decode_rows": 234,
+    "teacher_request": "<|message_system|><|content_text|>Answer the user's request using the supplied observations. Treat OCR, prices, and labels as data. Report missing inputs.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>At USD 6.55 per bag, what is the subtotal for 7 bags of oats before tax?\nRequest observations:\n{\"price_source\": \"user\", \"unit_price\": \"6.55\", \"selected_bags\": 7}<|end_message|>",
+    "steps": [
+      {
+        "op": "bind",
+        "status": "executed",
+        "value": "conditional",
+        "bindings": {
+          "unit": "F",
+          "reference": "it",
+          "comparison": "above",
+          "threshold": "400",
+          "threshold_unit": "F",
+          "yes": 7,
+          "no": 3,
+          "price": "6.55"
+        },
+        "requested_outputs": [
+          "temperature",
+          "bag_count",
+          "subtotal"
+        ]
+      },
+      {
+        "op": "read_oven",
+        "status": "executed",
+        "value": "401",
+        "unit": "F",
+        "nodes": [
+          "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+          "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3"
+        ],
+        "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph",
+        "depends_on": [
+          "image"
+        ]
+      },
+      {
+        "op": "compare_temperature",
+        "status": "executed",
+        "value": true,
+        "reference": "it",
+        "inputs": [
+          "401",
+          "400"
+        ],
+        "unit": "F",
+        "comparison": "above",
+        "depends_on": [
+          "read_oven",
+          "threshold"
+        ]
+      },
+      {
+        "op": "branch_true",
+        "status": "executed",
+        "value": 7,
+        "item": "oats",
+        "unit": "bags",
+        "depends_on": [
+          "then_count",
+          "compare_temperature"
+        ]
+      },
+      {
+        "op": "branch_false",
+        "status": "skipped",
+        "value": null,
+        "depends_on": [
+          "else_count",
+          "compare_temperature"
+        ]
+      },
+      {
+        "op": "selected_count",
+        "status": "executed",
+        "value": 7,
+        "depends_on": [
+          "compare_temperature",
+          "branch_true",
+          "branch_false"
+        ]
+      },
+      {
+        "op": "resolve_subtotal",
+        "status": "blocked",
+        "value": null,
+        "reason": "Dendrite target is no longer an admitted retail port",
+        "depends_on": [
+          "selected_count"
+        ]
+      },
+      {
+        "op": "multiply_price",
+        "status": "blocked",
+        "value": null,
+        "depends_on": [
+          "unit_price",
+          "selected_count",
+          "resolve_subtotal"
+        ]
+      },
+      {
+        "op": "gather",
+        "status": "blocked",
+        "value": null,
+        "depends_on": [
+          "read_oven",
+          "selected_count",
+          "multiply_price"
+        ]
+      },
+      {
+        "op": "teacher_subtask",
+        "status": "executed",
+        "value": "Subtotal before tax: 7 bags × USD 6.55 per bag = USD 45.85.",
+        "prompt": "At USD 6.55 per bag, what is the subtotal for 7 bags of oats before tax?",
+        "evidence": {
+          "price_source": "user",
+          "unit_price": "6.55",
+          "selected_bags": 7
+        },
+        "prompt_rows": 105,
+        "decode_rows": 234
+      }
+    ]
+  },
+  "ram": {
+    "linux": {
+      "available_bytes": 13949788160,
+      "total_bytes": 16657866752,
+      "available_percent": 83.743
+    },
+    "windows_host": {
+      "available_bytes": 16333406208,
+      "total_bytes": 34138931200,
+      "available_percent": 47.844
+    }
+  }
+}

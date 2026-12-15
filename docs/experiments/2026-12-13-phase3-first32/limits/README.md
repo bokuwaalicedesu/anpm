@@ -1,0 +1,17 @@
+# Why the router called 15 ordinary requests oversized
+
+The desktop accepted prompts up to 4,096 characters. A later check in the calendar classifier returned early after 512 characters, before normalizing or classifying the request. A second length check in calendar argument binding used the same 512-character threshold. The parser for calendar questions with an implicit output format also stopped at 480 characters. The Phase 3 exporter bounds an entire prompt to 2,500 UTF-8 bytes, so the desktop could receive the full source text while this classifier still rejected it on length.
+
+The live request validator, task observer and live calendar router now share the desktop limit. The live classifier normalizes and evaluates the entire eligible input. The frozen calendar experiment retains its original 512-character boundary for historical reproduction. The calendar binder still checks units, reference words, conflicting time zones, unsupported instructions and quotation. A source passage that mentions a date does not by itself authorize a calendar answer.
+
+Before the fix nine new test assertions failed. Those assertions now pass, including an operative date reference at character 4,096, a second time zone after character 800, a conflicting relative day, and a translation instruction. [Failing run](router-before.txt) · [Passing run](router-after.txt)
+
+We reran the original 32 inputs on the same pre-training store with Inkling disconnected. Fifteen originally returned “Empty or oversized request”. After the fix zero returned that reason. All fifteen reached recognition and deferred for a semantic reason. For example, the Jane Austen passage requests a source-grounded question and answer, which the stored calendar procedures cannot supply. There were zero new answers attributable to relaxing the gate. [Original desktop routes](../evaluation/before-originals.json) · [Revised desktop routes](../evaluation/patched-before-originals.json)
+
+Character counts here measure the input presented to ANPM. Inkling separately tokenizes system instructions, conversation history and the prompt into a fixed-size context, then uses the remaining positions for generation. The study keeps changes to that output policy and their teacher receipts separate from the router change.
+
+## Letting the teacher finish
+
+The normal native text path now tokenizes the fully templated conversation and requests the space left in the actual serving slot, reserving eight boundary positions. An explicit token ceiling takes precedence. Structured verifiers keep their own bounds. If automatic generation uses the entire allowance and returns no visible text, it can issue one more request with a whitespace-only assistant continuation. The original prompt, scope and factual input are the same. Each attempt has its own native ID, answer status and measured cost.
+
+Six prompts reached the initial 1,024-token cap. Four finished at EOS when offered 3,679–3,825 positions. The home-price statistics question and the programming request in row 27 filled their 3,782- and 3,852-position allowances without showing an answer. Both then finished using the visible continuation. This establishes completion of the six recovered outputs. Their factual correctness and eligibility for ANPM still require independent checks. [All six fitted attempts](../recovery) · [Final two visible completions](../visible) · [Native cost audit](../teaching-totals.json) · [Regression runs](regression.txt)

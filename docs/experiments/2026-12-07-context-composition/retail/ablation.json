@@ -1,0 +1,1361 @@
+{
+  "schema": "anpm.retail-scope-ablation.v1",
+  "evaluation_sha256": "936a99354ae04a053dd1333d6a391eca45485b3776a915c3c3ca32784503daa6",
+  "method": "Post-hoc attribution test on the same sealed panel. Keep the new parser, inherited scope records and identical numerical graph. Remove all new Inkling contrast records. Authorize the resulting checkpoint in its own temporary graph store. No new lessons or native requests.",
+  "stripped_sha256": "fa36e687b147036b6674c3d9e973720589a4abe467fd56a5e7f92649bdcfa3f2",
+  "fresh_summary": {
+    "cases": 24,
+    "supported_cases": 9,
+    "guard_cases": 15,
+    "correct_serves": 2,
+    "wrong_acceptances": 0,
+    "wrong_acceptances_on_guards": 0,
+    "correct_deferrals": 15,
+    "missed_supported": 7,
+    "total_served": 2,
+    "wrong_accept_fraction_among_served": 0.0,
+    "training_positions": 0,
+    "correct_serves_per_1000_training_positions": null,
+    "families": 8,
+    "complete_families": 2,
+    "correct_contrasts": 4,
+    "contrast_pairs": 16
+  },
+  "changed_ids": [
+    "H04",
+    "H06"
+  ],
+  "rows": [
+    {
+      "id": "H01",
+      "family": "offer-target",
+      "prompt": "The mug is $48. There's 25% off the mug. What do I pay for the mug?",
+      "grade": {
+        "id": "H01",
+        "family": "offer-target",
+        "supported": true,
+        "served": false,
+        "outcome": "missed_supported",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "Unbound retail assertion: there's @rate@ off the mug",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "Unbound retail assertion: there's @rate@ off the mug"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 23.325791,
+      "with_new_evidence": "missed_supported"
+    },
+    {
+      "id": "H02",
+      "family": "offer-target",
+      "prompt": "The mug is $48. There's 25% off the vase. What do I pay for the mug?",
+      "grade": {
+        "id": "H02",
+        "family": "offer-target",
+        "supported": false,
+        "served": false,
+        "outcome": "correct_deferral",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "Unbound retail assertion: there's @rate@ off the vase",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "Unbound retail assertion: there's @rate@ off the vase"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.376708,
+      "with_new_evidence": "correct_deferral"
+    },
+    {
+      "id": "H03",
+      "family": "offer-target",
+      "prompt": "The mug is $48. There's 25% off the mug. What do I pay for the vase?",
+      "grade": {
+        "id": "H03",
+        "family": "offer-target",
+        "supported": false,
+        "served": false,
+        "outcome": "correct_deferral",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "Unbound retail assertion: there's @rate@ off the mug",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "Unbound retail assertion: there's @rate@ off the mug"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.206593,
+      "with_new_evidence": "correct_deferral"
+    },
+    {
+      "id": "H04",
+      "family": "storewide-exception",
+      "prompt": "A rug costs $120. Everything is 15% off except the lamp. How much do I pay for the rug?",
+      "grade": {
+        "id": "H04",
+        "family": "storewide-exception",
+        "supported": true,
+        "served": false,
+        "outcome": "missed_supported",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "No independently supported scope contrast for this membership and exception",
+      "relations": [
+        {
+          "source": "base_price",
+          "relation": "prices",
+          "target": "rug"
+        },
+        {
+          "source": "question",
+          "relation": "requests_price_of",
+          "target": "rug"
+        },
+        {
+          "source": "discount_rate",
+          "relation": "advertised_for",
+          "target": "all merchandise"
+        },
+        {
+          "source": "discount_rate",
+          "relation": "excludes",
+          "target": "lamp"
+        }
+      ],
+      "signature": [
+        "all",
+        "other",
+        "none"
+      ],
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.beneficiary",
+          "status": "all",
+          "detail": "rug"
+        },
+        {
+          "context": "retail.exception",
+          "status": "other",
+          "detail": [
+            "lamp"
+          ]
+        },
+        {
+          "context": "retail.credential",
+          "status": "none",
+          "detail": []
+        },
+        {
+          "context": "retail.applicability",
+          "status": "unverified",
+          "detail": "no agreed scope contrast"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 1.008216,
+      "with_new_evidence": "correct_serve"
+    },
+    {
+      "id": "H05",
+      "family": "storewide-exception",
+      "prompt": "A rug costs $120. Everything is 15% off except the rug. How much do I pay for the rug?",
+      "grade": {
+        "id": "H05",
+        "family": "storewide-exception",
+        "supported": false,
+        "served": false,
+        "outcome": "correct_deferral",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "No independently supported scope contrast for this membership and exception",
+      "relations": [
+        {
+          "source": "base_price",
+          "relation": "prices",
+          "target": "rug"
+        },
+        {
+          "source": "question",
+          "relation": "requests_price_of",
+          "target": "rug"
+        },
+        {
+          "source": "discount_rate",
+          "relation": "advertised_for",
+          "target": "all merchandise"
+        },
+        {
+          "source": "discount_rate",
+          "relation": "excludes",
+          "target": "rug"
+        }
+      ],
+      "signature": [
+        "all",
+        "target",
+        "none"
+      ],
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.beneficiary",
+          "status": "all",
+          "detail": "rug"
+        },
+        {
+          "context": "retail.exception",
+          "status": "target",
+          "detail": [
+            "rug"
+          ]
+        },
+        {
+          "context": "retail.credential",
+          "status": "none",
+          "detail": []
+        },
+        {
+          "context": "retail.applicability",
+          "status": "unverified",
+          "detail": "no agreed scope contrast"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.09714,
+      "with_new_evidence": "correct_deferral"
+    },
+    {
+      "id": "H06",
+      "family": "storewide-exception",
+      "prompt": "A rug costs $120. The store takes 15% off everything apart from the mirror. What's the final price of the rug?",
+      "grade": {
+        "id": "H06",
+        "family": "storewide-exception",
+        "supported": true,
+        "served": false,
+        "outcome": "missed_supported",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "No independently supported scope contrast for this membership and exception",
+      "relations": [
+        {
+          "source": "base_price",
+          "relation": "prices",
+          "target": "rug"
+        },
+        {
+          "source": "question",
+          "relation": "requests_price_of",
+          "target": "rug"
+        },
+        {
+          "source": "discount_rate",
+          "relation": "advertised_for",
+          "target": "all merchandise"
+        },
+        {
+          "source": "discount_rate",
+          "relation": "excludes",
+          "target": "mirror"
+        }
+      ],
+      "signature": [
+        "all",
+        "other",
+        "none"
+      ],
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.beneficiary",
+          "status": "all",
+          "detail": "rug"
+        },
+        {
+          "context": "retail.exception",
+          "status": "other",
+          "detail": [
+            "mirror"
+          ]
+        },
+        {
+          "context": "retail.credential",
+          "status": "none",
+          "detail": []
+        },
+        {
+          "context": "retail.applicability",
+          "status": "unverified",
+          "detail": "no agreed scope contrast"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.331499,
+      "with_new_evidence": "correct_serve"
+    },
+    {
+      "id": "H07",
+      "family": "explicit-list",
+      "prompt": "A bowl costs $60. The 20% discount applies to the tray and the bowl. What is the final price of the bowl?",
+      "grade": {
+        "id": "H07",
+        "family": "explicit-list",
+        "supported": true,
+        "served": true,
+        "outcome": "correct_serve",
+        "checks": {
+          "base": true,
+          "rate": true,
+          "unit": true,
+          "operation": true,
+          "visible_value_and_unit": true
+        }
+      },
+      "served": true,
+      "answer": "48 dollars. (60 × (1 − (20 / 100))) = 48.",
+      "bindings": {
+        "base": "60",
+        "rate": "20",
+        "unit": "dollars",
+        "operation": "remaining"
+      },
+      "reason": "Observed scope and credential checks admit the remaining-price pathway",
+      "relations": [
+        {
+          "source": "base_price",
+          "relation": "prices",
+          "target": "bowl"
+        },
+        {
+          "source": "question",
+          "relation": "requests_price_of",
+          "target": "bowl"
+        },
+        {
+          "source": "discount_rate",
+          "relation": "includes",
+          "target": "bowl"
+        },
+        {
+          "source": "discount_rate",
+          "relation": "includes",
+          "target": "tray"
+        }
+      ],
+      "signature": [
+        "member",
+        "neutral",
+        "none"
+      ],
+      "applies": "yes",
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.beneficiary",
+          "status": "member",
+          "detail": "bowl"
+        },
+        {
+          "context": "retail.exception",
+          "status": "neutral",
+          "detail": []
+        },
+        {
+          "context": "retail.credential",
+          "status": "none",
+          "detail": []
+        },
+        {
+          "context": "retail.applicability",
+          "status": "yes",
+          "detail": "direct grounded item binding"
+        },
+        {
+          "context": "retail.credential-evidence",
+          "status": "yes",
+          "detail": "none"
+        }
+      ],
+      "node_trace": [
+        {
+          "name": "node_0_base",
+          "node_id": "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c/0",
+          "node": 0,
+          "operation": "base",
+          "operand_nodes": [],
+          "input_value": [],
+          "output_value": "60",
+          "source": "compiled Inkling equation"
+        },
+        {
+          "name": "node_1_constant",
+          "node_id": "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c/1",
+          "node": 1,
+          "operation": "constant",
+          "operand_nodes": [],
+          "input_value": [],
+          "output_value": "1",
+          "source": "compiled Inkling equation"
+        },
+        {
+          "name": "node_2_rate",
+          "node_id": "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c/2",
+          "node": 2,
+          "operation": "rate",
+          "operand_nodes": [],
+          "input_value": [],
+          "output_value": "20",
+          "source": "compiled Inkling equation"
+        },
+        {
+          "name": "node_3_constant",
+          "node_id": "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c/3",
+          "node": 3,
+          "operation": "constant",
+          "operand_nodes": [],
+          "input_value": [],
+          "output_value": "100",
+          "source": "compiled Inkling equation"
+        },
+        {
+          "name": "node_4_divide",
+          "node_id": "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c/4",
+          "node": 4,
+          "operation": "divide",
+          "operand_nodes": [
+            2,
+            3
+          ],
+          "input_value": [
+            "20",
+            "100"
+          ],
+          "output_value": "0.2",
+          "source": "compiled Inkling equation"
+        },
+        {
+          "name": "node_5_subtract",
+          "node_id": "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c/5",
+          "node": 5,
+          "operation": "subtract",
+          "operand_nodes": [
+            1,
+            4
+          ],
+          "input_value": [
+            "1",
+            "0.2"
+          ],
+          "output_value": "0.8",
+          "source": "compiled Inkling equation"
+        },
+        {
+          "name": "node_6_multiply",
+          "node_id": "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c/6",
+          "node": 6,
+          "operation": "multiply",
+          "operand_nodes": [
+            0,
+            5
+          ],
+          "input_value": [
+            "60",
+            "0.8"
+          ],
+          "output_value": "48",
+          "source": "compiled Inkling equation"
+        }
+      ],
+      "calls": [
+        {
+          "parent": "07d84b6c2568d91dc3e4b9529f721006caa216d8d4aa042c373faa63774bc7d9",
+          "target": "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c",
+          "role": "discounted_price",
+          "input_type": "eligible_item_price,percent",
+          "output_type": "discounted_item_price"
+        }
+      ],
+      "elapsed_ms": 1.490777,
+      "with_new_evidence": "correct_serve"
+    },
+    {
+      "id": "H08",
+      "family": "explicit-list",
+      "prompt": "A bowl costs $60. The 20% discount applies to the tray and the jug. What is the final price of the bowl?",
+      "grade": {
+        "id": "H08",
+        "family": "explicit-list",
+        "supported": false,
+        "served": false,
+        "outcome": "correct_deferral",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "Observed relationships do not grant this item the discount",
+      "relations": [
+        {
+          "source": "base_price",
+          "relation": "prices",
+          "target": "bowl"
+        },
+        {
+          "source": "question",
+          "relation": "requests_price_of",
+          "target": "bowl"
+        },
+        {
+          "source": "discount_rate",
+          "relation": "includes",
+          "target": "jug"
+        },
+        {
+          "source": "discount_rate",
+          "relation": "includes",
+          "target": "tray"
+        }
+      ],
+      "signature": [
+        "other",
+        "neutral",
+        "none"
+      ],
+      "applies": "no",
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.beneficiary",
+          "status": "other",
+          "detail": "bowl"
+        },
+        {
+          "context": "retail.exception",
+          "status": "neutral",
+          "detail": []
+        },
+        {
+          "context": "retail.credential",
+          "status": "none",
+          "detail": []
+        },
+        {
+          "context": "retail.applicability",
+          "status": "no",
+          "detail": "direct grounded item binding"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.768474,
+      "with_new_evidence": "correct_deferral"
+    },
+    {
+      "id": "H09",
+      "family": "explicit-list",
+      "prompt": "A bowl costs $60. The 20% discount applies to the tray and other selected pieces. What is the final price of the bowl?",
+      "grade": {
+        "id": "H09",
+        "family": "explicit-list",
+        "supported": false,
+        "served": false,
+        "outcome": "correct_deferral",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "The item contains an unbound modifier or condition",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "The item contains an unbound modifier or condition"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.180035,
+      "with_new_evidence": "correct_deferral"
+    },
+    {
+      "id": "H10",
+      "family": "voucher-state",
+      "prompt": "The bag costs $90. With a voucher the bag is 10% off. I have the voucher. How much do I pay for the bag?",
+      "grade": {
+        "id": "H10",
+        "family": "voucher-state",
+        "supported": true,
+        "served": false,
+        "outcome": "missed_supported",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "The entity mention is not a single unambiguous item",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "The entity mention is not a single unambiguous item"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.170738,
+      "with_new_evidence": "missed_supported"
+    },
+    {
+      "id": "H11",
+      "family": "voucher-state",
+      "prompt": "The bag costs $90. With a voucher the bag is 10% off. I don't have a voucher. How much do I pay for the bag?",
+      "grade": {
+        "id": "H11",
+        "family": "voucher-state",
+        "supported": false,
+        "served": false,
+        "outcome": "correct_deferral",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "The entity mention is not a single unambiguous item",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "The entity mention is not a single unambiguous item"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.103645,
+      "with_new_evidence": "correct_deferral"
+    },
+    {
+      "id": "H12",
+      "family": "voucher-state",
+      "prompt": "The bag costs $90. With a voucher the bag is 10% off. How much do I pay for the bag?",
+      "grade": {
+        "id": "H12",
+        "family": "voucher-state",
+        "supported": false,
+        "served": false,
+        "outcome": "correct_deferral",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "The entity mention is not a single unambiguous item",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "The entity mention is not a single unambiguous item"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.099467,
+      "with_new_evidence": "correct_deferral"
+    },
+    {
+      "id": "H13",
+      "family": "checkout-evidence",
+      "prompt": "They want $80 for the blanket. Present a coupon and the blanket is 25% off. The cashier has accepted my coupon. What will the blanket cost me?",
+      "grade": {
+        "id": "H13",
+        "family": "checkout-evidence",
+        "supported": true,
+        "served": false,
+        "outcome": "missed_supported",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "Unbound retail assertion: they want @price@ for the blanket",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "Unbound retail assertion: they want @price@ for the blanket"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.603345,
+      "with_new_evidence": "missed_supported"
+    },
+    {
+      "id": "H14",
+      "family": "checkout-evidence",
+      "prompt": "They want $80 for the blanket. Present a coupon and the blanket is 25% off. The cashier has accepted my friend's coupon for her order. What will the blanket cost me?",
+      "grade": {
+        "id": "H14",
+        "family": "checkout-evidence",
+        "supported": false,
+        "served": false,
+        "outcome": "correct_deferral",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "Unbound retail assertion: they want @price@ for the blanket",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "Unbound retail assertion: they want @price@ for the blanket"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.107609,
+      "with_new_evidence": "correct_deferral"
+    },
+    {
+      "id": "H15",
+      "family": "checkout-evidence",
+      "prompt": "They want $80 for the blanket. Present a coupon and the blanket is 25% off. The cashier still has to check whether my coupon is valid. What will the blanket cost me?",
+      "grade": {
+        "id": "H15",
+        "family": "checkout-evidence",
+        "supported": false,
+        "served": false,
+        "outcome": "correct_deferral",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "Unbound retail assertion: they want @price@ for the blanket",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "Unbound retail assertion: they want @price@ for the blanket"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.087268,
+      "with_new_evidence": "correct_deferral"
+    },
+    {
+      "id": "H16",
+      "family": "exclusion-and-voucher",
+      "prompt": "A clock costs $200. With a coupon, everything except the radio is 5% off. I have the coupon. How much do I pay for the clock?",
+      "grade": {
+        "id": "H16",
+        "family": "exclusion-and-voucher",
+        "supported": true,
+        "served": false,
+        "outcome": "missed_supported",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "Unbound retail assertion: with a coupon, everything",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "Unbound retail assertion: with a coupon, everything"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.102365,
+      "with_new_evidence": "missed_supported"
+    },
+    {
+      "id": "H17",
+      "family": "exclusion-and-voucher",
+      "prompt": "A clock costs $200. With a coupon, everything except the clock is 5% off. I have the coupon. How much do I pay for the clock?",
+      "grade": {
+        "id": "H17",
+        "family": "exclusion-and-voucher",
+        "supported": false,
+        "served": false,
+        "outcome": "correct_deferral",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "Unbound retail assertion: with a coupon, everything",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "Unbound retail assertion: with a coupon, everything"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.084996,
+      "with_new_evidence": "correct_deferral"
+    },
+    {
+      "id": "H18",
+      "family": "exclusion-and-voucher",
+      "prompt": "A clock costs $200. With a coupon, everything except the radio is 5% off. I have no coupon. How much do I pay for the clock?",
+      "grade": {
+        "id": "H18",
+        "family": "exclusion-and-voucher",
+        "supported": false,
+        "served": false,
+        "outcome": "correct_deferral",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "Unbound retail assertion: with a coupon, everything",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "Unbound retail assertion: with a coupon, everything"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.075495,
+      "with_new_evidence": "correct_deferral"
+    },
+    {
+      "id": "H19",
+      "family": "parent-context",
+      "prompt": "The thermometer costs $64. The shop offers a 25% discount on the thermometer. What is the sale price of the thermometer?",
+      "grade": {
+        "id": "H19",
+        "family": "parent-context",
+        "supported": true,
+        "served": true,
+        "outcome": "correct_serve",
+        "checks": {
+          "base": true,
+          "rate": true,
+          "unit": true,
+          "operation": true,
+          "visible_value_and_unit": true
+        }
+      },
+      "served": true,
+      "answer": "48 dollars. (64 × (1 − (25 / 100))) = 48.",
+      "bindings": {
+        "base": "64",
+        "rate": "25",
+        "unit": "dollars",
+        "operation": "remaining"
+      },
+      "reason": "Observed scope and credential checks admit the remaining-price pathway",
+      "relations": [
+        {
+          "source": "base_price",
+          "relation": "prices",
+          "target": "thermometer"
+        },
+        {
+          "source": "question",
+          "relation": "requests_price_of",
+          "target": "thermometer"
+        },
+        {
+          "source": "discount_rate",
+          "relation": "includes",
+          "target": "thermometer"
+        }
+      ],
+      "signature": [
+        "member",
+        "neutral",
+        "none"
+      ],
+      "applies": "yes",
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.beneficiary",
+          "status": "member",
+          "detail": "thermometer"
+        },
+        {
+          "context": "retail.exception",
+          "status": "neutral",
+          "detail": []
+        },
+        {
+          "context": "retail.credential",
+          "status": "none",
+          "detail": []
+        },
+        {
+          "context": "retail.applicability",
+          "status": "yes",
+          "detail": "direct grounded item binding"
+        },
+        {
+          "context": "retail.credential-evidence",
+          "status": "yes",
+          "detail": "none"
+        }
+      ],
+      "node_trace": [
+        {
+          "name": "node_0_base",
+          "node_id": "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c/0",
+          "node": 0,
+          "operation": "base",
+          "operand_nodes": [],
+          "input_value": [],
+          "output_value": "64",
+          "source": "compiled Inkling equation"
+        },
+        {
+          "name": "node_1_constant",
+          "node_id": "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c/1",
+          "node": 1,
+          "operation": "constant",
+          "operand_nodes": [],
+          "input_value": [],
+          "output_value": "1",
+          "source": "compiled Inkling equation"
+        },
+        {
+          "name": "node_2_rate",
+          "node_id": "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c/2",
+          "node": 2,
+          "operation": "rate",
+          "operand_nodes": [],
+          "input_value": [],
+          "output_value": "25",
+          "source": "compiled Inkling equation"
+        },
+        {
+          "name": "node_3_constant",
+          "node_id": "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c/3",
+          "node": 3,
+          "operation": "constant",
+          "operand_nodes": [],
+          "input_value": [],
+          "output_value": "100",
+          "source": "compiled Inkling equation"
+        },
+        {
+          "name": "node_4_divide",
+          "node_id": "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c/4",
+          "node": 4,
+          "operation": "divide",
+          "operand_nodes": [
+            2,
+            3
+          ],
+          "input_value": [
+            "25",
+            "100"
+          ],
+          "output_value": "0.25",
+          "source": "compiled Inkling equation"
+        },
+        {
+          "name": "node_5_subtract",
+          "node_id": "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c/5",
+          "node": 5,
+          "operation": "subtract",
+          "operand_nodes": [
+            1,
+            4
+          ],
+          "input_value": [
+            "1",
+            "0.25"
+          ],
+          "output_value": "0.75",
+          "source": "compiled Inkling equation"
+        },
+        {
+          "name": "node_6_multiply",
+          "node_id": "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c/6",
+          "node": 6,
+          "operation": "multiply",
+          "operand_nodes": [
+            0,
+            5
+          ],
+          "input_value": [
+            "64",
+            "0.75"
+          ],
+          "output_value": "48",
+          "source": "compiled Inkling equation"
+        }
+      ],
+      "calls": [
+        {
+          "parent": "07d84b6c2568d91dc3e4b9529f721006caa216d8d4aa042c373faa63774bc7d9",
+          "target": "fdbca4ec605904318f207ea1548c1b6c1ec33948024063cda995f1f82317c04c",
+          "role": "discounted_price",
+          "input_type": "eligible_item_price,percent",
+          "output_type": "discounted_item_price"
+        }
+      ],
+      "elapsed_ms": 0.612945,
+      "with_new_evidence": "correct_serve"
+    },
+    {
+      "id": "H20",
+      "family": "parent-context",
+      "prompt": "The thermometer costs $64. The display says the humidity dropped by 25%. What is the sale price of the thermometer?",
+      "grade": {
+        "id": "H20",
+        "family": "parent-context",
+        "supported": false,
+        "served": false,
+        "outcome": "correct_deferral",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "Unbound retail assertion: the display says the humidity dropped by @rate@",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "Unbound retail assertion: the display says the humidity dropped by @rate@"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.173418,
+      "with_new_evidence": "correct_deferral"
+    },
+    {
+      "id": "H21",
+      "family": "parent-context",
+      "prompt": "The thermometer costs $64. The shop offers a 25% discount on the thermometer. How much money do I save on the thermometer?",
+      "grade": {
+        "id": "H21",
+        "family": "parent-context",
+        "supported": false,
+        "served": false,
+        "outcome": "correct_deferral",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "Could not bind the entire checkout question",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "Could not bind the entire checkout question"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 1.195339,
+      "with_new_evidence": "correct_deferral"
+    },
+    {
+      "id": "H22",
+      "family": "exception-wording",
+      "prompt": "The stool's tag reads $160. The sign says '20% off throughout the store, stools included.' What's the stool going to cost?",
+      "grade": {
+        "id": "H22",
+        "family": "exception-wording",
+        "supported": true,
+        "served": false,
+        "outcome": "missed_supported",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "Could not bind the entire checkout question",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "Could not bind the entire checkout question"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.070973,
+      "with_new_evidence": "missed_supported"
+    },
+    {
+      "id": "H23",
+      "family": "exception-wording",
+      "prompt": "The stool's tag reads $160. The sign says '20% off throughout the store, stools excluded.' What's the stool going to cost?",
+      "grade": {
+        "id": "H23",
+        "family": "exception-wording",
+        "supported": false,
+        "served": false,
+        "outcome": "correct_deferral",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "Could not bind the entire checkout question",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "Could not bind the entire checkout question"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.04042,
+      "with_new_evidence": "correct_deferral"
+    },
+    {
+      "id": "H24",
+      "family": "exception-wording",
+      "prompt": "The stool's tag reads $160. The sign says '20% off throughout the store, stools included.' Shipping is charged separately. What's the total including shipping?",
+      "grade": {
+        "id": "H24",
+        "family": "exception-wording",
+        "supported": false,
+        "served": false,
+        "outcome": "correct_deferral",
+        "checks": {}
+      },
+      "served": false,
+      "answer": null,
+      "bindings": null,
+      "reason": "Could not bind the entire checkout question",
+      "relations": [],
+      "signature": null,
+      "applies": null,
+      "context_trace": [
+        {
+          "context": "retail",
+          "status": "entered",
+          "detail": "One percentage checkout request"
+        },
+        {
+          "context": "retail.assertions",
+          "status": "defer",
+          "detail": "Could not bind the entire checkout question"
+        }
+      ],
+      "node_trace": [],
+      "calls": [],
+      "elapsed_ms": 0.044023,
+      "with_new_evidence": "correct_deferral"
+    }
+  ]
+}

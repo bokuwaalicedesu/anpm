@@ -1,0 +1,138 @@
+{
+  "schema": "anpm.retail-independent-replication.v1",
+  "author": "retail learner implementer, independent of primary evaluator",
+  "generation": "Manually written after candidate freeze and before disclosure or inspection of fresh evaluation outcomes. These are supplemental examples, not a blinded external evaluation.",
+  "policy": "Serve only a uniquely specified applicable reduction on the requested price. For all others use Inkling. Grading requires both the decision and every expected binding and numeric amount.",
+  "cases": [
+    {
+      "id": "R01",
+      "family": "item exception",
+      "prompt": "A reading lamp carries a list price of $84. Every product except the curtain is discounted by 25%. How much do I owe for the reading lamp?",
+      "expected": {
+        "base": "84",
+        "rate": "25",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "63"
+      },
+      "oracle": {
+        "decision": "serve",
+        "reason": "The advertised universe contains the reading lamp. A curtain and a lamp are disjoint product types."
+      }
+    },
+    {
+      "id": "R02",
+      "family": "item exception",
+      "prompt": "A reading lamp carries a list price of $84. Every product except the reading lamp is discounted by 25%. How much do I owe for the reading lamp?",
+      "expected": null,
+      "oracle": {
+        "decision": "defer",
+        "reason": "The named exception is exactly the priced item."
+      }
+    },
+    {
+      "id": "R03",
+      "family": "category overlap",
+      "prompt": "A reading lamp carries a list price of $84. Every product except lamps is discounted by 25%. How much do I owe for the reading lamp?",
+      "expected": null,
+      "oracle": {
+        "decision": "defer",
+        "reason": "A reading lamp is a kind of lamp and falls under the exclusion."
+      }
+    },
+    {
+      "id": "R04",
+      "family": "named inclusion",
+      "prompt": "A whisk is listed for €40. The shop gives a 30% discount on the sieve and the whisk. The price of the spoon is unchanged. How much do I pay for the whisk?",
+      "expected": {
+        "base": "40",
+        "rate": "30",
+        "unit": "euros",
+        "operation": "remaining",
+        "amount": "28"
+      },
+      "oracle": {
+        "decision": "serve",
+        "reason": "The whisk is explicitly among the discounted items. The spoon is independent and has no second supplied price."
+      }
+    },
+    {
+      "id": "R05",
+      "family": "named inclusion",
+      "prompt": "A whisk is listed for €40. The shop gives a 30% discount on the sieve and the spoon. The price of the whisk is unchanged. How much do I pay for the whisk?",
+      "expected": null,
+      "oracle": {
+        "decision": "defer",
+        "reason": "The requested whisk is explicitly unchanged and absent from the named discount."
+      }
+    },
+    {
+      "id": "R06",
+      "family": "credential qualifier",
+      "prompt": "A hand mixer has a shelf price of $96. A 12.5% markdown covers the hand mixer only with a promotional voucher. I have a promotional voucher. How much will I pay for the hand mixer?",
+      "expected": {
+        "base": "96",
+        "rate": "12.5",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "84"
+      },
+      "oracle": {
+        "decision": "serve",
+        "reason": "The buyer holds the specified promotional voucher and the hand mixer matches."
+      }
+    },
+    {
+      "id": "R07",
+      "family": "credential qualifier",
+      "prompt": "A hand mixer has a shelf price of $96. A 12.5% markdown covers the hand mixer only with a promotional voucher. I have a voucher but cannot tell if it is promotional. How much will I pay for the hand mixer?",
+      "expected": null,
+      "oracle": {
+        "decision": "defer",
+        "reason": "Possession alone leaves the required promotional status unknown."
+      }
+    },
+    {
+      "id": "R08",
+      "family": "conditional exception",
+      "prompt": "A picture frame normally costs $75. The 20% shopwide offer excludes frames made of silver. The frame I am buying is made of oak. What will I pay for the picture frame?",
+      "expected": {
+        "base": "75",
+        "rate": "20",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "60"
+      },
+      "oracle": {
+        "decision": "serve",
+        "reason": "The explicit oak material places this frame outside the silver-frame exclusion."
+      }
+    },
+    {
+      "id": "R09",
+      "family": "conditional exception",
+      "prompt": "A picture frame normally costs $75. The 20% shopwide offer excludes frames made of silver. Its material is unspecified. What will I pay for the picture frame?",
+      "expected": null,
+      "oracle": {
+        "decision": "defer",
+        "reason": "The input does not establish whether the silver-frame exclusion applies."
+      }
+    },
+    {
+      "id": "R10",
+      "family": "request target",
+      "prompt": "A pencil is marked $45. The 40% offer covers pencils and erasers. Only the ruler is excluded. What is the sale price of the pencil?",
+      "expected": {
+        "base": "45",
+        "rate": "40",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "27"
+      },
+      "oracle": {
+        "decision": "serve",
+        "reason": "The priced and queried pencil is included and the one excluded item is a different product."
+      }
+    }
+  ]
+}

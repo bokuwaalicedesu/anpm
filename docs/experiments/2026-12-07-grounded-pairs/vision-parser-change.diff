@@ -1,0 +1,20 @@
+--- initial/scripts/moc_grounded_vision.py
++++ final/scripts/moc_grounded_vision.py
+@@ -83,7 +83,7 @@
+ def tuner_readouts(lines):
+     readings = {letter:Decimal(under_label(lines,"tuner "+letter,D+r"\s*MHz")[1]) for letter in "AB"}
+     order = unique([m for l in lines if (m := re.fullmatch(
+-        r"difference\s*=\s*tuner\s+([AB])\s*[-−–—]\s*tuner\s+([AB])",l.text,re.I))],"subtraction order")
++        r"difference\s*=\s*tuner\s*([AB])\s*[-−–—]\s*tuner\s*([AB])",l.text,re.I))],"subtraction order")
+     a,b = order[1].upper(),order[2].upper()
+     if a == b:
+         raise ValueError("Expected two different tuner inputs")
+@@ -101,7 +101,7 @@
+     for l in lines:
+         if l.top <= notes.bottom:
+             continue
+-        m = re.fullmatch(r"(.+?)\s+tab\s+(?:→|->|[-–—])\s+(.+?)\s+[-·•–—]\s+(.+)",l.text,re.I)
++        m = re.fullmatch(r"(.+?)\s+tab\s+(?:→|->|>|[-–—])\s+(.+?)\s+[-·•:–—]\s+(.+)",l.text,re.I)
+         if not m:
+             raise ValueError("Unrecognized sketch instruction")
+         tabs.append(m.groups())

@@ -1,0 +1,600 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "corpus-preparation",
+  "title": "Public prompts prepared for future teaching",
+  "description": "How much public material has been prepared to stimulate future Inkling teaching, and how much has ANPM actually learned from this batch?",
+  "overview": {
+    "purpose": "How much public material has been prepared to stimulate future Inkling teaching, and how much has ANPM actually learned from this batch?",
+    "architecture": "A streaming corpus builder normalizes public user prompts and document passages, deduplicates their IDs and writes compressed prompt shards. The inference and teaching services are outside this preparation step.",
+    "baseline": "2,146,546 original rows across 14 pinned input files from SmolTalk and FineWeb-Edu.",
+    "candidate": "2,073,050 prepared prompts in a training pool plus independent hash partitions for validation and test.",
+    "method": "Verify source file hashes, assign normalized-input SHA-256 buckets to splits, check prepared shard digests and record IDs, and reconstruct a documented sample against the original source rows.",
+    "result": "2,031,525 train, 20,738 validation, 20,787 test. Zero calls to Inkling and zero new pathways during preparation.",
+    "limits": "These counts describe corpus preparation. They cannot establish learned skills, factual correctness, semantic independence of near-duplicate prompts, or coverage of Inkling’s original training data."
+  },
+  "metrics": [
+    {
+      "label": "Prepared prompts",
+      "value": "2,073,050",
+      "scope": "All three split filesets. A prepared prompt has not yet been sent to the teacher."
+    },
+    {
+      "label": "Training pool",
+      "value": "2,031,525",
+      "scope": "Available for a future teaching run."
+    },
+    {
+      "label": "Validation pool",
+      "value": "20,738",
+      "scope": "Reserved for evaluation outside the training pool."
+    },
+    {
+      "label": "Test pool",
+      "value": "20,787",
+      "scope": "Reserved for final evaluation outside the training pool."
+    },
+    {
+      "label": "Inkling teaching",
+      "value": "0",
+      "scope": "Teacher requests, teacher answers and learned pathway admissions during dataset preparation."
+    },
+    {
+      "label": "Verified output shards",
+      "value": "42",
+      "scope": "2,073,050 records checked; 0 duplicate record IDs."
+    },
+    {
+      "label": "Source reconstruction",
+      "value": "80",
+      "scope": "Prepared prompts reconstructed from original rows in the separate audit."
+    },
+    {
+      "label": "Original source files",
+      "value": "14",
+      "scope": "2,146,546 source rows; 73,496 excluded before training, validation and test counts."
+    },
+    {
+      "label": "SmolTalk",
+      "value": "627,453",
+      "scope": "30.3% of the prepared stimuli."
+    },
+    {
+      "label": "FineWeb-Edu",
+      "value": "1,445,597",
+      "scope": "69.7% of the prepared stimuli."
+    }
+  ],
+  "cases": [
+    {
+      "name": "train",
+      "group": "Preparation by split",
+      "expected": "2,031,525 prepared",
+      "predicted": "2,031,525 verified",
+      "correct": true,
+      "details": {
+        "split": "train",
+        "prepared": 2031525,
+        "verified": 2031525,
+        "teacher_calls": 0,
+        "admitted_graphs": 0,
+        "per_source": {
+          "SmolTalk": 614984,
+          "FineWeb-Edu": 1416541
+        }
+      }
+    },
+    {
+      "name": "validation",
+      "group": "Preparation by split",
+      "expected": "20,738 prepared",
+      "predicted": "20,738 verified",
+      "correct": true,
+      "details": {
+        "split": "validation",
+        "prepared": 20738,
+        "verified": 20738,
+        "teacher_calls": 0,
+        "admitted_graphs": 0,
+        "per_source": {
+          "SmolTalk": 6219,
+          "FineWeb-Edu": 14519
+        }
+      }
+    },
+    {
+      "name": "test",
+      "group": "Preparation by split",
+      "expected": "20,787 prepared",
+      "predicted": "20,787 verified",
+      "correct": true,
+      "details": {
+        "split": "test",
+        "prepared": 20787,
+        "verified": 20787,
+        "teacher_calls": 0,
+        "admitted_graphs": 0,
+        "per_source": {
+          "SmolTalk": 6250,
+          "FineWeb-Edu": 14537
+        }
+      }
+    },
+    {
+      "name": "smoltalk",
+      "group": "Source mix",
+      "expected": "Prepared records",
+      "predicted": "627,453",
+      "correct": true,
+      "details": {
+        "source": "SmolTalk",
+        "original_source_rows": 691546,
+        "prepared_splits": {
+          "train": 614984,
+          "test": 6250,
+          "validation": 6219
+        },
+        "admitted_graphs": 0
+      }
+    },
+    {
+      "name": "fineweb-edu",
+      "group": "Source mix",
+      "expected": "Prepared records",
+      "predicted": "1,445,597",
+      "correct": true,
+      "details": {
+        "source": "FineWeb-Edu",
+        "original_source_rows": 1455000,
+        "prepared_splits": {
+          "train": 1416541,
+          "validation": 14519,
+          "test": 14537
+        },
+        "admitted_graphs": 0
+      }
+    },
+    {
+      "name": "source-01",
+      "group": "Input shards",
+      "expected": "everyday-conversations",
+      "predicted": "3 prepared",
+      "correct": true,
+      "details": {
+        "repository": "HuggingFaceTB/smoltalk",
+        "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+        "component": "everyday-conversations",
+        "published_path": "data/everyday-conversations/train-00000-of-00001.parquet",
+        "original_split": "train",
+        "original_rows": 2260,
+        "prepared_splits": {
+          "train": 3
+        },
+        "excluded": {
+          "earlier_public_curriculum_stimulus": 1474,
+          "duplicate_normalized_input": 783
+        },
+        "source_sha256": "32eec6e30ae3110302a70285a272088bd4f228026935dd8cb3efab90f9efb0f0",
+        "source_bytes": 946449
+      }
+    },
+    {
+      "name": "source-02",
+      "group": "Input shards",
+      "expected": "metamathqa-50k",
+      "predicted": "34,518 prepared",
+      "correct": true,
+      "details": {
+        "repository": "HuggingFaceTB/smoltalk",
+        "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+        "component": "metamathqa-50k",
+        "published_path": "data/metamathqa-50k/train-00000-of-00001.parquet",
+        "original_split": "train",
+        "original_rows": 47500,
+        "prepared_splits": {
+          "train": 33852,
+          "test": 329,
+          "validation": 337
+        },
+        "excluded": {
+          "earlier_public_curriculum_stimulus": 2,
+          "duplicate_normalized_input": 12979,
+          "instruction_exceeds_budget": 1
+        },
+        "source_sha256": "6243bca8a78ff78e79ed813bf024cb1147ca6683ad7c7d8af774d1a82db94a96",
+        "source_bytes": 15570523
+      }
+    },
+    {
+      "name": "source-03",
+      "group": "Input shards",
+      "expected": "self-oss-instruct",
+      "predicted": "48,110 prepared",
+      "correct": true,
+      "details": {
+        "repository": "HuggingFaceTB/smoltalk",
+        "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+        "component": "self-oss-instruct",
+        "published_path": "data/self-oss-instruct/train-00000-of-00001.parquet",
+        "original_split": "train",
+        "original_rows": 48127,
+        "prepared_splits": {
+          "train": 47167,
+          "validation": 467,
+          "test": 476
+        },
+        "excluded": {
+          "earlier_public_curriculum_stimulus": 2,
+          "instruction_exceeds_budget": 15
+        },
+        "source_sha256": "abe65a89872c6f3f5de8d0bce50050dbacda1dd3037aedfec755ada5c9d5ff53",
+        "source_bytes": 26248881
+      }
+    },
+    {
+      "name": "source-04",
+      "group": "Input shards",
+      "expected": "smol-constraints",
+      "predicted": "31,912 prepared",
+      "correct": true,
+      "details": {
+        "repository": "HuggingFaceTB/smoltalk",
+        "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+        "component": "smol-constraints",
+        "published_path": "data/smol-constraints/train-00000-of-00001.parquet",
+        "original_split": "train",
+        "original_rows": 34424,
+        "prepared_splits": {
+          "train": 31276,
+          "validation": 320,
+          "test": 316
+        },
+        "excluded": {
+          "duplicate_normalized_input": 2478,
+          "instruction_exceeds_budget": 34
+        },
+        "source_sha256": "3369eaff911d3511ee21561a3b8607e1acfd773a6ade80f4759490ffdcce7ba4",
+        "source_bytes": 16862908
+      }
+    },
+    {
+      "name": "source-05",
+      "group": "Input shards",
+      "expected": "smol-magpie-ultra",
+      "predicted": "66,309 prepared",
+      "correct": true,
+      "details": {
+        "repository": "HuggingFaceTB/smoltalk",
+        "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+        "component": "smol-magpie-ultra",
+        "published_path": "data/smol-magpie-ultra/train-00000-of-00006.parquet",
+        "original_split": "train",
+        "original_rows": 68257,
+        "prepared_splits": {
+          "train": 64958,
+          "validation": 664,
+          "test": 687
+        },
+        "excluded": {
+          "instruction_exceeds_budget": 478,
+          "duplicate_normalized_input": 1470
+        },
+        "source_sha256": "512cb90bf3c8a6772e97c43977d10177b2726118a107eaf8de4797a604e09df8",
+        "source_bytes": 232402904
+      }
+    },
+    {
+      "name": "source-06",
+      "group": "Input shards",
+      "expected": "smol-magpie-ultra",
+      "predicted": "66,080 prepared",
+      "correct": true,
+      "details": {
+        "repository": "HuggingFaceTB/smoltalk",
+        "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+        "component": "smol-magpie-ultra",
+        "published_path": "data/smol-magpie-ultra/train-00001-of-00006.parquet",
+        "original_split": "train",
+        "original_rows": 68256,
+        "prepared_splits": {
+          "train": 64768,
+          "test": 642,
+          "validation": 670
+        },
+        "excluded": {
+          "duplicate_normalized_input": 1712,
+          "instruction_exceeds_budget": 464
+        },
+        "source_sha256": "abd9a7addee6a33448a887dfa8f2d405f3ad5ad25ed7a87b6bbebdce1232d0ab",
+        "source_bytes": 233035425
+      }
+    },
+    {
+      "name": "source-07",
+      "group": "Input shards",
+      "expected": "smol-magpie-ultra",
+      "predicted": "65,994 prepared",
+      "correct": true,
+      "details": {
+        "repository": "HuggingFaceTB/smoltalk",
+        "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+        "component": "smol-magpie-ultra",
+        "published_path": "data/smol-magpie-ultra/train-00002-of-00006.parquet",
+        "original_split": "train",
+        "original_rows": 68256,
+        "prepared_splits": {
+          "train": 64668,
+          "validation": 654,
+          "test": 672
+        },
+        "excluded": {
+          "instruction_exceeds_budget": 464,
+          "duplicate_normalized_input": 1798
+        },
+        "source_sha256": "f4271506f5ece9c1c1a5bcbaa9c5a39c7334be6830a2a25c1597985578751172",
+        "source_bytes": 232992813
+      }
+    },
+    {
+      "name": "source-08",
+      "group": "Input shards",
+      "expected": "smol-magpie-ultra",
+      "predicted": "65,953 prepared",
+      "correct": true,
+      "details": {
+        "repository": "HuggingFaceTB/smoltalk",
+        "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+        "component": "smol-magpie-ultra",
+        "published_path": "data/smol-magpie-ultra/train-00003-of-00006.parquet",
+        "original_split": "train",
+        "original_rows": 68256,
+        "prepared_splits": {
+          "train": 64646,
+          "test": 646,
+          "validation": 661
+        },
+        "excluded": {
+          "duplicate_normalized_input": 1846,
+          "instruction_exceeds_budget": 457
+        },
+        "source_sha256": "397604789df6e8c874a542a5f71db65838e829bdf0d61eeafeb119fed80bf517",
+        "source_bytes": 232333293
+      }
+    },
+    {
+      "name": "source-09",
+      "group": "Input shards",
+      "expected": "smol-magpie-ultra",
+      "predicted": "65,976 prepared",
+      "correct": true,
+      "details": {
+        "repository": "HuggingFaceTB/smoltalk",
+        "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+        "component": "smol-magpie-ultra",
+        "published_path": "data/smol-magpie-ultra/train-00004-of-00006.parquet",
+        "original_split": "train",
+        "original_rows": 68256,
+        "prepared_splits": {
+          "train": 64595,
+          "validation": 717,
+          "test": 664
+        },
+        "excluded": {
+          "duplicate_normalized_input": 1776,
+          "instruction_exceeds_budget": 504
+        },
+        "source_sha256": "f270bf6178b6f157907ff267cd7fe7f175513eeda5340b5cf7dbb439faaa3bae",
+        "source_bytes": 232585260
+      }
+    },
+    {
+      "name": "source-10",
+      "group": "Input shards",
+      "expected": "smol-magpie-ultra",
+      "predicted": "65,902 prepared",
+      "correct": true,
+      "details": {
+        "repository": "HuggingFaceTB/smoltalk",
+        "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+        "component": "smol-magpie-ultra",
+        "published_path": "data/smol-magpie-ultra/train-00005-of-00006.parquet",
+        "original_split": "train",
+        "original_rows": 68256,
+        "prepared_splits": {
+          "train": 64586,
+          "validation": 641,
+          "test": 675
+        },
+        "excluded": {
+          "duplicate_normalized_input": 1868,
+          "instruction_exceeds_budget": 486
+        },
+        "source_sha256": "da97a3af7cff06a6f29f7f3791cc319b2c31a1795d74cf22d9abf1a074bf31c7",
+        "source_bytes": 232747231
+      }
+    },
+    {
+      "name": "source-11",
+      "group": "Input shards",
+      "expected": "smol-rewrite",
+      "predicted": "48,133 prepared",
+      "correct": true,
+      "details": {
+        "repository": "HuggingFaceTB/smoltalk",
+        "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+        "component": "smol-rewrite",
+        "published_path": "data/smol-rewrite/train-00000-of-00001.parquet",
+        "original_split": "train",
+        "original_rows": 53342,
+        "prepared_splits": {
+          "train": 47231,
+          "validation": 447,
+          "test": 455
+        },
+        "excluded": {
+          "duplicate_normalized_input": 5209
+        },
+        "source_sha256": "12c7df2f0ec53fa35c329c1d10243cbb744bb04b6c52823db8e464835747ccba",
+        "source_bytes": 38927074
+      }
+    },
+    {
+      "name": "source-12",
+      "group": "Input shards",
+      "expected": "smol-summarize",
+      "predicted": "68,563 prepared",
+      "correct": true,
+      "details": {
+        "repository": "HuggingFaceTB/smoltalk",
+        "revision": "5feaf2fd3ffca7c237fc38d1861bc30365d48ffa",
+        "component": "smol-summarize",
+        "published_path": "data/smol-summarize/train-00000-of-00001.parquet",
+        "original_split": "train",
+        "original_rows": 96356,
+        "prepared_splits": {
+          "train": 67234,
+          "test": 688,
+          "validation": 641
+        },
+        "excluded": {
+          "instruction_exceeds_budget": 21873,
+          "duplicate_normalized_input": 5920
+        },
+        "source_sha256": "6fb82c0cb0b6bc4cc484057b035b59d83da8a32cd675379628bc7d295a139229",
+        "source_bytes": 119245090
+      }
+    },
+    {
+      "name": "source-13",
+      "group": "Input shards",
+      "expected": "fineweb-edu",
+      "predicted": "723,989 prepared",
+      "correct": true,
+      "details": {
+        "repository": "HuggingFaceFW/fineweb-edu",
+        "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+        "component": "fineweb-edu",
+        "published_path": "sample/10BT/000_00000.parquet",
+        "original_split": "train",
+        "original_rows": 726000,
+        "prepared_splits": {
+          "train": 709459,
+          "validation": 7210,
+          "test": 7320
+        },
+        "excluded": {
+          "no_complete_passage": 156,
+          "short_passage": 45,
+          "duplicate_normalized_input": 1810
+        },
+        "source_sha256": "b1ba7b2ce4cb5ea6ef42dca40263eabb85f37700d01693a68e9b30a31d78e871",
+        "source_bytes": 2152819114
+      }
+    },
+    {
+      "name": "source-14",
+      "group": "Input shards",
+      "expected": "fineweb-edu",
+      "predicted": "721,608 prepared",
+      "correct": true,
+      "details": {
+        "repository": "HuggingFaceFW/fineweb-edu",
+        "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+        "component": "fineweb-edu",
+        "published_path": "sample/10BT/001_00000.parquet",
+        "original_split": "train",
+        "original_rows": 729000,
+        "prepared_splits": {
+          "train": 707082,
+          "test": 7217,
+          "validation": 7309
+        },
+        "excluded": {
+          "duplicate_normalized_input": 7197,
+          "no_complete_passage": 176,
+          "short_passage": 19
+        },
+        "source_sha256": "3fcf2dc69cd52503986276d3d2d26a8c356d0f2ea28a0de4fdbda8cf87755693",
+        "source_bytes": 2152222432
+      }
+    },
+    {
+      "name": "duplicate_normalized_input",
+      "group": "Exclusions",
+      "expected": "Excluded from prepared splits",
+      "predicted": "46,846",
+      "correct": true,
+      "details": {
+        "reason": "duplicate_normalized_input",
+        "records": 46846
+      }
+    },
+    {
+      "name": "earlier_public_curriculum_stimulus",
+      "group": "Exclusions",
+      "expected": "Excluded from prepared splits",
+      "predicted": "1,478",
+      "correct": true,
+      "details": {
+        "reason": "earlier_public_curriculum_stimulus",
+        "records": 1478
+      }
+    },
+    {
+      "name": "instruction_exceeds_budget",
+      "group": "Exclusions",
+      "expected": "Excluded from prepared splits",
+      "predicted": "24,776",
+      "correct": true,
+      "details": {
+        "reason": "instruction_exceeds_budget",
+        "records": 24776
+      }
+    },
+    {
+      "name": "no_complete_passage",
+      "group": "Exclusions",
+      "expected": "Excluded from prepared splits",
+      "predicted": "332",
+      "correct": true,
+      "details": {
+        "reason": "no_complete_passage",
+        "records": 332
+      }
+    },
+    {
+      "name": "short_passage",
+      "group": "Exclusions",
+      "expected": "Excluded from prepared splits",
+      "predicted": "64",
+      "correct": true,
+      "details": {
+        "reason": "short_passage",
+        "records": 64
+      }
+    }
+  ],
+  "pairs": [],
+  "method": [
+    {
+      "label": "Assignment",
+      "value": "SHA-256 of normalized user input or document passage, 980/10/10 buckets per 1000"
+    },
+    {
+      "label": "Integrity",
+      "value": "The independent audit checked 2,073,050 records and reconstructed 80 against original rows."
+    },
+    {
+      "label": "Access",
+      "value": "Raw and prepared shards are retained in WSL. This desktop view only reads archived preparation metadata."
+    }
+  ],
+  "sources": [
+    "prepared-manifest.json",
+    "integrity.json",
+    "source-verification.json",
+    "source-footers.json",
+    "SOURCES.md",
+    "build-ram.json",
+    "audit-ram.json"
+  ]
+}

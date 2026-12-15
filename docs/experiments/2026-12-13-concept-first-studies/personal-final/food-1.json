@@ -1,0 +1,317 @@
+{
+  "id": "afbe2981a7344db99427ac6d702604a4",
+  "created_at": "2026-12-13T13:31:42.883+09:00",
+  "prompt": "After I eat bread, what happens to its starch, and where are the resulting sugars absorbed?",
+  "instant": "2026-12-13T04:31:42.883601+00:00",
+  "clock_source": "live",
+  "default_zone": "Asia/Tokyo",
+  "variant": "food_science",
+  "artifact_sha256": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+  "graph": {
+    "primitives": {
+      "explicit_date": {
+        "input_type": "frame",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 32,
+        "example_id": "demo-049"
+      },
+      "iso": {
+        "input_type": "date",
+        "output_type": "text",
+        "provenance": "supplied calendar primitive",
+        "training_count": 64,
+        "example_id": "demo-001"
+      },
+      "local_date": {
+        "input_type": "frame",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 54,
+        "example_id": "demo-001"
+      },
+      "shift_days": {
+        "input_type": "date",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 32,
+        "example_id": "demo-017"
+      },
+      "weekday_iso": {
+        "input_type": "date",
+        "output_type": "text",
+        "provenance": "supplied calendar primitive",
+        "training_count": 22,
+        "example_id": "demo-065"
+      }
+    },
+    "training_programs": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days",
+        "iso"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ]
+    ],
+    "training_junctions": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ],
+      [
+        "shift_days",
+        "iso"
+      ]
+    ]
+  },
+  "training_junctions": [
+    [
+      "explicit_date",
+      "iso"
+    ],
+    [
+      "explicit_date",
+      "weekday_iso"
+    ],
+    [
+      "local_date",
+      "iso"
+    ],
+    [
+      "local_date",
+      "shift_days"
+    ],
+    [
+      "local_date",
+      "weekday_iso"
+    ],
+    [
+      "shift_days",
+      "iso"
+    ]
+  ],
+  "new_junctions": [],
+  "route": "moc",
+  "accepted": true,
+  "answer": "Bread provides dietary starch. Digestive enzymes break down starch into simple sugars. Simple sugars can enter the bloodstream through the lining of the small intestine.",
+  "reason": null,
+  "bindings": {},
+  "router_work": {},
+  "program": [
+    "supplies",
+    "digests to",
+    "absorbed in"
+  ],
+  "candidate_program": [],
+  "prompt_rows": 0,
+  "decode_rows": 0,
+  "stages": [
+    {
+      "name": "food_wording",
+      "label": "Bind learned educational question family",
+      "status": "ok",
+      "details": {
+        "label": "DIGESTION",
+        "scope": "promoted",
+        "claim_id": "943797b40ffa73415e8201ea8bcd47b8ba7aeaed2d521324b92bdaead1a44095"
+      },
+      "elapsed_us": 1510.379
+    },
+    {
+      "name": "admission",
+      "label": "Compose verified food-science relationships",
+      "status": "ok",
+      "details": {
+        "decision": "hit",
+        "roots": [
+          "nutrition",
+          "chemistry",
+          "human anatomy"
+        ],
+        "edges": 3
+      },
+      "elapsed_us": 38.333
+    },
+    {
+      "name": "food_science_0",
+      "label": "bread → starch",
+      "status": "ok",
+      "details": {
+        "start": "bread",
+        "relation": "supplies",
+        "end": "starch",
+        "root": "nutrition",
+        "claim_id": "3bf12602972d0cfa0ac34d972ee1106dc2ebd2132a24fcc80473c3adc727f3c0",
+        "source_id": "28500946dc8f999be6d63135dd78c69c228c91b057877bb0678b1df520de364b",
+        "citation": "nhs-starch"
+      },
+      "elapsed_us": 2.283
+    },
+    {
+      "name": "food_science_1",
+      "label": "starch → simple sugars",
+      "status": "ok",
+      "details": {
+        "start": "starch",
+        "relation": "digests to",
+        "end": "simple sugars",
+        "root": "chemistry",
+        "claim_id": "0c0208d8fdaf912e7a3e743fbb58411866b55eaae295135a3256c03143403fd3",
+        "source_id": "d0456ec8b83e6e0c43d192a36459727f86f5a83b0dab3129bedd439556c63a02",
+        "citation": "niddk-digestion"
+      },
+      "elapsed_us": 0.984
+    },
+    {
+      "name": "food_science_2",
+      "label": "simple sugars → small intestine",
+      "status": "ok",
+      "details": {
+        "start": "simple sugars",
+        "relation": "absorbed in",
+        "end": "small intestine",
+        "root": "human anatomy",
+        "claim_id": "57e8c8c234b8e23e1f4630ffcf396f8689595ea4bb1f9ab3583a3ecbd02d5c90",
+        "source_id": "d66888f928bac5df245f2bad24978845f8ce58bc544cc26f0c539c80f8307fc5",
+        "citation": "niddk-digestion"
+      },
+      "elapsed_us": 0.678
+    },
+    {
+      "name": "native",
+      "label": "Teacher inference",
+      "status": "skipped",
+      "details": {
+        "execution": "All three subject relationships were verified."
+      },
+      "elapsed_us": 0.514
+    },
+    {
+      "name": "conversation",
+      "label": "Resolve conversation context",
+      "status": "ok",
+      "details": {
+        "id": "47f871df13f240b99e9e30b85f11d205",
+        "turn": 1,
+        "before": {},
+        "after": {},
+        "committed": false,
+        "steps": [
+          {
+            "kind": "ordinary",
+            "question": "After I eat bread, what happens to its starch, and where are the resulting sugars absorbed?",
+            "route": "moc"
+          }
+        ],
+        "clarification": null,
+        "prior_turns_sent_to_teacher": [],
+        "explanation_subject": null
+      },
+      "elapsed_us": 1649.938
+    }
+  ],
+  "foreground_teacher_calls": [],
+  "food_wording": {
+    "label": "DIGESTION",
+    "scope": "promoted",
+    "claim_id": "943797b40ffa73415e8201ea8bcd47b8ba7aeaed2d521324b92bdaead1a44095"
+  },
+  "route_kind": "anpm_only",
+  "execution_route": "ANPM only",
+  "skill": "food_science",
+  "food_science": {
+    "paths": [
+      [
+        {
+          "start": "bread",
+          "relation": "supplies",
+          "end": "starch",
+          "root": "nutrition",
+          "claim_id": "3bf12602972d0cfa0ac34d972ee1106dc2ebd2132a24fcc80473c3adc727f3c0",
+          "source_id": "28500946dc8f999be6d63135dd78c69c228c91b057877bb0678b1df520de364b",
+          "citation": "nhs-starch"
+        },
+        {
+          "start": "starch",
+          "relation": "digests to",
+          "end": "simple sugars",
+          "root": "chemistry",
+          "claim_id": "0c0208d8fdaf912e7a3e743fbb58411866b55eaae295135a3256c03143403fd3",
+          "source_id": "d0456ec8b83e6e0c43d192a36459727f86f5a83b0dab3129bedd439556c63a02",
+          "citation": "niddk-digestion"
+        },
+        {
+          "start": "simple sugars",
+          "relation": "absorbed in",
+          "end": "small intestine",
+          "root": "human anatomy",
+          "claim_id": "57e8c8c234b8e23e1f4630ffcf396f8689595ea4bb1f9ab3583a3ecbd02d5c90",
+          "source_id": "d66888f928bac5df245f2bad24978845f8ce58bc544cc26f0c539c80f8307fc5",
+          "citation": "niddk-digestion"
+        }
+      ]
+    ],
+    "citations": {
+      "nhs-starch": "https://www.nhs.uk/live-well/eat-well/food-types/starchy-foods-and-carbohydrates/",
+      "niddk-digestion": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"
+    }
+  },
+  "admission": {
+    "decision": "hit",
+    "roots": [
+      "nutrition",
+      "chemistry",
+      "human anatomy"
+    ],
+    "edges": 3
+  },
+  "elapsed_ms": 1.651956,
+  "conversation": {
+    "id": "47f871df13f240b99e9e30b85f11d205",
+    "turn": 1,
+    "before": {},
+    "after": {},
+    "committed": false,
+    "steps": [
+      {
+        "kind": "ordinary",
+        "question": "After I eat bread, what happens to its starch, and where are the resulting sugars absorbed?",
+        "route": "moc"
+      }
+    ],
+    "clarification": null,
+    "prior_turns_sent_to_teacher": [],
+    "explanation_subject": null
+  }
+}

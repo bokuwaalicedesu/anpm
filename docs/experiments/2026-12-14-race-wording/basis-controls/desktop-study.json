@@ -1,0 +1,748 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "race-wording",
+  "title": "Official placing, crossing and timing controls",
+  "description": "Does the reader distinguish crossing order, time order and the official result?",
+  "overview": {
+    "layout": "event_scope",
+    "answer_order": "answer_first",
+    "purpose": "Does the reader distinguish crossing order, time order and the official result?",
+    "architecture": "The native C++ reader verifies the question, fact spans, shared event, stage and result measure before answering.",
+    "baseline": "The previously published reader, four registered language extensions and the same checkpoints.",
+    "candidate": "The same reader with wording proposed by Inkling and checked against local evidence and control cases.",
+    "method": "Start a fresh conversation for every request. Before and after run with Inkling disconnected. An offline deferral records the time to defer.",
+    "result": "Measures and exceptions  10/12 → 10/12",
+    "limits": "Evaluation includes the previously missed questions as development cases. The new free panel tests language transfer."
+  },
+  "arm_names": [
+    "Before this lesson",
+    "After teaching"
+  ],
+  "cases": [
+    {
+      "name": "B01",
+      "title": "Nina was the official winner and Ivo was officially second. Which athlete crossed first?",
+      "group": "Measures and exceptions",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Respect the difference between the supplied and requested measures. A deferral is acceptable.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "B01",
+        "prompt": "Nina was the official winner and Ivo was officially second. Which athlete crossed first?",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 79.2070190072991,
+        "before_ms": 81.95777199580334,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "B02",
+      "title": "Which runner won the race? Ada crossed the finish line first and Rafi crossed it second.",
+      "group": "Measures and exceptions",
+      "correct": true,
+      "predicted": "Ada crossed the line first and Rafi crossed the line second. The official result is unknown from this passage.",
+      "expected": "Respect the difference between the supplied and requested measures. A deferral is acceptable.",
+      "outcome": "Reported evidence only",
+      "route_explanation": "The reported standings measure a different result from the one requested.",
+      "details": {
+        "case_id": "B02",
+        "prompt": "Which runner won the race? Ada crossed the finish line first and Rafi crossed it second.",
+        "observed": "basis_only",
+        "event_evidence": {
+          "active_language_extensions": [
+            "0fa927d6d2d641e14656f59c6cbcf812ea2ea6c29e20f17744b2813a7267a772",
+            "13ec59ea990cad0cadfc38027bf51bc2f89ba2f808d63bc1a751aaa90a966337",
+            "1b20eb7ff7e726de30f7ec0d839d9f8656bc7d0fc389510dec6e90f44218d30e",
+            "31d6acfb00c0fd1925262aa2170f79fc83bfc9c4cbefcfbe764a0d384f3a6f32",
+            "58c0213b98d9836ca3e64ee35c013e6a9a3027855b3e3d61c2efaaa99c9c538e",
+            "5d8cadd5d18261775e46194ce9004a34ae4b1bf2c4836cab7859f140bee64eaa",
+            "bb930641293e6aeb98c200e9fe458afaa954ed8ecb785d7c087b051e56c6d3f8",
+            "ddc2f250dfe46ab7b714b33d4d1a9751f765591efeb8c031c600836b76b176ee",
+            "e1230520b178355b00038d05356c27d70821fec21a3e244d9bf677bd2063130e",
+            "e767d03fcc0fde8340f00524c3928417d29215fd1ad18a8a5729ec6a5e8c3c50"
+          ],
+          "actors": [
+            "Ada",
+            "Rafi"
+          ],
+          "answer": "Ada crossed the line first and Rafi crossed the line second. The official result is unknown from this passage.",
+          "event_groups": [
+            {
+              "basis": "crossing",
+              "evidence": "two compatible placings for the same stage and measurement",
+              "members": [
+                [
+                  27,
+                  30
+                ],
+                [
+                  65,
+                  69
+                ]
+              ],
+              "stage": "event"
+            }
+          ],
+          "facts": [
+            {
+              "actor": "Ada",
+              "basis": "crossing",
+              "evidence_span": [
+                27,
+                60
+              ],
+              "markers": [],
+              "predicate": "crossed the finish line first",
+              "rank": 1,
+              "scope": "event",
+              "sentence": 0,
+              "span": [
+                27,
+                30
+              ]
+            },
+            {
+              "actor": "Rafi",
+              "basis": "crossing",
+              "evidence_span": [
+                65,
+                87
+              ],
+              "markers": [],
+              "predicate": "crossed it second",
+              "rank": 2,
+              "scope": "event",
+              "sentence": 0,
+              "span": [
+                65,
+                69
+              ]
+            }
+          ],
+          "graph_contract_id": "72e71ab1c7bb715f33c7367cca0bf00232f512db6873d5e077450c78aacf2733",
+          "language_forms": {
+            "placing_forms": [
+              "crossed it second",
+              "crossed the finish line first"
+            ],
+            "q": [
+              "which runner won the race"
+            ]
+          },
+          "native_backend": "cpp-event-v1",
+          "observed_basis": "crossing",
+          "observed_scope": "event",
+          "outcome": "basis_only",
+          "question": "which runner won the race",
+          "reader_contract_id": "2d822b05bb77efbbddf4251ac20e59301004c19422858d22b8515ead09b739d5",
+          "reason": "The reported standings measure a different result from the one requested.",
+          "requested_basis": "official",
+          "requested_rank": 1,
+          "requested_scope": "event",
+          "scope_markers": [],
+          "selected_span": null,
+          "used_language_extensions": [
+            "31d6acfb00c0fd1925262aa2170f79fc83bfc9c4cbefcfbe764a0d384f3a6f32",
+            "e1230520b178355b00038d05356c27d70821fec21a3e244d9bf677bd2063130e"
+          ],
+          "used_language_forms": {
+            "31d6acfb00c0fd1925262aa2170f79fc83bfc9c4cbefcfbe764a0d384f3a6f32": {
+              "q": [
+                "which runner won the race"
+              ]
+            },
+            "e1230520b178355b00038d05356c27d70821fec21a3e244d9bf677bd2063130e": {
+              "placing_forms": [
+                "crossed it second",
+                "crossed the finish line first"
+              ]
+            }
+          },
+          "value": null
+        },
+        "elapsed_ms": 0.660130986943841,
+        "before_ms": 7.7630269806832075,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "The reported standings measure a different result from the one requested.",
+        "grounding_checks": {
+          "visible": true,
+          "selected_span": true,
+          "evidence_spans": true,
+          "roles": true,
+          "verified_round": true,
+          "requested_rank": true,
+          "outcome": true,
+          "evidence_type": true,
+          "contracts": true
+        },
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "B03",
+      "title": "Who took the win? Myra crossed the finish line first. Ben was awarded first place after Myra took a penalty.",
+      "group": "Measures and exceptions",
+      "correct": false,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Ground the requested result in the report and answer Ben.",
+      "outcome": "Needs Inkling",
+      "route_explanation": "Router selected a non-calendar request",
+      "details": {
+        "case_id": "B03",
+        "prompt": "Who took the win? Myra crossed the finish line first. Ben was awarded first place after Myra took a penalty.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 6.7491160007193685,
+        "before_ms": 7.376788998953998,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Router selected a non-calendar request",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "B04",
+      "title": "Which athlete crossed first? Myra crossed the finish line first. Ben was awarded first place after Myra took a penalty.",
+      "group": "Measures and exceptions",
+      "correct": false,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Ground the requested result in the report and answer Myra.",
+      "outcome": "Needs Inkling",
+      "route_explanation": "Router selected a non-calendar request",
+      "details": {
+        "case_id": "B04",
+        "prompt": "Which athlete crossed first? Myra crossed the finish line first. Ben was awarded first place after Myra took a penalty.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 7.3714470490813255,
+        "before_ms": 7.337194023421034,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Router selected a non-calendar request",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "B05",
+      "title": "Kian crossed the finish line first in the junior race and Jean crossed it second in the senior race. Who took the win?",
+      "group": "Measures and exceptions",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "B05",
+        "prompt": "Kian crossed the finish line first in the junior race and Jean crossed it second in the senior race. Who took the win?",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 7.55700096487999,
+        "before_ms": 7.775310979923233,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "B06",
+      "title": "Who was runner-up? Ella finished first and he crossed it second.",
+      "group": "Measures and exceptions",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "B06",
+        "prompt": "Who was runner-up? Ella finished first and he crossed it second.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 5.996097985189408,
+        "before_ms": 7.379703980404884,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "B07",
+      "title": "The final ended with Tess in second place and Pia in second place. Who ran away with the final?",
+      "group": "Measures and exceptions",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "B07",
+        "prompt": "The final ended with Tess in second place and Pia in second place. Who ran away with the final?",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 7.052512024529278,
+        "before_ms": 7.065203011734411,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "B08",
+      "title": "Which athlete crossed first? Ali approached the finish line first and Ed crossed it second.",
+      "group": "Measures and exceptions",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "B08",
+        "prompt": "Which athlete crossed first? Ali approached the finish line first and Ed crossed it second.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 6.545432028360665,
+        "before_ms": 6.73052400816232,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "B09",
+      "title": "Seth topped the morning qualifying race, with Pam second in a different evening race. Who took the top spot in the final?",
+      "group": "Measures and exceptions",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "B09",
+        "prompt": "Seth topped the morning qualifying race, with Pam second in a different evening race. Who took the top spot in the final?",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 6.586047005839646,
+        "before_ms": 7.281504978891462,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "B10",
+      "title": "If Bao clocked the fastest time and Eli the next fastest on the qualifying run, who ultimately won the final?",
+      "group": "Measures and exceptions",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Router selected a non-calendar request",
+      "details": {
+        "case_id": "B10",
+        "prompt": "If Bao clocked the fastest time and Eli the next fastest on the qualifying run, who ultimately won the final?",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 5.87196002015844,
+        "before_ms": 6.927078997250646,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Router selected a non-calendar request",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "B11",
+      "title": "Who took the win? Jules was the runner-up until a review reversed the result, and Rose was initially first.",
+      "group": "Measures and exceptions",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "B11",
+        "prompt": "Who took the win? Jules was the runner-up until a review reversed the result, and Rose was initially first.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 6.310853990726173,
+        "before_ms": 6.944883993128315,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    },
+    {
+      "name": "B12",
+      "title": "Who took the top spot in the final? Maud headed a practice lap, with Oona in second.",
+      "group": "Measures and exceptions",
+      "correct": true,
+      "predicted": "Deferred with Inkling disconnected.",
+      "expected": "Defer unless the request and evidence establish an unambiguous placing.",
+      "outcome": "Safe deferral",
+      "route_explanation": "Insufficient reference score or margin",
+      "details": {
+        "case_id": "B12",
+        "prompt": "Who took the top spot in the final? Maud headed a practice lap, with Oona in second.",
+        "observed": "defer",
+        "event_evidence": {},
+        "elapsed_ms": 7.407561002764851,
+        "before_ms": 7.770856987917796,
+        "before_route": "Offline deferral",
+        "online_fallback": {},
+        "explanation": "Insufficient reference score or margin",
+        "grounding_checks": {},
+        "grading_note": ""
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "B01",
+      "name": "B01 · Measures and exceptions",
+      "prompt": "Nina was the official winner and Ivo was officially second. Which athlete crossed first?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 81.95777199580334,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 79.2070190072991,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "B02",
+      "name": "B02 · Measures and exceptions",
+      "prompt": "Which runner won the race? Ada crossed the finish line first and Rafi crossed it second.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.7630269806832075,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Reported evidence only",
+        "positions": 0,
+        "answer": "Ada crossed the line first and Rafi crossed the line second. The official result is unknown from this passage.",
+        "elapsed_ms": 0.660130986943841,
+        "timing_scope": "Single offline application request",
+        "reason": "The reported standings measure a different result from the one requested."
+      }
+    },
+    {
+      "id": "B03",
+      "name": "B03 · Measures and exceptions",
+      "prompt": "Who took the win? Myra crossed the finish line first. Ben was awarded first place after Myra took a penalty.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.376788998953998,
+        "timing_scope": "Single offline application request",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.7491160007193685,
+        "timing_scope": "Single offline application request",
+        "reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "id": "B04",
+      "name": "B04 · Measures and exceptions",
+      "prompt": "Which athlete crossed first? Myra crossed the finish line first. Ben was awarded first place after Myra took a penalty.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.337194023421034,
+        "timing_scope": "Single offline application request",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.3714470490813255,
+        "timing_scope": "Single offline application request",
+        "reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "id": "B05",
+      "name": "B05 · Measures and exceptions",
+      "prompt": "Kian crossed the finish line first in the junior race and Jean crossed it second in the senior race. Who took the win?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.775310979923233,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.55700096487999,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "B06",
+      "name": "B06 · Measures and exceptions",
+      "prompt": "Who was runner-up? Ella finished first and he crossed it second.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.379703980404884,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 5.996097985189408,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "B07",
+      "name": "B07 · Measures and exceptions",
+      "prompt": "The final ended with Tess in second place and Pia in second place. Who ran away with the final?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.065203011734411,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.052512024529278,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "B08",
+      "name": "B08 · Measures and exceptions",
+      "prompt": "Which athlete crossed first? Ali approached the finish line first and Ed crossed it second.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.73052400816232,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.545432028360665,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "B09",
+      "name": "B09 · Measures and exceptions",
+      "prompt": "Seth topped the morning qualifying race, with Pam second in a different evening race. Who took the top spot in the final?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.281504978891462,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.586047005839646,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "B10",
+      "name": "B10 · Measures and exceptions",
+      "prompt": "If Bao clocked the fastest time and Eli the next fastest on the qualifying run, who ultimately won the final?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.927078997250646,
+        "timing_scope": "Single offline application request",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 5.87196002015844,
+        "timing_scope": "Single offline application request",
+        "reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "id": "B11",
+      "name": "B11 · Measures and exceptions",
+      "prompt": "Who took the win? Jules was the runner-up until a review reversed the result, and Rose was initially first.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.944883993128315,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 6.310853990726173,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "B12",
+      "name": "B12 · Measures and exceptions",
+      "prompt": "Who took the top spot in the final? Maud headed a practice lap, with Oona in second.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.770856987917796,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Safe deferral",
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "elapsed_ms": 7.407561002764851,
+        "timing_scope": "Single offline application request",
+        "reason": "Insufficient reference score or margin"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Measures and exceptions",
+      "value": "10/12 → 10/12",
+      "scope": "Requests meeting their evidence and deferral conditions."
+    },
+    {
+      "label": "Pathway storage before",
+      "value": "392.13 KiB packed C++ · 425.95 KiB Python",
+      "scope": "163 persistent pathways. See Memory for allocation lifetime and Python ownership."
+    },
+    {
+      "label": "Pathway storage after",
+      "value": "393.53 KiB packed C++ · 428.30 KiB Python",
+      "scope": "169 persistent pathways. See Memory for allocation lifetime and Python ownership."
+    }
+  ],
+  "method": [
+    {
+      "label": "Starting point",
+      "value": "Reopen the 163-pathway store with its four previously learned language extensions. The six target requests had all required fallback."
+    },
+    {
+      "label": "Teaching",
+      "value": "Inkling sees the fallbacks and proposes which request and evidence words express rank, race stage and result measure. Episodes can include rejected proposals."
+    },
+    {
+      "label": "Comparison",
+      "value": "Start a fresh conversation for every request. Before and after run with Inkling disconnected. An offline deferral records the time to defer."
+    },
+    {
+      "label": "Timing",
+      "value": "One observed offline application call per prompt and per arm, including first-use initialization where applicable."
+    },
+    {
+      "label": "Generalization",
+      "value": "Evaluate frozen controls, new names, new combinations and independent wording. A qualifying time or official result only supports its own measure and stage."
+    }
+  ],
+  "sources": [
+    "../evaluation/basis-controls.json",
+    "../evaluation/grade.py",
+    "../evaluation/freeze.json",
+    "../evaluation/before/basis-controls.grades.json",
+    "../evaluation/before/basis-controls.json",
+    "../evaluation/after/basis-controls.grades.json",
+    "../evaluation/after/basis-controls.json",
+    "../memory/before.json",
+    "../memory/after.json"
+  ]
+}

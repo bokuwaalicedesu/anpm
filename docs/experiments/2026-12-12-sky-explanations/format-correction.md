@@ -1,0 +1,3 @@
+# Correction before the third run
+
+The first spoon reconstruction emitted the fragment “Of how they transfer heat.” Keeping noun complements intact remedied the fragment, but the second run then rejected the same real teacher answer. It expressed the cause across sentences with “That’s why” and used Markdown bullet and summary labels. The correction recognizes these general discourse and formatting conventions, keeps each bullet as its own selectable group, and preserves the original paragraph number. This pass will rerun both questions and all fourteen identical frozen probes. It is a regression check on exposed examples; initially sealed scores remain in live-v1. No vocabulary chosen from the published probe prompts is added.

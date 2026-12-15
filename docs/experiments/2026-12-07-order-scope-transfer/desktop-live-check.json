@@ -1,0 +1,473 @@
+{
+  "scope": "Native WSLg buttons, personal persistent store, standalone control and actual custom order",
+  "lesson_call_count": 0,
+  "checkpoint_replaced": false,
+  "training": "/home/david/.local/state/anpm/experiments/order-20261207-214440-500320",
+  "custom": "/home/david/.local/state/anpm/experiments/order-20261207-214441-539490",
+  "direct_only": "/home/david/.local/state/anpm/experiments/order-20261207-214447-811174",
+  "custom_trace": {
+    "schema": "anpm.composed-request.v1",
+    "id": "custom",
+    "prompt": "An order is USD 140. Before applying a 30% discount, add a USD 10 fee. What is the total?",
+    "inkling": {
+      "route": "Inkling only",
+      "answer": "USD 105.00",
+      "elapsed_ms": 2582.034285,
+      "positions": 188,
+      "assets": [
+        "assets/inkling/answer.txt",
+        "assets/inkling/receipt.svg",
+        "assets/inkling/receipt.png"
+      ]
+    },
+    "anpm": {
+      "route": "ANPM only",
+      "reason": "All required pathways were admitted and the request specified their execution order.",
+      "answer": "USD 105.00",
+      "elapsed_ms": 0.43474,
+      "positions": 0,
+      "accepted": true,
+      "assets": [
+        "assets/anpm/answer.txt",
+        "assets/anpm/receipt.svg",
+        "assets/anpm/receipt.png"
+      ]
+    },
+    "pathways": [
+      {
+        "contract": {
+          "domain": "purchase_adjustment",
+          "operation": "flat_fee",
+          "policy": "observed-money-equation-v1",
+          "format": "amount_USD",
+          "arguments": [
+            "amount",
+            "fee"
+          ]
+        },
+        "contract_id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754",
+        "operation": "flat_fee",
+        "input_value": "140",
+        "parameter": "10",
+        "output_node": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/2",
+        "output_value": "150",
+        "name": "Flat Fee",
+        "nodes": [
+          {
+            "id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/0",
+            "op": "base",
+            "local_index": 0,
+            "contract_id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754",
+            "inputs": [],
+            "input_values": [],
+            "value": "140"
+          },
+          {
+            "id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/1",
+            "op": "parameter",
+            "local_index": 1,
+            "contract_id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754",
+            "inputs": [],
+            "input_values": [],
+            "value": "10"
+          },
+          {
+            "id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/2",
+            "op": "add",
+            "local_index": 2,
+            "contract_id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754",
+            "inputs": [
+              "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/0",
+              "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/1"
+            ],
+            "input_values": [
+              "140",
+              "10"
+            ],
+            "value": "150"
+          }
+        ]
+      },
+      {
+        "contract": {
+          "domain": "purchase_adjustment",
+          "operation": "discount",
+          "policy": "observed-money-equation-v1",
+          "format": "amount_USD",
+          "arguments": [
+            "amount",
+            "percentage"
+          ]
+        },
+        "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+        "operation": "discount",
+        "input_value": "150",
+        "parameter": "30",
+        "output_node": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/5",
+        "output_value": "105",
+        "name": "Discount",
+        "nodes": [
+          {
+            "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/0",
+            "op": "base",
+            "local_index": 0,
+            "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+            "inputs": [
+              "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/2"
+            ],
+            "input_values": [
+              "150"
+            ],
+            "value": "150"
+          },
+          {
+            "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/1",
+            "op": "parameter",
+            "local_index": 1,
+            "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+            "inputs": [],
+            "input_values": [],
+            "value": "30"
+          },
+          {
+            "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/2",
+            "op": "constant",
+            "local_index": 2,
+            "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+            "inputs": [],
+            "input_values": [],
+            "value": "100"
+          },
+          {
+            "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/3",
+            "op": "divide",
+            "local_index": 3,
+            "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+            "inputs": [
+              "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/1",
+              "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/2"
+            ],
+            "input_values": [
+              "30",
+              "100"
+            ],
+            "value": "0.3"
+          },
+          {
+            "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/4",
+            "op": "multiply",
+            "local_index": 4,
+            "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+            "inputs": [
+              "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/0",
+              "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/3"
+            ],
+            "input_values": [
+              "150",
+              "0.3"
+            ],
+            "value": "45"
+          },
+          {
+            "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/5",
+            "op": "subtract",
+            "local_index": 5,
+            "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+            "inputs": [
+              "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/0",
+              "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/4"
+            ],
+            "input_values": [
+              "150",
+              "45"
+            ],
+            "value": "105"
+          }
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/0",
+        "op": "base",
+        "local_index": 0,
+        "contract_id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754",
+        "inputs": [],
+        "input_values": [],
+        "value": "140"
+      },
+      {
+        "id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/1",
+        "op": "parameter",
+        "local_index": 1,
+        "contract_id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754",
+        "inputs": [],
+        "input_values": [],
+        "value": "10"
+      },
+      {
+        "id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/2",
+        "op": "add",
+        "local_index": 2,
+        "contract_id": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754",
+        "inputs": [
+          "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/0",
+          "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/1"
+        ],
+        "input_values": [
+          "140",
+          "10"
+        ],
+        "value": "150"
+      },
+      {
+        "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/0",
+        "op": "base",
+        "local_index": 0,
+        "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+        "inputs": [
+          "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/2"
+        ],
+        "input_values": [
+          "150"
+        ],
+        "value": "150"
+      },
+      {
+        "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/1",
+        "op": "parameter",
+        "local_index": 1,
+        "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+        "inputs": [],
+        "input_values": [],
+        "value": "30"
+      },
+      {
+        "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/2",
+        "op": "constant",
+        "local_index": 2,
+        "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+        "inputs": [],
+        "input_values": [],
+        "value": "100"
+      },
+      {
+        "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/3",
+        "op": "divide",
+        "local_index": 3,
+        "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+        "inputs": [
+          "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/1",
+          "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/2"
+        ],
+        "input_values": [
+          "30",
+          "100"
+        ],
+        "value": "0.3"
+      },
+      {
+        "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/4",
+        "op": "multiply",
+        "local_index": 4,
+        "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+        "inputs": [
+          "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/0",
+          "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/3"
+        ],
+        "input_values": [
+          "150",
+          "0.3"
+        ],
+        "value": "45"
+      },
+      {
+        "id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/5",
+        "op": "subtract",
+        "local_index": 5,
+        "contract_id": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867",
+        "inputs": [
+          "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/0",
+          "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/4"
+        ],
+        "input_values": [
+          "150",
+          "45"
+        ],
+        "value": "105"
+      }
+    ],
+    "edges": [
+      {
+        "source": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/0",
+        "target": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/2",
+        "slot": 0,
+        "kind": "operand"
+      },
+      {
+        "source": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/1",
+        "target": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/2",
+        "slot": 1,
+        "kind": "operand"
+      },
+      {
+        "source": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/2",
+        "target": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/0",
+        "slot": 0,
+        "kind": "pathway"
+      },
+      {
+        "source": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/1",
+        "target": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/3",
+        "slot": 0,
+        "kind": "operand"
+      },
+      {
+        "source": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/2",
+        "target": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/3",
+        "slot": 1,
+        "kind": "operand"
+      },
+      {
+        "source": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/0",
+        "target": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/4",
+        "slot": 0,
+        "kind": "operand"
+      },
+      {
+        "source": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/3",
+        "target": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/4",
+        "slot": 1,
+        "kind": "operand"
+      },
+      {
+        "source": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/0",
+        "target": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/5",
+        "slot": 0,
+        "kind": "operand"
+      },
+      {
+        "source": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/4",
+        "target": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/5",
+        "slot": 1,
+        "kind": "operand"
+      }
+    ],
+    "bridges": [
+      {
+        "source": "633f9fff198c57b04b4cfa027a28940a3f3bda85f4d07091a7a3274899745754/2",
+        "target": "56fdf7c432c8d7a5b1c37900eebec4bbea34adf69c2fa7d38b43f3caa05b7867/0",
+        "slot": 0,
+        "kind": "pathway"
+      }
+    ],
+    "plan_candidates": [
+      {
+        "order": [
+          "discount",
+          "flat_fee"
+        ],
+        "selected": false
+      },
+      {
+        "order": [
+          "flat_fee",
+          "discount"
+        ],
+        "selected": true
+      }
+    ],
+    "trace_scope": "Recorded graph-operation trace and cross-contract handoff. SVG/PNG are shared presentation renderings of each actual answer.",
+    "timings_ms": {
+      "bind": 0.2131,
+      "lookup": 0.114342,
+      "execute_with_trace": 0.08555,
+      "total": 0.412992
+    },
+    "output_policy": "Give the final price as USD followed by the amount with two decimal places. Use one line. If information is missing, ask for clarification.",
+    "order_comparison": {
+      "previous_route": "ANPM \u2192 Inkling fallback",
+      "previous_ms": 2520.155784,
+      "previous_graph_ms": 0.008703,
+      "previous_reason": "The binder did not recognize this whole request.",
+      "previous_grade": "Unscored",
+      "previous_answer": "USD 105.00",
+      "learned_graph_ms": 0.43367,
+      "grade": "Unscored",
+      "decision": {
+        "method": "teacher-learned relational feature votes",
+        "model": "fe10ee6ba8df061585b4237c19a08cc89ca792dc6621bc79109da1c2532764c5",
+        "base": "140",
+        "arguments": {
+          "flat_fee": "10",
+          "discount": "30"
+        },
+        "mention_order": [
+          "discount",
+          "flat_fee"
+        ],
+        "features": [
+          "prefix:before"
+        ],
+        "votes": {
+          "prefix:before": {
+            "direction": "reverse",
+            "support": 2
+          }
+        }
+      },
+      "reason": "All required pathways were admitted and the request specified their execution order.",
+      "direct_answer_grade": "Unscored",
+      "final_answer_grade": "Unscored",
+      "expected_order": null
+    }
+  },
+  "bypass": {
+    "schema": "anpm.composed-request.v1",
+    "id": "custom",
+    "prompt": "An order is USD 140. Before applying a 30% discount, add a USD 10 fee. What is the total?",
+    "inkling": {
+      "route": "Inkling only",
+      "answer": "USD 105.00",
+      "elapsed_ms": 2153.422471,
+      "positions": 188,
+      "assets": [
+        "assets/inkling/answer.txt",
+        "assets/inkling/receipt.svg",
+        "assets/inkling/receipt.png"
+      ]
+    },
+    "anpm": {
+      "route": "ANPM bypassed",
+      "reason": "Direct-only experiment. The RAM store and graph engine were bypassed.",
+      "answer": "",
+      "elapsed_ms": null,
+      "positions": null,
+      "accepted": false,
+      "assets": []
+    },
+    "pathways": [],
+    "nodes": [],
+    "edges": [],
+    "bridges": [],
+    "plan_candidates": [],
+    "trace_scope": "Recorded graph-operation trace and cross-contract handoff. SVG/PNG are shared presentation renderings of each actual answer.",
+    "timings_ms": {},
+    "output_policy": "Give the final price as USD followed by the amount with two decimal places. Use one line. If information is missing, ask for clarification.",
+    "order_comparison": {
+      "previous_route": null,
+      "previous_ms": null,
+      "previous_graph_ms": null,
+      "previous_reason": null,
+      "previous_grade": null,
+      "previous_answer": null,
+      "learned_graph_ms": null,
+      "grade": null,
+      "decision": null,
+      "reason": null,
+      "direct_answer_grade": "Unscored",
+      "final_answer_grade": null,
+      "expected_order": null
+    }
+  }
+}

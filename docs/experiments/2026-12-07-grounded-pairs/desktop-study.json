@@ -1,0 +1,1515 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "grounded-pathways",
+  "title": "Six grounded requests: first encounter and reuse",
+  "description": "Who answered, what changed in memory and how long did each request take?",
+  "arm_names": [
+    "First · teach from empty",
+    "Second · same store"
+  ],
+  "rerun_key": "grounded-pairs",
+  "cases": [
+    {
+      "name": "fresh-01",
+      "group": "ANPM + retail quote",
+      "expected": "Correct complete answer",
+      "predicted": "ANPM + retail quote",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh-01",
+        "prompt": "For a shopping comparison, get the latest quoted price for oats and calculate the subtotal for eight bags.",
+        "first_answer": "Vendor: Janie's Mill\nBag size: 1 pound bag\nQuoted price: USD 6.55 per bag\nQuantity: 8 bags\nSubtotal before tax/shipping: USD 52.40 (6.55 × 8)\nSource: https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats (feed: https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats.js; fetched 2026-12-07T11:20:53.684544+00:00)\n\nNote: US retail list price per bag; excludes tax, shipping, and unquoted discounts.",
+        "second_answer": "Janie's Mill · 1 pound bag of Organic Oat Flakes (Rolled Oats) at USD 6.55 per bag. 8 bags × 6.55 = USD 52.40 before tax and shipping. Source: https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats (observed 2026-12-07T11:20:53.684544+00:00).",
+        "why": "The stored contract matched. ANPM used the current input to bind the bag quantity and multiply it by the unit quote.",
+        "learned": "Verified answer and accepted teacher-proposed operand graph",
+        "proposed_and_admitted_steps": [
+          "bag_count",
+          "retail_quote",
+          "unit_price",
+          "multiply_price",
+          "quote_receipt"
+        ],
+        "initial_qualifier": {
+          "admitted": true,
+          "reason": "Verified answer and accepted teacher-proposed operand graph",
+          "contract": {
+            "domain": "retail",
+            "operation": "priced_subtotal",
+            "format": "Receipt",
+            "policy": "grounded-typed-v1"
+          },
+          "program": [
+            "bag_count",
+            "retail_quote",
+            "unit_price",
+            "multiply_price",
+            "quote_receipt"
+          ],
+          "graph": {
+            "schema": "anpm.grounded-dag.v1",
+            "nodes": [
+              {
+                "op": "bag_count",
+                "inputs": []
+              },
+              {
+                "op": "retail_quote",
+                "inputs": []
+              },
+              {
+                "op": "unit_price",
+                "inputs": [
+                  1
+                ]
+              },
+              {
+                "op": "multiply_price",
+                "inputs": [
+                  2,
+                  0
+                ]
+              },
+              {
+                "op": "quote_receipt",
+                "inputs": [
+                  1,
+                  0,
+                  3
+                ]
+              }
+            ],
+            "output": 4
+          }
+        },
+        "evidence": [
+          {
+            "tool": "retail unit quote",
+            "merchant": "Janie's Mill",
+            "product": "Organic Oat Flakes (Rolled Oats)",
+            "currency": "USD",
+            "price": "6.55",
+            "size": "1 pound bag",
+            "variant_id": 44233760997691,
+            "page": "https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats",
+            "feed": "https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats.js",
+            "fetched_utc": "2026-12-07T11:20:53.684544+00:00",
+            "body_sha256": "127015007f2050d4a6e7999f039168cf8856a51cf3d9c4c110f7735c6e4dc48a",
+            "scope": "US retail list price per bag; exclude tax, shipping and unquoted discounts."
+          }
+        ],
+        "first_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "shop": true,
+            "bag": true,
+            "unit_quote": true,
+            "eight_bag_subtotal": true,
+            "attributed": true
+          },
+          "artifact_probe": null
+        },
+        "second_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "shop": true,
+            "bag": true,
+            "unit_quote": true,
+            "eight_bag_subtotal": true,
+            "attributed": true
+          },
+          "artifact_probe": null
+        },
+        "first_answer_ms": 7310.228712,
+        "teacher_request_ms": 7309.76251,
+        "teacher_compiler_ms": 25491.189271677285,
+        "first_check_ms": 0.118532,
+        "learning_and_checkpoint_ms": 12.391064322713646,
+        "first_positions": 2628,
+        "second_positions": 0,
+        "first_model_calls": 2,
+        "second_model_calls": 0,
+        "first_route": "Inkling + pathway learning",
+        "first_artifact": null,
+        "second_artifact": null,
+        "first_admission": {
+          "decision": "admitted"
+        },
+        "second_admission": {
+          "decision": "hit",
+          "reason": "The stored contract matched. ANPM used the current input to bind the bag quantity and multiply it by the unit quote."
+        },
+        "executed_program": [
+          "bag_count",
+          "retail_quote",
+          "unit_price",
+          "multiply_price",
+          "quote_receipt"
+        ],
+        "executed_nodes": [
+          {
+            "node": 0,
+            "op": "bag_count",
+            "inputs": [],
+            "output": "8"
+          },
+          {
+            "node": 1,
+            "op": "retail_quote",
+            "inputs": [],
+            "output": {
+              "merchant": "Janie's Mill",
+              "price": "6.55",
+              "currency": "USD",
+              "size": "1 pound bag"
+            }
+          },
+          {
+            "node": 2,
+            "op": "unit_price",
+            "inputs": [
+              1
+            ],
+            "output": "6.55"
+          },
+          {
+            "node": 3,
+            "op": "multiply_price",
+            "inputs": [
+              2,
+              0
+            ],
+            "output": "52.40"
+          },
+          {
+            "node": 4,
+            "op": "quote_receipt",
+            "inputs": [
+              1,
+              0,
+              3
+            ],
+            "output": "Janie's Mill · 1 pound bag of Organic Oat Flakes (Rolled Oats) at USD 6.55 per bag. 8 bags × 6.55 = USD 52.40 before tax and shipping. Source: https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats (observed 2026-12-07T11:20:53.684544+00:00)."
+          }
+        ],
+        "before_ram": 408,
+        "after_ram": 1237,
+        "disk_after_admission": 356,
+        "independent_bypass": {
+          "route": "Inkling + tools",
+          "elapsed_ms": 7488.619313,
+          "evidence": [
+            {
+              "tool": "retail unit quote",
+              "merchant": "Janie's Mill",
+              "product": "Organic Oat Flakes (Rolled Oats)",
+              "currency": "USD",
+              "price": "6.55",
+              "size": "1 pound bag",
+              "variant_id": 44233760997691,
+              "page": "https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats",
+              "feed": "https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats.js",
+              "fetched_utc": "2026-12-07T11:20:53.684544+00:00",
+              "body_sha256": "127015007f2050d4a6e7999f039168cf8856a51cf3d9c4c110f7735c6e4dc48a",
+              "scope": "US retail list price per bag; exclude tax, shipping and unquoted discounts."
+            }
+          ],
+          "time_scope": "Evidence, inference and delivery, excluding post-hoc grading",
+          "source": "../2026-12-07-grounded-control/run.json",
+          "grade": true,
+          "matching_input_sha256": "47345dc48b736ca58835f401eda653e7e62b187bd59bd3d4c52c6392b0b4f559"
+        },
+        "held_out_status": "passed",
+        "held_out_reason": "Executed the admitted teacher-proposed graph with the current inputs"
+      }
+    },
+    {
+      "name": "fresh-05",
+      "group": "ANPM + OCR",
+      "expected": "Correct complete answer",
+      "predicted": "ANPM + OCR",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh-05",
+        "prompt": "In the attached picture, read the oven dial and explain why it is marked in two units.",
+        "first_answer": "The dial is set to **160°C**, which corresponds to **320°F**.\n\nIt is marked in two units because oven temperatures are commonly read in both **Celsius** and **Fahrenheit**. The dial face uses Celsius (120°C, 160°C, 200°C), while the readout gives both **160°C** and **320°F**, so users in different regions can understand the same setting without converting—and avoid misreading the oven.",
+        "second_answer": "The oven is set to 160 °C or 320 °F. The two scales show the same temperature for recipes using either unit.",
+        "why": "The stored contract matched. ANPM used the current input to read the two labelled temperature scales. The local OCR engine read the PNG again.",
+        "learned": "Verified answer and accepted teacher-proposed operand graph",
+        "proposed_and_admitted_steps": [
+          "source_png",
+          "read_ocr",
+          "oven_readout",
+          "equivalent_scales"
+        ],
+        "initial_qualifier": {
+          "admitted": true,
+          "reason": "Verified answer and accepted teacher-proposed operand graph",
+          "contract": {
+            "domain": "oven",
+            "operation": "explain_dual_scale",
+            "format": "Oven report",
+            "policy": "grounded-typed-v1"
+          },
+          "program": [
+            "source_png",
+            "read_ocr",
+            "oven_readout",
+            "equivalent_scales"
+          ],
+          "graph": {
+            "schema": "anpm.grounded-dag.v1",
+            "nodes": [
+              {
+                "op": "source_png",
+                "inputs": []
+              },
+              {
+                "op": "read_ocr",
+                "inputs": [
+                  0
+                ]
+              },
+              {
+                "op": "oven_readout",
+                "inputs": [
+                  1
+                ]
+              },
+              {
+                "op": "equivalent_scales",
+                "inputs": [
+                  2
+                ]
+              }
+            ],
+            "output": 3
+          }
+        },
+        "evidence": [
+          {
+            "attachment": "oven.png",
+            "sha256": "5320d24b7a284227447619a3a1b891dbbf450452fea95862abe794e4c0b60f14"
+          }
+        ],
+        "first_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "celsius": true,
+            "fahrenheit": true,
+            "unit_explanation": true
+          },
+          "artifact_probe": null
+        },
+        "second_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "celsius": true,
+            "fahrenheit": true,
+            "unit_explanation": true
+          },
+          "artifact_probe": null
+        },
+        "first_answer_ms": 9137.143465,
+        "teacher_request_ms": 9136.678082,
+        "teacher_compiler_ms": 18148.52955797687,
+        "first_check_ms": 0.451508,
+        "learning_and_checkpoint_ms": 194.28541502312873,
+        "first_positions": 2230,
+        "second_positions": 0,
+        "first_model_calls": 2,
+        "second_model_calls": 0,
+        "first_route": "Inkling + pathway learning",
+        "first_artifact": null,
+        "second_artifact": null,
+        "first_admission": {
+          "decision": "admitted"
+        },
+        "second_admission": {
+          "decision": "hit",
+          "reason": "The stored contract matched. ANPM used the current input to read the two labelled temperature scales. The local OCR engine read the PNG again."
+        },
+        "executed_program": [
+          "source_png",
+          "read_ocr",
+          "oven_readout",
+          "equivalent_scales"
+        ],
+        "executed_nodes": [
+          {
+            "node": 0,
+            "op": "source_png",
+            "inputs": [],
+            "output": "/home/david/projects/anpm/docs/experiments/2026-12-07-grounded-pairs/oven.png"
+          },
+          {
+            "node": 1,
+            "op": "read_ocr",
+            "inputs": [
+              0
+            ],
+            "output": [
+              "OVEN TEMPERATURE",
+              "160°C",
+              "SET TEMPERATURE",
+              "160 °C",
+              "120°C",
+              "200°C",
+              "320 °F"
+            ]
+          },
+          {
+            "node": 2,
+            "op": "oven_readout",
+            "inputs": [
+              1
+            ],
+            "output": "(Decimal('160'), Decimal('320'))"
+          },
+          {
+            "node": 3,
+            "op": "equivalent_scales",
+            "inputs": [
+              2
+            ],
+            "output": "The oven is set to 160 °C or 320 °F. The two scales show the same temperature for recipes using either unit."
+          }
+        ],
+        "before_ram": 1237,
+        "after_ram": 1841,
+        "disk_after_admission": 711,
+        "independent_bypass": {
+          "route": "Inkling + vision",
+          "elapsed_ms": 8818.020336,
+          "evidence": [
+            {
+              "attachment": "oven.png",
+              "sha256": "5320d24b7a284227447619a3a1b891dbbf450452fea95862abe794e4c0b60f14"
+            }
+          ],
+          "time_scope": "Evidence, inference and delivery, excluding post-hoc grading",
+          "source": "../2026-12-07-grounded-control/run.json",
+          "grade": true,
+          "matching_input_sha256": "989b067bc4f77db56297a807455b5458bc6b5ca359c23386f28af2e23edbe5e2"
+        },
+        "held_out_status": "passed",
+        "held_out_reason": "Executed the admitted teacher-proposed graph with the current inputs"
+      }
+    },
+    {
+      "name": "fresh-06",
+      "group": "ANPM only",
+      "expected": "Correct complete answer",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh-06",
+        "prompt": "The dial reads 175 Celsius. Give the Fahrenheit equivalent and explain how you converted it.",
+        "first_answer": "175 °C → **347 °F**\n\nEquation: **°F = (°C × 9/5) + 32°F**  \nSubstitute: **°F = (175 °C × 9/5) + 32°F = 315°F + 32°F = 347°F**\n\nConversion: multiply the Celsius value by 9/5, then add 32.",
+        "second_answer": "175 °C × 9/5 + 32 = 347 °F.",
+        "why": "The stored contract matched. ANPM used the current input to apply the Celsius-to-Fahrenheit equation.",
+        "learned": "Verified answer and accepted teacher-proposed operand graph",
+        "proposed_and_admitted_steps": [
+          "source_celsius",
+          "scale_nine_fifths",
+          "plus_32",
+          "worked_conversion"
+        ],
+        "initial_qualifier": {
+          "admitted": true,
+          "reason": "Verified answer and accepted teacher-proposed operand graph",
+          "contract": {
+            "domain": "temperature",
+            "operation": "worked_celsius_conversion",
+            "format": "Conversion",
+            "policy": "grounded-typed-v1"
+          },
+          "program": [
+            "source_celsius",
+            "scale_nine_fifths",
+            "plus_32",
+            "worked_conversion"
+          ],
+          "graph": {
+            "schema": "anpm.grounded-dag.v1",
+            "nodes": [
+              {
+                "op": "source_celsius",
+                "inputs": []
+              },
+              {
+                "op": "scale_nine_fifths",
+                "inputs": [
+                  0
+                ]
+              },
+              {
+                "op": "plus_32",
+                "inputs": [
+                  1
+                ]
+              },
+              {
+                "op": "worked_conversion",
+                "inputs": [
+                  0,
+                  2
+                ]
+              }
+            ],
+            "output": 3
+          }
+        },
+        "evidence": [],
+        "first_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "fahrenheit": true,
+            "formula": true
+          },
+          "artifact_probe": null
+        },
+        "second_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "fahrenheit": true,
+            "formula": true
+          },
+          "artifact_probe": null
+        },
+        "first_answer_ms": 6722.109073,
+        "teacher_request_ms": 6721.87082,
+        "teacher_compiler_ms": 10567.272489424795,
+        "first_check_ms": 0.422645,
+        "learning_and_checkpoint_ms": 12.992265575205238,
+        "first_positions": 1473,
+        "second_positions": 0,
+        "first_model_calls": 2,
+        "second_model_calls": 0,
+        "first_route": "Inkling + pathway learning",
+        "first_artifact": null,
+        "second_artifact": null,
+        "first_admission": {
+          "decision": "admitted"
+        },
+        "second_admission": {
+          "decision": "hit",
+          "reason": "The stored contract matched. ANPM used the current input to apply the Celsius-to-Fahrenheit equation."
+        },
+        "executed_program": [
+          "source_celsius",
+          "scale_nine_fifths",
+          "plus_32",
+          "worked_conversion"
+        ],
+        "executed_nodes": [
+          {
+            "node": 0,
+            "op": "source_celsius",
+            "inputs": [],
+            "output": "175"
+          },
+          {
+            "node": 1,
+            "op": "scale_nine_fifths",
+            "inputs": [
+              0
+            ],
+            "output": "315"
+          },
+          {
+            "node": 2,
+            "op": "plus_32",
+            "inputs": [
+              1
+            ],
+            "output": "347"
+          },
+          {
+            "node": 3,
+            "op": "worked_conversion",
+            "inputs": [
+              0,
+              2
+            ],
+            "output": "175 °C × 9/5 + 32 = 347 °F."
+          }
+        ],
+        "before_ram": 1841,
+        "after_ram": 2458,
+        "disk_after_admission": 1079,
+        "independent_bypass": {
+          "route": "Inkling only",
+          "elapsed_ms": 6621.087796,
+          "evidence": [],
+          "time_scope": "Evidence, inference and delivery, excluding post-hoc grading",
+          "source": "../2026-12-07-grounded-control/run.json",
+          "grade": true,
+          "matching_input_sha256": "c2dfcb54010bee5a7165b6196e7e84a3e97587c809802055fad0816dc1b2bfe5"
+        },
+        "held_out_status": "passed",
+        "held_out_reason": "Executed the admitted teacher-proposed graph with the current inputs"
+      }
+    },
+    {
+      "name": "fresh-09",
+      "group": "ANPM + OCR",
+      "expected": "Correct complete answer",
+      "predicted": "ANPM + OCR",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh-09",
+        "prompt": "Turn the attached museum sketch into an interactive web page and describe how the controls work.",
+        "first_answer": "The page has two tab buttons — \"Fossils\" and \"Robots\" — that switch the museum panel: the Fossils tab shows the Fossil Hall with the Ammonite spiral, and the Robots tab shows the Robot Lab with the Servo arm, with the interaction notes listed below.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Museum Explorer</title>\n<style>\n  :root {\n    --ink: #2f3a4a;\n    --paper: #fdf8ef;\n    --line: #3a4656;\n    --accent: #2f3a4a;\n  }\n  * { box-sizing: border-box; }\n  body {\n    margin: 0;\n    min-height: 100vh;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    background: var(--paper);\n    font-family: Georgia, \"Times New Roman\", serif;\n    color: var(--ink);\n    padding: 24px;\n  }\n  .frame {\n    width: min(760px, 100%);\n    border: 2px solid var(--line);\n    border-radius: 4px;\n    background: var(--paper);\n    padding: 28px 32px 32px;\n  }\n  h1 {\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-weight: 800;\n    font-size: 2.1rem;\n    letter-spacing: 0.02em;\n    margin: 0 0 14px;\n  }\n  .rule {\n    height: 2px;\n    background: var(--line);\n    margin: 0 0 22px;\n  }\n  .tabs {\n    display: flex;\n    gap: 14px;\n    margin-bottom: 22px;\n  }\n  .tab {\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-size: 1.05rem;\n    padding: 10px 26px;\n    border: 2px solid var(--line);\n    border-radius: 8px;\n    background: var(--paper);\n    color: var(--ink);\n    cursor: pointer;\n    transition: background 0.15s ease, color 0.15s ease;\n  }\n  .tab:hover { background: #f3ecdf; }\n  .tab[aria-selected=\"true\"] {\n    background: var(--ink);\n    color: var(--paper);\n    border-color: var(--ink);\n  }\n  .tab:focus-visible {\n    outline: 3px solid #b3541e;\n    outline-offset: 3px;\n  }\n  .panel {\n    border: 2px solid var(--line);\n    border-radius: 8px;\n    padding: 22px 26px;\n    min-height: 130px;\n  }\n  .panel h2 {\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-weight: 800;\n    font-size: 1.5rem;\n    margin: 0 0 10px;\n  }\n  .panel p {\n    font-size: 1.15rem;\n    margin: 0;\n  }\n  .notes {\n    margin-top: 26px;\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-size: 1rem;\n    line-height: 1.7;\n  }\n  .notes .label { font-weight: 700; margin-bottom: 6px; }\n  .notes ul { list-style: none; padding: 0; margin: 0; }\n  .notes li { padding: 2px 0; }\n</style>\n</head>\n<body>\n  <main class=\"frame\">\n    <h1>Museum Explorer</h1>\n    <div class=\"rule\" aria-hidden=\"true\"></div>\n\n    <div class=\"tabs\" role=\"tablist\" aria-label=\"Museum sections\">\n      <button class=\"tab\" role=\"tab\" id=\"tab-fossils\" aria-selected=\"true\" aria-controls=\"panel-fossils\">Fossils</button>\n      <button class=\"tab\" role=\"tab\" id=\"tab-robots\" aria-selected=\"false\" aria-controls=\"panel-robots\" tabindex=\"-1\">Robots</button>\n    </div>\n\n    <section class=\"panel\" role=\"tabpanel\" id=\"panel-fossils\" aria-labelledby=\"tab-fossils\">\n      <h2>Fossil Hall</h2>\n      <p>Ammonite spiral</p>\n    </section>\n\n    <section class=\"panel\" role=\"tabpanel\" id=\"panel-robots\" aria-labelledby=\"tab-robots\" hidden>\n      <h2>Robot Lab</h2>\n      <p>Servo arm</p>\n    </section>\n\n    <div class=\"notes\">\n      <div class=\"label\">Interaction notes</div>\n      <ul>\n        <li>Fossils tab → Fossil Hall · Ammonite spiral</li>\n        <li>Robots tab → Robot Lab · Servo arm</li>\n      </ul>\n    </div>\n  </main>\n\n<script>\n  (function () {\n    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));\n    var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));\n\n    function activate(tab) {\n      tabs.forEach(function (t) {\n        var selected = t === tab;\n        t.setAttribute('aria-selected', selected ? 'true' : 'false');\n        t.tabIndex = selected ? 0 : -1;\n      });\n      panels.forEach(function (p) {\n        p.hidden = p.id !== tab.getAttribute('aria-controls');\n      });\n    }\n\n    tabs.forEach(function (tab) {\n      tab.addEventListener('click', function () { activate(tab); });\n      tab.addEventListener('keydown', function (e) {\n        var idx = tabs.indexOf(tab);\n        var next = null;\n        if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];\n        else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];\n        else if (e.key === 'Home') next = tabs[0];\n        else if (e.key === 'End') next = tabs[tabs.length - 1];\n        if (next) {\n          e.preventDefault();\n          activate(next);\n          next.focus();\n        }\n      });\n    });\n  })();\n</script>\n</body>\n</html>\n```",
+        "second_answer": "Select a tab to show its exhibit and hide the previous panel.\n\n```html\n<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Museum Explorer</title><style>body{max-width:54rem;margin:3rem auto;padding:0 1rem;font:1.15rem system-ui}button{margin-right:.6rem;padding:.5rem 1rem}[aria-pressed=true]{background:#263d40;color:white}section{border:1px solid #aaa;margin:1rem 0;padding:1rem}</style><h1>Museum Explorer</h1><nav><button type=\"button\" aria-controls=\"panel-0\" aria-pressed=\"true\">Fossils</button><button type=\"button\" aria-controls=\"panel-1\" aria-pressed=\"false\">Robots</button></nav><section id=\"panel-0\" role=\"tabpanel\"><h2>Fossil Hall</h2><p>Ammonite spiral</p></section><section id=\"panel-1\" role=\"tabpanel\" hidden><h2>Robot Lab</h2><p>Servo arm</p></section><script>document.querySelectorAll('button').forEach(button => {\n  button.addEventListener('click', () => {\n    document.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));\n    document.querySelectorAll('section').forEach(p => p.hidden = p.id !== button.getAttribute('aria-controls'));\n  });\n});</script></html>\n```",
+        "why": "The stored contract matched. ANPM used the current input to read exhibit labels, then build interactive tabs and their panels. The local OCR engine read the PNG again.",
+        "learned": "Verified answer and accepted teacher-proposed operand graph",
+        "proposed_and_admitted_steps": [
+          "source_png",
+          "read_ocr",
+          "sketch_tabs",
+          "render_tabs"
+        ],
+        "initial_qualifier": {
+          "admitted": true,
+          "reason": "Verified answer and accepted teacher-proposed operand graph",
+          "contract": {
+            "domain": "museum",
+            "operation": "build_tabbed_page",
+            "format": "Tabbed page",
+            "policy": "grounded-typed-v1"
+          },
+          "program": [
+            "source_png",
+            "read_ocr",
+            "sketch_tabs",
+            "render_tabs"
+          ],
+          "graph": {
+            "schema": "anpm.grounded-dag.v1",
+            "nodes": [
+              {
+                "op": "source_png",
+                "inputs": []
+              },
+              {
+                "op": "read_ocr",
+                "inputs": [
+                  0
+                ]
+              },
+              {
+                "op": "sketch_tabs",
+                "inputs": [
+                  1
+                ]
+              },
+              {
+                "op": "render_tabs",
+                "inputs": [
+                  2
+                ]
+              }
+            ],
+            "output": 3
+          }
+        },
+        "evidence": [
+          {
+            "attachment": "museum.png",
+            "sha256": "5f7ef7006f17a970ad28b336163c42ec3a1e2a1d4a9f6e17529fefc624eb31f5"
+          }
+        ],
+        "first_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "complete_artifact": true,
+            "page_heading": true,
+            "interactive": true,
+            "explains_controls": true,
+            "offline_clean": true
+          },
+          "artifact_probe": {
+            "page_heading": true,
+            "states": [
+              {
+                "clicked": "Robots",
+                "expected_visible": true,
+                "previous_hidden": true,
+                "scope": "visible exhibit panels",
+                "visible_content": "robot lab\n\nservo arm"
+              },
+              {
+                "clicked": "Fossils",
+                "expected_visible": true,
+                "previous_hidden": true,
+                "scope": "visible exhibit panels",
+                "visible_content": "fossil hall\n\nammonite spiral"
+              }
+            ],
+            "interactive": true,
+            "explains_controls": true,
+            "errors": [],
+            "network_requests_blocked": []
+          }
+        },
+        "second_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "complete_artifact": true,
+            "page_heading": true,
+            "interactive": true,
+            "explains_controls": true,
+            "offline_clean": true
+          },
+          "artifact_probe": {
+            "page_heading": true,
+            "states": [
+              {
+                "clicked": "Robots",
+                "expected_visible": true,
+                "previous_hidden": true,
+                "scope": "visible exhibit panels",
+                "visible_content": "robot lab\n\nservo arm"
+              },
+              {
+                "clicked": "Fossils",
+                "expected_visible": true,
+                "previous_hidden": true,
+                "scope": "visible exhibit panels",
+                "visible_content": "fossil hall\n\nammonite spiral"
+              }
+            ],
+            "interactive": true,
+            "explains_controls": true,
+            "errors": [],
+            "network_requests_blocked": []
+          }
+        },
+        "first_answer_ms": 41972.878728,
+        "teacher_request_ms": 41971.619217,
+        "teacher_compiler_ms": 14658.61406410113,
+        "first_check_ms": 269.931904,
+        "learning_and_checkpoint_ms": 430.90222689887014,
+        "first_positions": 5519,
+        "second_positions": 0,
+        "first_model_calls": 2,
+        "second_model_calls": 0,
+        "first_route": "Inkling + pathway learning",
+        "first_artifact": "museum.html",
+        "second_artifact": "museum.html",
+        "first_admission": {
+          "decision": "admitted"
+        },
+        "second_admission": {
+          "decision": "hit",
+          "reason": "The stored contract matched. ANPM used the current input to read exhibit labels, then build interactive tabs and their panels. The local OCR engine read the PNG again."
+        },
+        "executed_program": [
+          "source_png",
+          "read_ocr",
+          "sketch_tabs",
+          "render_tabs"
+        ],
+        "executed_nodes": [
+          {
+            "node": 0,
+            "op": "source_png",
+            "inputs": [],
+            "output": "/home/david/projects/anpm/docs/experiments/2026-12-07-grounded-pairs/museum.png"
+          },
+          {
+            "node": 1,
+            "op": "read_ocr",
+            "inputs": [
+              0
+            ],
+            "output": [
+              "Museum Explorer",
+              "Fossil Hall",
+              "Ammonite spiral",
+              "Interaction notes",
+              "Fossils tab — Fossil Hall - Ammonite spiral",
+              "Robots tab — Robot Lab - Servo arm"
+            ]
+          },
+          {
+            "node": 2,
+            "op": "sketch_tabs",
+            "inputs": [
+              1
+            ],
+            "output": "('Museum Explorer', [('Fossils', 'Fossil Hall', 'Ammonite spiral'), ('Robots', 'Robot Lab', 'Servo arm')])"
+          },
+          {
+            "node": 3,
+            "op": "render_tabs",
+            "inputs": [
+              2
+            ],
+            "output": "Select a tab to show its exhibit and hide the previous panel."
+          }
+        ],
+        "before_ram": 2458,
+        "after_ram": 3065,
+        "disk_after_admission": 1437,
+        "independent_bypass": {
+          "route": "Inkling + vision",
+          "elapsed_ms": 41468.683023,
+          "evidence": [
+            {
+              "attachment": "museum.png",
+              "sha256": "5f7ef7006f17a970ad28b336163c42ec3a1e2a1d4a9f6e17529fefc624eb31f5"
+            }
+          ],
+          "time_scope": "Evidence, inference and delivery, excluding post-hoc grading",
+          "source": "../2026-12-07-grounded-control/run.json",
+          "grade": true,
+          "matching_input_sha256": "8909c217a4a64cfda1172a15929b2151814ecb95018e2982eafcad0a29bbc86b"
+        },
+        "held_out_status": "abstained",
+        "held_out_reason": "Input or graph guard: Unrecognized sketch instruction"
+      }
+    },
+    {
+      "name": "fresh-11",
+      "group": "ANPM + clock",
+      "expected": "Correct complete answer",
+      "predicted": "ANPM + clock",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh-11",
+        "prompt": "Return tomorrow's weekday in Seoul and create an SVG ticket displaying it.",
+        "first_answer": "Tuesday\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"420\" height=\"180\" viewBox=\"0 0 420 180\" role=\"img\" aria-label=\"Tomorrow in Seoul: Tuesday\">\n  <rect x=\"20\" y=\"20\" width=\"380\" height=\"140\" rx=\"18\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"4\"/>\n  <rect x=\"20\" y=\"20\" width=\"380\" height=\"140\" rx=\"18\" fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"1\" opacity=\"0.35\"/>\n  <line x1=\"70\" y1=\"95\" x2=\"350\" y2=\"95\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-dasharray=\"10 8\"/>\n  <text x=\"210\" y=\"58\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"22\" fill=\"#e2e8f0\">Seoul · Tomorrow</text>\n  <text x=\"210\" y=\"132\" text-anchor=\"middle\" font-family=\"Arial, sans-serif\" font-size=\"34\" font-weight=\"700\" fill=\"#38bdf8\">Tuesday</text>\n</svg>\n```",
+        "second_answer": "Tomorrow in Seoul is Tuesday.\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"440\" height=\"180\" viewBox=\"0 0 440 180\" role=\"img\" aria-label=\"Seoul weekday ticket\"><rect x=\"6\" y=\"6\" width=\"428\" height=\"168\" rx=\"18\" fill=\"#193c39\"/><g fill=\"white\" font-family=\"sans-serif\"><text x=\"32\" y=\"57\" font-size=\"23\">Seoul · Tomorrow</text><text x=\"32\" y=\"126\" font-size=\"45\">Tuesday</text></g></svg>\n```",
+        "why": "The stored contract matched. ANPM used the current input to resolve the next local weekday and render it on a ticket.",
+        "learned": "Verified answer and accepted teacher-proposed operand graph",
+        "proposed_and_admitted_steps": [
+          "reference_instant",
+          "request_zone",
+          "local_date",
+          "add_one_day",
+          "weekday",
+          "svg_ticket"
+        ],
+        "initial_qualifier": {
+          "admitted": true,
+          "reason": "Verified answer and accepted teacher-proposed operand graph",
+          "contract": {
+            "domain": "calendar",
+            "operation": "tomorrow_weekday_ticket",
+            "format": "Ticket",
+            "policy": "grounded-typed-v1"
+          },
+          "program": [
+            "reference_instant",
+            "request_zone",
+            "local_date",
+            "add_one_day",
+            "weekday",
+            "svg_ticket"
+          ],
+          "graph": {
+            "schema": "anpm.grounded-dag.v1",
+            "nodes": [
+              {
+                "op": "reference_instant",
+                "inputs": []
+              },
+              {
+                "op": "request_zone",
+                "inputs": []
+              },
+              {
+                "op": "local_date",
+                "inputs": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "op": "add_one_day",
+                "inputs": [
+                  2
+                ]
+              },
+              {
+                "op": "weekday",
+                "inputs": [
+                  3
+                ]
+              },
+              {
+                "op": "svg_ticket",
+                "inputs": [
+                  1,
+                  4
+                ]
+              }
+            ],
+            "output": 5
+          }
+        },
+        "evidence": [
+          {
+            "tool": "local calendar",
+            "reference_instant": "2026-12-07T12:00:00+00:00",
+            "zone": "Asia/Seoul",
+            "tomorrow": "2026-12-08",
+            "weekday": "Tuesday"
+          }
+        ],
+        "first_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "complete_artifact": true,
+            "valid_svg": true,
+            "correct_day": true,
+            "text_answer": true,
+            "offline_clean": true
+          },
+          "artifact_probe": {
+            "valid_svg": true,
+            "visible_text": [
+              "Seoul · Tomorrow",
+              "Tuesday"
+            ],
+            "correct_day": true,
+            "text_answer": true,
+            "errors": [],
+            "network_requests_blocked": []
+          }
+        },
+        "second_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "complete_artifact": true,
+            "valid_svg": true,
+            "correct_day": true,
+            "text_answer": true,
+            "offline_clean": true
+          },
+          "artifact_probe": {
+            "valid_svg": true,
+            "visible_text": [
+              "Seoul · Tomorrow",
+              "Tuesday"
+            ],
+            "correct_day": true,
+            "text_answer": true,
+            "errors": [],
+            "network_requests_blocked": []
+          }
+        },
+        "first_answer_ms": 14007.985583,
+        "teacher_request_ms": 14007.079998,
+        "teacher_compiler_ms": 13931.70034699142,
+        "first_check_ms": 131.996707,
+        "learning_and_checkpoint_ms": 140.31784500857975,
+        "first_positions": 2348,
+        "second_positions": 0,
+        "first_model_calls": 2,
+        "second_model_calls": 0,
+        "first_route": "Inkling + pathway learning",
+        "first_artifact": "ticket.svg",
+        "second_artifact": "ticket.svg",
+        "first_admission": {
+          "decision": "admitted"
+        },
+        "second_admission": {
+          "decision": "hit",
+          "reason": "The stored contract matched. ANPM used the current input to resolve the next local weekday and render it on a ticket."
+        },
+        "executed_program": [
+          "reference_instant",
+          "request_zone",
+          "local_date",
+          "add_one_day",
+          "weekday",
+          "svg_ticket"
+        ],
+        "executed_nodes": [
+          {
+            "node": 0,
+            "op": "reference_instant",
+            "inputs": [],
+            "output": "2026-12-07 12:00:00+00:00"
+          },
+          {
+            "node": 1,
+            "op": "request_zone",
+            "inputs": [],
+            "output": "Asia/Seoul"
+          },
+          {
+            "node": 2,
+            "op": "local_date",
+            "inputs": [
+              0,
+              1
+            ],
+            "output": "2026-12-07"
+          },
+          {
+            "node": 3,
+            "op": "add_one_day",
+            "inputs": [
+              2
+            ],
+            "output": "2026-12-08"
+          },
+          {
+            "node": 4,
+            "op": "weekday",
+            "inputs": [
+              3
+            ],
+            "output": "Tuesday"
+          },
+          {
+            "node": 5,
+            "op": "svg_ticket",
+            "inputs": [
+              1,
+              4
+            ],
+            "output": "Tomorrow in Seoul is Tuesday."
+          }
+        ],
+        "before_ram": 3065,
+        "after_ram": 3680,
+        "disk_after_admission": 1803,
+        "independent_bypass": {
+          "route": "Inkling + tools",
+          "elapsed_ms": 13548.860713,
+          "evidence": [
+            {
+              "tool": "local calendar",
+              "reference_instant": "2026-12-07T12:00:00+00:00",
+              "zone": "Asia/Seoul",
+              "tomorrow": "2026-12-08",
+              "weekday": "Tuesday"
+            }
+          ],
+          "time_scope": "Evidence, inference and delivery, excluding post-hoc grading",
+          "source": "../2026-12-07-grounded-control/run.json",
+          "grade": true,
+          "matching_input_sha256": "cab300a77f9304446561d29f57fe64c7c7e71be3598cab88a1b53ded36f47780"
+        },
+        "held_out_status": "passed",
+        "held_out_reason": "Executed the admitted teacher-proposed graph with the current inputs"
+      }
+    },
+    {
+      "name": "fresh-13",
+      "group": "ANPM + OCR",
+      "expected": "Correct complete answer",
+      "predicted": "ANPM + OCR",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh-13",
+        "prompt": "From a picture of a radio panel, read its two scales, subtract the displayed values and write a script that logs the difference.",
+        "first_answer": "Tuner A: 107.4 MHz  \nTuner B: 102.8 MHz  \nDifference (A − B): +4.6 MHz\n\n```js\nfunction logDifference(a, b) {\n  console.log(a - b);\n}\n\nlogDifference(107.4, 102.8);\n```",
+        "second_answer": "Tuner A: 107.4 MHz. Tuner B: 102.8 MHz. Difference (A − B): 4.6 MHz.\n\n```js\nfunction logDifference(a, b) {\n  console.log(a - b);\n}\nlogDifference(107.4, 102.8);\n```",
+        "why": "The stored contract matched. ANPM used the current input to read both tuner values, compute their signed difference and generate a logger. The local OCR engine read the PNG again.",
+        "learned": "Verified answer and accepted teacher-proposed operand graph",
+        "proposed_and_admitted_steps": [
+          "source_png",
+          "read_ocr",
+          "tuner_readouts",
+          "first_operand",
+          "second_operand",
+          "subtract_mhz",
+          "render_logger"
+        ],
+        "initial_qualifier": {
+          "admitted": true,
+          "reason": "Verified answer and accepted teacher-proposed operand graph",
+          "contract": {
+            "domain": "radio",
+            "operation": "log_signed_difference",
+            "format": "Radio script",
+            "policy": "grounded-typed-v1"
+          },
+          "program": [
+            "source_png",
+            "read_ocr",
+            "tuner_readouts",
+            "first_operand",
+            "second_operand",
+            "subtract_mhz",
+            "render_logger"
+          ],
+          "graph": {
+            "schema": "anpm.grounded-dag.v1",
+            "nodes": [
+              {
+                "op": "source_png",
+                "inputs": []
+              },
+              {
+                "op": "read_ocr",
+                "inputs": [
+                  0
+                ]
+              },
+              {
+                "op": "tuner_readouts",
+                "inputs": [
+                  1
+                ]
+              },
+              {
+                "op": "first_operand",
+                "inputs": [
+                  2
+                ]
+              },
+              {
+                "op": "second_operand",
+                "inputs": [
+                  2
+                ]
+              },
+              {
+                "op": "subtract_mhz",
+                "inputs": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "op": "render_logger",
+                "inputs": [
+                  2,
+                  5
+                ]
+              }
+            ],
+            "output": 6
+          }
+        },
+        "evidence": [
+          {
+            "attachment": "radio.png",
+            "sha256": "5fe7f14246271985342ae82c36b11f2b540c05b41d2ebb34c5b3c5586b11a8a5"
+          }
+        ],
+        "first_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "complete_artifact": true,
+            "logs_correct": true,
+            "offline_clean": true,
+            "two_readings": true,
+            "difference": true
+          },
+          "artifact_probe": {
+            "calls": [
+              [
+                "4.6000000000000085"
+              ],
+              [
+                "4.6000000000000085"
+              ],
+              [
+                "8.25"
+              ],
+              [
+                "-4"
+              ]
+            ],
+            "logs_correct": true,
+            "errors": [],
+            "network_requests_blocked": []
+          }
+        },
+        "second_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "complete_artifact": true,
+            "logs_correct": true,
+            "offline_clean": true,
+            "two_readings": true,
+            "difference": true
+          },
+          "artifact_probe": {
+            "calls": [
+              [
+                "4.6000000000000085"
+              ],
+              [
+                "4.6000000000000085"
+              ],
+              [
+                "8.25"
+              ],
+              [
+                "-4"
+              ]
+            ],
+            "logs_correct": true,
+            "errors": [],
+            "network_requests_blocked": []
+          }
+        },
+        "first_answer_ms": 15378.983285,
+        "teacher_request_ms": 15376.98864,
+        "teacher_compiler_ms": 22582.056789193302,
+        "first_check_ms": 52.734411,
+        "learning_and_checkpoint_ms": 290.81220680669867,
+        "first_positions": 2837,
+        "second_positions": 0,
+        "first_model_calls": 2,
+        "second_model_calls": 0,
+        "first_route": "Inkling + pathway learning",
+        "first_artifact": "radio.js",
+        "second_artifact": "radio.js",
+        "first_admission": {
+          "decision": "admitted"
+        },
+        "second_admission": {
+          "decision": "hit",
+          "reason": "The stored contract matched. ANPM used the current input to read both tuner values, compute their signed difference and generate a logger. The local OCR engine read the PNG again."
+        },
+        "executed_program": [
+          "source_png",
+          "read_ocr",
+          "tuner_readouts",
+          "first_operand",
+          "second_operand",
+          "subtract_mhz",
+          "render_logger"
+        ],
+        "executed_nodes": [
+          {
+            "node": 0,
+            "op": "source_png",
+            "inputs": [],
+            "output": "/home/david/projects/anpm/docs/experiments/2026-12-07-grounded-pairs/radio.png"
+          },
+          {
+            "node": 1,
+            "op": "read_ocr",
+            "inputs": [
+              0
+            ],
+            "output": [
+              "BENCH RADIO - DUAL TUNER",
+              "TUNER A",
+              "TUNER B",
+              "107.4 MHz",
+              "102.8 MHz",
+              "Difference = Tuner A — Tuner B"
+            ]
+          },
+          {
+            "node": 2,
+            "op": "tuner_readouts",
+            "inputs": [
+              1
+            ],
+            "output": "('A', Decimal('107.4'), 'B', Decimal('102.8'))"
+          },
+          {
+            "node": 3,
+            "op": "first_operand",
+            "inputs": [
+              2
+            ],
+            "output": "107.4"
+          },
+          {
+            "node": 4,
+            "op": "second_operand",
+            "inputs": [
+              2
+            ],
+            "output": "102.8"
+          },
+          {
+            "node": 5,
+            "op": "subtract_mhz",
+            "inputs": [
+              3,
+              4
+            ],
+            "output": "4.6"
+          },
+          {
+            "node": 6,
+            "op": "render_logger",
+            "inputs": [
+              2,
+              5
+            ],
+            "output": "Tuner A: 107.4 MHz. Tuner B: 102.8 MHz. Difference (A − B): 4.6 MHz."
+          }
+        ],
+        "before_ram": 3680,
+        "after_ram": 4488,
+        "disk_after_admission": 2170,
+        "independent_bypass": {
+          "route": "Inkling + vision",
+          "elapsed_ms": 16270.439355,
+          "evidence": [
+            {
+              "attachment": "radio.png",
+              "sha256": "5fe7f14246271985342ae82c36b11f2b540c05b41d2ebb34c5b3c5586b11a8a5"
+            }
+          ],
+          "time_scope": "Evidence, inference and delivery, excluding post-hoc grading",
+          "source": "../2026-12-07-grounded-control/run.json",
+          "grade": true,
+          "matching_input_sha256": "70d2fe9b3e3cb150ea523ce176e6ada320e9ab80d4b1fcdb964144dca4bacd56"
+        },
+        "held_out_status": "passed",
+        "held_out_reason": "Executed the admitted teacher-proposed graph with the current inputs"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "fresh-01",
+      "name": "Price eight bags of oats",
+      "prompt": "For a shopping comparison, get the latest quoted price for oats and calculate the subtotal for eight bags.",
+      "diagnosis": "The stored contract matched. ANPM used the current input to bind the bag quantity and multiply it by the unit quote.",
+      "baseline": {
+        "route": "Inkling + pathway learning",
+        "route_kind": "teacher_learning",
+        "grade": "Pass",
+        "elapsed_ms": 32813.931956,
+        "positions": 2628,
+        "timing_scope": "Evidence, routing, serving, teacher verification, graph compilation and durable admission on miss",
+        "reason": "No applicable stored graph. Inkling answered and the verified teacher evidence qualified a new pathway. Verified answer and accepted teacher-proposed operand graph"
+      },
+      "candidate": {
+        "route": "ANPM + retail quote",
+        "route_kind": "anpm_evidence",
+        "grade": "Pass",
+        "elapsed_ms": 0.178854,
+        "positions": 0,
+        "timing_scope": "Evidence, routing, graph execution and artifact delivery; misses include acquisition",
+        "reason": "The stored contract matched. ANPM used the current input to bind the bag quantity and multiply it by the unit quote."
+      },
+      "inkling_control_ms": 7488.619313
+    },
+    {
+      "id": "fresh-05",
+      "name": "Read and explain an oven dial",
+      "prompt": "In the attached picture, read the oven dial and explain why it is marked in two units.",
+      "diagnosis": "The stored contract matched. ANPM used the current input to read the two labelled temperature scales. The local OCR engine read the PNG again.",
+      "baseline": {
+        "route": "Inkling + pathway learning",
+        "route_kind": "teacher_learning",
+        "grade": "Pass",
+        "elapsed_ms": 27480.414402,
+        "positions": 2230,
+        "timing_scope": "Evidence, routing, serving, teacher verification, graph compilation and durable admission on miss",
+        "reason": "No applicable stored graph. Inkling answered and the verified teacher evidence qualified a new pathway. Verified answer and accepted teacher-proposed operand graph"
+      },
+      "candidate": {
+        "route": "ANPM + OCR",
+        "route_kind": "anpm_evidence",
+        "grade": "Pass",
+        "elapsed_ms": 166.222092,
+        "positions": 0,
+        "timing_scope": "Evidence, routing, graph execution and artifact delivery; misses include acquisition",
+        "reason": "The stored contract matched. ANPM used the current input to read the two labelled temperature scales. The local OCR engine read the PNG again."
+      },
+      "inkling_control_ms": 8818.020336
+    },
+    {
+      "id": "fresh-06",
+      "name": "Convert 175 °C and explain the calculation",
+      "prompt": "The dial reads 175 Celsius. Give the Fahrenheit equivalent and explain how you converted it.",
+      "diagnosis": "The stored contract matched. ANPM used the current input to apply the Celsius-to-Fahrenheit equation.",
+      "baseline": {
+        "route": "Inkling + pathway learning",
+        "route_kind": "teacher_learning",
+        "grade": "Pass",
+        "elapsed_ms": 17302.800423,
+        "positions": 1473,
+        "timing_scope": "Evidence, routing, serving, teacher verification, graph compilation and durable admission on miss",
+        "reason": "No applicable stored graph. Inkling answered and the verified teacher evidence qualified a new pathway. Verified answer and accepted teacher-proposed operand graph"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "route_kind": "anpm_only",
+        "grade": "Pass",
+        "elapsed_ms": 0.112162,
+        "positions": 0,
+        "timing_scope": "Evidence, routing, graph execution and artifact delivery; misses include acquisition",
+        "reason": "The stored contract matched. ANPM used the current input to apply the Celsius-to-Fahrenheit equation."
+      },
+      "inkling_control_ms": 6621.087796
+    },
+    {
+      "id": "fresh-09",
+      "name": "Build a page from a museum sketch",
+      "prompt": "Turn the attached museum sketch into an interactive web page and describe how the controls work.",
+      "diagnosis": "The stored contract matched. ANPM used the current input to read exhibit labels, then build interactive tabs and their panels. The local OCR engine read the PNG again.",
+      "baseline": {
+        "route": "Inkling + pathway learning",
+        "route_kind": "teacher_learning",
+        "grade": "Pass",
+        "elapsed_ms": 57332.334017,
+        "positions": 5519,
+        "timing_scope": "Evidence, routing, serving, teacher verification, graph compilation and durable admission on miss",
+        "reason": "No applicable stored graph. Inkling answered and the verified teacher evidence qualified a new pathway. Verified answer and accepted teacher-proposed operand graph"
+      },
+      "candidate": {
+        "route": "ANPM + OCR",
+        "route_kind": "anpm_evidence",
+        "grade": "Pass",
+        "elapsed_ms": 202.317922,
+        "positions": 0,
+        "timing_scope": "Evidence, routing, graph execution and artifact delivery; misses include acquisition",
+        "reason": "The stored contract matched. ANPM used the current input to read exhibit labels, then build interactive tabs and their panels. The local OCR engine read the PNG again."
+      },
+      "inkling_control_ms": 41468.683023
+    },
+    {
+      "id": "fresh-11",
+      "name": "Create a ticket with tomorrow’s weekday in Seoul",
+      "prompt": "Return tomorrow's weekday in Seoul and create an SVG ticket displaying it.",
+      "diagnosis": "The stored contract matched. ANPM used the current input to resolve the next local weekday and render it on a ticket.",
+      "baseline": {
+        "route": "Inkling + pathway learning",
+        "route_kind": "teacher_learning",
+        "grade": "Pass",
+        "elapsed_ms": 28212.007048,
+        "positions": 2348,
+        "timing_scope": "Evidence, routing, serving, teacher verification, graph compilation and durable admission on miss",
+        "reason": "No applicable stored graph. Inkling answered and the verified teacher evidence qualified a new pathway. Verified answer and accepted teacher-proposed operand graph"
+      },
+      "candidate": {
+        "route": "ANPM + clock",
+        "route_kind": "anpm_evidence",
+        "grade": "Pass",
+        "elapsed_ms": 0.291247,
+        "positions": 0,
+        "timing_scope": "Evidence, routing, graph execution and artifact delivery; misses include acquisition",
+        "reason": "The stored contract matched. ANPM used the current input to resolve the next local weekday and render it on a ticket."
+      },
+      "inkling_control_ms": 13548.860713
+    },
+    {
+      "id": "fresh-13",
+      "name": "Read a radio panel and log the difference",
+      "prompt": "From a picture of a radio panel, read its two scales, subtract the displayed values and write a script that logs the difference.",
+      "diagnosis": "The stored contract matched. ANPM used the current input to read both tuner values, compute their signed difference and generate a logger. The local OCR engine read the PNG again.",
+      "baseline": {
+        "route": "Inkling + pathway learning",
+        "route_kind": "teacher_learning",
+        "grade": "Pass",
+        "elapsed_ms": 38304.592445,
+        "positions": 2837,
+        "timing_scope": "Evidence, routing, serving, teacher verification, graph compilation and durable admission on miss",
+        "reason": "No applicable stored graph. Inkling answered and the verified teacher evidence qualified a new pathway. Verified answer and accepted teacher-proposed operand graph"
+      },
+      "candidate": {
+        "route": "ANPM + OCR",
+        "route_kind": "anpm_evidence",
+        "grade": "Pass",
+        "elapsed_ms": 201.830823,
+        "positions": 0,
+        "timing_scope": "Evidence, routing, graph execution and artifact delivery; misses include acquisition",
+        "reason": "The stored contract matched. ANPM used the current input to read both tuner values, compute their signed difference and generate a logger. The local OCR engine read the PNG again."
+      },
+      "inkling_control_ms": 16270.439355
+    }
+  ],
+  "metrics": [
+    {
+      "label": "First elapsed",
+      "value": "201.446 s",
+      "scope": "Sequential total for 6 requests, 6/6 independent checks passed."
+    },
+    {
+      "label": "Second elapsed",
+      "value": "570.953 ms",
+      "scope": "Sequential total for 6 requests, 6/6 independent checks passed."
+    },
+    {
+      "label": "Inkling graph compiler time",
+      "value": "105.379 s",
+      "scope": "10,533 positions in compiler calls."
+    },
+    {
+      "label": "Inkling positions on repeat",
+      "value": "0",
+      "scope": "Sum of all evaluated Inkling positions including any fallback or compiler call."
+    },
+    {
+      "label": "ANPM-owned RAM after learning",
+      "value": "4,488 B",
+      "scope": "6 admitted contracts, 2,170 B on disk."
+    },
+    {
+      "label": "Development transfer checks",
+      "value": "6/6 changed inputs; 6/6 guard rejections",
+      "scope": "Changed values, alternate printed fixtures and unsupported input controls."
+    },
+    {
+      "label": "Independent held-out transfer",
+      "value": "5/6",
+      "scope": "5/6 correct graph answers on the independent frozen inputs. Abstentions or failures: museum (Input or graph guard: Unrecognized sketch instruction)"
+    }
+  ],
+  "sources": [
+    "README.md",
+    "run.json",
+    "environment.json",
+    "learned-graph.json",
+    "transfer.json",
+    "heldout/frozen.json",
+    "heldout/results.json",
+    "transfer-method.md",
+    "vision-parser-change.diff"
+  ],
+  "method": [
+    {
+      "label": "Questions",
+      "value": "Use the six original prompts verbatim and in their published order. Both passes use the same PNGs, numeric inputs and frozen calendar instant. The quote receipt and timestamp appear in each pass."
+    },
+    {
+      "label": "Teacher",
+      "value": "Inkling 2 Mini runs on a single RTX 4070 through pinned upstream llama.cpp with the vision projector, seed 42, temperature zero, prompt caching disabled and all remaining context available."
+    },
+    {
+      "label": "Checks",
+      "value": "Check numerical results, source attribution, temperature units, rendered SVG text, working offline museum controls and a working radio logger on original and changed operands. The independent artifact grader runs in offline sandboxed Chromium."
+    },
+    {
+      "label": "Timing",
+      "value": "One sample per case and arm. Times use a monotonic clock. They include evidence preparation, routing where enabled, the model or graph and artifact delivery. Misses also include the qualification and checkpointing needed to learn. Independent post-delivery scoring of a hit or bypass is recorded separately."
+    }
+  ],
+  "overview": {
+    "purpose": "What can an empty ANPM learn from six supported Inkling answers, and which repeats can it execute?",
+    "architecture": "A typed binder selects a candidate contract. Missing contracts go to Inkling for an answer and proposed operation graph. The admission guard checks the answer and validates the chosen edges. An admitted graph uses fresh bindings and grounded inputs.",
+    "baseline": "First pass through the growing ANPM on six different tasks.",
+    "candidate": "Repeat the six on the same learned store.",
+    "method": "Check numerical results, source attribution, temperature units, rendered SVG text, working offline museum controls and a working radio logger on original and changed operands. The independent artifact grader runs in offline sandboxed Chromium.",
+    "result": "First passed 6/6 in 201.446 s with 12 Inkling calls. Second passed 6/6 in 570.953 ms with 0 Inkling calls.",
+    "limits": "The six task families and their typed operation vocabulary are engineered and known to the evaluator. Each image is a synthetic, legible, labelled fixture. This trial measures constrained transfer on those inputs. OCR is additional CPU inference. Zero Inkling tokens measures avoided Inkling work, not the FLOPs of the whole system."
+  }
+}

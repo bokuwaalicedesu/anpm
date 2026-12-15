@@ -1,0 +1,116 @@
+{
+  "ordinal": 90,
+  "source_id": "0a67dd88fb550d4a45ae4aac69424f8c77489da1023b8e0edff7d06779eea966",
+  "source": "self-oss-instruct",
+  "prompt": "I have a function called `compute_score` that accepts a list of strings. It calls another external function `get_word_frequency` to compute the frequency of each word in the list. However, this external function might be slow or unreliable.\n\nImplement a unit test for `compute_score` using `unittest.mock.patch` to mock the `get_word_frequency` function. The test should verify that the function calls the mock function with the correct argument and returns the expected result.",
+  "id": "837e8054648d4746a1920e1067b7495d",
+  "answer": "Assuming `compute_score` calls `get_word_frequency(words)` and returns the expected result, use `patch` at the location where `compute_score` looks it up:\n\n```python\nimport unittest\nfrom unittest.mock import patch\n\n# Example implementation\ndef get_word_frequency(words):\n    ...\n\ndef compute_score(words):\n    freq = get_word_frequency(words)\n    return sum(freq.values())\n\nclass ComputeScoreTests(unittest.TestCase):\n    @patch(\"module_name.get_word_frequency\")\n    def test_compute_score_calls_mock_and_returns_expected(self, mock_get_word_frequency):\n        mock_get_word_frequency.return_value = {\"a\": 2, \"b\": 1}\n\n        words = [\"a\", \"a\", \"b\"]\n        result = compute_score(words)\n\n        mock_get_word_frequency.assert_called_once_with(words)\n        self.assertEqual(result, 3)\n\nif __name__ == \"__main__\":\n    unittest.main()\n```\n\nImportant details:\n\n- Replace `\"module_name.get_word_frequency\"` with the actual import path/module where `compute_score` uses it.\n- If `compute_score` is defined in the same module as `get_word_frequency`, patch `\"get_word_frequency\"` instead.\n- Adjust the expected return value (`3`) to match your real `compute_score` logic.\n- If `get_word_frequency` is imported into `compute_score`’s namespace, patch that local reference, not the original definition.",
+  "route": "inkling",
+  "variant": "teacher_first",
+  "answer_ms": 13438.948986993637,
+  "returned_utc": "2026-12-13T09:26:00.523900+00:00",
+  "finish": "eos",
+  "admission": {
+    "decision": "unrecognized",
+    "reason": "Router selected a non-calendar request"
+  },
+  "reason": "Router selected a non-calendar request",
+  "prompt_rows": 156,
+  "decode_rows": 775,
+  "native_request": "a4adc23946e648089502805ce2d50f0a",
+  "foreground_teacher_calls": [
+    {
+      "request_id": "a4adc23946e648089502805ce2d50f0a",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 156,
+        "prompt_ms": 626.084,
+        "prompt_per_token_ms": 4.013358974358974,
+        "prompt_per_second": 249.16784329259335,
+        "predicted_n": 776,
+        "predicted_ms": 12797.478,
+        "predicted_per_token_ms": 16.512874838709678,
+        "predicted_per_second": 60.558806977437285
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    }
+  ],
+  "router_feedback": {
+    "decision": "queued",
+    "id": "4168bb1f66306f7c99a783de6988759a0929d8b39d602fad108b4f85f7e538c6",
+    "work_id": "4168bb1f66306f7c99a783de6988759a0929d8b39d602fad108b4f85f7e538c6"
+  },
+  "review": {
+    "kind": "request",
+    "execution_status": "inkling",
+    "curriculum": false,
+    "prompt": "I have a function called `compute_score` that accepts a list of strings. It calls another external function `get_word_frequency` to compute the frequency of each word in the list. However, this external function might be slow or unreliable.\n\nImplement a unit test for `compute_score` using `unittest.mock.patch` to mock the `get_word_frequency` function. The test should verify that the function calls the mock function with the correct argument and returns the expected result.",
+    "reference": "2026-12-13T09:25:47.085012+00:00",
+    "default_zone": "Asia/Tokyo",
+    "image_present": false,
+    "admission": {
+      "decision": "unrecognized",
+      "reason": "Router selected a non-calendar request"
+    },
+    "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+    "bindings": {},
+    "variant": "teacher_first",
+    "concept": {},
+    "request_id": "837e8054648d4746a1920e1067b7495d",
+    "teacher_id": "a4adc23946e648089502805ce2d50f0a",
+    "teacher_provider": "Inkling 2 Mini",
+    "teacher_adapter": "native",
+    "teacher_answer": "Assuming `compute_score` calls `get_word_frequency(words)` and returns the expected result, use `patch` at the location where `compute_score` looks it up:\n\n```python\nimport unittest\nfrom unittest.mock import patch\n\n# Example implementation\ndef get_word_frequency(words):\n    ...\n\ndef compute_score(words):\n    freq = get_word_frequency(words)\n    return sum(freq.values())\n\nclass ComputeScoreTests(unittest.TestCase):\n    @patch(\"module_name.get_word_frequency\")\n    def test_compute_score_calls_mock_and_returns_expected(self, mock_get_word_frequency):\n        mock_get_word_frequency.return_value = {\"a\": 2, \"b\": 1}\n\n        words = [\"a\", \"a\", \"b\"]\n        result = compute_score(words)\n\n        mock_get_word_frequency.assert_called_once_with(words)\n        self.assertEqual(result, 3)\n\nif __name__ == \"__main__\":\n    unittest.main()\n```\n\nImportant details:\n\n- Replace `\"module_name.get_word_frequency\"` with the actual import path/module where `compute_score` uses it.\n- If `compute_score` is defined in the same module as `get_word_frequency`, patch `\"get_word_frequency\"` instead.\n- Adjust the expected return value (`3`) to match your real `compute_score` logic.\n- If `get_word_frequency` is imported into `compute_score`’s namespace, patch that local reference, not the original definition.",
+    "teacher_finish": "eos",
+    "prompt_positions": 156,
+    "decode_positions": 775,
+    "id": "4168bb1f66306f7c99a783de6988759a0929d8b39d602fad108b4f85f7e538c6",
+    "created_at": 1797153960.5191545,
+    "attempts": 0,
+    "decision": "withheld",
+    "proposed_domain": "python_coding",
+    "rules": [],
+    "teaching_issue": "missing verified binding",
+    "probes": [
+      {
+        "request_id": "5a539d75419346fe9dd2fe2c497fa529",
+        "teacher_provider": "Inkling 2 Mini",
+        "label": "python_coding",
+        "choices": [
+          "basic_economics",
+          "basic_math",
+          "calendar",
+          "capacity_comparison",
+          "capacity_wording",
+          "clarification",
+          "explanation",
+          "explanation_boundary",
+          "induced_count",
+          "integer_expression",
+          "inventory_count",
+          "museum",
+          "oven",
+          "percentage_change",
+          "purchase_adjustment",
+          "python_coding",
+          "quantity_reference",
+          "radio",
+          "retail",
+          "scene_generation",
+          "temperature",
+          "temperature_conversion",
+          "UNCLEAR",
+          "NEW",
+          "MULTIPLE"
+        ],
+        "prompt_positions": 295,
+        "decode_positions": 3,
+        "elapsed_ms": 1093.315424,
+        "question_sha256": "4472338d72eac6b35f4ed0ab61884065915b9ff728b480572a525af107d05a5f"
+      }
+    ],
+    "generation": 35,
+    "updated_at": 1797153967.9792593
+  },
+  "review_wait_ms": 7455.359220504761
+}

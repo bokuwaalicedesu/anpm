@@ -1,0 +1,28 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "Independently classify each entire purchase request using the supplied shop definition. Some prices apply to one individual end item and some apply to an entire container. For each request whose requested result is the simple subtotal with one unambiguous PER-ITEM price, return that subtotal in integer cents. If the price is per container or unspecified, the requested output differs, or there is a condition/extra charge, return -1. Judge each row independently."
+    },
+    {
+      "role": "user",
+      "content": "{\"shop\": \"In this fictional shop a tessel is a sleeve of seven identical loose items. Staff use the unit name tessel or tessels. Each item is priced separately.\", \"queries\": {\"answer0\": \"Each loose item is $1.00. I am buying 4 tessels. What will I pay?\", \"answer1\": \"Each loose shipping container is $1.00. I am buying 4 tessels. What will I pay?\"}}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "answer0": {
+        "type": "integer"
+      },
+      "answer1": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "answer0",
+      "answer1"
+    ],
+    "additionalProperties": false
+  }
+}

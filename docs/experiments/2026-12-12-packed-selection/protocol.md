@@ -1,0 +1,9 @@
+# Packed graph selection on two serving baselines
+
+Use two private copies of the same frozen 15-pathway archive. For the first start from the ordinary growing-store executor. For the second stage the matching unshared 766-byte packed graph in an isolated benchmark workspace to exercise a deployment that is already using generation leases. This staged baseline is a test fixture. The challenger must pass the ordinary production checks in both comparisons.
+
+Use the primary numerical, oven/retail, clarification, fallback and learning checks from the direct-consolidation study. Use its four-prompt timing workload, calibrated p95 tolerance, three untraced fresh workers per serving arm and separate activation and memory diagnostics. Rank eligible challengers by packed image bytes. Compare the candidate against the actual incumbent on full public requests. Do one qualification per starting mode on CPU 2, sequentially. Record failures as well as successful promotions.
+
+Exercise the same request and sleep scheduler as the desktop. Record a manual pass before qualification, one after and another after the decision. Check the immutable learned-state digest, the generation head, the packed image lengths, a two-clause answer and the number of teacher positions for that answer. Keep all state outside the personal ANPM. Capture the exact qualification path in each outcome file so later changes to the runtime do not obscure the measurement.
+
+The first development pair used the archived ordering on the same five layouts. Its receipts live under development/. The final run captures the live scan priority and measures automatic generation selection on the actual baseline head, including the case of a previously promoted graph becoming stale after new learning. The two fresh controls below exercise the growing and current-generation modes. A separate regression exercises stale-head lookup.

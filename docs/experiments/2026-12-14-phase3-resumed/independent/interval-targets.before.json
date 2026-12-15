@@ -1,0 +1,493 @@
+{
+  "panel_sha256": "5c08d5ec4b4ad612cc35610c57b1e70a85c15b0a7ee9639b46db736841b80ca8",
+  "socket_attempts": [],
+  "network_namespace": "See per-row source namespaces",
+  "origin": "Archived first-batch post-training traces",
+  "rows": [
+    {
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Router selected a non-calendar request",
+      "ms": 97.55477198632434,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [
+              "explain"
+            ],
+            "scores": {
+              "explain": 0.595167,
+              "compute": 0.42943,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.156014,
+              "calendar": 0.050154
+            },
+            "threshold": 0.55,
+            "abstained": false,
+            "evidence": {
+              "explain": [
+                "how",
+                "^how"
+              ]
+            },
+            "spans": [
+              {
+                "start": 0,
+                "end": 26,
+                "text": "In a 90-minute soccer game",
+                "facets": [],
+                "scores": {
+                  "explain": 0.036461,
+                  "compute": 0.42943,
+                  "current_lookup": 0.024836,
+                  "create_artifact": 0.049724,
+                  "inspect_image": 0.057322,
+                  "calendar": 0.039376
+                }
+              },
+              {
+                "start": 28,
+                "end": 50,
+                "text": "Mark played 20 minutes",
+                "facets": [],
+                "scores": {
+                  "explain": 0.034194,
+                  "compute": 0.403764,
+                  "current_lookup": 0.023787,
+                  "create_artifact": 0.047459,
+                  "inspect_image": 0.073153,
+                  "calendar": 0.034856
+                }
+              },
+              {
+                "start": 57,
+                "end": 69,
+                "text": "rested after",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.146417,
+                  "current_lookup": 0.043319,
+                  "create_artifact": 0.09841,
+                  "inspect_image": 0.143776,
+                  "calendar": 0.050154
+                }
+              },
+              {
+                "start": 71,
+                "end": 73,
+                "text": "He",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 79,
+                "end": 108,
+                "text": "played for another 35 minutes",
+                "facets": [],
+                "scores": {
+                  "explain": 0.036461,
+                  "compute": 0.42943,
+                  "current_lookup": 0.024836,
+                  "create_artifact": 0.049724,
+                  "inspect_image": 0.057322,
+                  "calendar": 0.039376
+                }
+              },
+              {
+                "start": 110,
+                "end": 141,
+                "text": "How long was he on the sideline",
+                "facets": [
+                  "explain"
+                ],
+                "scores": {
+                  "explain": 0.595167,
+                  "compute": 0.287775,
+                  "current_lookup": 0.025561,
+                  "create_artifact": 0.050307,
+                  "inspect_image": 0.095265,
+                  "calendar": 0.018353
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 58529.32
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "In a 90-minute soccer game, Mark played 20 minutes, then rested after. He then played for another 35 minutes. How long was he on the sideline?",
+            "normalized": "in a 90 minute soccer game mark played 20 minutes then rested after he then played for another 35 minutes how long was he on the sideline",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 19.461
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.32668079209046874,
+                "other": 0.6733192079095311
+              },
+              "format": {
+                "iso": 0.8801184153161518,
+                "weekday_iso": 0.11988158468384821
+              },
+              "reference": {
+                "today": 0.14132591845192954,
+                "tomorrow": 0.5544156639774058,
+                "yesterday": 0.19931065769008524,
+                "explicit": 0.10494775988057946
+              }
+            },
+            "margins": {
+              "domain": 0.3466384158190624,
+              "reference": 0.35510500628732056,
+              "format": 0.7602368306323035
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 49,
+              "score_additions": 30,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 65.622
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Router selected a non-calendar request"
+          },
+          "elapsed_us": 4.866
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Router selected a non-calendar request"
+          },
+          "elapsed_us": 509.771
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 2858.697
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "11422ee098101b8e1acccb3c1a885d477a9067263e2cdab33aaac0884a076660",
+            "work_id": "11422ee098101b8e1acccb3c1a885d477a9067263e2cdab33aaac0884a076660",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 20758.565
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "338eb0adec0f402f850f0a4fefca7d2f",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "In a 90-minute soccer game, Mark played 20 minutes, then rested after. He then played for another 35 minutes. How long was he on the sideline?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 97516.264
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null,
+      "case": {
+        "ordinal": 138,
+        "id": "S138",
+        "prompt": "In a 90-minute soccer game, Mark played 20 minutes, then rested after. He then played for another 35 minutes. How long was he on the sideline?",
+        "eligible": true,
+        "answer": 35
+      },
+      "original_file": "138-144/repeat-after.json",
+      "original_network_namespace": "net:[4026532291]"
+    },
+    {
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 113.47998000564985,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.387583,
+              "compute": 0.795588,
+              "current_lookup": 0.041521,
+              "create_artifact": 0.091057,
+              "inspect_image": 0.14892,
+              "calendar": 0.051374
+            },
+            "threshold": 0.55,
+            "abstained": false,
+            "evidence": {
+              "compute": [
+                "how many",
+                "many",
+                "^how many"
+              ]
+            },
+            "spans": [
+              {
+                "start": 0,
+                "end": 44,
+                "text": "In an 80-minute match Nina played 26 minutes",
+                "facets": [],
+                "scores": {
+                  "explain": 0.036461,
+                  "compute": 0.42943,
+                  "current_lookup": 0.024836,
+                  "create_artifact": 0.049724,
+                  "inspect_image": 0.057322,
+                  "calendar": 0.039376
+                }
+              },
+              {
+                "start": 46,
+                "end": 53,
+                "text": "sat out",
+                "facets": [],
+                "scores": {
+                  "explain": 0.071451,
+                  "compute": 0.207433,
+                  "current_lookup": 0.041521,
+                  "create_artifact": 0.091057,
+                  "inspect_image": 0.129226,
+                  "calendar": 0.051374
+                }
+              },
+              {
+                "start": 60,
+                "end": 85,
+                "text": "played another 31 minutes",
+                "facets": [],
+                "scores": {
+                  "explain": 0.036461,
+                  "compute": 0.42943,
+                  "current_lookup": 0.024836,
+                  "create_artifact": 0.049724,
+                  "inspect_image": 0.057322,
+                  "calendar": 0.039376
+                }
+              },
+              {
+                "start": 87,
+                "end": 132,
+                "text": "How many minutes did Nina spend off the field",
+                "facets": [
+                  "compute"
+                ],
+                "scores": {
+                  "explain": 0.387583,
+                  "compute": 0.795588,
+                  "current_lookup": 0.019155,
+                  "create_artifact": 0.043218,
+                  "inspect_image": 0.14892,
+                  "calendar": 0.01201
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 64553.304
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "In an 80-minute match Nina played 26 minutes, sat out, then played another 31 minutes. How many minutes did Nina spend off the field?",
+            "normalized": "in an 80 minute match nina played 26 minutes sat out then played another 31 minutes how many minutes did nina spend off the field",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 20.966
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.10333075523176743,
+                "other": 0.8966692447682325
+              },
+              "format": {
+                "iso": 0.7376813557754329,
+                "weekday_iso": 0.26231864422456713
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.793338489536465,
+              "reference": 0.021667025347954894,
+              "format": 0.4753627115508658
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 45,
+              "score_additions": 16,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 79.322
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 3.669
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 376.506
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 2927.651
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "1efda1d7c6627920dc71aefd39b3ed335fcf0ac340c96fd4c7ef62f560b7d132",
+            "work_id": "1efda1d7c6627920dc71aefd39b3ed335fcf0ac340c96fd4c7ef62f560b7d132",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 29558.805
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "ac3541b5dc2340dd8b1fe596e20c515e",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "In an 80-minute match Nina played 26 minutes, sat out, then played another 31 minutes. How many minutes did Nina spend off the field?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 113448.196
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null,
+      "case": {
+        "ordinal": 138,
+        "id": "F138",
+        "prompt": "In an 80-minute match Nina played 26 minutes, sat out, then played another 31 minutes. How many minutes did Nina spend off the field?",
+        "eligible": true,
+        "answer": 23
+      },
+      "original_file": "138-144/after.json",
+      "original_network_namespace": "net:[4026532228]"
+    }
+  ]
+}

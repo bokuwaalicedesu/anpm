@@ -1,0 +1,1251 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "phase3-first32",
+  "title": "5 · Did the router repair change what ANPM could serve?",
+  "description": "Separate a software repair from learning new concepts. What changes when each router reads the same checkpoint?",
+  "overview": {
+    "purpose": "Separate a software repair from learning new concepts. What changes when each router reads the same checkpoint?",
+    "architecture": "The original router had a shorter input cap than the desktop. The repaired router receives the full request within the desktop input contract.",
+    "baseline": "Original serving code and post-teaching checkpoint.",
+    "candidate": "Repaired serving code and the identical post-teaching checkpoint.",
+    "method": "Also run both versions on the pre-teaching snapshot. The Measurements tab shows all four cells and any later retry snapshot. All inference arms disable Inkling.",
+    "result": "On the same post-teaching store, size-related rejections went from 15/32 to 0/32. Locally served exact repeats went from 0 to 0.",
+    "limits": "Enabling the router to inspect the text does not qualify a graph for the request. Read the two full route reasons for each prompt. This tab addresses the input limit; source and teacher output-budget changes are separately recorded."
+  },
+  "arm_names": [
+    "Original router · post-teaching",
+    "Repaired router · same store"
+  ],
+  "metrics": [
+    {
+      "label": "Original software · Before teaching",
+      "value": "15/32 flagged for size",
+      "scope": "0/32 fresh answered locally; 0/32 exact repeats answered locally."
+    },
+    {
+      "label": "Original software · After first 32",
+      "value": "15/32 flagged for size",
+      "scope": "0/32 fresh answered locally; 0/32 exact repeats answered locally."
+    },
+    {
+      "label": "Repaired router · Before teaching",
+      "value": "0/32 flagged for size",
+      "scope": "0/32 fresh answered locally; 0/32 exact repeats answered locally."
+    },
+    {
+      "label": "Repaired router · After first 32",
+      "value": "0/32 flagged for size",
+      "scope": "0/32 fresh answered locally; 0/32 exact repeats answered locally."
+    },
+    {
+      "label": "Repaired router · After capped retries",
+      "value": "0/32 flagged for size",
+      "scope": "0/32 fresh answered locally; 0/32 exact repeats answered locally."
+    }
+  ],
+  "method": [
+    {
+      "label": "Causal comparison",
+      "value": "A change between code versions on the same snapshot is a software effect. A change between stores on the same software is a possible learning effect."
+    },
+    {
+      "label": "Freshness",
+      "value": "Exact repeats contain original passages; independent fresh cases generally use shorter changed passages. Both were tested."
+    }
+  ],
+  "cases": [
+    {
+      "name": "T01",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient domain score or margin",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "Hey!",
+        "first_answer": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "second_answer": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "Unicode_characters": 4,
+        "before_reason": "Insufficient domain score or margin",
+        "after_reason": "Insufficient domain score or margin"
+      }
+    },
+    {
+      "name": "T02",
+      "group": "Changed decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient reference score or margin",
+      "outcome": "Changed reason",
+      "correct": null,
+      "details": {
+        "prompt": "What question can this passage answer? Give the question and an answer grounded in the passage.\n\nSource passage:\nThe Independent Jane\nFor all the love, romance and scandal in Jane Austen’s books, what they are really about is freedom and independence. Independence of thought and the freedom to choose.\nElizabeth’s refusal of Mr. Collins offer of marriage showed an independence seldom seen in heroines of the day. Her refusal of Mr. Darcy while triggered by anger showed a level of independence that left him shocked and stunned.\nThe freedom she exhibited in finally accepting him in direct defiance of Lady Catherine and knowing her father would disapprove was unusual even for Austen. In her last book Anne Elliot is persuaded to refuse Captain Wentworth at Lady Russel’s insistence.\nAlthough Jane played by the rules of the day, all of her writing is infused with how she wanted life to be. She ‘screams’ her outrage at the limitations for women in Emma.\nWhen accosted by Mrs. Elton, Jane Fairfax says,\n“Excuse me, ma’am, but this is by no means my intention; I make no inquiry myself, and should be sorry to have any made by my friends. When I am quite determined as to the time, I am not at all afraid of being long unemployed. There are places in town, offices, where inquiry would soon produce something — offices for the sale, not quite of human flesh, but of human intellect.”\n“Oh! my dear, human flesh! You quite shock me; if you mean a fling at the slave-trade, I assure you Mr. Suckling was always rather a friend to the abolition.”\n“I did not mean, I was not thinking of the slave-trade,” replied Jane; “governess-trade, I assure you, was all that I had in view; widely different certainly, as to the guilt of those who carry it on; but as to the greater misery of the victims, I do not know where it lies.”\nThat same sentiment is emphasized in Emma’s shock when Mrs.",
+        "first_answer": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "second_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "Unicode_characters": 1881,
+        "before_reason": "Empty or oversized request",
+        "after_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "T03",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "The percentage skill could not bind one complete supported change and requested quantity.",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "Each slice of cheesecake contains 350 calories.  If there are a total of 2800 calories in every cheesecake, and Kiley ate 25% of the cheesecake, how many slices of cheesecake did Kiley eat?",
+        "first_answer": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "second_answer": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "Unicode_characters": 189,
+        "before_reason": "The percentage skill could not bind one complete supported change and requested quantity.",
+        "after_reason": "The percentage skill could not bind one complete supported change and requested quantity."
+      }
+    },
+    {
+      "name": "T04",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Router selected a non-calendar request",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "Write a Python function that takes in a filename and returns the loaded unpickled object from the file.",
+        "first_answer": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "second_answer": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "Unicode_characters": 103,
+        "before_reason": "Router selected a non-calendar request",
+        "after_reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "name": "T05",
+      "group": "Changed decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient reference score or margin",
+      "outcome": "Changed reason",
+      "correct": null,
+      "details": {
+        "prompt": "Your entire response should be in English, and in all lowercase letters. no capital letters are allowed. in your response, the word 'the' should appear at least 5 times. the response must contain exactly 3 bullet points. use the markdown bullet points such as: * this is point 1. include keywords health benefits, natural remedy, anti-inflammatory. your answer must contain a title, wrapped in double angular brackets, such as <<the power of turmeric>>. there should be 2 paragraphs. paragraphs are separated with the markdown divider: ***\n\nturmeric is a bright yellow spice that has been used for centuries in cooking and traditional medicine. it is known for its numerous health benefits and is considered a natural remedy for various ailments. one of the key active compounds in turmeric is curcumin, which has powerful anti-inflammatory properties. these properties make turmeric an effective natural remedy for reducing inflammation and pain in the body.\n\n*** * this is point 1: turmeric's anti-inflammatory effects are beneficial for conditions like arthritis and joint pain. * this is point 2: the spice can be easily incorporated into daily meals or taken as a supplement for maximum health benefits. * this is point 3: due to its natural remedy status, turmeric is a safe and accessible option for many people seeking alternative treatments.",
+        "first_answer": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "second_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "Unicode_characters": 1350,
+        "before_reason": "Empty or oversized request",
+        "after_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "T06",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "The percentage skill could not bind one complete supported change and requested quantity.",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "Jim has won a vacation at a lake resort and can choose to travel to either lake A or lake B. Lake A has a 20% chance of rain spoiling the vacation while lake B has a 40% chance of rain. The cost of travel to lake A is $200 higher than that to lake B. What are some factors Jim might consider in making a decision on which lake to choose.",
+        "first_answer": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "second_answer": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "Unicode_characters": 337,
+        "before_reason": "The percentage skill could not bind one complete supported change and requested quantity.",
+        "after_reason": "The percentage skill could not bind one complete supported change and requested quantity."
+      }
+    },
+    {
+      "name": "T07",
+      "group": "Changed decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Router selected a non-calendar request",
+      "outcome": "Changed reason",
+      "correct": null,
+      "details": {
+        "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more concise while preserving its core meaning.\n\nUser input:\nHey Alex,\n\nI hope you're doing well! It's been a while since we met at the film festival last year. I was the one with the short film about the old abandoned factory. Anyway, I'm reaching out because I'm currently working on my thesis film project and I could really use some advice on cinematography. I remember our conversation about visual storytelling and I was hoping you might have some tips or insights to share.\n\nMy film is a drama set in a small town, and I want to capture the mood and atmosphere of the location through my cinematography. I'm planning to shoot on location next month, but I'm still trying to figure out the best way to approach it. If you have any suggestions or resources you could point me to, I would be incredibly grateful.\n\nAlso, I heard from a mutual friend that you're having a photography exhibition soon. Congratulations! I would love to attend if you don't mind sending me the details.\n\nThanks in advance for any help you can provide. I really appreciate it.\n\nBest,\nJordan",
+        "first_answer": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "second_answer": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "Unicode_characters": 1175,
+        "before_reason": "Empty or oversized request",
+        "after_reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "name": "T08",
+      "group": "Changed decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient reference score or margin",
+      "outcome": "Changed reason",
+      "correct": null,
+      "details": {
+        "prompt": "Source task instructions:\nExtract and present the main key point of the input text in one very short sentence, including essential details like dates or locations if necessary.\n\nUser input:\nHi Sarah,\n\nI hope you're doing well! I wanted to reach out because I've been struggling with a student in my class who is significantly behind in reading comprehension. I remember you mentioning some effective strategies during our last conversation, and I was wondering if you could share some resources or tips that might help me support this student better.\n\nAny advice would be greatly appreciated! Let me know if you have time to chat further about this.\n\nBest,\nEmily",
+        "first_answer": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "second_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "Unicode_characters": 662,
+        "before_reason": "Empty or oversized request",
+        "after_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "T09",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient domain score or margin",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "Hello",
+        "first_answer": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "second_answer": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "Unicode_characters": 5,
+        "before_reason": "Insufficient domain score or margin",
+        "after_reason": "Insufficient domain score or margin"
+      }
+    },
+    {
+      "name": "T10",
+      "group": "Changed decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Router selected a non-calendar request",
+      "outcome": "Changed reason",
+      "correct": null,
+      "details": {
+        "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nTaking Play Seriously\nBy ROBIN MARANTZ HENIG\nPublished: February 17, 2008\nOn a drizzly Tuesday night in late January, 200 people came out to hear a psychiatrist talk rhapsodically about play -- not just the intense, joyous play of children, but play for all people, at all ages, at all times. (All species too; the lecture featured touching photos of a polar bear and a husky engaging playfully at a snowy outpost in northern Canada.) Stuart Brown, president of the National Institute for Play, was speaking at the New York Public Library's main branch on 42nd Street. He created the institute in 1996, after more than 20 years of psychiatric practice and research persuaded him of the dangerous long-term consequences of play deprivation. In a sold-out talk at the library, he and Krista Tippett, host of the public-radio program ''Speaking of Faith,'' discussed the biological and spiritual underpinnings of play. Brown called play part of the ''developmental sequencing of becoming a human primate. If you look at what produces learning and memory and well-being, play is as fundamental as any other aspect of life, including sleep and dreams.''\nThe message seemed to resonate with audience members, who asked anxious questions about what seemed to be the loss of play in their children's lives. Their concern came, no doubt, from the recent deluge of eulogies to play . Educators fret that school officials are hacking away at recess to make room for an increasingly crammed curriculum. Psychologists complain that overscheduled kids have no time left for the real business of childhood: idle, creative, unstructured free play. Public health officials link insufficient playtime to a rise in childhood obesity. Parents bemoan the fact that kids don't play the way they themselves did -- or think they did.",
+        "first_answer": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "second_answer": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "Unicode_characters": 1905,
+        "before_reason": "Empty or oversized request",
+        "after_reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "name": "T11",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient reference score or margin",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "If Andy and Bob spent the same amount on snacks, and Andy bought a can of soda for $1 and two hamburgers for $2 each, while Bob ordered two sandwiches for $3 and a can of fruit drink, what is the cost of Bob's fruit drink?",
+        "first_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "second_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "Unicode_characters": 222,
+        "before_reason": "Insufficient reference score or margin",
+        "after_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "T12",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient reference score or margin",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "Using bitwise operators, write a Python function to add two non-negative integers without using the addition operator.\n\nYour code should pass the following assertions:\n```python\nassert add_without_plus(7, 8) == 15\nassert add_without_plus(1, 2) == 3\n```",
+        "first_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "second_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "Unicode_characters": 252,
+        "before_reason": "Insufficient reference score or margin",
+        "after_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "T13",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient reference score or margin",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "Your response should contain less than 100 words. Use number placeholders for [age] and [year]. At the end of your response, please explicitly add a postscript starting with P.S. Answer the following question: How does the concept of retirement change with the increasing life expectancy in [country]?",
+        "first_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "second_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "Unicode_characters": 301,
+        "before_reason": "Insufficient reference score or margin",
+        "after_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "T14",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "The percentage skill could not bind one complete supported change and requested quantity.",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "I have 500 data points for local home prices which range from 200,000 to 1,000,000 dollars.  The mean of the data is 430,000 dollars and the standard deviation is 150,000 dollars.  95 percent of the data points lie between 200,000 and 660,000 dollars.  How does my data fit the 68 95 99.7 rule?",
+        "first_answer": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "second_answer": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "Unicode_characters": 294,
+        "before_reason": "The percentage skill could not bind one complete supported change and requested quantity.",
+        "after_reason": "The percentage skill could not bind one complete supported change and requested quantity."
+      }
+    },
+    {
+      "name": "T15",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Router selected a non-calendar request",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more professional and formal while retaining its essential content.\n\nUser input:\nHey Sarah,\n\nHope you're doing well. So, I've been getting a bunch of complaints from the users about their browsers being super slow. It's driving them nuts! I've tried a few things but nothing seems to be working. Could you take a look at it? It's kinda urgent.\n\nCheers,\nAlex",
+        "first_answer": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "second_answer": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "Unicode_characters": 461,
+        "before_reason": "Router selected a non-calendar request",
+        "after_reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "name": "T16",
+      "group": "Changed decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Router selected a non-calendar request",
+      "outcome": "Changed reason",
+      "correct": null,
+      "details": {
+        "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using second or third person pronouns.\n\nUser input:\nHi Emily,\n\nThanks for your email. I've been mulling over the data as well and I have a few initial thoughts:\n\n1) The cross-national differences in youth political engagement are striking, especially the much higher levels of participation in the emerging democracies. I think this speaks to the \"critical elections\" idea you mentioned.\n\n2) I was surprised by the gender gap in political interest and efficacy, even in the established democracies. This seems to contradict some of the previous literature.\n\n3) The relationship between political discussion frequency and turnout is weaker than I expected. I wonder if this varies by type of discussion (e.g. online vs. in-person, with family vs. friends).\n\nAs for the theoretical framework, I agree that focusing on critical elections and formative experiences is a good way to go. We could maybe even relate this to the idea of \"impressionable years\" from the psychology literature.\n\nI'm happy to start outlining the paper based on these ideas, unless you have other suggestions. Let me know what you think!\n\nBest,\nAlex",
+        "first_answer": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "second_answer": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "Unicode_characters": 1274,
+        "before_reason": "Empty or oversized request",
+        "after_reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "name": "T17",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient domain score or margin",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "Hi.",
+        "first_answer": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "second_answer": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "Unicode_characters": 3,
+        "before_reason": "Insufficient domain score or margin",
+        "after_reason": "Insufficient domain score or margin"
+      }
+    },
+    {
+      "name": "T18",
+      "group": "Changed decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient reference score or margin",
+      "outcome": "Changed reason",
+      "correct": null,
+      "details": {
+        "prompt": "What question can this passage answer? Give the question and an answer grounded in the passage.\n\nSource passage:\nHow do you get HIV?\nHIV can be passed on when infected bodily fluid, such as blood or semen, is passed into an uninfected person. Semen is the liquid which is released from a man's penis during sex which carries sperm. It can be infected with HIV or AIDS when someone is HIV positive or is carrying the AIDS virus. This can happen during unprotected sex. For example when two people have sex without using a condom when one partner is already infected, or between drug users who inject and share needles.\nIt can't be transmitted by things like coughing, sneezing, kissing, sharing a toilet seat, swimming pools, sweat and tears.",
+        "first_answer": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "second_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "Unicode_characters": 741,
+        "before_reason": "Empty or oversized request",
+        "after_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "T19",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient reference score or margin",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "For a project, a builder purchased 7 boxes of bolts with each box containing 11 bolts.  He purchased x boxes of nuts with each box containing 15 nuts. He ended up finishing the project 6 days early and with 3 bolts and 6 nuts left over. How many bolts and nuts did he use for the project?\nIf we know the answer to the above question is 113, what is the value of unknown variable x?",
+        "first_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "second_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "Unicode_characters": 381,
+        "before_reason": "Insufficient reference score or margin",
+        "after_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "T20",
+      "group": "Changed decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient reference score or margin",
+      "outcome": "Changed reason",
+      "correct": null,
+      "details": {
+        "prompt": "Write a Python function that takes a filepath and returns the same path but with all the relative parent directory references (e.g., `..`) resolved. The function should also handle the case where the filepath begins with a single leading slash (e.g., `/dir/..`).\n\nYour code should pass the following assertions:\n```python\nassert resolve_relative_references(\"/dir1/dir2/../dir3\") == \"/dir1/dir3\"\nassert resolve_relative_references(\"dir1/dir2/dir3/..\") == \"dir1/dir2\"\nassert resolve_relative_references(\"dir1/../dir2/../dir3\") == \"dir3\"\n```",
+        "first_answer": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "second_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "Unicode_characters": 538,
+        "before_reason": "Empty or oversized request",
+        "after_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "T21",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "No admitted explanation graph unambiguously covers the requested parts.",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "What are some tips for managing stress in a busy work environment? Your response should contain at least 3 bullet points. Use the markdown bullet points such as: * This is point 1.",
+        "first_answer": "No admitted explanation graph unambiguously covers the requested parts. Inkling was disconnected.",
+        "second_answer": "No admitted explanation graph unambiguously covers the requested parts. Inkling was disconnected.",
+        "Unicode_characters": 180,
+        "before_reason": "No admitted explanation graph unambiguously covers the requested parts.",
+        "after_reason": "No admitted explanation graph unambiguously covers the requested parts."
+      }
+    },
+    {
+      "name": "T22",
+      "group": "Changed decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient reference score or margin",
+      "outcome": "Changed reason",
+      "correct": null,
+      "details": {
+        "prompt": "Consider a triangle ABC where the measures of the angles opposite sides a, b, and c are denoted A, B, and C respectively, and where the lengths of the sides are integers.  Show that the following relationship holds when A = 90 and one considers side c to be the hypotenuse of this right triangle, and then consider the case where A, B and C are all equal (an equilateral triangle) to see how this relationship changes.\n\nThe relationship is this:  \n\nc^2 = a^2 + b^2 + 2ab * cos(C)\n\nThis is of course the law of cosines fundamental to various trigonometric and geometric relationships.",
+        "first_answer": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "second_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "Unicode_characters": 583,
+        "before_reason": "Empty or oversized request",
+        "after_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "T23",
+      "group": "Changed decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Router selected a non-calendar request",
+      "outcome": "Changed reason",
+      "correct": null,
+      "details": {
+        "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more friendly and approachable while maintaining its main points.\n\nUser input:\nSamantha,\n\nI read your latest comments on the paper, and I must say I'm disappointed. Your suggestions seem to completely ignore the fundamental principles of Marxist theory. How can you expect our readers to take us seriously if we dilute our arguments with capitalist-friendly data?\n\nWe need to stick to the original methodology. Your point of view is simply outdated and irrelevant in this context.\n\nBest,\nLeonid",
+        "first_answer": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "second_answer": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "Unicode_characters": 598,
+        "before_reason": "Empty or oversized request",
+        "after_reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "name": "T24",
+      "group": "Changed decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Router selected a non-calendar request",
+      "outcome": "Changed reason",
+      "correct": null,
+      "details": {
+        "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using second or third person pronouns.\n\nUser input:\nEmily,\n\n\"English Sounds\" is a great recommendation - I'll definitely check it out. And I love the idea of having students record themselves. That kind of self-analysis can be so powerful.\n\nA virtual coffee chat next Wednesday sounds perfect. I'm free anytime after 2 pm my time (Eastern). Just let me know what time works for you and I'll send over a Zoom link.\n\nI'm really excited about the idea of proposing a workshop for the conference. Our combined insights could make for a really engaging and practical session. We could each present some strategies that have worked well for us and then facilitate a group discussion where attendees can share their own experiences and ideas.\n\nLet me know if you want to brainstorm a title or outline before our chat.\n\nLooking forward to catching up more next week!\n\nBest,\nJordan",
+        "first_answer": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "second_answer": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "Unicode_characters": 1026,
+        "before_reason": "Empty or oversized request",
+        "after_reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "name": "T25",
+      "group": "Changed decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient reference score or margin",
+      "outcome": "Changed reason",
+      "correct": null,
+      "details": {
+        "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nCTComms sends on average 2 million emails monthly on behalf of over 125 different charities and not for profits.\nTake the complexity of technology and stir in the complexity of the legal system and what do you get? Software licenses! If you've ever attempted to read one you know how true this is, but you have to know a little about software licensing even if you can't parse all of the fine print.\nBy: Chris Peters\nMarch 10, 2009\nA software license is an agreement between you and the owner of a program which lets you perform certain activities which would otherwise constitute an infringement under copyright law. The software license usually answers questions such as:\nThe price of the software and the licensing fees, if any, are sometimes discussed in the licensing agreement, but usually it's described elsewhere.\nIf you read the definitions below and you're still scratching your head, check out Categories of Free and Non-Free Software which includes a helpful diagram.\nFree vs Proprietary:\nWhen you hear the phrase \"free software\" or \"free software license,\" \"free\" is referring to your rights and permissions (\"free as in freedom\" or \"free as in free speech\"). In other words, a free software license gives you more rights than a proprietary license. You can usually copy, modify, and redistribute free software without paying a fee or obtaining permission from the developers and distributors. In most cases \"free software\" won't cost you anything, but that's not always the case – in this instance the word free is making no assertion whatsoever about the price of the software. Proprietary software puts more restrictions and limits on your legal permission to copy, modify, and distribute the program.\nFree, Open-Source or FOSS?",
+        "first_answer": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "second_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "Unicode_characters": 1840,
+        "before_reason": "Empty or oversized request",
+        "after_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "T26",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient reference score or margin",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "When four positive integers are divided by $11$, the remainders are $2,$ $4,$ $6,$ and $8,$ respectively.\n\nWhen the sum of the four integers is divided by $11$, what is the remainder?",
+        "first_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "second_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "Unicode_characters": 183,
+        "before_reason": "Insufficient reference score or margin",
+        "after_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "T27",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient reference score or margin",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "Write a Python function that takes a base64-encoded string, returns the JSON data stored in the string, and validates the data against a given type.\n\nGiven a base64-encoded JSON string like `\"` and a type hint like `List[Dict[str, str]]`, the function should return the decoded JSON data as a list of dictionaries, each of which has a string key and string value. You can assume that the base64 string is always valid and the JSON data is always well-formed.",
+        "first_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "second_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "Unicode_characters": 458,
+        "before_reason": "Insufficient reference score or margin",
+        "after_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "T28",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient reference score or margin",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "Your response should contain at least 3 sentences. Your response must have 2 sections. Mark the beginning of each section with SECTION X, such as: SECTION 1. In your response, the word \"environment\" should appear at least 2 times. Include keywords \"sustainability\" and \"ecosystem\" in the response. Your answer must contain a title, wrapped in double angular brackets, such as <<Understanding the Environment>>.",
+        "first_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "second_answer": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "Unicode_characters": 410,
+        "before_reason": "Insufficient reference score or margin",
+        "after_reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "name": "T29",
+      "group": "Changed decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Router selected a non-calendar request",
+      "outcome": "Changed reason",
+      "correct": null,
+      "details": {
+        "prompt": "I have a text that I would like you to help me with. It is a descriptive essay about a location. I am looking for general editing to improve grammar, clarity, and the overall flow of the writing. Here is the essay:\n\n\"The tiny town of Jackson Hole is located in the heart of the Rocky Mountains, surrounded by towering trees and majestic mountains. In the winter time it looks just like a picture postcard, with the snow peaked mountains, frozen lakes and frosty trees. When you enter the town you instantly get this feeling of old western charm, with the old wooden buildings and boardwalks. It makes you feel like you are walking in to the past. In the summer the town comes alive, many tourists come to visit to enjoy the beautiful scenery and the many outdoor activities such as hiking, biking and whitewater rafting that is available. In the evenings you can walk along the boardwalk and visit the many shops, bars and restaurants that line the streets of this quaint little town.\"\n\nI would appreciate your editing suggestions for this essay.",
+        "first_answer": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "second_answer": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "Unicode_characters": 1046,
+        "before_reason": "Empty or oversized request",
+        "after_reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "name": "T30",
+      "group": "Same decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Insufficient format score or margin",
+      "outcome": "Same reason",
+      "correct": null,
+      "details": {
+        "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more friendly and approachable while maintaining its main points.\n\nUser input:\nDavid,\n\nI noticed that the materials for the collaborative project were not submitted by the deadline. This is causing a lot of issues for the team and is not helping our students. I need these materials ASAP, or we might have to reconsider your involvement in this project.\n\nBest,\nEmily Thompson",
+        "first_answer": "The router could not confidently bind the requested response format. Inkling was disconnected.",
+        "second_answer": "The router could not confidently bind the requested response format. Inkling was disconnected.",
+        "Unicode_characters": 479,
+        "before_reason": "Insufficient format score or margin",
+        "after_reason": "Insufficient format score or margin"
+      }
+    },
+    {
+      "name": "T31",
+      "group": "Changed decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Router selected a non-calendar request",
+      "outcome": "Changed reason",
+      "correct": null,
+      "details": {
+        "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using second or third person pronouns.\n\nUser input:\nHi Emily,\n\nI've reviewed the draft script and promotional materials, and I think they look great! The information is clear, concise, and accessible. I don't have any major suggestions for changes.\n\nI'll send the FAQ sheet and educational materials to you by tomorrow for your review. Once we have all the components finalized, we can start distributing them to parents and promoting the Q&A session.\n\nThank you for your leadership and dedication to this project. I'm looking forward to seeing the positive impact our campaign will have on our community's health and well-being.\n\nBest,\nMichael",
+        "first_answer": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "second_answer": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "Unicode_characters": 798,
+        "before_reason": "Empty or oversized request",
+        "after_reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "name": "T32",
+      "group": "Changed decision",
+      "expected": "Apply both software versions to identical input and store.",
+      "predicted": "Router selected a non-calendar request",
+      "outcome": "Changed reason",
+      "correct": null,
+      "details": {
+        "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nHold the salt: UCLA engineers develop revolutionary new desalination membrane\nProcess uses atmospheric pressure plasma to create filtering 'brush layer'\nDesalination can become more economical and used as a viable alternate water resource.\nBy Wileen Wong Kromhout\nOriginally published in UCLA Newsroom\nResearchers from the UCLA Henry Samueli School of Engineering and Applied Science have unveiled a new class of reverse-osmosis membranes for desalination that resist the clogging which typically occurs when seawater, brackish water and waste water are purified.\nThe highly permeable, surface-structured membrane can easily be incorporated into today's commercial production system, the researchers say, and could help to significantly reduce desalination operating costs. Their findings appear in the current issue of the Journal of Materials Chemistry.\nReverse-osmosis (RO) desalination uses high pressure to force polluted water through the pores of a membrane. While water molecules pass through the pores, mineral salt ions, bacteria and other impurities cannot. Over time, these particles build up on the membrane's surface, leading to clogging and membrane damage. This scaling and fouling places higher energy demands on the pumping system and necessitates costly cleanup and membrane replacement.\nThe new UCLA membrane's novel surface topography and chemistry allow it to avoid such drawbacks.\n\"Besides possessing high water permeability, the new membrane also shows high rejection characteristics and long-term stability,\" said Nancy H. Lin, a UCLA Engineering senior researcher and the study's lead author. \"Structuring the membrane surface does not require a long reaction time, high reaction temperature or the use of a vacuum chamber.",
+        "first_answer": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "second_answer": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "Unicode_characters": 1845,
+        "before_reason": "Empty or oversized request",
+        "after_reason": "Router selected a non-calendar request"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "T01",
+      "name": "T01 · 4 characters",
+      "prompt": "Hey!",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 43.395769,
+        "reason": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 40.763906,
+        "reason": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T02",
+      "name": "T02 · 1881 characters",
+      "prompt": "What question can this passage answer? Give the question and an answer grounded in the passage.\n\nSource passage:\nThe Independent Jane\nFor all the love, romance and scandal in Jane Austen’s books, what they are really about is freedom and independence. Independence of thought and the freedom to choose.\nElizabeth’s refusal of Mr. Collins offer of marriage showed an independence seldom seen in heroines of the day. Her refusal of Mr. Darcy while triggered by anger showed a level of independence that left him shocked and stunned.\nThe freedom she exhibited in finally accepting him in direct defiance of Lady Catherine and knowing her father would disapprove was unusual even for Austen. In her last book Anne Elliot is persuaded to refuse Captain Wentworth at Lady Russel’s insistence.\nAlthough Jane played by the rules of the day, all of her writing is infused with how she wanted life to be. She ‘screams’ her outrage at the limitations for women in Emma.\nWhen accosted by Mrs. Elton, Jane Fairfax says,\n“Excuse me, ma’am, but this is by no means my intention; I make no inquiry myself, and should be sorry to have any made by my friends. When I am quite determined as to the time, I am not at all afraid of being long unemployed. There are places in town, offices, where inquiry would soon produce something — offices for the sale, not quite of human flesh, but of human intellect.”\n“Oh! my dear, human flesh! You quite shock me; if you mean a fling at the slave-trade, I assure you Mr. Suckling was always rather a friend to the abolition.”\n“I did not mean, I was not thinking of the slave-trade,” replied Jane; “governess-trade, I assure you, was all that I had in view; widely different certainly, as to the guilt of those who carry it on; but as to the greater misery of the victims, I do not know where it lies.”\nThat same sentiment is emphasized in Emma’s shock when Mrs.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Size limit",
+        "positions": 0,
+        "elapsed_ms": 7.997111,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 10.717641,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T03",
+      "name": "T03 · 189 characters",
+      "prompt": "Each slice of cheesecake contains 350 calories.  If there are a total of 2800 calories in every cheesecake, and Kiley ate 25% of the cheesecake, how many slices of cheesecake did Kiley eat?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.557683,
+        "reason": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.809379,
+        "reason": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T04",
+      "name": "T04 · 103 characters",
+      "prompt": "Write a Python function that takes in a filename and returns the loaded unpickled object from the file.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.499849,
+        "reason": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.758869,
+        "reason": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T05",
+      "name": "T05 · 1350 characters",
+      "prompt": "Your entire response should be in English, and in all lowercase letters. no capital letters are allowed. in your response, the word 'the' should appear at least 5 times. the response must contain exactly 3 bullet points. use the markdown bullet points such as: * this is point 1. include keywords health benefits, natural remedy, anti-inflammatory. your answer must contain a title, wrapped in double angular brackets, such as <<the power of turmeric>>. there should be 2 paragraphs. paragraphs are separated with the markdown divider: ***\n\nturmeric is a bright yellow spice that has been used for centuries in cooking and traditional medicine. it is known for its numerous health benefits and is considered a natural remedy for various ailments. one of the key active compounds in turmeric is curcumin, which has powerful anti-inflammatory properties. these properties make turmeric an effective natural remedy for reducing inflammation and pain in the body.\n\n*** * this is point 1: turmeric's anti-inflammatory effects are beneficial for conditions like arthritis and joint pain. * this is point 2: the spice can be easily incorporated into daily meals or taken as a supplement for maximum health benefits. * this is point 3: due to its natural remedy status, turmeric is a safe and accessible option for many people seeking alternative treatments.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Size limit",
+        "positions": 0,
+        "elapsed_ms": 6.696876,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 9.446398,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T06",
+      "name": "T06 · 337 characters",
+      "prompt": "Jim has won a vacation at a lake resort and can choose to travel to either lake A or lake B. Lake A has a 20% chance of rain spoiling the vacation while lake B has a 40% chance of rain. The cost of travel to lake A is $200 higher than that to lake B. What are some factors Jim might consider in making a decision on which lake to choose.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 5.142623,
+        "reason": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.430264,
+        "reason": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T07",
+      "name": "T07 · 1175 characters",
+      "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more concise while preserving its core meaning.\n\nUser input:\nHey Alex,\n\nI hope you're doing well! It's been a while since we met at the film festival last year. I was the one with the short film about the old abandoned factory. Anyway, I'm reaching out because I'm currently working on my thesis film project and I could really use some advice on cinematography. I remember our conversation about visual storytelling and I was hoping you might have some tips or insights to share.\n\nMy film is a drama set in a small town, and I want to capture the mood and atmosphere of the location through my cinematography. I'm planning to shoot on location next month, but I'm still trying to figure out the best way to approach it. If you have any suggestions or resources you could point me to, I would be incredibly grateful.\n\nAlso, I heard from a mutual friend that you're having a photography exhibition soon. Congratulations! I would love to attend if you don't mind sending me the details.\n\nThanks in advance for any help you can provide. I really appreciate it.\n\nBest,\nJordan",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Size limit",
+        "positions": 0,
+        "elapsed_ms": 7.162871,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 10.125713,
+        "reason": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T08",
+      "name": "T08 · 662 characters",
+      "prompt": "Source task instructions:\nExtract and present the main key point of the input text in one very short sentence, including essential details like dates or locations if necessary.\n\nUser input:\nHi Sarah,\n\nI hope you're doing well! I wanted to reach out because I've been struggling with a student in my class who is significantly behind in reading comprehension. I remember you mentioning some effective strategies during our last conversation, and I was wondering if you could share some resources or tips that might help me support this student better.\n\nAny advice would be greatly appreciated! Let me know if you have time to chat further about this.\n\nBest,\nEmily",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Size limit",
+        "positions": 0,
+        "elapsed_ms": 5.861197,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.954456,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T09",
+      "name": "T09 · 5 characters",
+      "prompt": "Hello",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 4.736761,
+        "reason": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 5.727255,
+        "reason": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T10",
+      "name": "T10 · 1905 characters",
+      "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nTaking Play Seriously\nBy ROBIN MARANTZ HENIG\nPublished: February 17, 2008\nOn a drizzly Tuesday night in late January, 200 people came out to hear a psychiatrist talk rhapsodically about play -- not just the intense, joyous play of children, but play for all people, at all ages, at all times. (All species too; the lecture featured touching photos of a polar bear and a husky engaging playfully at a snowy outpost in northern Canada.) Stuart Brown, president of the National Institute for Play, was speaking at the New York Public Library's main branch on 42nd Street. He created the institute in 1996, after more than 20 years of psychiatric practice and research persuaded him of the dangerous long-term consequences of play deprivation. In a sold-out talk at the library, he and Krista Tippett, host of the public-radio program ''Speaking of Faith,'' discussed the biological and spiritual underpinnings of play. Brown called play part of the ''developmental sequencing of becoming a human primate. If you look at what produces learning and memory and well-being, play is as fundamental as any other aspect of life, including sleep and dreams.''\nThe message seemed to resonate with audience members, who asked anxious questions about what seemed to be the loss of play in their children's lives. Their concern came, no doubt, from the recent deluge of eulogies to play . Educators fret that school officials are hacking away at recess to make room for an increasingly crammed curriculum. Psychologists complain that overscheduled kids have no time left for the real business of childhood: idle, creative, unstructured free play. Public health officials link insufficient playtime to a rise in childhood obesity. Parents bemoan the fact that kids don't play the way they themselves did -- or think they did.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Size limit",
+        "positions": 0,
+        "elapsed_ms": 6.99434,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 8.918746,
+        "reason": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T11",
+      "name": "T11 · 222 characters",
+      "prompt": "If Andy and Bob spent the same amount on snacks, and Andy bought a can of soda for $1 and two hamburgers for $2 each, while Bob ordered two sandwiches for $3 and a can of fruit drink, what is the cost of Bob's fruit drink?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 5.518127,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.567728,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T12",
+      "name": "T12 · 252 characters",
+      "prompt": "Using bitwise operators, write a Python function to add two non-negative integers without using the addition operator.\n\nYour code should pass the following assertions:\n```python\nassert add_without_plus(7, 8) == 15\nassert add_without_plus(1, 2) == 3\n```",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 12.353861,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.736496,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T13",
+      "name": "T13 · 301 characters",
+      "prompt": "Your response should contain less than 100 words. Use number placeholders for [age] and [year]. At the end of your response, please explicitly add a postscript starting with P.S. Answer the following question: How does the concept of retirement change with the increasing life expectancy in [country]?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.754247,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 7.127384,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T14",
+      "name": "T14 · 294 characters",
+      "prompt": "I have 500 data points for local home prices which range from 200,000 to 1,000,000 dollars.  The mean of the data is 430,000 dollars and the standard deviation is 150,000 dollars.  95 percent of the data points lie between 200,000 and 660,000 dollars.  How does my data fit the 68 95 99.7 rule?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.357932,
+        "reason": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.417236,
+        "reason": "The percentage skill could not bind one complete supported change and requested quantity. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T15",
+      "name": "T15 · 461 characters",
+      "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more professional and formal while retaining its essential content.\n\nUser input:\nHey Sarah,\n\nHope you're doing well. So, I've been getting a bunch of complaints from the users about their browsers being super slow. It's driving them nuts! I've tried a few things but nothing seems to be working. Could you take a look at it? It's kinda urgent.\n\nCheers,\nAlex",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 7.274148,
+        "reason": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 8.015408,
+        "reason": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T16",
+      "name": "T16 · 1274 characters",
+      "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using second or third person pronouns.\n\nUser input:\nHi Emily,\n\nThanks for your email. I've been mulling over the data as well and I have a few initial thoughts:\n\n1) The cross-national differences in youth political engagement are striking, especially the much higher levels of participation in the emerging democracies. I think this speaks to the \"critical elections\" idea you mentioned.\n\n2) I was surprised by the gender gap in political interest and efficacy, even in the established democracies. This seems to contradict some of the previous literature.\n\n3) The relationship between political discussion frequency and turnout is weaker than I expected. I wonder if this varies by type of discussion (e.g. online vs. in-person, with family vs. friends).\n\nAs for the theoretical framework, I agree that focusing on critical elections and formative experiences is a good way to go. We could maybe even relate this to the idea of \"impressionable years\" from the psychology literature.\n\nI'm happy to start outlining the paper based on these ideas, unless you have other suggestions. Let me know what you think!\n\nBest,\nAlex",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Size limit",
+        "positions": 0,
+        "elapsed_ms": 7.216214,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 7.559471,
+        "reason": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T17",
+      "name": "T17 · 3 characters",
+      "prompt": "Hi.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 4.78005,
+        "reason": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 5.347079,
+        "reason": "The router lacked sufficient evidence to choose a supported domain. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T18",
+      "name": "T18 · 741 characters",
+      "prompt": "What question can this passage answer? Give the question and an answer grounded in the passage.\n\nSource passage:\nHow do you get HIV?\nHIV can be passed on when infected bodily fluid, such as blood or semen, is passed into an uninfected person. Semen is the liquid which is released from a man's penis during sex which carries sperm. It can be infected with HIV or AIDS when someone is HIV positive or is carrying the AIDS virus. This can happen during unprotected sex. For example when two people have sex without using a condom when one partner is already infected, or between drug users who inject and share needles.\nIt can't be transmitted by things like coughing, sneezing, kissing, sharing a toilet seat, swimming pools, sweat and tears.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Size limit",
+        "positions": 0,
+        "elapsed_ms": 5.986872,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 7.060586,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T19",
+      "name": "T19 · 381 characters",
+      "prompt": "For a project, a builder purchased 7 boxes of bolts with each box containing 11 bolts.  He purchased x boxes of nuts with each box containing 15 nuts. He ended up finishing the project 6 days early and with 3 bolts and 6 nuts left over. How many bolts and nuts did he use for the project?\nIf we know the answer to the above question is 113, what is the value of unknown variable x?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.058018,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.197861,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T20",
+      "name": "T20 · 538 characters",
+      "prompt": "Write a Python function that takes a filepath and returns the same path but with all the relative parent directory references (e.g., `..`) resolved. The function should also handle the case where the filepath begins with a single leading slash (e.g., `/dir/..`).\n\nYour code should pass the following assertions:\n```python\nassert resolve_relative_references(\"/dir1/dir2/../dir3\") == \"/dir1/dir3\"\nassert resolve_relative_references(\"dir1/dir2/dir3/..\") == \"dir1/dir2\"\nassert resolve_relative_references(\"dir1/../dir2/../dir3\") == \"dir3\"\n```",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Size limit",
+        "positions": 0,
+        "elapsed_ms": 5.599986,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.501983,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T21",
+      "name": "T21 · 180 characters",
+      "prompt": "What are some tips for managing stress in a busy work environment? Your response should contain at least 3 bullet points. Use the markdown bullet points such as: * This is point 1.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 7.415641,
+        "reason": "No admitted explanation graph unambiguously covers the requested parts. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 7.803583,
+        "reason": "No admitted explanation graph unambiguously covers the requested parts. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T22",
+      "name": "T22 · 583 characters",
+      "prompt": "Consider a triangle ABC where the measures of the angles opposite sides a, b, and c are denoted A, B, and C respectively, and where the lengths of the sides are integers.  Show that the following relationship holds when A = 90 and one considers side c to be the hypotenuse of this right triangle, and then consider the case where A, B and C are all equal (an equilateral triangle) to see how this relationship changes.\n\nThe relationship is this:  \n\nc^2 = a^2 + b^2 + 2ab * cos(C)\n\nThis is of course the law of cosines fundamental to various trigonometric and geometric relationships.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Size limit",
+        "positions": 0,
+        "elapsed_ms": 5.50829,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.715121,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T23",
+      "name": "T23 · 598 characters",
+      "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more friendly and approachable while maintaining its main points.\n\nUser input:\nSamantha,\n\nI read your latest comments on the paper, and I must say I'm disappointed. Your suggestions seem to completely ignore the fundamental principles of Marxist theory. How can you expect our readers to take us seriously if we dilute our arguments with capitalist-friendly data?\n\nWe need to stick to the original methodology. Your point of view is simply outdated and irrelevant in this context.\n\nBest,\nLeonid",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Size limit",
+        "positions": 0,
+        "elapsed_ms": 5.278361,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.144809,
+        "reason": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T24",
+      "name": "T24 · 1026 characters",
+      "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using second or third person pronouns.\n\nUser input:\nEmily,\n\n\"English Sounds\" is a great recommendation - I'll definitely check it out. And I love the idea of having students record themselves. That kind of self-analysis can be so powerful.\n\nA virtual coffee chat next Wednesday sounds perfect. I'm free anytime after 2 pm my time (Eastern). Just let me know what time works for you and I'll send over a Zoom link.\n\nI'm really excited about the idea of proposing a workshop for the conference. Our combined insights could make for a really engaging and practical session. We could each present some strategies that have worked well for us and then facilitate a group discussion where attendees can share their own experiences and ideas.\n\nLet me know if you want to brainstorm a title or outline before our chat.\n\nLooking forward to catching up more next week!\n\nBest,\nJordan",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Size limit",
+        "positions": 0,
+        "elapsed_ms": 13.011198,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.616491,
+        "reason": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T25",
+      "name": "T25 · 1840 characters",
+      "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nCTComms sends on average 2 million emails monthly on behalf of over 125 different charities and not for profits.\nTake the complexity of technology and stir in the complexity of the legal system and what do you get? Software licenses! If you've ever attempted to read one you know how true this is, but you have to know a little about software licensing even if you can't parse all of the fine print.\nBy: Chris Peters\nMarch 10, 2009\nA software license is an agreement between you and the owner of a program which lets you perform certain activities which would otherwise constitute an infringement under copyright law. The software license usually answers questions such as:\nThe price of the software and the licensing fees, if any, are sometimes discussed in the licensing agreement, but usually it's described elsewhere.\nIf you read the definitions below and you're still scratching your head, check out Categories of Free and Non-Free Software which includes a helpful diagram.\nFree vs Proprietary:\nWhen you hear the phrase \"free software\" or \"free software license,\" \"free\" is referring to your rights and permissions (\"free as in freedom\" or \"free as in free speech\"). In other words, a free software license gives you more rights than a proprietary license. You can usually copy, modify, and redistribute free software without paying a fee or obtaining permission from the developers and distributors. In most cases \"free software\" won't cost you anything, but that's not always the case – in this instance the word free is making no assertion whatsoever about the price of the software. Proprietary software puts more restrictions and limits on your legal permission to copy, modify, and distribute the program.\nFree, Open-Source or FOSS?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Size limit",
+        "positions": 0,
+        "elapsed_ms": 8.222361,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 7.849003,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T26",
+      "name": "T26 · 183 characters",
+      "prompt": "When four positive integers are divided by $11$, the remainders are $2,$ $4,$ $6,$ and $8,$ respectively.\n\nWhen the sum of the four integers is divided by $11$, what is the remainder?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.481157,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 5.782984,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T27",
+      "name": "T27 · 458 characters",
+      "prompt": "Write a Python function that takes a base64-encoded string, returns the JSON data stored in the string, and validates the data against a given type.\n\nGiven a base64-encoded JSON string like `\"` and a type hint like `List[Dict[str, str]]`, the function should return the decoded JSON data as a list of dictionaries, each of which has a string key and string value. You can assume that the base64 string is always valid and the JSON data is always well-formed.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.931709,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.712856,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T28",
+      "name": "T28 · 410 characters",
+      "prompt": "Your response should contain at least 3 sentences. Your response must have 2 sections. Mark the beginning of each section with SECTION X, such as: SECTION 1. In your response, the word \"environment\" should appear at least 2 times. Include keywords \"sustainability\" and \"ecosystem\" in the response. Your answer must contain a title, wrapped in double angular brackets, such as <<Understanding the Environment>>.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.944744,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.567627,
+        "reason": "No validated pathway took the request. The calendar router could not bind a date reference. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T29",
+      "name": "T29 · 1046 characters",
+      "prompt": "I have a text that I would like you to help me with. It is a descriptive essay about a location. I am looking for general editing to improve grammar, clarity, and the overall flow of the writing. Here is the essay:\n\n\"The tiny town of Jackson Hole is located in the heart of the Rocky Mountains, surrounded by towering trees and majestic mountains. In the winter time it looks just like a picture postcard, with the snow peaked mountains, frozen lakes and frosty trees. When you enter the town you instantly get this feeling of old western charm, with the old wooden buildings and boardwalks. It makes you feel like you are walking in to the past. In the summer the town comes alive, many tourists come to visit to enjoy the beautiful scenery and the many outdoor activities such as hiking, biking and whitewater rafting that is available. In the evenings you can walk along the boardwalk and visit the many shops, bars and restaurants that line the streets of this quaint little town.\"\n\nI would appreciate your editing suggestions for this essay.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Size limit",
+        "positions": 0,
+        "elapsed_ms": 6.55912,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.706424,
+        "reason": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T30",
+      "name": "T30 · 479 characters",
+      "prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more friendly and approachable while maintaining its main points.\n\nUser input:\nDavid,\n\nI noticed that the materials for the collaborative project were not submitted by the deadline. This is causing a lot of issues for the team and is not helping our students. I need these materials ASAP, or we might have to reconsider your involvement in this project.\n\nBest,\nEmily Thompson",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 5.588438,
+        "reason": "The router could not confidently bind the requested response format. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 7.566224,
+        "reason": "The router could not confidently bind the requested response format. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T31",
+      "name": "T31 · 798 characters",
+      "prompt": "Source task instructions:\nProvide a concise, objective summary of the input text in up to three sentences, focusing on key actions and intentions without using second or third person pronouns.\n\nUser input:\nHi Emily,\n\nI've reviewed the draft script and promotional materials, and I think they look great! The information is clear, concise, and accessible. I don't have any major suggestions for changes.\n\nI'll send the FAQ sheet and educational materials to you by tomorrow for your review. Once we have all the components finalized, we can start distributing them to parents and promoting the Q&A session.\n\nThank you for your leadership and dedication to this project. I'm looking forward to seeing the positive impact our campaign will have on our community's health and well-being.\n\nBest,\nMichael",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Size limit",
+        "positions": 0,
+        "elapsed_ms": 6.420945,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 6.913303,
+        "reason": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    },
+    {
+      "id": "T32",
+      "name": "T32 · 1845 characters",
+      "prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nHold the salt: UCLA engineers develop revolutionary new desalination membrane\nProcess uses atmospheric pressure plasma to create filtering 'brush layer'\nDesalination can become more economical and used as a viable alternate water resource.\nBy Wileen Wong Kromhout\nOriginally published in UCLA Newsroom\nResearchers from the UCLA Henry Samueli School of Engineering and Applied Science have unveiled a new class of reverse-osmosis membranes for desalination that resist the clogging which typically occurs when seawater, brackish water and waste water are purified.\nThe highly permeable, surface-structured membrane can easily be incorporated into today's commercial production system, the researchers say, and could help to significantly reduce desalination operating costs. Their findings appear in the current issue of the Journal of Materials Chemistry.\nReverse-osmosis (RO) desalination uses high pressure to force polluted water through the pores of a membrane. While water molecules pass through the pores, mineral salt ions, bacteria and other impurities cannot. Over time, these particles build up on the membrane's surface, leading to clogging and membrane damage. This scaling and fouling places higher energy demands on the pumping system and necessitates costly cleanup and membrane replacement.\nThe new UCLA membrane's novel surface topography and chemistry allow it to avoid such drawbacks.\n\"Besides possessing high water permeability, the new membrane also shows high rejection characteristics and long-term stability,\" said Nancy H. Lin, a UCLA Engineering senior researcher and the study's lead author. \"Structuring the membrane surface does not require a long reaction time, high reaction temperature or the use of a vacuum chamber.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Size limit",
+        "positions": 0,
+        "elapsed_ms": 6.894364,
+        "reason": "The original router stopped at its input-length gate before classifying the whole request. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Offline deferral",
+        "positions": 0,
+        "elapsed_ms": 9.197772,
+        "reason": "The calendar router recognized that the request was outside its domain. No other admitted pathway completed it. Inkling was disconnected.",
+        "timing_scope": "One desktop dispatch. Offline deferral stops at the disconnected teacher boundary."
+      }
+    }
+  ],
+  "sources": [
+    "../matrix.json",
+    "../after-originals.json",
+    "../patched-after-originals.json",
+    "../patched-before.json",
+    "../patched-after.json"
+  ]
+}

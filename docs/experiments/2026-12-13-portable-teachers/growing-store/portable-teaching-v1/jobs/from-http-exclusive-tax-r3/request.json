@@ -1,0 +1,34 @@
+{
+  "protocol": "anpm.teaching.v1",
+  "capability": "exclusive_tax",
+  "lesson_id": "from-http-exclusive-tax-r3",
+  "verifier_version": "goods-integer-v1",
+  "origin": "configured_teacher",
+  "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+  "teacher_identity": {
+    "adapter": "http",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M",
+    "endpoint_sha256": "f879bbb65d729bf0165976d6b079448d9bf8da3eeb23e90b167fbe75a40ab160",
+    "revision": null
+  },
+  "expected_generation": null,
+  "messages": [
+    {
+      "role": "system",
+      "content": "ANPM stores validated executable relationships. Teach a reusable computation on typed inputs, using the requested proposal format and the listed operations. ANPM compiles your proposal, checks changed inputs and counterexamples, then admits or withholds it. Each lesson concerns one capability. Other capabilities can later consume its output. Return a proposal for this contract only. The verifier, its tests, the graph index and deployment decisions belong to ANPM."
+    },
+    {
+      "role": "user",
+      "content": "Teach a fictional exclusive sales tax. Define levy(subtotal_cents, rate_bps). The rate is given in basis points: 10000 means 100 percent. Calculate tax on the entire line, round to the nearest cent with exact halves rounded up, then return a tuple (tax_cents, total_cents_including_tax). Supply a single Python function as the implementation string. Two nonnegative integer parameters. Use integer literals up to 65535, local assignments, +, -, *, floor division by positive literal integers and a final return. No imports, annotation requirements, external tools or floating point."
+    },
+    {
+      "role": "assistant",
+      "content": "{\"implementation\": \"def levy(subtotal_cents, rate_bps):\\n    rate_decimal = subtotal_cents / 100\\n    tax_decimal = rate_decimal * (rate_bps / 100)\\n    tax_cents = int(tax_decimal + 0.5)\\n    total_cents = subtotal_cents + tax_cents\\n    return (tax_cents, total_cents)}\"}"
+    },
+    {
+      "role": "user",
+      "content": "The local verifier withheld that proposal. Diagnostic: A single teacher function named levy is needed. Revise the implementation under the original contract. Respect its list of allowed operations. On 850 cents at 1000 basis points, tax is 85 cents and total is 935 cents. On 10 cents at 2500 basis points, tax is 3 cents and total is 13 cents."
+    }
+  ],
+  "revision_of": "from-http-exclusive-tax-r2"
+}

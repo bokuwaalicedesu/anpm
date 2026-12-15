@@ -1,0 +1,28 @@
+--- a/scripts/moc_live_router.py
++++ b/scripts/moc_live_router.py
+@@ -7,6 +7,7 @@
+ from pathlib import Path
+ import re
+ 
++from moc_task_router import MAX_REQUEST_CHARS
+ from moc_core import CalendarMoC, OFFSETS, ZONE_RE, normalize_text, training_rows
+ 
+ 
+@@ -29,7 +30,7 @@
+ 
+ 
+ def default_calendar_request(prompt):
+-    if not isinstance(prompt, str) or len(prompt) > 480:
++    if not isinstance(prompt, str) or len(prompt) > MAX_REQUEST_CHARS:
+         return None
+     # Only the supported presentation default is implicit. Preserve the actual zone,
+     # and reject surrounding instructions or quoted/punctuated fragments.
+@@ -67,6 +68,8 @@
+ 
+ 
+ class LiveCalendarRouter(CalendarMoC):
++    max_prompt_chars = MAX_REQUEST_CHARS
++
+     def run(self, prompt, instant, *, default_zone="Asia/Tokyo", variant="compose", on_event=None):
+         resolved = default_calendar_request(prompt)
+         if resolved is None:

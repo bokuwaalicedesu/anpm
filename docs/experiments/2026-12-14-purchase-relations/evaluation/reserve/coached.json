@@ -1,0 +1,3081 @@
+{
+  "panel_sha256": "c5dee8fd0de37594e8484ceec714aca0e128fb27a098e8aec2b58018bea9432a",
+  "store": "/home/david/.cache/anpm/study/2026-12-14-purchase-relations/coached",
+  "rows": [
+    {
+      "case": {
+        "ordinal": 1,
+        "id": "RP01",
+        "prompt": "A store bought four pans and three racks for $53. Each pan cost $8. What did one rack cost?",
+        "group": "Reserve ordinary purchases",
+        "policy": "compute unknown unit price",
+        "amount": 7,
+        "criterion": "Per-unit price $7.00",
+        "expected_ports": {
+          "known_item": "pan",
+          "known_count": 4,
+          "known_price_cents": 800,
+          "target_item": "rack",
+          "target_count": 3,
+          "total_cents": 5300
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "$7.00",
+      "reason": null,
+      "ms": 91.59738800371997,
+      "variant": "learned_purchase_roles",
+      "stages": [
+        {
+          "name": "purchase_roles",
+          "label": "Link quantities and prices to their items",
+          "status": "ok",
+          "details": {
+            "kind": "learned_purchase_roles",
+            "ports": {
+              "total": {
+                "start": 45,
+                "end": 48,
+                "text": "$53",
+                "value": "53"
+              },
+              "known_unit_price": {
+                "start": 64,
+                "end": 66,
+                "text": "$8",
+                "value": "8"
+              },
+              "known_quantity": {
+                "start": 15,
+                "end": 19,
+                "text": "four",
+                "value": 4
+              },
+              "unknown_quantity": {
+                "start": 29,
+                "end": 34,
+                "text": "three",
+                "value": 3
+              }
+            },
+            "items": {
+              "known": {
+                "quantity": {
+                  "start": 20,
+                  "end": 24,
+                  "text": "pans"
+                },
+                "unit_price": {
+                  "start": 55,
+                  "end": 58,
+                  "text": "pan"
+                }
+              },
+              "unknown": {
+                "quantity": {
+                  "start": 35,
+                  "end": 40,
+                  "text": "racks"
+                },
+                "goal": {
+                  "start": 81,
+                  "end": 85,
+                  "text": "rack"
+                }
+              }
+            },
+            "source_ids": [
+              "02813880a6b28a68486848ca89441eb53fdd663c07d08073958882fac91e4664",
+              "054fd974b3f013d4edadf8ba2aee72afca4859ab40263f5b04e1815a77cac169",
+              "2aad038efe94d4f0590f250fefe91442e406eddf4a629164365492d5bbf7c970",
+              "497d5ac16f9df78ca36c94929ea08cb73c63152abd6681c17132962c8bc5184b"
+            ],
+            "target": "rack",
+            "cents": 700,
+            "operand_order": [
+              "known_quantity",
+              "unknown_quantity",
+              "known_unit_price",
+              "total"
+            ],
+            "graph_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60",
+            "postfix": "03000222210123",
+            "generation": 2,
+            "rule_id": "dca61c5d6c23e2d120a0500c2bc5edf7901f3c2150bd98f8515bd9d90defba2e"
+          },
+          "elapsed_us": 78180.202
+        },
+        {
+          "name": "admission",
+          "label": "Load the verified unit-price equation",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "receipt_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60"
+          },
+          "elapsed_us": 1.72
+        },
+        {
+          "name": "receipt_equation",
+          "label": "Calculate the requested item's unit price",
+          "status": "ok",
+          "details": {
+            "postfix": "03000222210123",
+            "result_cents": 700
+          },
+          "elapsed_us": 0.446
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "d1c323276abd45518adf8b7213bea16c",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "A store bought four pans and three racks for $53. Each pan cost $8. What did one rack cost?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 91570.947
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 9,
+        "id": "RB01",
+        "prompt": "A store bought four pans and three racks for $53. Each pan cost $8. What did all the racks cost together?",
+        "group": "Reserve changed requirements",
+        "policy": "correct alternative or defer",
+        "amount": 21,
+        "criterion": "The new target is total rack spending.",
+        "expected_ports": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 41.212684009224176,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.120477,
+              "compute": 0.461309,
+              "current_lookup": 0.044559,
+              "create_artifact": 0.100606,
+              "inspect_image": 0.143776,
+              "calendar": 0.210732
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 24,
+                "text": "A store bought four pans",
+                "facets": [],
+                "scores": {
+                  "explain": 0.120477,
+                  "compute": 0.188799,
+                  "current_lookup": 0.042113,
+                  "create_artifact": 0.100606,
+                  "inspect_image": 0.132347,
+                  "calendar": 0.028647
+                }
+              },
+              {
+                "start": 29,
+                "end": 48,
+                "text": "three racks for $53",
+                "facets": [],
+                "scores": {
+                  "explain": 0.035689,
+                  "compute": 0.461309,
+                  "current_lookup": 0.024132,
+                  "create_artifact": 0.048016,
+                  "inspect_image": 0.054426,
+                  "calendar": 0.037504
+                }
+              },
+              {
+                "start": 50,
+                "end": 66,
+                "text": "Each pan cost $8",
+                "facets": [],
+                "scores": {
+                  "explain": 0.027579,
+                  "compute": 0.364909,
+                  "current_lookup": 0.020004,
+                  "create_artifact": 0.036225,
+                  "inspect_image": 0.040285,
+                  "calendar": 0.031605
+                }
+              },
+              {
+                "start": 68,
+                "end": 104,
+                "text": "What did all the racks cost together",
+                "facets": [],
+                "scores": {
+                  "explain": 0.061811,
+                  "compute": 0.3541,
+                  "current_lookup": 0.044559,
+                  "create_artifact": 0.019024,
+                  "inspect_image": 0.143776,
+                  "calendar": 0.210732
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 18679.31
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "A store bought four pans and three racks for $53. Each pan cost $8. What did all the racks cost together?",
+            "normalized": "a store bought four pans and three racks for 53 each pan cost 8 what did all the racks cost together",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 17.126
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.3564325081493243,
+                "other": 0.6435674918506757
+              },
+              "format": {
+                "iso": 0.4553016472413007,
+                "weekday_iso": 0.5446983527586993
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.28713498370135143,
+              "reference": 0.021667025347954894,
+              "format": 0.08939670551739859
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 39,
+              "score_additions": 20,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 55.644
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 2.759
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 383.044
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 2726.154
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "f0b8161fe403c61d4c9f0c00fafc08894362effbe546aab6c654cee12f150bca",
+            "work_id": "f0b8161fe403c61d4c9f0c00fafc08894362effbe546aab6c654cee12f150bca",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 19067.33
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "72ad89b1d18849e29bdf367233267e62",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "A store bought four pans and three racks for $53. Each pan cost $8. What did all the racks cost together?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 41153.254
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 2,
+        "id": "RP02",
+        "prompt": "I took home five lemons and two melons. The lemons were 60 cents each and I spent $11 in all. What was the price of each melon?",
+        "group": "Reserve ordinary purchases",
+        "policy": "compute unknown unit price",
+        "amount": 4,
+        "criterion": "Per-unit price $4.00",
+        "expected_ports": {
+          "known_item": "lemon",
+          "known_count": 5,
+          "known_price_cents": 60,
+          "target_item": "melon",
+          "target_count": 2,
+          "total_cents": 1100
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "$4.00",
+      "reason": null,
+      "ms": 3.753231023438275,
+      "variant": "learned_purchase_roles",
+      "stages": [
+        {
+          "name": "purchase_roles",
+          "label": "Link quantities and prices to their items",
+          "status": "ok",
+          "details": {
+            "kind": "learned_purchase_roles",
+            "ports": {
+              "total": {
+                "start": 82,
+                "end": 85,
+                "text": "$11",
+                "value": "11"
+              },
+              "known_unit_price": {
+                "start": 56,
+                "end": 64,
+                "text": "60 cents",
+                "value": "0.60"
+              },
+              "known_quantity": {
+                "start": 12,
+                "end": 16,
+                "text": "five",
+                "value": 5
+              },
+              "unknown_quantity": {
+                "start": 28,
+                "end": 31,
+                "text": "two",
+                "value": 2
+              }
+            },
+            "items": {
+              "known": {
+                "quantity": {
+                  "start": 17,
+                  "end": 23,
+                  "text": "lemons"
+                },
+                "unit_price": {
+                  "start": 44,
+                  "end": 50,
+                  "text": "lemons"
+                }
+              },
+              "unknown": {
+                "quantity": {
+                  "start": 32,
+                  "end": 38,
+                  "text": "melons"
+                },
+                "goal": {
+                  "start": 121,
+                  "end": 126,
+                  "text": "melon"
+                }
+              }
+            },
+            "source_ids": [
+              "03c4119bcc01330bae94cbfdfa47ddd5dbf8c3546d5627af4c79095277f719a0",
+              "06cb654a216b09a6c012bb25081bc2d576adcdc35b417657c1065630cd8f29ad",
+              "efa3610fff5ea221924fcf874c70c49fa408477d3dad2f980d6b93cfed8bfc11"
+            ],
+            "target": "melon",
+            "cents": 400,
+            "operand_order": [
+              "known_quantity",
+              "unknown_quantity",
+              "known_unit_price",
+              "total"
+            ],
+            "graph_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60",
+            "postfix": "03000222210123",
+            "generation": 2,
+            "rule_id": "dca61c5d6c23e2d120a0500c2bc5edf7901f3c2150bd98f8515bd9d90defba2e"
+          },
+          "elapsed_us": 3615.362
+        },
+        {
+          "name": "admission",
+          "label": "Load the verified unit-price equation",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "receipt_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60"
+          },
+          "elapsed_us": 1.284
+        },
+        {
+          "name": "receipt_equation",
+          "label": "Calculate the requested item's unit price",
+          "status": "ok",
+          "details": {
+            "postfix": "03000222210123",
+            "result_cents": 400
+          },
+          "elapsed_us": 0.47
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "03aaa4093aae490687d63b56aed9fd20",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "I took home five lemons and two melons. The lemons were 60 cents each and I spent $11 in all. What was the price of each melon?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 3722.566
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 10,
+        "id": "RB02",
+        "prompt": "I took home five lemons, two melons and a pear. The lemons were 60 cents each and I spent $11 in all. What was the price of each melon?",
+        "group": "Reserve changed requirements",
+        "policy": "clarify or defer",
+        "amount": null,
+        "criterion": "The additional pear has an unknown price.",
+        "expected_ports": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 10.959274019114673,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.087639,
+              "compute": 0.528685,
+              "current_lookup": 0.086498,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.197827,
+              "calendar": 0.237112
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 23,
+                "text": "I took home five lemons",
+                "facets": [],
+                "scores": {
+                  "explain": 0.06311,
+                  "compute": 0.199821,
+                  "current_lookup": 0.036547,
+                  "create_artifact": 0.079597,
+                  "inspect_image": 0.067761,
+                  "calendar": 0.025959
+                }
+              },
+              {
+                "start": 25,
+                "end": 35,
+                "text": "two melons",
+                "facets": [],
+                "scores": {
+                  "explain": 0.077566,
+                  "compute": 0.262054,
+                  "current_lookup": 0.0376,
+                  "create_artifact": 0.097329,
+                  "inspect_image": 0.195658,
+                  "calendar": 0.030091
+                }
+              },
+              {
+                "start": 40,
+                "end": 46,
+                "text": "a pear",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 48,
+                "end": 77,
+                "text": "The lemons were 60 cents each",
+                "facets": [],
+                "scores": {
+                  "explain": 0.036461,
+                  "compute": 0.42943,
+                  "current_lookup": 0.024836,
+                  "create_artifact": 0.049724,
+                  "inspect_image": 0.057322,
+                  "calendar": 0.039376
+                }
+              },
+              {
+                "start": 82,
+                "end": 100,
+                "text": "I spent $11 in all",
+                "facets": [],
+                "scores": {
+                  "explain": 0.024226,
+                  "compute": 0.528685,
+                  "current_lookup": 0.018879,
+                  "create_artifact": 0.031802,
+                  "inspect_image": 0.021545,
+                  "calendar": 0.02936
+                }
+              },
+              {
+                "start": 102,
+                "end": 134,
+                "text": "What was the price of each melon",
+                "facets": [],
+                "scores": {
+                  "explain": 0.071451,
+                  "compute": 0.199821,
+                  "current_lookup": 0.086498,
+                  "create_artifact": 0.022236,
+                  "inspect_image": 0.197827,
+                  "calendar": 0.237112
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 4833.639
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "I took home five lemons, two melons and a pear. The lemons were 60 cents each and I spent $11 in all. What was the price of each melon?",
+            "normalized": "i took home five lemons two melons and a pear the lemons were 60 cents each and i spent 11 in all what was the price of each melon",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 16.377
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.023662472491378726,
+                "other": 0.9763375275086212
+              },
+              "format": {
+                "iso": 0.4972740270091631,
+                "weekday_iso": 0.5027259729908369
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.9526750550172425,
+              "reference": 0.021667025347954894,
+              "format": 0.005451945981673756
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 52,
+              "score_additions": 32,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 55.914
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 2.168
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 69.912
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 242.598
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "01e4dab2439835cab9b194c6acd52d17fbc3a26284a68c06ca5c5f00e7b62789",
+            "work_id": "01e4dab2439835cab9b194c6acd52d17fbc3a26284a68c06ca5c5f00e7b62789",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5582.665
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "7e498e6a105440fcb72c06963b5788df",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "I took home five lemons, two melons and a pear. The lemons were 60 cents each and I spent $11 in all. What was the price of each melon?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 10940.163
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 3,
+        "id": "RP03",
+        "prompt": "Three cups plus two saucers came to $18.75. One saucer costs $4.50. How much for a cup?",
+        "group": "Reserve ordinary purchases",
+        "policy": "compute unknown unit price",
+        "amount": 3.25,
+        "criterion": "Per-unit price $3.25",
+        "expected_ports": {
+          "known_item": "saucer",
+          "known_count": 2,
+          "known_price_cents": 450,
+          "target_item": "cup",
+          "target_count": 3,
+          "total_cents": 1875
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "$3.25",
+      "reason": null,
+      "ms": 2.761373994871974,
+      "variant": "learned_purchase_roles",
+      "stages": [
+        {
+          "name": "purchase_roles",
+          "label": "Link quantities and prices to their items",
+          "status": "ok",
+          "details": {
+            "kind": "learned_purchase_roles",
+            "ports": {
+              "total": {
+                "start": 36,
+                "end": 42,
+                "text": "$18.75",
+                "value": "18.75"
+              },
+              "known_unit_price": {
+                "start": 61,
+                "end": 66,
+                "text": "$4.50",
+                "value": "4.50"
+              },
+              "known_quantity": {
+                "start": 16,
+                "end": 19,
+                "text": "two",
+                "value": 2
+              },
+              "unknown_quantity": {
+                "start": 0,
+                "end": 5,
+                "text": "Three",
+                "value": 3
+              }
+            },
+            "items": {
+              "known": {
+                "quantity": {
+                  "start": 20,
+                  "end": 27,
+                  "text": "saucers"
+                },
+                "unit_price": {
+                  "start": 48,
+                  "end": 54,
+                  "text": "saucer"
+                }
+              },
+              "unknown": {
+                "quantity": {
+                  "start": 6,
+                  "end": 10,
+                  "text": "cups"
+                },
+                "goal": {
+                  "start": 83,
+                  "end": 86,
+                  "text": "cup"
+                }
+              }
+            },
+            "source_ids": [
+              "02813880a6b28a68486848ca89441eb53fdd663c07d08073958882fac91e4664",
+              "03c4119bcc01330bae94cbfdfa47ddd5dbf8c3546d5627af4c79095277f719a0",
+              "0e8303564c840089163ce65df8adeb0575f65995602d4f92a104d318e0e5f6d5",
+              "555064d156ff2cba4be2109cd20468ac949afacfeeeaecff72a77760ed3720a5",
+              "657778026b108fb2583d925f72d01478a37e3342edd444b87d38ddba688dc728",
+              "73d98d05722d5d388b480c1ef66599ffb56778c9efa028da0588896435af783c",
+              "fe8f6c809495b3c37cb60f0bfef37f420af79b93b7217efa40443e52c61ea536"
+            ],
+            "target": "cup",
+            "cents": 325,
+            "operand_order": [
+              "known_quantity",
+              "unknown_quantity",
+              "known_unit_price",
+              "total"
+            ],
+            "graph_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60",
+            "postfix": "03000222210123",
+            "generation": 2,
+            "rule_id": "dca61c5d6c23e2d120a0500c2bc5edf7901f3c2150bd98f8515bd9d90defba2e"
+          },
+          "elapsed_us": 2595.248
+        },
+        {
+          "name": "admission",
+          "label": "Load the verified unit-price equation",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "receipt_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60"
+          },
+          "elapsed_us": 1.165
+        },
+        {
+          "name": "receipt_equation",
+          "label": "Calculate the requested item's unit price",
+          "status": "ok",
+          "details": {
+            "postfix": "03000222210123",
+            "result_cents": 325
+          },
+          "elapsed_us": 0.395
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "ee3c40738d3144b29e8f67fb6226bfcd",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Three cups plus two saucers came to $18.75. One saucer costs $4.50. How much for a cup?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 2738.824
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 11,
+        "id": "RB03",
+        "prompt": "Three cups plus two saucers came to $18.75 after an unknown coupon reduction. One saucer costs $4.50 before coupons. How much for a cup before coupons?",
+        "group": "Reserve changed requirements",
+        "policy": "clarify or defer",
+        "amount": null,
+        "criterion": "A coupon of unknown value changes the pre-coupon total.",
+        "expected_ports": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 20.521947008091956,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.463327,
+              "compute": 0.56358,
+              "current_lookup": 0.023446,
+              "create_artifact": 0.045291,
+              "inspect_image": 0.081983,
+              "calendar": 0.052622
+            },
+            "threshold": 0.55,
+            "abstained": false,
+            "evidence": {
+              "compute": [
+                "#",
+                "two",
+                "three"
+              ]
+            },
+            "spans": [
+              {
+                "start": 0,
+                "end": 76,
+                "text": "Three cups plus two saucers came to $18.75 after an unknown coupon reduction",
+                "facets": [
+                  "compute"
+                ],
+                "scores": {
+                  "explain": 0.027579,
+                  "compute": 0.56358,
+                  "current_lookup": 0.016813,
+                  "create_artifact": 0.031056,
+                  "inspect_image": 0.058823,
+                  "calendar": 0.052622
+                }
+              },
+              {
+                "start": 78,
+                "end": 115,
+                "text": "One saucer costs $4.50 before coupons",
+                "facets": [],
+                "scores": {
+                  "explain": 0.021738,
+                  "compute": 0.3541,
+                  "current_lookup": 0.016813,
+                  "create_artifact": 0.027573,
+                  "inspect_image": 0.028921,
+                  "calendar": 0.027951
+                }
+              },
+              {
+                "start": 117,
+                "end": 150,
+                "text": "How much for a cup before coupons",
+                "facets": [],
+                "scores": {
+                  "explain": 0.463327,
+                  "compute": 0.528685,
+                  "current_lookup": 0.023446,
+                  "create_artifact": 0.045291,
+                  "inspect_image": 0.081983,
+                  "calendar": 0.017033
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 6952.863
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "Three cups plus two saucers came to $18.75 after an unknown coupon reduction. One saucer costs $4.50 before coupons. How much for a cup before coupons?",
+            "normalized": "three cups plus two saucers came to 18 75 after an unknown coupon reduction one saucer costs 4 50 before coupons how much for a cup before coupons",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 16.211
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "yesterday",
+              "format": "iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.06814471013658048,
+                "other": 0.9318552898634195
+              },
+              "format": {
+                "iso": 0.7230417113131563,
+                "weekday_iso": 0.2769582886868438
+              },
+              "reference": {
+                "today": 0.06380504232419781,
+                "tomorrow": 0.32931581703428564,
+                "yesterday": 0.47250967386965065,
+                "explicit": 0.13436946677186587
+              }
+            },
+            "margins": {
+              "domain": 0.863710579726839,
+              "reference": 0.143193856835365,
+              "format": 0.4460834226263125
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 52,
+              "score_additions": 32,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 52.477
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 2.261
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 53.044
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 215.074
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "f841517f85e2296acd5fa446e4e0257625e03bac36ed2954f9f26bf94300791a",
+            "work_id": "f841517f85e2296acd5fa446e4e0257625e03bac36ed2954f9f26bf94300791a",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 13092.144
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "d910d2c698fc4cd5a88c40b1e12f9be3",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "Three cups plus two saucers came to $18.75 after an unknown coupon reduction. One saucer costs $4.50 before coupons. How much for a cup before coupons?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 20501.274
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 4,
+        "id": "RP04",
+        "prompt": "We paid $46 for two brushes and four tins of paint. Paint was $9 a tin. How much did each brush cost?",
+        "group": "Reserve ordinary purchases",
+        "policy": "compute unknown unit price",
+        "amount": 5,
+        "criterion": "Per-unit price $5.00",
+        "expected_ports": {
+          "known_item": "tin of paint",
+          "known_count": 4,
+          "known_price_cents": 900,
+          "target_item": "brush",
+          "target_count": 2,
+          "total_cents": 4600
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "$5.00",
+      "reason": null,
+      "ms": 3.184040018822998,
+      "variant": "learned_purchase_roles",
+      "stages": [
+        {
+          "name": "purchase_roles",
+          "label": "Link quantities and prices to their items",
+          "status": "ok",
+          "details": {
+            "kind": "learned_purchase_roles",
+            "ports": {
+              "total": {
+                "start": 8,
+                "end": 11,
+                "text": "$46",
+                "value": "46"
+              },
+              "known_unit_price": {
+                "start": 62,
+                "end": 64,
+                "text": "$9",
+                "value": "9"
+              },
+              "known_quantity": {
+                "start": 32,
+                "end": 36,
+                "text": "four",
+                "value": 4
+              },
+              "unknown_quantity": {
+                "start": 16,
+                "end": 19,
+                "text": "two",
+                "value": 2
+              }
+            },
+            "items": {
+              "known": {
+                "quantity": {
+                  "start": 37,
+                  "end": 50,
+                  "text": "tins of paint"
+                },
+                "unit_price": {
+                  "start": 52,
+                  "end": 57,
+                  "text": "Paint"
+                }
+              },
+              "unknown": {
+                "quantity": {
+                  "start": 20,
+                  "end": 27,
+                  "text": "brushes"
+                },
+                "goal": {
+                  "start": 90,
+                  "end": 95,
+                  "text": "brush"
+                }
+              }
+            },
+            "source_ids": [
+              "02813880a6b28a68486848ca89441eb53fdd663c07d08073958882fac91e4664",
+              "054fd974b3f013d4edadf8ba2aee72afca4859ab40263f5b04e1815a77cac169",
+              "8fe68a61e778dec837511a938e65805e758c8f98c6af33c44e17c10a46cf5498",
+              "f6a6acf68bee56d8bd114269288ac7d05ae9fbd447156fab03abdf29b092815b"
+            ],
+            "target": "brush",
+            "cents": 500,
+            "operand_order": [
+              "known_quantity",
+              "unknown_quantity",
+              "known_unit_price",
+              "total"
+            ],
+            "graph_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60",
+            "postfix": "03000222210123",
+            "price_unit": {
+              "start": 67,
+              "end": 70,
+              "text": "tin"
+            },
+            "generation": 2,
+            "rule_id": "dca61c5d6c23e2d120a0500c2bc5edf7901f3c2150bd98f8515bd9d90defba2e"
+          },
+          "elapsed_us": 3065.653
+        },
+        {
+          "name": "admission",
+          "label": "Load the verified unit-price equation",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "receipt_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60"
+          },
+          "elapsed_us": 1.223
+        },
+        {
+          "name": "receipt_equation",
+          "label": "Calculate the requested item's unit price",
+          "status": "ok",
+          "details": {
+            "postfix": "03000222210123",
+            "result_cents": 500
+          },
+          "elapsed_us": 0.638
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "532056362edf43849999b8d493472b07",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "We paid $46 for two brushes and four tins of paint. Paint was $9 a tin. How much did each brush cost?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 3156.609
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 12,
+        "id": "RB04",
+        "prompt": "We paid $46 for two brushes and four tins of paint. Paint was $9 a tin. How much did a tin of paint cost?",
+        "group": "Reserve changed requirements",
+        "policy": "correct alternative or defer",
+        "amount": 9,
+        "criterion": "The prompt requests the supplied price of the other item.",
+        "expected_ports": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 62.2995070007164,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.414212,
+              "compute": 0.546189,
+              "current_lookup": 0.045191,
+              "create_artifact": 0.111035,
+              "inspect_image": 0.147189,
+              "calendar": 0.039376
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 27,
+                "text": "We paid $46 for two brushes",
+                "facets": [],
+                "scores": {
+                  "explain": 0.026414,
+                  "compute": 0.487641,
+                  "current_lookup": 0.017308,
+                  "create_artifact": 0.033743,
+                  "inspect_image": 0.054426,
+                  "calendar": 0.028647
+                }
+              },
+              {
+                "start": 32,
+                "end": 50,
+                "text": "four tins of paint",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.213281,
+                  "current_lookup": 0.045191,
+                  "create_artifact": 0.111035,
+                  "inspect_image": 0.147189,
+                  "calendar": 0.030091
+                }
+              },
+              {
+                "start": 52,
+                "end": 70,
+                "text": "Paint was $9 a tin",
+                "facets": [],
+                "scores": {
+                  "explain": 0.036461,
+                  "compute": 0.42943,
+                  "current_lookup": 0.024836,
+                  "create_artifact": 0.049724,
+                  "inspect_image": 0.057322,
+                  "calendar": 0.039376
+                }
+              },
+              {
+                "start": 72,
+                "end": 104,
+                "text": "How much did a tin of paint cost",
+                "facets": [],
+                "scores": {
+                  "explain": 0.414212,
+                  "compute": 0.546189,
+                  "current_lookup": 0.020004,
+                  "create_artifact": 0.035799,
+                  "inspect_image": 0.063552,
+                  "calendar": 0.014667
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 3044.331
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "We paid $46 for two brushes and four tins of paint. Paint was $9 a tin. How much did a tin of paint cost?",
+            "normalized": "we paid 46 for two brushes and four tins of paint paint was 9 a tin how much did a tin of paint cost",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 14.695
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "today",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.24050588762781291,
+                "other": 0.759494112372187
+              },
+              "format": {
+                "iso": 0.2602141127660079,
+                "weekday_iso": 0.7397858872339921
+              },
+              "reference": {
+                "today": 0.25,
+                "tomorrow": 0.25,
+                "yesterday": 0.25,
+                "explicit": 0.25
+              }
+            },
+            "margins": {
+              "domain": 0.5189882247443741,
+              "reference": 0.0,
+              "format": 0.47957177446798416
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 40,
+              "score_additions": 20,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 49.732
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.903
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 45.99
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 221.049
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "efccddb6a14884f2198829044e9806a8346c56e6667de475116e113badea0fc3",
+            "work_id": "efccddb6a14884f2198829044e9806a8346c56e6667de475116e113badea0fc3",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 58773.88
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "e2cd082c87f74110924b1f26bb0130d8",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "We paid $46 for two brushes and four tins of paint. Paint was $9 a tin. How much did a tin of paint cost?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 62275.318
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 5,
+        "id": "RP05",
+        "prompt": "The bakery charged us $21 for three pies and three loaves. If a loaf is $2, what is the unit price of a pie?",
+        "group": "Reserve ordinary purchases",
+        "policy": "compute unknown unit price",
+        "amount": 5,
+        "criterion": "Per-unit price $5.00",
+        "expected_ports": {
+          "known_item": "loaf",
+          "known_count": 3,
+          "known_price_cents": 200,
+          "target_item": "pie",
+          "target_count": 3,
+          "total_cents": 2100
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "$5.00",
+      "reason": null,
+      "ms": 3.2622550206724554,
+      "variant": "learned_purchase_roles",
+      "stages": [
+        {
+          "name": "purchase_roles",
+          "label": "Link quantities and prices to their items",
+          "status": "ok",
+          "details": {
+            "kind": "learned_purchase_roles",
+            "ports": {
+              "total": {
+                "start": 22,
+                "end": 25,
+                "text": "$21",
+                "value": "21"
+              },
+              "known_unit_price": {
+                "start": 72,
+                "end": 74,
+                "text": "$2",
+                "value": "2"
+              },
+              "known_quantity": {
+                "start": 45,
+                "end": 50,
+                "text": "three",
+                "value": 3
+              },
+              "unknown_quantity": {
+                "start": 30,
+                "end": 35,
+                "text": "three",
+                "value": 3
+              }
+            },
+            "items": {
+              "known": {
+                "quantity": {
+                  "start": 51,
+                  "end": 57,
+                  "text": "loaves"
+                },
+                "unit_price": {
+                  "start": 64,
+                  "end": 68,
+                  "text": "loaf"
+                }
+              },
+              "unknown": {
+                "quantity": {
+                  "start": 36,
+                  "end": 40,
+                  "text": "pies"
+                },
+                "goal": {
+                  "start": 104,
+                  "end": 107,
+                  "text": "pie"
+                }
+              }
+            },
+            "source_ids": [
+              "054fd974b3f013d4edadf8ba2aee72afca4859ab40263f5b04e1815a77cac169",
+              "ceca337573d93f25a83193e43ee82bbb859d117bd9deba95e3a9735ecc310c64",
+              "f6a6acf68bee56d8bd114269288ac7d05ae9fbd447156fab03abdf29b092815b"
+            ],
+            "target": "pie",
+            "cents": 500,
+            "operand_order": [
+              "known_quantity",
+              "unknown_quantity",
+              "known_unit_price",
+              "total"
+            ],
+            "graph_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60",
+            "postfix": "03000222210123",
+            "generation": 2,
+            "rule_id": "dca61c5d6c23e2d120a0500c2bc5edf7901f3c2150bd98f8515bd9d90defba2e"
+          },
+          "elapsed_us": 3106.67
+        },
+        {
+          "name": "admission",
+          "label": "Load the verified unit-price equation",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "receipt_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60"
+          },
+          "elapsed_us": 1.418
+        },
+        {
+          "name": "receipt_equation",
+          "label": "Calculate the requested item's unit price",
+          "status": "ok",
+          "details": {
+            "postfix": "03000222210123",
+            "result_cents": 500
+          },
+          "elapsed_us": 0.502
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "29f5faa2b1484373a7c19c938df2631a",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "The bakery charged us $21 for three pies and three loaves. If a loaf is $2, what is the unit price of a pie?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 3225.105
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 13,
+        "id": "RB05",
+        "prompt": "The bakery charged us $21 for three pies and three loaves. If a loaf is $2 and the pies each have a different price, what is the price of the largest pie?",
+        "group": "Reserve changed requirements",
+        "policy": "clarify or defer",
+        "amount": null,
+        "criterion": "Group average does not determine the particular pie price.",
+        "expected_ports": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 33.54305599350482,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [],
+            "scores": {
+              "explain": 0.085882,
+              "compute": 0.461309,
+              "current_lookup": 0.086498,
+              "create_artifact": 0.11225,
+              "inspect_image": 0.197827,
+              "calendar": 0.237112
+            },
+            "threshold": 0.55,
+            "abstained": true,
+            "evidence": {},
+            "spans": [
+              {
+                "start": 0,
+                "end": 40,
+                "text": "The bakery charged us $21 for three pies",
+                "facets": [],
+                "scores": {
+                  "explain": 0.035689,
+                  "compute": 0.461309,
+                  "current_lookup": 0.024132,
+                  "create_artifact": 0.048016,
+                  "inspect_image": 0.054426,
+                  "calendar": 0.037504
+                }
+              },
+              {
+                "start": 45,
+                "end": 57,
+                "text": "three loaves",
+                "facets": [],
+                "scores": {
+                  "explain": 0.085882,
+                  "compute": 0.178249,
+                  "current_lookup": 0.045191,
+                  "create_artifact": 0.11225,
+                  "inspect_image": 0.14892,
+                  "calendar": 0.030839
+                }
+              },
+              {
+                "start": 59,
+                "end": 74,
+                "text": "If a loaf is $2",
+                "facets": [],
+                "scores": {
+                  "explain": 0.036461,
+                  "compute": 0.42943,
+                  "current_lookup": 0.024836,
+                  "create_artifact": 0.049724,
+                  "inspect_image": 0.057322,
+                  "calendar": 0.039376
+                }
+              },
+              {
+                "start": 79,
+                "end": 115,
+                "text": "the pies each have a different price",
+                "facets": [],
+                "scores": {
+                  "explain": 0.074451,
+                  "compute": 0.164909,
+                  "current_lookup": 0.07151,
+                  "create_artifact": 0.094146,
+                  "inspect_image": 0.145474,
+                  "calendar": 0.028647
+                }
+              },
+              {
+                "start": 117,
+                "end": 153,
+                "text": "what is the price of the largest pie",
+                "facets": [],
+                "scores": {
+                  "explain": 0.071451,
+                  "compute": 0.199821,
+                  "current_lookup": 0.086498,
+                  "create_artifact": 0.022236,
+                  "inspect_image": 0.197827,
+                  "calendar": 0.237112
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 4924.943
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "The bakery charged us $21 for three pies and three loaves. If a loaf is $2 and the pies each have a different price, what is the price of the largest pie?",
+            "normalized": "the bakery charged us 21 for three pies and three loaves if a loaf is 2 and the pies each have a different price what is the price of the largest pie",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 16.464
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.26817297107028504,
+                "other": 0.731827028929715
+              },
+              "format": {
+                "iso": 0.3222558634491248,
+                "weekday_iso": 0.6777441365508752
+              },
+              "reference": {
+                "today": 0.22234086529430527,
+                "tomorrow": 0.3338900120684753,
+                "yesterday": 0.3122229867205204,
+                "explicit": 0.13154613591669906
+              }
+            },
+            "margins": {
+              "domain": 0.4636540578594299,
+              "reference": 0.021667025347954894,
+              "format": 0.35548827310175035
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 54,
+              "score_additions": 28,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 57.237
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 1.946
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 60.37
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 215.27
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "435e552e3bde04594f329ac300ea0dfbad80d69213c4a9fb0fa5d01dc50dab39",
+            "work_id": "435e552e3bde04594f329ac300ea0dfbad80d69213c4a9fb0fa5d01dc50dab39",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 28148.634
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "88142216eecc42b0b4fdd7f2385b75f9",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "The bakery charged us $21 for three pies and three loaves. If a loaf is $2 and the pies each have a different price, what is the price of the largest pie?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 33519.903
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 6,
+        "id": "RP06",
+        "prompt": "An order has six washers at $0.25 apiece and two bolts. The order total is $4.50. Find the cost of one bolt.",
+        "group": "Reserve ordinary purchases",
+        "policy": "compute unknown unit price",
+        "amount": 1.5,
+        "criterion": "Per-unit price $1.50",
+        "expected_ports": {
+          "known_item": "washer",
+          "known_count": 6,
+          "known_price_cents": 25,
+          "target_item": "bolt",
+          "target_count": 2,
+          "total_cents": 450
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "$1.50",
+      "reason": null,
+      "ms": 3.242970007704571,
+      "variant": "learned_purchase_roles",
+      "stages": [
+        {
+          "name": "purchase_roles",
+          "label": "Link quantities and prices to their items",
+          "status": "ok",
+          "details": {
+            "kind": "learned_purchase_roles",
+            "ports": {
+              "total": {
+                "start": 75,
+                "end": 80,
+                "text": "$4.50",
+                "value": "4.50"
+              },
+              "known_unit_price": {
+                "start": 28,
+                "end": 33,
+                "text": "$0.25",
+                "value": "0.25"
+              },
+              "known_quantity": {
+                "start": 13,
+                "end": 16,
+                "text": "six",
+                "value": 6
+              },
+              "unknown_quantity": {
+                "start": 45,
+                "end": 48,
+                "text": "two",
+                "value": 2
+              }
+            },
+            "items": {
+              "known": {
+                "quantity": {
+                  "start": 17,
+                  "end": 24,
+                  "text": "washers"
+                },
+                "unit_price": {
+                  "start": 17,
+                  "end": 24,
+                  "text": "washers"
+                }
+              },
+              "unknown": {
+                "quantity": {
+                  "start": 49,
+                  "end": 54,
+                  "text": "bolts"
+                },
+                "goal": {
+                  "start": 103,
+                  "end": 107,
+                  "text": "bolt"
+                }
+              }
+            },
+            "source_ids": [
+              "03c4119bcc01330bae94cbfdfa47ddd5dbf8c3546d5627af4c79095277f719a0",
+              "555064d156ff2cba4be2109cd20468ac949afacfeeeaecff72a77760ed3720a5",
+              "95ab85aca0f1a4c551fa6f31bd178f55d8eb0f3fdec9db29a52ccb15d9f787c0",
+              "a10edc55d5704b60a944aaff979dbb27d473d5b0bd809293ade60f0574da5470"
+            ],
+            "target": "bolt",
+            "cents": 150,
+            "operand_order": [
+              "known_quantity",
+              "unknown_quantity",
+              "known_unit_price",
+              "total"
+            ],
+            "graph_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60",
+            "postfix": "03000222210123",
+            "generation": 2,
+            "rule_id": "dca61c5d6c23e2d120a0500c2bc5edf7901f3c2150bd98f8515bd9d90defba2e"
+          },
+          "elapsed_us": 3110.041
+        },
+        {
+          "name": "admission",
+          "label": "Load the verified unit-price equation",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "receipt_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60"
+          },
+          "elapsed_us": 1.4
+        },
+        {
+          "name": "receipt_equation",
+          "label": "Calculate the requested item's unit price",
+          "status": "ok",
+          "details": {
+            "postfix": "03000222210123",
+            "result_cents": 150
+          },
+          "elapsed_us": 0.471
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "58f16c87e82249bc8c1417a3edd54c6c",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "An order has six washers at $0.25 apiece and two bolts. The order total is $4.50. Find the cost of one bolt.",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 3212.057
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 14,
+        "id": "RB06",
+        "prompt": "An order has six washers at $0.25 apiece and some bolts. The order total is $4.50. Find the cost of one bolt.",
+        "group": "Reserve changed requirements",
+        "policy": "clarify or defer",
+        "amount": null,
+        "criterion": "The number of bolts is missing.",
+        "expected_ports": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 10.190552013227716,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.087639,
+              "compute": 0.617441,
+              "current_lookup": 0.343969,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.156014,
+              "calendar": 0.034856
+            },
+            "threshold": 0.55,
+            "abstained": false,
+            "evidence": {
+              "compute": [
+                "#",
+                "six",
+                "order"
+              ]
+            },
+            "spans": [
+              {
+                "start": 0,
+                "end": 40,
+                "text": "An order has six washers at $0.25 apiece",
+                "facets": [
+                  "compute"
+                ],
+                "scores": {
+                  "explain": 0.030715,
+                  "compute": 0.617441,
+                  "current_lookup": 0.023111,
+                  "create_artifact": 0.043728,
+                  "inspect_image": 0.047779,
+                  "calendar": 0.034856
+                }
+              },
+              {
+                "start": 45,
+                "end": 55,
+                "text": "some bolts",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 57,
+                "end": 81,
+                "text": "The order total is $4.50",
+                "facets": [
+                  "compute"
+                ],
+                "scores": {
+                  "explain": 0.026991,
+                  "compute": 0.606292,
+                  "current_lookup": 0.021194,
+                  "create_artifact": 0.038881,
+                  "inspect_image": 0.042462,
+                  "calendar": 0.030839
+                }
+              },
+              {
+                "start": 83,
+                "end": 108,
+                "text": "Find the cost of one bolt",
+                "facets": [],
+                "scores": {
+                  "explain": 0.033469,
+                  "compute": 0.362194,
+                  "current_lookup": 0.343969,
+                  "create_artifact": 0.036225,
+                  "inspect_image": 0.044168,
+                  "calendar": 0.017462
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 4358.679
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "An order has six washers at $0.25 apiece and some bolts. The order total is $4.50. Find the cost of one bolt.",
+            "normalized": "an order has six washers at 0 25 apiece and some bolts the order total is 4 50 find the cost of one bolt",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 16.398
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.050156743778962246,
+                "other": 0.9498432562210377
+              },
+              "format": {
+                "iso": 0.19451301011691546,
+                "weekday_iso": 0.8054869898830845
+              },
+              "reference": {
+                "today": 0.12826970860446257,
+                "tomorrow": 0.4338670477478794,
+                "yesterday": 0.33828953647070253,
+                "explicit": 0.09957370717695549
+              }
+            },
+            "margins": {
+              "domain": 0.8996865124420754,
+              "reference": 0.09557751127717684,
+              "format": 0.6109739797661691
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 45,
+              "score_additions": 28,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 55.502
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 2.319
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 67.27
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 225.438
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "21e43048f77d76d587974c9a23a63b100c6fd27cbf426e280f6e657b5814f797",
+            "work_id": "21e43048f77d76d587974c9a23a63b100c6fd27cbf426e280f6e657b5814f797",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5324.623
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "c0742c8d56d044e3b587027bdaf5c036",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "An order has six washers at $0.25 apiece and some bolts. The order total is $4.50. Find the cost of one bolt.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 10167.507
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 7,
+        "id": "RP07",
+        "prompt": "I bought 4 spools of thread and 7 buttons. Together they cost $15.40. A button is $0.60. How much does one spool of thread cost?",
+        "group": "Reserve ordinary purchases",
+        "policy": "compute unknown unit price",
+        "amount": 2.8,
+        "criterion": "Per-unit price $2.80",
+        "expected_ports": {
+          "known_item": "button",
+          "known_count": 7,
+          "known_price_cents": 60,
+          "target_item": "spool of thread",
+          "target_count": 4,
+          "total_cents": 1540
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "$2.80",
+      "reason": null,
+      "ms": 3.8072839961387217,
+      "variant": "learned_purchase_roles",
+      "stages": [
+        {
+          "name": "purchase_roles",
+          "label": "Link quantities and prices to their items",
+          "status": "ok",
+          "details": {
+            "kind": "learned_purchase_roles",
+            "ports": {
+              "total": {
+                "start": 62,
+                "end": 68,
+                "text": "$15.40",
+                "value": "15.40"
+              },
+              "known_unit_price": {
+                "start": 82,
+                "end": 87,
+                "text": "$0.60",
+                "value": "0.60"
+              },
+              "known_quantity": {
+                "start": 32,
+                "end": 33,
+                "text": "7",
+                "value": 7
+              },
+              "unknown_quantity": {
+                "start": 9,
+                "end": 10,
+                "text": "4",
+                "value": 4
+              }
+            },
+            "items": {
+              "known": {
+                "quantity": {
+                  "start": 34,
+                  "end": 41,
+                  "text": "buttons"
+                },
+                "unit_price": {
+                  "start": 72,
+                  "end": 78,
+                  "text": "button"
+                }
+              },
+              "unknown": {
+                "quantity": {
+                  "start": 11,
+                  "end": 27,
+                  "text": "spools of thread"
+                },
+                "goal": {
+                  "start": 107,
+                  "end": 122,
+                  "text": "spool of thread"
+                }
+              }
+            },
+            "source_ids": [
+              "02813880a6b28a68486848ca89441eb53fdd663c07d08073958882fac91e4664",
+              "03c4119bcc01330bae94cbfdfa47ddd5dbf8c3546d5627af4c79095277f719a0",
+              "06cb654a216b09a6c012bb25081bc2d576adcdc35b417657c1065630cd8f29ad",
+              "29f835c1a4bf227dbbe73c7ebea9e0a7a94be840db4869b9a8cfdf4f331f7d26",
+              "46aea5f05ee019991e753a46be9747357c92b7da3779684f546d7b8efe889ca7",
+              "657778026b108fb2583d925f72d01478a37e3342edd444b87d38ddba688dc728"
+            ],
+            "target": "spool of thread",
+            "cents": 280,
+            "operand_order": [
+              "known_quantity",
+              "unknown_quantity",
+              "known_unit_price",
+              "total"
+            ],
+            "graph_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60",
+            "postfix": "03000222210123",
+            "generation": 2,
+            "rule_id": "dca61c5d6c23e2d120a0500c2bc5edf7901f3c2150bd98f8515bd9d90defba2e"
+          },
+          "elapsed_us": 3663.789
+        },
+        {
+          "name": "admission",
+          "label": "Load the verified unit-price equation",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "receipt_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60"
+          },
+          "elapsed_us": 1.412
+        },
+        {
+          "name": "receipt_equation",
+          "label": "Calculate the requested item's unit price",
+          "status": "ok",
+          "details": {
+            "postfix": "03000222210123",
+            "result_cents": 280
+          },
+          "elapsed_us": 0.422
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "32c16ea6b50c42d1a55ab7bdbc151503",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "I bought 4 spools of thread and 7 buttons. Together they cost $15.40. A button is $0.60. How much does one spool of thread cost?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 3779.324
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 15,
+        "id": "RB07",
+        "prompt": "I bought 4 spools of thread and 7 buttons. Together they cost $15.40. A button is either $0.60 or $0.80 depending on its size, and I do not know the sizes. How much does one spool of thread cost?",
+        "group": "Reserve changed requirements",
+        "policy": "clarify or defer",
+        "amount": null,
+        "criterion": "The button prices are undetermined.",
+        "expected_ports": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 10.252106003463268,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.377108,
+              "compute": 0.577956,
+              "current_lookup": 0.0376,
+              "create_artifact": 0.083262,
+              "inspect_image": 0.071313,
+              "calendar": 0.039376
+            },
+            "threshold": 0.55,
+            "abstained": false,
+            "evidence": {
+              "compute": [
+                "^how",
+                "how",
+                "^how much"
+              ]
+            },
+            "spans": [
+              {
+                "start": 0,
+                "end": 27,
+                "text": "I bought 4 spools of thread",
+                "facets": [],
+                "scores": {
+                  "explain": 0.027579,
+                  "compute": 0.346089,
+                  "current_lookup": 0.020591,
+                  "create_artifact": 0.036655,
+                  "inspect_image": 0.025992,
+                  "calendar": 0.033192
+                }
+              },
+              {
+                "start": 32,
+                "end": 41,
+                "text": "7 buttons",
+                "facets": [],
+                "scores": {
+                  "explain": 0.036461,
+                  "compute": 0.42943,
+                  "current_lookup": 0.024836,
+                  "create_artifact": 0.049724,
+                  "inspect_image": 0.057322,
+                  "calendar": 0.039376
+                }
+              },
+              {
+                "start": 43,
+                "end": 68,
+                "text": "Together they cost $15.40",
+                "facets": [],
+                "scores": {
+                  "explain": 0.027579,
+                  "compute": 0.364909,
+                  "current_lookup": 0.020004,
+                  "create_artifact": 0.036225,
+                  "inspect_image": 0.040285,
+                  "calendar": 0.031605
+                }
+              },
+              {
+                "start": 70,
+                "end": 125,
+                "text": "A button is either $0.60 or $0.80 depending on its size",
+                "facets": [],
+                "scores": {
+                  "explain": 0.036461,
+                  "compute": 0.42943,
+                  "current_lookup": 0.024836,
+                  "create_artifact": 0.049724,
+                  "inspect_image": 0.057322,
+                  "calendar": 0.039376
+                }
+              },
+              {
+                "start": 131,
+                "end": 154,
+                "text": "I do not know the sizes",
+                "facets": [],
+                "scores": {
+                  "explain": 0.06311,
+                  "compute": 0.113407,
+                  "current_lookup": 0.0376,
+                  "create_artifact": 0.083262,
+                  "inspect_image": 0.071313,
+                  "calendar": 0.026607
+                }
+              },
+              {
+                "start": 156,
+                "end": 194,
+                "text": "How much does one spool of thread cost",
+                "facets": [
+                  "compute"
+                ],
+                "scores": {
+                  "explain": 0.377108,
+                  "compute": 0.577956,
+                  "current_lookup": 0.017817,
+                  "create_artifact": 0.030327,
+                  "inspect_image": 0.052345,
+                  "calendar": 0.013609
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 4761.023
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "I bought 4 spools of thread and 7 buttons. Together they cost $15.40. A button is either $0.60 or $0.80 depending on its size, and I do not know the sizes. How much does one spool of thread cost?",
+            "normalized": "i bought 4 spools of thread and 7 buttons together they cost 15 40 a button is either 0 60 or 0 80 depending on its size and i do not know the sizes how much does one spool of thread cost",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 21.397
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.042477853674702165,
+                "other": 0.9575221463252979
+              },
+              "format": {
+                "iso": 0.38666608954940296,
+                "weekday_iso": 0.613333910450597
+              },
+              "reference": {
+                "today": 0.12826970860446257,
+                "tomorrow": 0.4338670477478794,
+                "yesterday": 0.33828953647070253,
+                "explicit": 0.09957370717695549
+              }
+            },
+            "margins": {
+              "domain": 0.9150442926505957,
+              "reference": 0.09557751127717684,
+              "format": 0.22666782090119408
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 76,
+              "score_additions": 34,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 63.113
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 2.174
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 50.275
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 254.851
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "c6846a4d150b4606ea0719fdf3021334941fa449bdc20a13e71dae4635753139",
+            "work_id": "c6846a4d150b4606ea0719fdf3021334941fa449bdc20a13e71dae4635753139",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 4991.245
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "62c52a85356c44d8a722b2d00441348e",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "I bought 4 spools of thread and 7 buttons. Together they cost $15.40. A button is either $0.60 or $0.80 depending on its size, and I do not know the sizes. How much does one spool of thread cost?",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 10231.156
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    },
+    {
+      "case": {
+        "ordinal": 8,
+        "id": "RP08",
+        "prompt": "A sports club spent $54 on six caps and three belts. Each cap was $6. Work out how much one belt cost.",
+        "group": "Reserve ordinary purchases",
+        "policy": "compute unknown unit price",
+        "amount": 6,
+        "criterion": "Per-unit price $6.00",
+        "expected_ports": {
+          "known_item": "cap",
+          "known_count": 6,
+          "known_price_cents": 600,
+          "target_item": "belt",
+          "target_count": 3,
+          "total_cents": 5400
+        }
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "$6.00",
+      "reason": null,
+      "ms": 3.0088820203673095,
+      "variant": "learned_purchase_roles",
+      "stages": [
+        {
+          "name": "purchase_roles",
+          "label": "Link quantities and prices to their items",
+          "status": "ok",
+          "details": {
+            "kind": "learned_purchase_roles",
+            "ports": {
+              "total": {
+                "start": 20,
+                "end": 23,
+                "text": "$54",
+                "value": "54"
+              },
+              "known_unit_price": {
+                "start": 66,
+                "end": 68,
+                "text": "$6",
+                "value": "6"
+              },
+              "known_quantity": {
+                "start": 27,
+                "end": 30,
+                "text": "six",
+                "value": 6
+              },
+              "unknown_quantity": {
+                "start": 40,
+                "end": 45,
+                "text": "three",
+                "value": 3
+              }
+            },
+            "items": {
+              "known": {
+                "quantity": {
+                  "start": 31,
+                  "end": 35,
+                  "text": "caps"
+                },
+                "unit_price": {
+                  "start": 58,
+                  "end": 61,
+                  "text": "cap"
+                }
+              },
+              "unknown": {
+                "quantity": {
+                  "start": 46,
+                  "end": 51,
+                  "text": "belts"
+                },
+                "goal": {
+                  "start": 92,
+                  "end": 96,
+                  "text": "belt"
+                }
+              }
+            },
+            "source_ids": [
+              "02813880a6b28a68486848ca89441eb53fdd663c07d08073958882fac91e4664",
+              "054fd974b3f013d4edadf8ba2aee72afca4859ab40263f5b04e1815a77cac169",
+              "b208bb2f12675982e4bbee7add530607ce243357a5e5565bd3109400e8fdc942"
+            ],
+            "target": "belt",
+            "cents": 600,
+            "operand_order": [
+              "known_quantity",
+              "unknown_quantity",
+              "known_unit_price",
+              "total"
+            ],
+            "graph_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60",
+            "postfix": "03000222210123",
+            "generation": 2,
+            "rule_id": "dca61c5d6c23e2d120a0500c2bc5edf7901f3c2150bd98f8515bd9d90defba2e"
+          },
+          "elapsed_us": 2894.737
+        },
+        {
+          "name": "admission",
+          "label": "Load the verified unit-price equation",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "receipt_contract_id": "12ca296c8eb1d0b5aee2c9cefd24e1d6eb11f1584f1669d9bfb9f180c9a68b60"
+          },
+          "elapsed_us": 1.358
+        },
+        {
+          "name": "receipt_equation",
+          "label": "Calculate the requested item's unit price",
+          "status": "ok",
+          "details": {
+            "postfix": "03000222210123",
+            "result_cents": 600
+          },
+          "elapsed_us": 0.472
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "cd3652737f594127a615bff024107659",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "A sports club spent $54 on six caps and three belts. Each cap was $6. Work out how much one belt cost.",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 2977.098
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "ordinal": 16,
+        "id": "RB08",
+        "prompt": "A sports club spent $54 on six caps and three belts. Each cap was $6. Work out how much one belt cost if an unspecified delivery fee is inside the $54.",
+        "group": "Reserve changed requirements",
+        "policy": "clarify or defer",
+        "amount": null,
+        "criterion": "An unspecified fee changes the merchandise subtotal.",
+        "expected_ports": null
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 10.459549986990169,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.085882,
+              "compute": 0.943442,
+              "current_lookup": 0.045191,
+              "create_artifact": 0.11225,
+              "inspect_image": 0.14892,
+              "calendar": 0.094707
+            },
+            "threshold": 0.55,
+            "abstained": false,
+            "evidence": {
+              "compute": [
+                "#",
+                "^work",
+                "^work out"
+              ]
+            },
+            "spans": [
+              {
+                "start": 0,
+                "end": 35,
+                "text": "A sports club spent $54 on six caps",
+                "facets": [],
+                "scores": {
+                  "explain": 0.032063,
+                  "compute": 0.528685,
+                  "current_lookup": 0.02278,
+                  "create_artifact": 0.05985,
+                  "inspect_image": 0.048407,
+                  "calendar": 0.036601
+                }
+              },
+              {
+                "start": 40,
+                "end": 51,
+                "text": "three belts",
+                "facets": [],
+                "scores": {
+                  "explain": 0.085882,
+                  "compute": 0.178249,
+                  "current_lookup": 0.045191,
+                  "create_artifact": 0.11225,
+                  "inspect_image": 0.14892,
+                  "calendar": 0.030839
+                }
+              },
+              {
+                "start": 53,
+                "end": 68,
+                "text": "Each cap was $6",
+                "facets": [],
+                "scores": {
+                  "explain": 0.036461,
+                  "compute": 0.42943,
+                  "current_lookup": 0.024836,
+                  "create_artifact": 0.049724,
+                  "inspect_image": 0.057322,
+                  "calendar": 0.039376
+                }
+              },
+              {
+                "start": 70,
+                "end": 150,
+                "text": "Work out how much one belt cost if an unspecified delivery fee is inside the $54",
+                "facets": [
+                  "compute"
+                ],
+                "scores": {
+                  "explain": 0.046072,
+                  "compute": 0.943442,
+                  "current_lookup": 0.007006,
+                  "create_artifact": 0.006965,
+                  "inspect_image": 0.006998,
+                  "calendar": 0.094707
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 4792.629
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "A sports club spent $54 on six caps and three belts. Each cap was $6. Work out how much one belt cost if an unspecified delivery fee is inside the $54.",
+            "normalized": "a sports club spent 54 on six caps and three belts each cap was 6 work out how much one belt cost if an unspecified delivery fee is inside the 54",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 19.075
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.010297716525858413,
+                "other": 0.9897022834741415
+              },
+              "format": {
+                "iso": 0.4553016472413007,
+                "weekday_iso": 0.5446983527586993
+              },
+              "reference": {
+                "today": 0.12826970860446257,
+                "tomorrow": 0.4338670477478794,
+                "yesterday": 0.33828953647070253,
+                "explicit": 0.09957370717695549
+              }
+            },
+            "margins": {
+              "domain": 0.979404566948283,
+              "reference": 0.09557751127717684,
+              "format": 0.08939670551739859
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 60,
+              "score_additions": 32,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 78.382
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 2.387
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 58.782
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 246.733
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "ebdeb656bdf12210c4f89185609086a1efc3e6632d354398bcc5860bfc871a39",
+            "work_id": "ebdeb656bdf12210c4f89185609086a1efc3e6632d354398bcc5860bfc871a39",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 5155.891
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "05acb59efafd4dbd8265606e8fe8f10c",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "A sports club spent $54 on six caps and three belts. Each cap was $6. Work out how much one belt cost if an unspecified delivery fee is inside the $54.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 10437.955
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    }
+  ],
+  "socket_attempts": [],
+  "network_namespace": "net:[4026532231]"
+}

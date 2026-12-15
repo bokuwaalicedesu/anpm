@@ -1,0 +1,960 @@
+{
+  "wall_ms": 2321.599927,
+  "source": {
+    "id": "75bece5d63474304ba096e426d6e147a",
+    "created_at": "2026-12-14T11:57:16.185+09:00",
+    "prompt": "To whom was the file delivered?\nZoe delivered the file to Paul.",
+    "instant": "2026-12-14T02:57:16.183872+00:00",
+    "clock_source": "live",
+    "default_zone": "Asia/Tokyo",
+    "variant": "teacher_first",
+    "artifact_sha256": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+    "graph": {
+      "primitives": {
+        "explicit_date": {
+          "input_type": "frame",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 32,
+          "example_id": "demo-049"
+        },
+        "iso": {
+          "input_type": "date",
+          "output_type": "text",
+          "provenance": "supplied calendar primitive",
+          "training_count": 64,
+          "example_id": "demo-001"
+        },
+        "local_date": {
+          "input_type": "frame",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 54,
+          "example_id": "demo-001"
+        },
+        "shift_days": {
+          "input_type": "date",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 32,
+          "example_id": "demo-017"
+        },
+        "weekday_iso": {
+          "input_type": "date",
+          "output_type": "text",
+          "provenance": "supplied calendar primitive",
+          "training_count": 22,
+          "example_id": "demo-065"
+        }
+      },
+      "training_programs": [
+        [
+          "explicit_date",
+          "iso"
+        ],
+        [
+          "explicit_date",
+          "weekday_iso"
+        ],
+        [
+          "local_date",
+          "iso"
+        ],
+        [
+          "local_date",
+          "shift_days",
+          "iso"
+        ],
+        [
+          "local_date",
+          "weekday_iso"
+        ]
+      ],
+      "training_junctions": [
+        [
+          "explicit_date",
+          "iso"
+        ],
+        [
+          "explicit_date",
+          "weekday_iso"
+        ],
+        [
+          "local_date",
+          "iso"
+        ],
+        [
+          "local_date",
+          "shift_days"
+        ],
+        [
+          "local_date",
+          "weekday_iso"
+        ],
+        [
+          "shift_days",
+          "iso"
+        ]
+      ]
+    },
+    "training_junctions": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ],
+      [
+        "shift_days",
+        "iso"
+      ]
+    ],
+    "new_junctions": [],
+    "route": "inkling",
+    "accepted": false,
+    "answer": "Paul",
+    "reason": "Insufficient reference score or margin",
+    "bindings": {},
+    "router_work": {
+      "router": "linear_ngram",
+      "features": 18,
+      "score_additions": 12,
+      "softmax_exp": 8,
+      "neural_macs": 0
+    },
+    "program": [],
+    "candidate_program": [],
+    "prompt_rows": 87,
+    "decode_rows": 89,
+    "stages": [
+      {
+        "name": "task_facets",
+        "label": "Requested work",
+        "status": "observed",
+        "details": {
+          "facets": [],
+          "scores": {
+            "explain": 0.082463,
+            "compute": 0.149375,
+            "current_lookup": 0.044559,
+            "create_artifact": 0.154421,
+            "inspect_image": 0.145474,
+            "calendar": 0.031605
+          },
+          "threshold": 0.55,
+          "abstained": true,
+          "evidence": {},
+          "spans": [
+            {
+              "start": 0,
+              "end": 30,
+              "text": "To whom was the file delivered",
+              "facets": [],
+              "scores": {
+                "explain": 0.082463,
+                "compute": 0.149375,
+                "current_lookup": 0.044559,
+                "create_artifact": 0.154421,
+                "inspect_image": 0.145474,
+                "calendar": 0.031605
+              }
+            },
+            {
+              "start": 32,
+              "end": 62,
+              "text": "Zoe delivered the file to Paul",
+              "facets": [],
+              "scores": {
+                "explain": 0.082463,
+                "compute": 0.149375,
+                "current_lookup": 0.044559,
+                "create_artifact": 0.154421,
+                "inspect_image": 0.145474,
+                "calendar": 0.031605
+              }
+            }
+          ],
+          "truncated": false,
+          "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+          "source": "offline supervised action clauses v2 · int8",
+          "scope": "Observed task requirements. Serving eligibility is decided independently."
+        },
+        "elapsed_us": 32552.627
+      },
+      {
+        "name": "normalize",
+        "label": "Normalize request",
+        "status": "ok",
+        "details": {
+          "source": "To whom was the file delivered?\nZoe delivered the file to Paul.",
+          "normalized": "to whom was the file delivered zoe delivered the file to paul",
+          "clock_in_router_input": false
+        },
+        "elapsed_us": 12.74
+      },
+      {
+        "name": "route",
+        "label": "Recognize context and fields",
+        "status": "ok",
+        "details": {
+          "winners": {
+            "domain": "other",
+            "reference": "tomorrow",
+            "format": "iso"
+          },
+          "scores": {
+            "domain": {
+              "calendar": 0.07894371624499212,
+              "other": 0.9210562837550079
+            },
+            "format": {
+              "iso": 0.6418741970093563,
+              "weekday_iso": 0.35812580299064367
+            },
+            "reference": {
+              "today": 0.22234086529430527,
+              "tomorrow": 0.3338900120684753,
+              "yesterday": 0.3122229867205204,
+              "explicit": 0.13154613591669906
+            }
+          },
+          "margins": {
+            "domain": 0.8421125675100158,
+            "reference": 0.021667025347954894,
+            "format": 0.28374839401871266
+          },
+          "work": {
+            "router": "linear_ngram",
+            "features": 18,
+            "score_additions": 12,
+            "softmax_exp": 8,
+            "neural_macs": 0
+          },
+          "score_kind": "classifier output; uncalibrated"
+        },
+        "elapsed_us": 42.933
+      },
+      {
+        "name": "abstain",
+        "label": "Gate abstained",
+        "status": "abstain",
+        "details": {
+          "reason": "Insufficient reference score or margin"
+        },
+        "elapsed_us": 3.07
+      },
+      {
+        "name": "admission",
+        "label": "No supported procedure",
+        "status": "miss",
+        "details": {
+          "decision": "unrecognized",
+          "reason": "Insufficient reference score or margin"
+        },
+        "elapsed_us": 379.725
+      },
+      {
+        "name": "native",
+        "label": "Inkling inference",
+        "status": "executed",
+        "details": {
+          "request_id": "6272196c7f554b18b2bd2a0340a99b10",
+          "prompt_rows": 87,
+          "decode_rows": 89,
+          "stop": "eos",
+          "llama_cpp_timings": {
+            "cache_n": 0,
+            "prompt_n": 87,
+            "prompt_ms": 796.229,
+            "prompt_per_token_ms": 9.152057471264369,
+            "prompt_per_second": 109.26504812057837,
+            "predicted_n": 90,
+            "predicted_ms": 1453.327,
+            "predicted_per_token_ms": 16.329516853932585,
+            "predicted_per_second": 61.238798976417556
+          },
+          "output": "Paul",
+          "clock_policy": "general_text",
+          "max_tokens": 4001
+        },
+        "elapsed_us": 2262238.164
+      },
+      {
+        "name": "router_feedback",
+        "label": "Offer ordinary fallback to the offline router trainer",
+        "status": "queued",
+        "details": {
+          "decision": "queued",
+          "id": "6ee721cee982b9740c79d5b6110e92e2b52d38ed47ead545777aab7fa4cc3284",
+          "work_id": "6ee721cee982b9740c79d5b6110e92e2b52d38ed47ead545777aab7fa4cc3284"
+        },
+        "elapsed_us": 12851.366
+      },
+      {
+        "name": "conversation",
+        "label": "Resolve conversation context",
+        "status": "ok",
+        "details": {
+          "id": "775cca8a6aaa4d02ba8466b901636bde",
+          "turn": 1,
+          "before": {},
+          "after": {},
+          "committed": false,
+          "steps": [
+            {
+              "kind": "ordinary",
+              "question": "To whom was the file delivered?\nZoe delivered the file to Paul.",
+              "route": "inkling"
+            }
+          ],
+          "clarification": null,
+          "prior_turns_sent_to_teacher": [],
+          "explanation_subject": null
+        },
+        "elapsed_us": 2321562.205
+      }
+    ],
+    "foreground_teacher_calls": [
+      {
+        "request_id": "6272196c7f554b18b2bd2a0340a99b10",
+        "engine_timings": {
+          "cache_n": 0,
+          "prompt_n": 87,
+          "prompt_ms": 796.229,
+          "prompt_per_token_ms": 9.152057471264369,
+          "prompt_per_second": 109.26504812057837,
+          "predicted_n": 90,
+          "predicted_ms": 1453.327,
+          "predicted_per_token_ms": 16.329516853932585,
+          "predicted_per_second": 61.238798976417556
+        },
+        "teacher_provider": "Inkling 2 Mini"
+      }
+    ],
+    "task_facets": {
+      "facets": [],
+      "scores": {
+        "explain": 0.082463,
+        "compute": 0.149375,
+        "current_lookup": 0.044559,
+        "create_artifact": 0.154421,
+        "inspect_image": 0.145474,
+        "calendar": 0.031605
+      },
+      "threshold": 0.55,
+      "abstained": true,
+      "evidence": {},
+      "spans": [
+        {
+          "start": 0,
+          "end": 30,
+          "text": "To whom was the file delivered",
+          "facets": [],
+          "scores": {
+            "explain": 0.082463,
+            "compute": 0.149375,
+            "current_lookup": 0.044559,
+            "create_artifact": 0.154421,
+            "inspect_image": 0.145474,
+            "calendar": 0.031605
+          }
+        },
+        {
+          "start": 32,
+          "end": 62,
+          "text": "Zoe delivered the file to Paul",
+          "facets": [],
+          "scores": {
+            "explain": 0.082463,
+            "compute": 0.149375,
+            "current_lookup": 0.044559,
+            "create_artifact": 0.154421,
+            "inspect_image": 0.145474,
+            "calendar": 0.031605
+          }
+        }
+      ],
+      "truncated": false,
+      "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+      "source": "offline supervised action clauses v2 · int8",
+      "scope": "Observed task requirements. Serving eligibility is decided independently."
+    },
+    "admission": {
+      "decision": "unrecognized",
+      "reason": "Insufficient reference score or margin"
+    },
+    "teacher_provider": "Inkling 2 Mini",
+    "ordinary_wall_ms": 2260.430566,
+    "native": {
+      "id": "6272196c7f554b18b2bd2a0340a99b10",
+      "created_at": "2026-12-14T11:57:16.221+09:00",
+      "namespace": "moc-control",
+      "mode": "control",
+      "prompt": "To whom was the file delivered?\nZoe delivered the file to Paul.",
+      "rendered_prompt": "<|message_system|><|content_text|>Answer the user's request directly. This is a text conversation without a connected live-data tool or an image attachment. If necessary inputs are missing, identify them. If stated requirements conflict and choosing between them changes the answer, explain the conflict and ask which requirement to follow.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>To whom was the file delivered?\nZoe delivered the file to Paul.<|end_message|>",
+      "answer": "Paul",
+      "finish_reason": "eos",
+      "route": "inkling",
+      "elapsed_ms": 2253.37391,
+      "tokens": [
+        {
+          "token_id": 200001,
+          "position": 87
+        },
+        {
+          "token_id": 200008,
+          "position": 88
+        },
+        {
+          "token_id": 371,
+          "position": 89
+        },
+        {
+          "token_id": 150409,
+          "position": 90
+        },
+        {
+          "token_id": 171960,
+          "position": 91
+        },
+        {
+          "token_id": 25,
+          "position": 92
+        },
+        {
+          "token_id": 196980,
+          "position": 93
+        },
+        {
+          "token_id": 1219,
+          "position": 94
+        },
+        {
+          "token_id": 159802,
+          "position": 95
+        },
+        {
+          "token_id": 149933,
+          "position": 96
+        },
+        {
+          "token_id": 149876,
+          "position": 97
+        },
+        {
+          "token_id": 150238,
+          "position": 98
+        },
+        {
+          "token_id": 164708,
+          "position": 99
+        },
+        {
+          "token_id": 30,
+          "position": 100
+        },
+        {
+          "token_id": 220,
+          "position": 101
+        },
+        {
+          "token_id": 43058,
+          "position": 102
+        },
+        {
+          "token_id": 164708,
+          "position": 103
+        },
+        {
+          "token_id": 149876,
+          "position": 104
+        },
+        {
+          "token_id": 150238,
+          "position": 105
+        },
+        {
+          "token_id": 149882,
+          "position": 106
+        },
+        {
+          "token_id": 152828,
+          "position": 107
+        },
+        {
+          "token_id": 13,
+          "position": 108
+        },
+        {
+          "token_id": 1,
+          "position": 109
+        },
+        {
+          "token_id": 170289,
+          "position": 110
+        },
+        {
+          "token_id": 150893,
+          "position": 111
+        },
+        {
+          "token_id": 150567,
+          "position": 112
+        },
+        {
+          "token_id": 149894,
+          "position": 113
+        },
+        {
+          "token_id": 156021,
+          "position": 114
+        },
+        {
+          "token_id": 13,
+          "position": 115
+        },
+        {
+          "token_id": 170289,
+          "position": 116
+        },
+        {
+          "token_id": 151967,
+          "position": 117
+        },
+        {
+          "token_id": 183989,
+          "position": 118
+        },
+        {
+          "token_id": 25,
+          "position": 119
+        },
+        {
+          "token_id": 152828,
+          "position": 120
+        },
+        {
+          "token_id": 13,
+          "position": 121
+        },
+        {
+          "token_id": 170289,
+          "position": 122
+        },
+        {
+          "token_id": 149895,
+          "position": 123
+        },
+        {
+          "token_id": 162944,
+          "position": 124
+        },
+        {
+          "token_id": 25,
+          "position": 125
+        },
+        {
+          "token_id": 196980,
+          "position": 126
+        },
+        {
+          "token_id": 1219,
+          "position": 127
+        },
+        {
+          "token_id": 159802,
+          "position": 128
+        },
+        {
+          "token_id": 149933,
+          "position": 129
+        },
+        {
+          "token_id": 149876,
+          "position": 130
+        },
+        {
+          "token_id": 150238,
+          "position": 131
+        },
+        {
+          "token_id": 164708,
+          "position": 132
+        },
+        {
+          "token_id": 30,
+          "position": 133
+        },
+        {
+          "token_id": 1,
+          "position": 134
+        },
+        {
+          "token_id": 149917,
+          "position": 135
+        },
+        {
+          "token_id": 156021,
+          "position": 136
+        },
+        {
+          "token_id": 152912,
+          "position": 137
+        },
+        {
+          "token_id": 220,
+          "position": 138
+        },
+        {
+          "token_id": 43058,
+          "position": 139
+        },
+        {
+          "token_id": 164708,
+          "position": 140
+        },
+        {
+          "token_id": 149876,
+          "position": 141
+        },
+        {
+          "token_id": 150238,
+          "position": 142
+        },
+        {
+          "token_id": 149882,
+          "position": 143
+        },
+        {
+          "token_id": 152828,
+          "position": 144
+        },
+        {
+          "token_id": 13,
+          "position": 145
+        },
+        {
+          "token_id": 150397,
+          "position": 146
+        },
+        {
+          "token_id": 150893,
+          "position": 147
+        },
+        {
+          "token_id": 25,
+          "position": 148
+        },
+        {
+          "token_id": 152828,
+          "position": 149
+        },
+        {
+          "token_id": 13,
+          "position": 150
+        },
+        {
+          "token_id": 150166,
+          "position": 151
+        },
+        {
+          "token_id": 150261,
+          "position": 152
+        },
+        {
+          "token_id": 149887,
+          "position": 153
+        },
+        {
+          "token_id": 151469,
+          "position": 154
+        },
+        {
+          "token_id": 13,
+          "position": 155
+        },
+        {
+          "token_id": 174520,
+          "position": 156
+        },
+        {
+          "token_id": 150934,
+          "position": 157
+        },
+        {
+          "token_id": 13,
+          "position": 158
+        },
+        {
+          "token_id": 179027,
+          "position": 159
+        },
+        {
+          "token_id": 153522,
+          "position": 160
+        },
+        {
+          "token_id": 196980,
+          "position": 161
+        },
+        {
+          "token_id": 3096,
+          "position": 162
+        },
+        {
+          "token_id": 1,
+          "position": 163
+        },
+        {
+          "token_id": 150130,
+          "position": 164
+        },
+        {
+          "token_id": 13,
+          "position": 165
+        },
+        {
+          "token_id": 170289,
+          "position": 166
+        },
+        {
+          "token_id": 150400,
+          "position": 167
+        },
+        {
+          "token_id": 149911,
+          "position": 168
+        },
+        {
+          "token_id": 4123,
+          "position": 169
+        },
+        {
+          "token_id": 13,
+          "position": 170
+        },
+        {
+          "token_id": 200010,
+          "position": 171
+        },
+        {
+          "token_id": 200001,
+          "position": 172
+        },
+        {
+          "token_id": 200004,
+          "position": 173
+        },
+        {
+          "token_id": 3096,
+          "position": 174
+        },
+        {
+          "token_id": 200010,
+          "position": 175
+        },
+        {
+          "token_id": 200006,
+          "position": 176
+        }
+      ],
+      "native": {
+        "request_id": "6272196c7f554b18b2bd2a0340a99b10",
+        "namespace": "moc-control",
+        "route": "inkling",
+        "runtime": "inkling-observer-v1",
+        "eligible": false,
+        "recorded": false,
+        "lookup_us": 0,
+        "record_us": 0,
+        "before": {
+          "paths": 0,
+          "edges": 0,
+          "nodes": 0,
+          "file_bytes": 0,
+          "payload_bytes": 0,
+          "reserved_bytes": 0
+        },
+        "after": {
+          "paths": 0,
+          "edges": 0,
+          "nodes": 0,
+          "file_bytes": 0,
+          "payload_bytes": 0,
+          "reserved_bytes": 0
+        },
+        "prompt_rows": 87,
+        "decode_rows": 89,
+        "prompt_ids": [
+          200002,
+          200004,
+          3256,
+          149876,
+          150409,
+          6,
+          82,
+          151501,
+          152721,
+          13,
+          150078,
+          149884,
+          149878,
+          150311,
+          162956,
+          150471,
+          149878,
+          153457,
+          152206,
+          12,
+          822,
+          151955,
+          149918,
+          149916,
+          150641,
+          175585,
+          13,
+          150271,
+          151528,
+          161371,
+          149914,
+          154621,
+          11,
+          151967,
+          150190,
+          13,
+          150271,
+          157869,
+          152787,
+          155985,
+          149880,
+          174785,
+          150134,
+          150190,
+          151122,
+          149876,
+          150893,
+          11,
+          152198,
+          149876,
+          155985,
+          149880,
+          151974,
+          149984,
+          161191,
+          149882,
+          151736,
+          13,
+          200010,
+          200002,
+          200004,
+          34182,
+          279,
+          154554,
+          150628,
+          25,
+          220,
+          15,
+          200010,
+          200000,
+          200004,
+          1219,
+          159802,
+          149933,
+          149876,
+          150238,
+          164708,
+          30,
+          198,
+          43058,
+          164708,
+          149876,
+          150238,
+          149882,
+          152828,
+          13,
+          200010
+        ],
+        "elapsed_us": 2250479
+      },
+      "response_model": "anpm-inkling-2-mini",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 87,
+        "prompt_ms": 796.229,
+        "prompt_per_token_ms": 9.152057471264369,
+        "prompt_per_second": 109.26504812057837,
+        "predicted_n": 90,
+        "predicted_ms": 1453.327,
+        "predicted_per_token_ms": 16.329516853932585,
+        "predicted_per_second": 61.238798976417556
+      },
+      "prompt_rows": 87,
+      "decode_rows": 89,
+      "before": {
+        "paths": 0,
+        "edges": 0,
+        "nodes": 0,
+        "file_bytes": 0,
+        "payload_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "after": {
+        "paths": 0,
+        "edges": 0,
+        "nodes": 0,
+        "file_bytes": 0,
+        "payload_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "lookup_us": 0,
+      "record_us": 0,
+      "token_budget": {
+        "requested": null,
+        "context_size": 4096,
+        "prompt_tokens": 87,
+        "reserve": 8,
+        "effective": 4001,
+        "sampled": 90
+      },
+      "teacher_provider": "Inkling 2 Mini",
+      "teacher_adapter": "native"
+    },
+    "elapsed_ms": 2321.564662,
+    "router_feedback": {
+      "decision": "queued",
+      "id": "6ee721cee982b9740c79d5b6110e92e2b52d38ed47ead545777aab7fa4cc3284",
+      "work_id": "6ee721cee982b9740c79d5b6110e92e2b52d38ed47ead545777aab7fa4cc3284"
+    },
+    "conversation": {
+      "id": "775cca8a6aaa4d02ba8466b901636bde",
+      "turn": 1,
+      "before": {},
+      "after": {},
+      "committed": false,
+      "steps": [
+        {
+          "kind": "ordinary",
+          "question": "To whom was the file delivered?\nZoe delivered the file to Paul.",
+          "route": "inkling"
+        }
+      ],
+      "clarification": null,
+      "prior_turns_sent_to_teacher": [],
+      "explanation_subject": null
+    }
+  }
+}

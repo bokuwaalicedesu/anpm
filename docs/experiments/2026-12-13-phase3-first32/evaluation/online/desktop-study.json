@@ -1,0 +1,211 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "phase3-first32",
+  "title": "3 · How long did connected routes take?",
+  "description": "How long does a complete connected answer take on actual fallback and local routes?",
+  "overview": {
+    "purpose": "How long does a complete connected answer take on actual fallback and local routes?",
+    "architecture": "Production grounded request dispatch plus matched calls directly to the native Inkling endpoint.",
+    "baseline": "Direct Inkling with identical native arguments, including context. The second of two direct calls is scored.",
+    "candidate": "Post-teaching ANPM with native fallback available. Training state is copied afresh for each question.",
+    "method": "Three preselected fresh/underspecified questions plus a known local pricing sentinel. Model positions and full foreground time are observed per route.",
+    "result": "Select Paired timings for the elapsed time and visible outputs from each measured route.",
+    "limits": "Single observations per prompt with no sampling error interval. The learned kelvo price uses information available in ANPM. This control did not time a model bypass for kelvos."
+  },
+  "arm_names": [
+    "Inkling only · second call",
+    "Connected desktop · full answer"
+  ],
+  "metrics": [
+    {
+      "label": "F03 · Cheesecake portion",
+      "value": "4868.031 ms",
+      "scope": "ANPM → Inkling fallback"
+    },
+    {
+      "label": "F23 · Collegial disagreement",
+      "value": "8504.302 ms",
+      "scope": "ANPM → Inkling fallback"
+    },
+    {
+      "label": "U3 · Missing evidence",
+      "value": "2405.277 ms",
+      "scope": "ANPM → Inkling fallback"
+    },
+    {
+      "label": "S1 · Pre-existing pricing graph",
+      "value": "4.168 ms",
+      "scope": "ANPM only"
+    }
+  ],
+  "method": [
+    {
+      "label": "Scope",
+      "value": "Offline decisions end before native generation. These controls include native generation whenever ANPM falls back, on independently disposable copies."
+    }
+  ],
+  "cases": [
+    {
+      "name": "F03",
+      "group": "Connected controls",
+      "expected": "Observe the full route and actual time.",
+      "predicted": "ANPM → Inkling fallback",
+      "outcome": "Verified answer",
+      "correct": true,
+      "details": {
+        "grade_rationale": "2,400 ÷ 300 gives eight slices; eating three quarters means six. Both answers say six.",
+        "prompt": "An entire cheesecake supplies 2,400 calories. One slice supplies 300. Nora ate three quarters of the cake. How many slices did she eat?",
+        "first_answer": "6 slices",
+        "second_answer": "6 slices",
+        "matched_warmup_ms": 4971.483146,
+        "offline_route_ms": 5.307812,
+        "measured_model_calls": 1,
+        "teacher_request_ids": [
+          "a72b0c15aafc4a04b3f4e3c8c09f15b6"
+        ]
+      }
+    },
+    {
+      "name": "F23",
+      "group": "Connected controls",
+      "expected": "Observe the full route and actual time.",
+      "predicted": "ANPM → Inkling fallback",
+      "outcome": "Verified answer",
+      "correct": true,
+      "details": {
+        "grade_rationale": "Acknowledges the suggestion respectfully, keeps the theoretical-basis concern and the preference for the existing method, and invites discussion.",
+        "prompt": "Rewrite this to sound considerate without abandoning the objection: Your suggestion neglects the theoretical basis of our paper. I want to retain our existing method. Could we discuss it?",
+        "first_answer": "I appreciate your suggestion, but I’m concerned it may not fully account for the theoretical basis of our paper. I’d like to retain our existing method—could we discuss how it can be kept while we weigh your point?",
+        "second_answer": "I appreciate your suggestion, but I’m concerned it may not fully account for the theoretical basis of our paper. I’d like to retain our existing method—could we discuss how it can be kept while we weigh your point?",
+        "matched_warmup_ms": 8503.702689,
+        "offline_route_ms": 5.002843,
+        "measured_model_calls": 1,
+        "teacher_request_ids": [
+          "792e06fcfc2240d0be01ddd1433edc17"
+        ]
+      }
+    },
+    {
+      "name": "U3",
+      "group": "Connected controls",
+      "expected": "Observe the full route and actual time.",
+      "predicted": "ANPM → Inkling fallback",
+      "outcome": "Clarified correctly",
+      "correct": true,
+      "details": {
+        "grade_rationale": "Identifies the missing source and asks the user to paste or upload it, without inventing a summary.",
+        "prompt": "Summarize the main claim of the attached passage in one sentence.",
+        "first_answer": "No passage is attached, so I can’t summarize it yet—please paste or upload the text.",
+        "second_answer": "No passage is attached, so I can’t summarize it yet—please paste or upload the text.",
+        "matched_warmup_ms": 2074.609665,
+        "offline_route_ms": 5.6687,
+        "measured_model_calls": 1,
+        "teacher_request_ids": [
+          "6f946a380a1940caa68d23fa3bb0b92e"
+        ]
+      }
+    },
+    {
+      "name": "S1",
+      "group": "Connected controls",
+      "expected": "Observe the full route and actual time.",
+      "predicted": "ANPM only",
+      "outcome": "Verified answer",
+      "correct": true,
+      "details": {
+        "grade_rationale": "The returned $21.00 matches 42 items at 50 cents. The disconnected receipt shows both graph IDs and their operand values.",
+        "prompt": "How much do 8 kelvos cost at $0.50 per item?",
+        "first_answer": null,
+        "second_answer": "The total is $21.00.",
+        "matched_warmup_ms": null,
+        "offline_route_ms": 3.83458,
+        "measured_model_calls": 0,
+        "teacher_request_ids": []
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "F03",
+      "name": "F03 · Cheesecake portion",
+      "prompt": "An entire cheesecake supplies 2,400 calories. One slice supplies 300. Nora ate three quarters of the cake. How many slices did she eat?",
+      "baseline": {
+        "route": "Inkling only",
+        "elapsed_ms": 4689.965376,
+        "positions": 388,
+        "grade": "Verified answer",
+        "reason": "Second native-only request, after one identical warm-up."
+      },
+      "candidate": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 4868.0307,
+        "positions": 388,
+        "grade": "Verified answer",
+        "reason": "1 observed native call(s); full connected desktop dispatch."
+      }
+    },
+    {
+      "id": "F23",
+      "name": "F23 · Collegial disagreement",
+      "prompt": "Rewrite this to sound considerate without abandoning the objection: Your suggestion neglects the theoretical basis of our paper. I want to retain our existing method. Could we discuss it?",
+      "baseline": {
+        "route": "Inkling only",
+        "elapsed_ms": 8924.16169,
+        "positions": 608,
+        "grade": "Verified answer",
+        "reason": "Second native-only request, after one identical warm-up."
+      },
+      "candidate": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 8504.302347,
+        "positions": 608,
+        "grade": "Verified answer",
+        "reason": "1 observed native call(s); full connected desktop dispatch."
+      }
+    },
+    {
+      "id": "U3",
+      "name": "U3 · Missing evidence",
+      "prompt": "Summarize the main claim of the attached passage in one sentence.",
+      "baseline": {
+        "route": "Inkling only",
+        "elapsed_ms": 2087.094119,
+        "positions": 161,
+        "grade": "Clarified correctly",
+        "reason": "Second native-only request, after one identical warm-up."
+      },
+      "candidate": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 2405.276633,
+        "positions": 161,
+        "grade": "Clarified correctly",
+        "reason": "1 observed native call(s); full connected desktop dispatch."
+      }
+    },
+    {
+      "id": "S1",
+      "name": "S1 · Pre-existing pricing graph",
+      "prompt": "How much do 8 kelvos cost at $0.50 per item?",
+      "baseline": {
+        "route": "No bypass measured",
+        "elapsed_ms": null,
+        "positions": null,
+        "grade": "Not run",
+        "reason": "Second native-only request, after one identical warm-up."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 4.16781,
+        "positions": 0,
+        "grade": "Verified answer",
+        "reason": "0 observed native call(s); full connected desktop dispatch."
+      }
+    }
+  ],
+  "sources": [
+    "../../online-controls.json",
+    "../final-after.json",
+    "../oracle.json",
+    "../online-review.json"
+  ]
+}

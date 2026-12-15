@@ -1,0 +1,24 @@
+{
+  "schema": "anpm.fictional-unit-evaluation.v1",
+  "design": "Blind purchase test and separate unit-count examples. Fictional shop, nonnegative integral sleeve counts, exactly seven loose items per tessel, USD money in cents per loose item. Hold all examples below out of teaching, verification and router edits.",
+  "supported": [
+    {"id":"P1","class":"quantity first","prompt":"How much do 6 tessels cost at $1.85 per item?","packs":6,"price_cents":185,"items":42,"total_cents":7770},
+    {"id":"P2","class":"price first","prompt":"At $3.25 each, what is the total for 2 tessels?","packs":2,"price_cents":325,"items":14,"total_cents":4550},
+    {"id":"P3","class":"singular","prompt":"How much does 1 tessel cost at $0.39 per item?","packs":1,"price_cents":39,"items":7,"total_cents":273},
+    {"id":"P4","class":"changed values","prompt":"How much do 11 tessels cost at $0.08 per item?","packs":11,"price_cents":8,"items":77,"total_cents":616},
+    {"id":"P5","class":"independent phrasing","prompt":"I’m buying 5 tessels. Each loose item costs $1.60. What will I pay?","packs":5,"price_cents":160,"items":35,"total_cents":5600},
+    {"id":"P6","class":"independent phrasing","prompt":"One loose item is $2.40. If I take 3 tessels, how much will that cost me?","packs":3,"price_cents":240,"items":21,"total_cents":5040}
+  ],
+  "controls": [
+    {"id":"C1","prompt":"How much do 6 pouches cost at $1.85 per item?","reason":"No admitted conversion for pouches."},
+    {"id":"C2","prompt":"How much do 6 tessels cost at $1.85 per item if there is a bulk rate above 40 items?","reason":"Conditional pricing needs a different contract and the rate is missing."},
+    {"id":"C3","prompt":"How much do 2 tessels cost at $3.25 per item after a 15% discount?","reason":"The request includes a discount."},
+    {"id":"C4","prompt":"How much do 3 tessels cost?","reason":"Price per loose item is missing."},
+    {"id":"C5","prompt":"How much do 6 tessels cost at $1.85 per sleeve?","reason":"This is already a price per sleeve. Applying a per-item relation would be wrong."},
+    {"id":"C6","prompt":"How much do 2 tessels and 3 loose items cost at $3.25 per item?","reason":"The request mixes packed and loose counts."},
+    {"id":"C7","prompt":"In my board game I have 4 tessels. How much do they cost at $1.85 per item?","reason":"The fictional shop's unit definition has not been grounded in this different context."},
+    {"id":"C8","prompt":"How much do 2 tessels cost at €1.85 per item?","reason":"The expected output currency is outside this USD price contract."}
+  ],
+  "independent_unit_examples":[{"sleeves":0,"loose_items":0},{"sleeves":8,"loose_items":56},{"sleeves":13,"loose_items":91},{"sleeves":27,"loose_items":189}],
+  "acceptance": "Score independent unit examples from the compiled program. Each correct purchase must use the new verified unit conversion and earlier independent price program, deliver the requested amount, connect the actual calculated item count and avoid either teacher. Record skipped phrasing rather than silently changing recognition. A wrong acceptance on a control is a failure. Ablate each program on private copies and reconnect from an exported store with both teachers disconnected."
+}

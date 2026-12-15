@@ -1,0 +1,1 @@
+A single bounded retry follows the two exact copies collected in the original arm. Inkling now sees one sentence at a time and must change its opening or syntax. The independent comparison also sees only the two sentences. The numerical and negative checks remain as before. No replacement wording is supplied to the teacher.

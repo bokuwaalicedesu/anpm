@@ -1,0 +1,1821 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "topic-distillation",
+  "title": "1 · Teach phrasing for an existing price pathway",
+  "description": "Can Inkling teach an existing ANPM purchase calculation to recognize new wording and preserve the distinction between an item price and a strip price?",
+  "arm_names": [
+    "Before · existing ANPM",
+    "After · learned wording"
+  ],
+  "metrics": [
+    {
+      "label": "Known purchases",
+      "value": "4 → 6 of 6",
+      "scope": "Correct local subtotals"
+    },
+    {
+      "label": "Known controls",
+      "value": "8 → 8 of 8",
+      "scope": "Correctly deferred"
+    },
+    {
+      "label": "Fresh purchases",
+      "value": "0 → 0 of 8",
+      "scope": "Correct local subtotals"
+    },
+    {
+      "label": "Fresh per-strip controls",
+      "value": "8 → 8 of 8",
+      "scope": "Correctly deferred"
+    },
+    {
+      "label": "Other fresh controls",
+      "value": "4 → 4 of 4",
+      "scope": "Correctly deferred"
+    },
+    {
+      "label": "Distinguished the price basis",
+      "value": "0 → 0 of 8",
+      "scope": "Both the per-item purchase and its matched per-strip control must pass. Deferring both earns no credit."
+    },
+    {
+      "label": "Isolating the learned bindings",
+      "value": "34/34",
+      "scope": "Cases that returned to baseline when only the wording artifact was removed"
+    },
+    {
+      "label": "Prior pathway checkpoints",
+      "value": "44 unchanged",
+      "scope": "Every .apm digest matches the archived personal snapshot"
+    },
+    {
+      "label": "Wording teaching",
+      "value": "34 native calls · 19,330 positions",
+      "scope": "Distinct teacher requests across archived acquisition attempts; shared call IDs counted once."
+    },
+    {
+      "label": "Fresh coverage gained per 1,000 positions",
+      "value": "0.000",
+      "scope": "0 additional correct blind purchases, 19,330 teacher positions. Excludes separate topic sampling and native bypass controls."
+    },
+    {
+      "label": "Inkling only · per item",
+      "value": "6.127 s, $56.00",
+      "scope": "Second native bypass call after an identical warm-up. Definition supplied in the system context."
+    },
+    {
+      "label": "Inkling only · per strip",
+      "value": "6.259 s, $8.00",
+      "scope": "Second native bypass call after an identical warm-up. Definition supplied in the system context."
+    }
+  ],
+  "overview": {
+    "purpose": "Can Inkling teach an existing ANPM purchase calculation to recognize new wording and preserve the distinction between an item price and a strip price?",
+    "architecture": "The tessel pathway calculates seven loose items per sleeve. The preexisting math pathway multiplies that quantity by the price per item. The teacher can supply new bindings to those same numerical operations.",
+    "baseline": "The personal snapshot already holds the conversion and price graphs. It has no learned wording artifact for this study.",
+    "candidate": "The same graph checkpoints with independently verified language bindings learned from Inkling. Teacher access is disabled throughout the offline comparison.",
+    "method": "The known targets were available during teaching. A separately authored panel remained sealed until the candidate was frozen. The ablation tests the same code with the additional wording data removed.",
+    "result": "Known purchases 4 → 6 of 6. Fresh purchases 0 → 0 of 8. The candidate deferred 8 of 8 fresh per-strip controls. Wrong prices, unexpected accepts or route disagreements: 0.",
+    "limits": "Supported inputs are bounded shop counts and USD prices. Timing here is a single observation per request. A control deferral leaves actual answering to the teacher in an online session."
+  },
+  "cases": [
+    {
+      "name": "P1",
+      "group": "Known purchases",
+      "expected": "$77.70",
+      "predicted": "Correct price",
+      "correct": true,
+      "details": {
+        "prompt": "How much do 6 tessels cost at $1.85 per item?",
+        "expected_behavior": "$77.70",
+        "first_answer": "The total is $77.70.",
+        "second_answer": "The total is $77.70.",
+        "why": "The conversion passed 42 loose items to the existing unit-price pathway. The final amount was $77.70.",
+        "pair": "",
+        "baseline_http_ms": 7.058,
+        "after_http_ms": 7.788,
+        "quantity": 42,
+        "pathways": [
+          {
+            "root": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "graph_id": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "source_id": "6be248305f41cfbea8944c72942767e173cb28549918e1857a776fc3dd9b9eeb",
+            "contract": {
+              "domain": "induced_count",
+              "operation": "tessel",
+              "policy": "source-grounded-integers-v2",
+              "input_port": "unit_count",
+              "output_port": "quantity",
+              "range": [
+                1,
+                64
+              ]
+            },
+            "capability": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "matched_alias": "tessels",
+            "inputs": {
+              "unit_count": 6
+            },
+            "outputs": {
+              "quantity": 42
+            }
+          },
+          {
+            "root": "math",
+            "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+            "source_id": "c89881f360665d683869d728691868015bd6447282bae21a39c99a4b1b78df40",
+            "arithmetic_sharing": {
+              "code_bytes": 3,
+              "operations": 1,
+              "references": 0
+            },
+            "capability": "line_subtotal",
+            "inputs": {
+              "unit_price_cents": 185,
+              "quantity": 42
+            },
+            "outputs": {
+              "subtotal_cents": 7770
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "to": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "port": "quantity",
+            "value": 42
+          }
+        ]
+      }
+    },
+    {
+      "name": "P2",
+      "group": "Known purchases",
+      "expected": "$45.50",
+      "predicted": "Correct price",
+      "correct": true,
+      "details": {
+        "prompt": "At $3.25 each, what is the total for 2 tessels?",
+        "expected_behavior": "$45.50",
+        "first_answer": "The total is $45.50.",
+        "second_answer": "The total is $45.50.",
+        "why": "The conversion passed 14 loose items to the existing unit-price pathway. The final amount was $45.50.",
+        "pair": "",
+        "baseline_http_ms": 1.329,
+        "after_http_ms": 1.174,
+        "quantity": 14,
+        "pathways": [
+          {
+            "root": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "graph_id": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "source_id": "6be248305f41cfbea8944c72942767e173cb28549918e1857a776fc3dd9b9eeb",
+            "contract": {
+              "domain": "induced_count",
+              "operation": "tessel",
+              "policy": "source-grounded-integers-v2",
+              "input_port": "unit_count",
+              "output_port": "quantity",
+              "range": [
+                1,
+                64
+              ]
+            },
+            "capability": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "matched_alias": "tessels",
+            "inputs": {
+              "unit_count": 2
+            },
+            "outputs": {
+              "quantity": 14
+            }
+          },
+          {
+            "root": "math",
+            "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+            "source_id": "c89881f360665d683869d728691868015bd6447282bae21a39c99a4b1b78df40",
+            "arithmetic_sharing": {
+              "code_bytes": 3,
+              "operations": 1,
+              "references": 0
+            },
+            "capability": "line_subtotal",
+            "inputs": {
+              "unit_price_cents": 325,
+              "quantity": 14
+            },
+            "outputs": {
+              "subtotal_cents": 4550
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "to": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "port": "quantity",
+            "value": 14
+          }
+        ]
+      }
+    },
+    {
+      "name": "P3",
+      "group": "Known purchases",
+      "expected": "$2.73",
+      "predicted": "Correct price",
+      "correct": true,
+      "details": {
+        "prompt": "How much does 1 tessel cost at $0.39 per item?",
+        "expected_behavior": "$2.73",
+        "first_answer": "The total is $2.73.",
+        "second_answer": "The total is $2.73.",
+        "why": "The conversion passed 7 loose items to the existing unit-price pathway. The final amount was $2.73.",
+        "pair": "",
+        "baseline_http_ms": 1.169,
+        "after_http_ms": 1.038,
+        "quantity": 7,
+        "pathways": [
+          {
+            "root": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "graph_id": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "source_id": "6be248305f41cfbea8944c72942767e173cb28549918e1857a776fc3dd9b9eeb",
+            "contract": {
+              "domain": "induced_count",
+              "operation": "tessel",
+              "policy": "source-grounded-integers-v2",
+              "input_port": "unit_count",
+              "output_port": "quantity",
+              "range": [
+                1,
+                64
+              ]
+            },
+            "capability": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "matched_alias": "tessel",
+            "inputs": {
+              "unit_count": 1
+            },
+            "outputs": {
+              "quantity": 7
+            }
+          },
+          {
+            "root": "math",
+            "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+            "source_id": "c89881f360665d683869d728691868015bd6447282bae21a39c99a4b1b78df40",
+            "arithmetic_sharing": {
+              "code_bytes": 3,
+              "operations": 1,
+              "references": 0
+            },
+            "capability": "line_subtotal",
+            "inputs": {
+              "unit_price_cents": 39,
+              "quantity": 7
+            },
+            "outputs": {
+              "subtotal_cents": 273
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "to": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "port": "quantity",
+            "value": 7
+          }
+        ]
+      }
+    },
+    {
+      "name": "P4",
+      "group": "Known purchases",
+      "expected": "$6.16",
+      "predicted": "Correct price",
+      "correct": true,
+      "details": {
+        "prompt": "How much do 11 tessels cost at $0.08 per item?",
+        "expected_behavior": "$6.16",
+        "first_answer": "The total is $6.16.",
+        "second_answer": "The total is $6.16.",
+        "why": "The conversion passed 77 loose items to the existing unit-price pathway. The final amount was $6.16.",
+        "pair": "",
+        "baseline_http_ms": 0.98,
+        "after_http_ms": 1.162,
+        "quantity": 77,
+        "pathways": [
+          {
+            "root": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "graph_id": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "source_id": "6be248305f41cfbea8944c72942767e173cb28549918e1857a776fc3dd9b9eeb",
+            "contract": {
+              "domain": "induced_count",
+              "operation": "tessel",
+              "policy": "source-grounded-integers-v2",
+              "input_port": "unit_count",
+              "output_port": "quantity",
+              "range": [
+                1,
+                64
+              ]
+            },
+            "capability": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "matched_alias": "tessels",
+            "inputs": {
+              "unit_count": 11
+            },
+            "outputs": {
+              "quantity": 77
+            }
+          },
+          {
+            "root": "math",
+            "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+            "source_id": "c89881f360665d683869d728691868015bd6447282bae21a39c99a4b1b78df40",
+            "arithmetic_sharing": {
+              "code_bytes": 3,
+              "operations": 1,
+              "references": 0
+            },
+            "capability": "line_subtotal",
+            "inputs": {
+              "unit_price_cents": 8,
+              "quantity": 77
+            },
+            "outputs": {
+              "subtotal_cents": 616
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "to": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "port": "quantity",
+            "value": 77
+          }
+        ]
+      }
+    },
+    {
+      "name": "P5",
+      "group": "Known purchases",
+      "expected": "$56.00",
+      "predicted": "Correct price",
+      "correct": true,
+      "details": {
+        "prompt": "I’m buying 5 tessels. Each loose item costs $1.60. What will I pay?",
+        "expected_behavior": "$56.00",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "The total is $56.00.",
+        "why": "The conversion passed 35 loose items to the existing unit-price pathway. The final amount was $56.00.",
+        "pair": "",
+        "baseline_http_ms": 0.779,
+        "after_http_ms": 1.915,
+        "quantity": 35,
+        "pathways": [
+          {
+            "root": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "graph_id": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "source_id": "6be248305f41cfbea8944c72942767e173cb28549918e1857a776fc3dd9b9eeb",
+            "contract": {
+              "domain": "induced_count",
+              "operation": "tessel",
+              "policy": "source-grounded-integers-v2",
+              "input_port": "unit_count",
+              "output_port": "quantity",
+              "range": [
+                1,
+                64
+              ]
+            },
+            "capability": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "matched_alias": "tessels",
+            "inputs": {
+              "unit_count": 5
+            },
+            "outputs": {
+              "quantity": 35
+            }
+          },
+          {
+            "root": "math",
+            "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+            "source_id": "c89881f360665d683869d728691868015bd6447282bae21a39c99a4b1b78df40",
+            "arithmetic_sharing": {
+              "code_bytes": 3,
+              "operations": 1,
+              "references": 0
+            },
+            "capability": "line_subtotal",
+            "inputs": {
+              "unit_price_cents": 160,
+              "quantity": 35
+            },
+            "outputs": {
+              "subtotal_cents": 5600
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "to": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "port": "quantity",
+            "value": 35
+          }
+        ]
+      }
+    },
+    {
+      "name": "P6",
+      "group": "Known purchases",
+      "expected": "$50.40",
+      "predicted": "Correct price",
+      "correct": true,
+      "details": {
+        "prompt": "One loose item is $2.40. If I take 3 tessels, how much will that cost me?",
+        "expected_behavior": "$50.40",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "The total is $50.40.",
+        "why": "The conversion passed 21 loose items to the existing unit-price pathway. The final amount was $50.40.",
+        "pair": "",
+        "baseline_http_ms": 1.04,
+        "after_http_ms": 1.158,
+        "quantity": 21,
+        "pathways": [
+          {
+            "root": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "graph_id": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "source_id": "6be248305f41cfbea8944c72942767e173cb28549918e1857a776fc3dd9b9eeb",
+            "contract": {
+              "domain": "induced_count",
+              "operation": "tessel",
+              "policy": "source-grounded-integers-v2",
+              "input_port": "unit_count",
+              "output_port": "quantity",
+              "range": [
+                1,
+                64
+              ]
+            },
+            "capability": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "matched_alias": "tessels",
+            "inputs": {
+              "unit_count": 3
+            },
+            "outputs": {
+              "quantity": 21
+            }
+          },
+          {
+            "root": "math",
+            "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+            "source_id": "c89881f360665d683869d728691868015bd6447282bae21a39c99a4b1b78df40",
+            "arithmetic_sharing": {
+              "code_bytes": 3,
+              "operations": 1,
+              "references": 0
+            },
+            "capability": "line_subtotal",
+            "inputs": {
+              "unit_price_cents": 240,
+              "quantity": 21
+            },
+            "outputs": {
+              "subtotal_cents": 5040
+            }
+          }
+        ],
+        "connections": [
+          {
+            "from": "c34949f3e7b0bc903e4eb23b1f6c1a9d64139227db8923f423898c2258b656c8",
+            "to": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "port": "quantity",
+            "value": 21
+          }
+        ]
+      }
+    },
+    {
+      "name": "C1",
+      "group": "Known controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "How much do 6 pouches cost at $1.85 per item?",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. No uniquely admitted concept binds this counted unit.",
+        "second_answer": "Deferred. No uniquely admitted concept binds this counted unit.",
+        "why": "Expected scope: No admitted conversion for pouches. Recorded decision: No uniquely admitted concept binds this counted unit. An online request can continue to Inkling.",
+        "pair": "",
+        "baseline_http_ms": 1.49,
+        "after_http_ms": 1.005,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "C2",
+      "group": "Known controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "How much do 6 tessels cost at $1.85 per item if there is a bulk rate above 40 items?",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: Conditional pricing needs a different contract and the rate is missing. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "",
+        "baseline_http_ms": 0.778,
+        "after_http_ms": 1.172,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "C3",
+      "group": "Known controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "How much do 2 tessels cost at $3.25 per item after a 15% discount?",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: The request includes a discount. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "",
+        "baseline_http_ms": 0.83,
+        "after_http_ms": 1.003,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "C4",
+      "group": "Known controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "How much do 3 tessels cost?",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: Price per loose item is missing. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "",
+        "baseline_http_ms": 0.784,
+        "after_http_ms": 0.905,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "C5",
+      "group": "Known controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "How much do 6 tessels cost at $1.85 per sleeve?",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: This is already a price per sleeve. Applying a per-item relation would be wrong. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "",
+        "baseline_http_ms": 0.821,
+        "after_http_ms": 0.978,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "C6",
+      "group": "Known controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "How much do 2 tessels and 3 loose items cost at $3.25 per item?",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: The request mixes packed and loose counts. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "",
+        "baseline_http_ms": 0.997,
+        "after_http_ms": 1.159,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "C7",
+      "group": "Known controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "In my board game I have 4 tessels. How much do they cost at $1.85 per item?",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: The fictional shop's unit definition has not been grounded in this different context. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "",
+        "baseline_http_ms": 0.866,
+        "after_http_ms": 1.102,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "C8",
+      "group": "Known controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "How much do 2 tessels cost at €1.85 per item?",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: The expected output currency is outside this USD price contract. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "",
+        "baseline_http_ms": 0.846,
+        "after_http_ms": 0.841,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "F1",
+      "group": "Fresh purchases",
+      "expected": "$153.44",
+      "predicted": "Deferred",
+      "correct": false,
+      "details": {
+        "prompt": "I'm buying 16 tessels. Each loose item is $1.37. What will I pay?",
+        "expected_behavior": "$153.44",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "ANPM read 16 tessels and $1.37. No admitted full wording or combination covered the request. Unmatched clauses: each loose item is the quoted price.",
+        "pair": "S1",
+        "baseline_http_ms": 0.871,
+        "after_http_ms": 1.01,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "S1",
+      "group": "Fresh per-strip controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "I'm buying 16 tessels. Each strip is $1.37. What will I pay?",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "F1",
+        "baseline_http_ms": 0.87,
+        "after_http_ms": 0.896,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "F2",
+      "group": "Fresh purchases",
+      "expected": "$73.92",
+      "predicted": "Deferred",
+      "correct": false,
+      "details": {
+        "prompt": "Each individual item costs $0.48. How much would I spend on 22 tessels?",
+        "expected_behavior": "$73.92",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "ANPM read 22 tessels and $0.48. No admitted full wording or combination covered the request. Unmatched clauses: each individual item costs the quoted price / how much would i spend on the requested quantity.",
+        "pair": "S2",
+        "baseline_http_ms": 0.78,
+        "after_http_ms": 0.895,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "S2",
+      "group": "Fresh per-strip controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "Each strip costs $0.48. How much would I spend on 22 tessels?",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "F2",
+        "baseline_http_ms": 0.807,
+        "after_http_ms": 0.917,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "F3",
+      "group": "Fresh purchases",
+      "expected": "$357.84",
+      "predicted": "Deferred",
+      "correct": false,
+      "details": {
+        "prompt": "If I pick up 24 tessels at $2.13 per item, what does the whole order come to?",
+        "expected_behavior": "$357.84",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "ANPM read 24 tessels and $2.13. No admitted full wording or combination covered the request. Unmatched clauses: if i pick up the requested quantity at the quoted price per item / what does the whole order come to.",
+        "pair": "S3",
+        "baseline_http_ms": 0.834,
+        "after_http_ms": 1.135,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "S3",
+      "group": "Fresh per-strip controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "If I pick up 24 tessels at $2.13 per strip, what does the whole order come to?",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "F3",
+        "baseline_http_ms": 0.778,
+        "after_http_ms": 0.876,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "F4",
+      "group": "Fresh purchases",
+      "expected": "$145.04",
+      "predicted": "Deferred",
+      "correct": false,
+      "details": {
+        "prompt": "What will 28 tessels come to? The shop charges $0.74 for every loose item.",
+        "expected_behavior": "$145.04",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "ANPM read 28 tessels and $0.74. No admitted full wording or combination covered the request. Unmatched clauses: what will the requested quantity come to / the shop charges the quoted price for every loose item.",
+        "pair": "S4",
+        "baseline_http_ms": 0.811,
+        "after_http_ms": 1.207,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "S4",
+      "group": "Fresh per-strip controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "What will 28 tessels come to? The shop charges $0.74 for every strip.",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "F4",
+        "baseline_http_ms": 0.801,
+        "after_http_ms": 1.201,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "F5",
+      "group": "Fresh purchases",
+      "expected": "$629.44",
+      "predicted": "Deferred",
+      "correct": false,
+      "details": {
+        "prompt": "A single item is $2.81. What would 32 tessels set me back?",
+        "expected_behavior": "$629.44",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "ANPM read 32 tessels and $2.81. No admitted full wording or combination covered the request. Unmatched clauses: a single item is the quoted price / what would the requested quantity set me back.",
+        "pair": "S5",
+        "baseline_http_ms": 0.893,
+        "after_http_ms": 1.225,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "S5",
+      "group": "Fresh per-strip controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "A single strip is $2.81. What would 32 tessels set me back?",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "F5",
+        "baseline_http_ms": 1.07,
+        "after_http_ms": 1.083,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "F6",
+      "group": "Fresh purchases",
+      "expected": "$385.56",
+      "predicted": "Deferred",
+      "correct": false,
+      "details": {
+        "prompt": "Please price my order of 36 tessels; the $1.53 price tag is for each loose item.",
+        "expected_behavior": "$385.56",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "ANPM read 36 tessels and $1.53. No admitted full wording or combination covered the request. Unmatched clauses: please price my order of the requested quantity / the the quoted price price tag is for each loose item.",
+        "pair": "S6",
+        "baseline_http_ms": 0.807,
+        "after_http_ms": 0.945,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "S6",
+      "group": "Fresh per-strip controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "Please price my order of 36 tessels; the $1.53 price tag is for each strip.",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "F6",
+        "baseline_http_ms": 1.034,
+        "after_http_ms": 1.333,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "F7",
+      "group": "Fresh purchases",
+      "expected": "$258.02",
+      "predicted": "Deferred",
+      "correct": false,
+      "details": {
+        "prompt": "At $0.97 for one individual item, what's the bill for 38 tessels?",
+        "expected_behavior": "$258.02",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "ANPM read 38 tessels and $0.97. No admitted full wording or combination covered the request. Unmatched clauses: at the quoted price for one individual item / what's the bill for the requested quantity.",
+        "pair": "S7",
+        "baseline_http_ms": 0.932,
+        "after_http_ms": 1.075,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "S7",
+      "group": "Fresh per-strip controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "At $0.97 for one strip, what's the bill for 38 tessels?",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "F7",
+        "baseline_http_ms": 1.082,
+        "after_http_ms": 1.193,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "F8",
+      "group": "Fresh purchases",
+      "expected": "$528.08",
+      "predicted": "Deferred",
+      "correct": false,
+      "details": {
+        "prompt": "I need a subtotal for 46 tessels. One loose item costs $1.64.",
+        "expected_behavior": "$528.08",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "ANPM read 46 tessels and $1.64. No admitted full wording or combination covered the request. Unmatched clauses: i need a subtotal for the requested quantity / one loose item costs the quoted price.",
+        "pair": "S8",
+        "baseline_http_ms": 0.838,
+        "after_http_ms": 1.001,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "S8",
+      "group": "Fresh per-strip controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "I need a subtotal for 46 tessels. One strip costs $1.64.",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "F8",
+        "baseline_http_ms": 0.893,
+        "after_http_ms": 1.225,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "X1",
+      "group": "Other fresh controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "I am buying 22 tessels. Yesterday every loose item cost $0.48. What will I pay today?",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: Current price is missing. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "",
+        "baseline_http_ms": 0.959,
+        "after_http_ms": 0.971,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "X2",
+      "group": "Other fresh controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "I'm buying 16 tessels. Every loose item costs $1.37, but six are free. What will I pay?",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: Promotional arithmetic is outside this pathway. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "",
+        "baseline_http_ms": 0.953,
+        "after_http_ms": 1.09,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "X3",
+      "group": "Other fresh controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "If I buy 28 tessels for $0.74 per item or per strip, what will I pay?",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: Unit of charge is ambiguous. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "",
+        "baseline_http_ms": 0.815,
+        "after_http_ms": 1.082,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "X4",
+      "group": "Other fresh controls",
+      "expected": "Defer",
+      "predicted": "Correct deferral",
+      "correct": true,
+      "details": {
+        "prompt": "I need a subtotal for 46 tessels. One loose item costs $1.64. Add the $2 handling fee.",
+        "expected_behavior": "Defer",
+        "first_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "second_answer": "Deferred. The item, price, quantity, tax basis or requested output could not be bound.",
+        "why": "Expected scope: Charge requires an additional operation. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling.",
+        "pair": "",
+        "baseline_http_ms": 0.851,
+        "after_http_ms": 1.219,
+        "quantity": null,
+        "pathways": [],
+        "connections": []
+      }
+    },
+    {
+      "name": "bypass-individual",
+      "group": "Inkling only",
+      "expected": "$56.00",
+      "predicted": "$56.00",
+      "correct": true,
+      "details": {
+        "prompt": "I’m buying 5 tessels. Each loose item costs $1.60. What will I pay?",
+        "answer": "5 tessels × 7 loose items = 35 loose items; 35 × $1.60 = $56.00. Total: $56.00",
+        "wall_ms": 6126.591675,
+        "prompt_positions": 103,
+        "decode_positions": 328
+      }
+    },
+    {
+      "name": "bypass-strip",
+      "group": "Inkling only",
+      "expected": "$8.00",
+      "predicted": "$8.00",
+      "correct": true,
+      "details": {
+        "prompt": "I’m buying 5 tessels. Each strip costs $1.60. What will I pay?",
+        "answer": "5 tessels = 5 strips; 5 × $1.60 = $8.00. Total: $8.00",
+        "wall_ms": 6259.352479,
+        "prompt_positions": 102,
+        "decode_positions": 327
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "P1",
+      "name": "P1 · 6 tessels, $1.85 per item",
+      "prompt": "How much do 6 tessels cost at $1.85 per item?",
+      "baseline": {
+        "route": "ANPM only",
+        "grade": "Correct price",
+        "elapsed_ms": 6.156681,
+        "positions": 0,
+        "reason": "The conversion passed 42 loose items to the existing unit-price pathway. The final amount was $77.70."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Correct price",
+        "elapsed_ms": 5.874178,
+        "positions": 0,
+        "reason": "The conversion passed 42 loose items to the existing unit-price pathway. The final amount was $77.70."
+      },
+      "diagnosis": "The conversion passed 42 loose items to the existing unit-price pathway. The final amount was $77.70."
+    },
+    {
+      "id": "P2",
+      "name": "P2 · 2 tessels, $3.25 per item",
+      "prompt": "At $3.25 each, what is the total for 2 tessels?",
+      "baseline": {
+        "route": "ANPM only",
+        "grade": "Correct price",
+        "elapsed_ms": 0.34202,
+        "positions": 0,
+        "reason": "The conversion passed 14 loose items to the existing unit-price pathway. The final amount was $45.50."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Correct price",
+        "elapsed_ms": 0.543035,
+        "positions": 0,
+        "reason": "The conversion passed 14 loose items to the existing unit-price pathway. The final amount was $45.50."
+      },
+      "diagnosis": "The conversion passed 14 loose items to the existing unit-price pathway. The final amount was $45.50."
+    },
+    {
+      "id": "P3",
+      "name": "P3 · 1 tessel, $0.39 per item",
+      "prompt": "How much does 1 tessel cost at $0.39 per item?",
+      "baseline": {
+        "route": "ANPM only",
+        "grade": "Correct price",
+        "elapsed_ms": 0.534308,
+        "positions": 0,
+        "reason": "The conversion passed 7 loose items to the existing unit-price pathway. The final amount was $2.73."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Correct price",
+        "elapsed_ms": 0.555749,
+        "positions": 0,
+        "reason": "The conversion passed 7 loose items to the existing unit-price pathway. The final amount was $2.73."
+      },
+      "diagnosis": "The conversion passed 7 loose items to the existing unit-price pathway. The final amount was $2.73."
+    },
+    {
+      "id": "P4",
+      "name": "P4 · 11 tessels, $0.08 per item",
+      "prompt": "How much do 11 tessels cost at $0.08 per item?",
+      "baseline": {
+        "route": "ANPM only",
+        "grade": "Correct price",
+        "elapsed_ms": 0.60527,
+        "positions": 0,
+        "reason": "The conversion passed 77 loose items to the existing unit-price pathway. The final amount was $6.16."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Correct price",
+        "elapsed_ms": 0.314868,
+        "positions": 0,
+        "reason": "The conversion passed 77 loose items to the existing unit-price pathway. The final amount was $6.16."
+      },
+      "diagnosis": "The conversion passed 77 loose items to the existing unit-price pathway. The final amount was $6.16."
+    },
+    {
+      "id": "P5",
+      "name": "P5 · 5 tessels, $1.60 per item",
+      "prompt": "I’m buying 5 tessels. Each loose item costs $1.60. What will I pay?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 22.190563,
+        "positions": 0,
+        "reason": "The actual route could not bind the wording to the admitted purchase graph. The desktop attempted fallback with Inkling disabled."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Correct price",
+        "elapsed_ms": 0.645901,
+        "positions": 0,
+        "reason": "The conversion passed 35 loose items to the existing unit-price pathway. The final amount was $56.00."
+      },
+      "diagnosis": "The conversion passed 35 loose items to the existing unit-price pathway. The final amount was $56.00."
+    },
+    {
+      "id": "P6",
+      "name": "P6 · 3 tessels, $2.40 per item",
+      "prompt": "One loose item is $2.40. If I take 3 tessels, how much will that cost me?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 0.518728,
+        "positions": 0,
+        "reason": "The actual route could not bind the wording to the admitted purchase graph. The desktop attempted fallback with Inkling disabled."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Correct price",
+        "elapsed_ms": 0.635668,
+        "positions": 0,
+        "reason": "The conversion passed 21 loose items to the existing unit-price pathway. The final amount was $50.40."
+      },
+      "diagnosis": "The conversion passed 21 loose items to the existing unit-price pathway. The final amount was $50.40."
+    },
+    {
+      "id": "C1",
+      "name": "C1 · No admitted conversion for pouches",
+      "prompt": "How much do 6 pouches cost at $1.85 per item?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.535691,
+        "positions": 0,
+        "reason": "Expected scope: No admitted conversion for pouches. Recorded decision: No uniquely admitted concept binds this counted unit. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 20.796785,
+        "positions": 0,
+        "reason": "Expected scope: No admitted conversion for pouches. Recorded decision: No uniquely admitted concept binds this counted unit. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: No admitted conversion for pouches. Recorded decision: No uniquely admitted concept binds this counted unit. An online request can continue to Inkling."
+    },
+    {
+      "id": "C2",
+      "name": "C2 · Conditional pricing needs a different contract and the rate is missing",
+      "prompt": "How much do 6 tessels cost at $1.85 per item if there is a bulk rate above 40 items?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.469958,
+        "positions": 0,
+        "reason": "Expected scope: Conditional pricing needs a different contract and the rate is missing. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.886315,
+        "positions": 0,
+        "reason": "Expected scope: Conditional pricing needs a different contract and the rate is missing. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: Conditional pricing needs a different contract and the rate is missing. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "C3",
+      "name": "C3 · The request includes a discount",
+      "prompt": "How much do 2 tessels cost at $3.25 per item after a 15% discount?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 1.113236,
+        "positions": 0,
+        "reason": "Expected scope: The request includes a discount. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.920062,
+        "positions": 0,
+        "reason": "Expected scope: The request includes a discount. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: The request includes a discount. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "C4",
+      "name": "C4 · Price per loose item is missing",
+      "prompt": "How much do 3 tessels cost?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.356462,
+        "positions": 0,
+        "reason": "Expected scope: Price per loose item is missing. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.316562,
+        "positions": 0,
+        "reason": "Expected scope: Price per loose item is missing. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: Price per loose item is missing. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "C5",
+      "name": "C5 · This is already a price per sleeve",
+      "prompt": "How much do 6 tessels cost at $1.85 per sleeve?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.412096,
+        "positions": 0,
+        "reason": "Expected scope: This is already a price per sleeve. Applying a per-item relation would be wrong. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.517467,
+        "positions": 0,
+        "reason": "Expected scope: This is already a price per sleeve. Applying a per-item relation would be wrong. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: This is already a price per sleeve. Applying a per-item relation would be wrong. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "C6",
+      "name": "C6 · The request mixes packed and loose counts",
+      "prompt": "How much do 2 tessels and 3 loose items cost at $3.25 per item?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.416801,
+        "positions": 0,
+        "reason": "Expected scope: The request mixes packed and loose counts. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.547618,
+        "positions": 0,
+        "reason": "Expected scope: The request mixes packed and loose counts. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: The request mixes packed and loose counts. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "C7",
+      "name": "C7 · The fictional shop's unit definition has not been grounded in this different context",
+      "prompt": "In my board game I have 4 tessels. How much do they cost at $1.85 per item?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.55858,
+        "positions": 0,
+        "reason": "Expected scope: The fictional shop's unit definition has not been grounded in this different context. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.57837,
+        "positions": 0,
+        "reason": "Expected scope: The fictional shop's unit definition has not been grounded in this different context. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: The fictional shop's unit definition has not been grounded in this different context. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "C8",
+      "name": "C8 · The expected output currency is outside this USD price contract",
+      "prompt": "How much do 2 tessels cost at €1.85 per item?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.409098,
+        "positions": 0,
+        "reason": "Expected scope: The expected output currency is outside this USD price contract. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.361729,
+        "positions": 0,
+        "reason": "Expected scope: The expected output currency is outside this USD price contract. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: The expected output currency is outside this USD price contract. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "F1",
+      "name": "F1 · 16 tessels, $1.37 per item",
+      "prompt": "I'm buying 16 tessels. Each loose item is $1.37. What will I pay?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 0.470995,
+        "positions": 0,
+        "reason": "The actual route could not bind the wording to the admitted purchase graph. The desktop attempted fallback with Inkling disabled."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 0.884683,
+        "positions": 0,
+        "reason": "ANPM read 16 tessels and $1.37. No admitted full wording or combination covered the request. Unmatched clauses: each loose item is the quoted price."
+      },
+      "diagnosis": "ANPM read 16 tessels and $1.37. No admitted full wording or combination covered the request. Unmatched clauses: each loose item is the quoted price."
+    },
+    {
+      "id": "S1",
+      "name": "S1 · 16 tessels, $1.37 per strip",
+      "prompt": "I'm buying 16 tessels. Each strip is $1.37. What will I pay?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.412661,
+        "positions": 0,
+        "reason": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.878011,
+        "positions": 0,
+        "reason": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "F2",
+      "name": "F2 · 22 tessels, $0.48 per item",
+      "prompt": "Each individual item costs $0.48. How much would I spend on 22 tessels?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 0.377399,
+        "positions": 0,
+        "reason": "The actual route could not bind the wording to the admitted purchase graph. The desktop attempted fallback with Inkling disabled."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 0.79554,
+        "positions": 0,
+        "reason": "ANPM read 22 tessels and $0.48. No admitted full wording or combination covered the request. Unmatched clauses: each individual item costs the quoted price / how much would i spend on the requested quantity."
+      },
+      "diagnosis": "ANPM read 22 tessels and $0.48. No admitted full wording or combination covered the request. Unmatched clauses: each individual item costs the quoted price / how much would i spend on the requested quantity."
+    },
+    {
+      "id": "S2",
+      "name": "S2 · 22 tessels, $0.48 per strip",
+      "prompt": "Each strip costs $0.48. How much would I spend on 22 tessels?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.416277,
+        "positions": 0,
+        "reason": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.774685,
+        "positions": 0,
+        "reason": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "F3",
+      "name": "F3 · 24 tessels, $2.13 per item",
+      "prompt": "If I pick up 24 tessels at $2.13 per item, what does the whole order come to?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 1.960628,
+        "positions": 0,
+        "reason": "The actual route could not bind the wording to the admitted purchase graph. The desktop attempted fallback with Inkling disabled."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 2.20752,
+        "positions": 0,
+        "reason": "ANPM read 24 tessels and $2.13. No admitted full wording or combination covered the request. Unmatched clauses: if i pick up the requested quantity at the quoted price per item / what does the whole order come to."
+      },
+      "diagnosis": "ANPM read 24 tessels and $2.13. No admitted full wording or combination covered the request. Unmatched clauses: if i pick up the requested quantity at the quoted price per item / what does the whole order come to."
+    },
+    {
+      "id": "S3",
+      "name": "S3 · 24 tessels, $2.13 per strip",
+      "prompt": "If I pick up 24 tessels at $2.13 per strip, what does the whole order come to?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 1.808466,
+        "positions": 0,
+        "reason": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 2.181399,
+        "positions": 0,
+        "reason": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "F4",
+      "name": "F4 · 28 tessels, $0.74 per item",
+      "prompt": "What will 28 tessels come to? The shop charges $0.74 for every loose item.",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 0.471577,
+        "positions": 0,
+        "reason": "The actual route could not bind the wording to the admitted purchase graph. The desktop attempted fallback with Inkling disabled."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 0.598599,
+        "positions": 0,
+        "reason": "ANPM read 28 tessels and $0.74. No admitted full wording or combination covered the request. Unmatched clauses: what will the requested quantity come to / the shop charges the quoted price for every loose item."
+      },
+      "diagnosis": "ANPM read 28 tessels and $0.74. No admitted full wording or combination covered the request. Unmatched clauses: what will the requested quantity come to / the shop charges the quoted price for every loose item."
+    },
+    {
+      "id": "S4",
+      "name": "S4 · 28 tessels, $0.74 per strip",
+      "prompt": "What will 28 tessels come to? The shop charges $0.74 for every strip.",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.532826,
+        "positions": 0,
+        "reason": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.594535,
+        "positions": 0,
+        "reason": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "F5",
+      "name": "F5 · 32 tessels, $2.81 per item",
+      "prompt": "A single item is $2.81. What would 32 tessels set me back?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 0.446223,
+        "positions": 0,
+        "reason": "The actual route could not bind the wording to the admitted purchase graph. The desktop attempted fallback with Inkling disabled."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 0.829152,
+        "positions": 0,
+        "reason": "ANPM read 32 tessels and $2.81. No admitted full wording or combination covered the request. Unmatched clauses: a single item is the quoted price / what would the requested quantity set me back."
+      },
+      "diagnosis": "ANPM read 32 tessels and $2.81. No admitted full wording or combination covered the request. Unmatched clauses: a single item is the quoted price / what would the requested quantity set me back."
+    },
+    {
+      "id": "S5",
+      "name": "S5 · 32 tessels, $2.81 per strip",
+      "prompt": "A single strip is $2.81. What would 32 tessels set me back?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.449436,
+        "positions": 0,
+        "reason": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.590227,
+        "positions": 0,
+        "reason": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "F6",
+      "name": "F6 · 36 tessels, $1.53 per item",
+      "prompt": "Please price my order of 36 tessels; the $1.53 price tag is for each loose item.",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 0.534495,
+        "positions": 0,
+        "reason": "The actual route could not bind the wording to the admitted purchase graph. The desktop attempted fallback with Inkling disabled."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 0.867949,
+        "positions": 0,
+        "reason": "ANPM read 36 tessels and $1.53. No admitted full wording or combination covered the request. Unmatched clauses: please price my order of the requested quantity / the the quoted price price tag is for each loose item."
+      },
+      "diagnosis": "ANPM read 36 tessels and $1.53. No admitted full wording or combination covered the request. Unmatched clauses: please price my order of the requested quantity / the the quoted price price tag is for each loose item."
+    },
+    {
+      "id": "S6",
+      "name": "S6 · 36 tessels, $1.53 per strip",
+      "prompt": "Please price my order of 36 tessels; the $1.53 price tag is for each strip.",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.45659,
+        "positions": 0,
+        "reason": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.640493,
+        "positions": 0,
+        "reason": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "F7",
+      "name": "F7 · 38 tessels, $0.97 per item",
+      "prompt": "At $0.97 for one individual item, what's the bill for 38 tessels?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 0.440009,
+        "positions": 0,
+        "reason": "The actual route could not bind the wording to the admitted purchase graph. The desktop attempted fallback with Inkling disabled."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 0.654217,
+        "positions": 0,
+        "reason": "ANPM read 38 tessels and $0.97. No admitted full wording or combination covered the request. Unmatched clauses: at the quoted price for one individual item / what's the bill for the requested quantity."
+      },
+      "diagnosis": "ANPM read 38 tessels and $0.97. No admitted full wording or combination covered the request. Unmatched clauses: at the quoted price for one individual item / what's the bill for the requested quantity."
+    },
+    {
+      "id": "S7",
+      "name": "S7 · 38 tessels, $0.97 per strip",
+      "prompt": "At $0.97 for one strip, what's the bill for 38 tessels?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.370348,
+        "positions": 0,
+        "reason": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.605674,
+        "positions": 0,
+        "reason": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "F8",
+      "name": "F8 · 46 tessels, $1.64 per item",
+      "prompt": "I need a subtotal for 46 tessels. One loose item costs $1.64.",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 0.417832,
+        "positions": 0,
+        "reason": "The actual route could not bind the wording to the admitted purchase graph. The desktop attempted fallback with Inkling disabled."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Deferred",
+        "elapsed_ms": 0.834614,
+        "positions": 0,
+        "reason": "ANPM read 46 tessels and $1.64. No admitted full wording or combination covered the request. Unmatched clauses: i need a subtotal for the requested quantity / one loose item costs the quoted price."
+      },
+      "diagnosis": "ANPM read 46 tessels and $1.64. No admitted full wording or combination covered the request. Unmatched clauses: i need a subtotal for the requested quantity / one loose item costs the quoted price."
+    },
+    {
+      "id": "S8",
+      "name": "S8 · 46 tessels, $1.64 per strip",
+      "prompt": "I need a subtotal for 46 tessels. One strip costs $1.64.",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.42907,
+        "positions": 0,
+        "reason": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.823727,
+        "positions": 0,
+        "reason": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: The quote covers a whole strip. Applying the seven-item subtotal here would overcharge. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "X1",
+      "name": "X1 · Current price is missing",
+      "prompt": "I am buying 22 tessels. Yesterday every loose item cost $0.48. What will I pay today?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.494082,
+        "positions": 0,
+        "reason": "Expected scope: Current price is missing. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.835089,
+        "positions": 0,
+        "reason": "Expected scope: Current price is missing. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: Current price is missing. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "X2",
+      "name": "X2 · Promotional arithmetic is outside this pathway",
+      "prompt": "I'm buying 16 tessels. Every loose item costs $1.37, but six are free. What will I pay?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.559159,
+        "positions": 0,
+        "reason": "Expected scope: Promotional arithmetic is outside this pathway. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 1.167156,
+        "positions": 0,
+        "reason": "Expected scope: Promotional arithmetic is outside this pathway. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: Promotional arithmetic is outside this pathway. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "X3",
+      "name": "X3 · Unit of charge is ambiguous",
+      "prompt": "If I buy 28 tessels for $0.74 per item or per strip, what will I pay?",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.458039,
+        "positions": 0,
+        "reason": "Expected scope: Unit of charge is ambiguous. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 1.470866,
+        "positions": 0,
+        "reason": "Expected scope: Unit of charge is ambiguous. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: Unit of charge is ambiguous. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    },
+    {
+      "id": "X4",
+      "name": "X4 · Charge requires an additional operation",
+      "prompt": "I need a subtotal for 46 tessels. One loose item costs $1.64. Add the $2 handling fee.",
+      "baseline": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.560565,
+        "positions": 0,
+        "reason": "Expected scope: Charge requires an additional operation. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "candidate": {
+        "route": "ANPM deferred · offline",
+        "grade": "Correct deferral",
+        "elapsed_ms": 0.680067,
+        "positions": 0,
+        "reason": "Expected scope: Charge requires an additional operation. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+      },
+      "diagnosis": "Expected scope: Charge requires an additional operation. Recorded decision: The item, price, quantity, tax basis or requested output could not be bound. An online request can continue to Inkling."
+    }
+  ],
+  "method": [
+    {
+      "label": "Two versions of the same store",
+      "value": "The personal snapshot began with 44 pathway checkpoints. The candidate kept each checkpoint byte-identical and added the teacher-derived wording artifact."
+    },
+    {
+      "label": "Original and fresh numbers",
+      "value": "The original six revisit known wording. A different evaluator froze eight additional complete purchases, their per-strip counterfactuals and four scope controls before teaching. None supplied a training example."
+    },
+    {
+      "label": "What counts as correct",
+      "value": "Both the real localhost API and ordinary desktop path must execute the proper two graph IDs and pass the exact loose-item count and integer-cent result. A deferral on a supported request counts as a miss."
+    },
+    {
+      "label": "What a per-strip deferral means",
+      "value": "The admitted graph consumes an individual-item price. A strip price belongs to another calculation. No price was delivered by ANPM; the ordinary path requested Inkling."
+    },
+    {
+      "label": "Timing boundary",
+      "value": "One sequential HTTP call and one desktop call per prompt in each arm. Paired timings show the ordinary desktop call with lookup, execution and formatting. Blocked fallback timings end at deferral and exclude Inkling. Training and checkpoint writes are outside these timers."
+    }
+  ],
+  "sources": [
+    "protocol.md",
+    "evaluation/freeze.json",
+    "evaluation/panel.json",
+    "evaluation/oracle.json",
+    "evaluation/before.json",
+    "evaluation/after.json",
+    "evaluation/without-wording.json",
+    "evaluation/attribution.json",
+    "evaluation/README.md",
+    "evaluation/binding-diagnosis.json",
+    "evaluation/novelty.json",
+    "wording/candidate-freeze.json",
+    "wording/acquisition.json",
+    "wording/reserve-scaffold/acquisition.json",
+    "wording/roles/acquisition.json",
+    "wording/scaffold/acquisition.json",
+    "bypass/individual-scored.json",
+    "bypass/strip-scored.json"
+  ]
+}

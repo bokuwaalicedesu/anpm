@@ -1,0 +1,279 @@
+{
+  "index": 27,
+  "id": "74b0005fbd58bf3c78b6604d59d766fe726ad35c42f05b8c3f0e4713b04d7c79",
+  "source": "self-oss-instruct",
+  "prompt": "Write a Python function that takes a base64-encoded string, returns the JSON data stored in the string, and validates the data against a given type.\n\nGiven a base64-encoded JSON string like `\"` and a type hint like `List[Dict[str, str]]`, the function should return the decoded JSON data as a list of dictionaries, each of which has a string key and string value. You can assume that the base64 string is always valid and the JSON data is always well-formed.",
+  "prompt_sha256": "545186117586f691144256933bb8f5dce4aee69c11f826a10be1a1fb392d86d2",
+  "answer": "\n\ndef decode_base64_json(encoded_string, type_hint):\n    import base64\n    import json\n    import typing\n\n    # Decode the base64 string\n    decoded_bytes = base64.b64decode(encoded_string)\n    decoded_json = json.loads(decoded_bytes.decode('utf-8'))\n\n    # Validate the JSON data against the type hint\n    # This is a simplified validation; for more robust validation, consider using a library like pydantic or jsonschema\n    if type_hint == typing.List[typing.Dict[str, str]]:\n        if not isinstance(decoded_json, list):\n            raise ValueError(\"Expected a list of dictionaries\")\n        for item in decoded_json:\n            if not isinstance(item, dict):\n                raise ValueError(\"Expected a dictionary in the list\")\n            for key, value in item.items():\n                if not isinstance(key, str) or not isinstance(value, str):\n                    raise ValueError(\"Expected string keys and string values in the dictionary\")\n        return decoded_json\n    else:\n        raise ValueError(\"Unsupported type hint\")\n\n# Example usage\nencoded_string = \"eyJ...\"  # Replace with actual base64 string\ntype_hint = typing.List[typing.Dict[str, str]]\nresult = decode_base64_json(encoded_string, type_hint)\nprint(result)\n",
+  "route": "inkling",
+  "reason": "Insufficient reference score or margin",
+  "request_id": "b7c28498f6944f0a89137974bd46f317",
+  "answer_wall_ms": 14001.426598,
+  "acquisition_ms": 14001.5524479968,
+  "primary_teacher": {
+    "id": "88d92bb29ea84473853281957591f4a6",
+    "answer": "\n\ndef decode_base64_json(encoded_string, type_hint):\n    import base64\n    import json\n    import typing\n\n    # Decode the base64 string\n    decoded_bytes = base64.b64decode(encoded_string)\n    decoded_json = json.loads(decoded_bytes.decode('utf-8'))\n\n    # Validate the JSON data against the type hint\n    # This is a simplified validation; for more robust validation, consider using a library like pydantic or jsonschema\n    if type_hint == typing.List[typing.Dict[str, str]]:\n        if not isinstance(decoded_json, list):\n            raise ValueError(\"Expected a list of dictionaries\")\n        for item in decoded_json:\n            if not isinstance(item, dict):\n                raise ValueError(\"Expected a dictionary in the list\")\n            for key, value in item.items():\n                if not isinstance(key, str) or not isinstance(value, str):\n                    raise ValueError(\"Expected string keys and string values in the dictionary\")\n        return decoded_json\n    else:\n        raise ValueError(\"Unsupported type hint\")\n\n# Example usage\nencoded_string = \"eyJ...\"  # Replace with actual base64 string\ntype_hint = typing.List[typing.Dict[str, str]]\nresult = decode_base64_json(encoded_string, type_hint)\nprint(result)\n",
+    "elapsed_ms": 87869.238046,
+    "finish_reason": "eos",
+    "route": "inkling",
+    "prompt_rows": 475,
+    "decode_rows": 4203,
+    "response_model": "anpm-inkling-2-mini",
+    "engine_timings": {
+      "cache_n": 0,
+      "prompt_n": 239,
+      "prompt_ms": 1098.302,
+      "prompt_per_token_ms": 4.595405857740586,
+      "prompt_per_second": 217.60863587610694,
+      "predicted_n": 353,
+      "predicted_ms": 6334.806,
+      "predicted_per_token_ms": 17.996607954545453,
+      "predicted_per_second": 55.56602680492505
+    },
+    "teacher_provider": "Inkling 2 Mini",
+    "teacher_adapter": "native",
+    "token_budget": {
+      "requested": null,
+      "context_size": 4096,
+      "prompt_tokens": 239,
+      "reserve": 8,
+      "effective": 3849,
+      "sampled": 353
+    },
+    "visible_recovery": {
+      "reason": "Inkling used the available context before emitting visible text.",
+      "status": "completed",
+      "attempts": [
+        {
+          "id": "a832dea7f748453a8f4a400118a40af9",
+          "answer": "",
+          "finish_reason": "limit",
+          "prompt_rows": 236,
+          "decode_rows": 3851,
+          "elapsed_ms": 73891.918467,
+          "engine_timings": {
+            "cache_n": 0,
+            "prompt_n": 236,
+            "prompt_ms": 822.414,
+            "prompt_per_token_ms": 3.4848050847457626,
+            "prompt_per_second": 286.9600955236657,
+            "predicted_n": 3852,
+            "predicted_ms": 70399.219,
+            "predicted_per_token_ms": 18.280763178395222,
+            "predicted_per_second": 54.702311399221635
+          },
+          "token_budget": {
+            "requested": null,
+            "context_size": 4096,
+            "prompt_tokens": 236,
+            "reserve": 8,
+            "effective": 3852,
+            "sampled": 3852
+          }
+        },
+        {
+          "id": "88d92bb29ea84473853281957591f4a6",
+          "answer": "\n\ndef decode_base64_json(encoded_string, type_hint):\n    import base64\n    import json\n    import typing\n\n    # Decode the base64 string\n    decoded_bytes = base64.b64decode(encoded_string)\n    decoded_json = json.loads(decoded_bytes.decode('utf-8'))\n\n    # Validate the JSON data against the type hint\n    # This is a simplified validation; for more robust validation, consider using a library like pydantic or jsonschema\n    if type_hint == typing.List[typing.Dict[str, str]]:\n        if not isinstance(decoded_json, list):\n            raise ValueError(\"Expected a list of dictionaries\")\n        for item in decoded_json:\n            if not isinstance(item, dict):\n                raise ValueError(\"Expected a dictionary in the list\")\n            for key, value in item.items():\n                if not isinstance(key, str) or not isinstance(value, str):\n                    raise ValueError(\"Expected string keys and string values in the dictionary\")\n        return decoded_json\n    else:\n        raise ValueError(\"Unsupported type hint\")\n\n# Example usage\nencoded_string = \"eyJ...\"  # Replace with actual base64 string\ntype_hint = typing.List[typing.Dict[str, str]]\nresult = decode_base64_json(encoded_string, type_hint)\nprint(result)\n",
+          "finish_reason": "eos",
+          "prompt_rows": 239,
+          "decode_rows": 352,
+          "elapsed_ms": 13977.319579,
+          "engine_timings": {
+            "cache_n": 0,
+            "prompt_n": 239,
+            "prompt_ms": 1098.302,
+            "prompt_per_token_ms": 4.595405857740586,
+            "prompt_per_second": 217.60863587610694,
+            "predicted_n": 353,
+            "predicted_ms": 6334.806,
+            "predicted_per_token_ms": 17.996607954545453,
+            "predicted_per_second": 55.56602680492505
+          },
+          "token_budget": {
+            "requested": null,
+            "context_size": 4096,
+            "prompt_tokens": 239,
+            "reserve": 8,
+            "effective": 3849,
+            "sampled": 353
+          }
+        }
+      ]
+    }
+  },
+  "supplemental_teacher_control": false,
+  "teacher_calls": [
+    {
+      "id": "88d92bb29ea84473853281957591f4a6",
+      "answer": "\n\ndef decode_base64_json(encoded_string, type_hint):\n    import base64\n    import json\n    import typing\n\n    # Decode the base64 string\n    decoded_bytes = base64.b64decode(encoded_string)\n    decoded_json = json.loads(decoded_bytes.decode('utf-8'))\n\n    # Validate the JSON data against the type hint\n    # This is a simplified validation; for more robust validation, consider using a library like pydantic or jsonschema\n    if type_hint == typing.List[typing.Dict[str, str]]:\n        if not isinstance(decoded_json, list):\n            raise ValueError(\"Expected a list of dictionaries\")\n        for item in decoded_json:\n            if not isinstance(item, dict):\n                raise ValueError(\"Expected a dictionary in the list\")\n            for key, value in item.items():\n                if not isinstance(key, str) or not isinstance(value, str):\n                    raise ValueError(\"Expected string keys and string values in the dictionary\")\n        return decoded_json\n    else:\n        raise ValueError(\"Unsupported type hint\")\n\n# Example usage\nencoded_string = \"eyJ...\"  # Replace with actual base64 string\ntype_hint = typing.List[typing.Dict[str, str]]\nresult = decode_base64_json(encoded_string, type_hint)\nprint(result)\n",
+      "elapsed_ms": 87869.238046,
+      "finish_reason": "eos",
+      "route": "inkling",
+      "prompt_rows": 475,
+      "decode_rows": 4203,
+      "response_model": "anpm-inkling-2-mini",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 239,
+        "prompt_ms": 1098.302,
+        "prompt_per_token_ms": 4.595405857740586,
+        "prompt_per_second": 217.60863587610694,
+        "predicted_n": 353,
+        "predicted_ms": 6334.806,
+        "predicted_per_token_ms": 17.996607954545453,
+        "predicted_per_second": 55.56602680492505
+      },
+      "teacher_provider": "Inkling 2 Mini",
+      "teacher_adapter": "native",
+      "token_budget": {
+        "requested": null,
+        "context_size": 4096,
+        "prompt_tokens": 239,
+        "reserve": 8,
+        "effective": 3849,
+        "sampled": 353
+      },
+      "visible_recovery": {
+        "reason": "Inkling used the available context before emitting visible text.",
+        "status": "completed",
+        "attempts": [
+          {
+            "id": "a832dea7f748453a8f4a400118a40af9",
+            "answer": "",
+            "finish_reason": "limit",
+            "prompt_rows": 236,
+            "decode_rows": 3851,
+            "elapsed_ms": 73891.918467,
+            "engine_timings": {
+              "cache_n": 0,
+              "prompt_n": 236,
+              "prompt_ms": 822.414,
+              "prompt_per_token_ms": 3.4848050847457626,
+              "prompt_per_second": 286.9600955236657,
+              "predicted_n": 3852,
+              "predicted_ms": 70399.219,
+              "predicted_per_token_ms": 18.280763178395222,
+              "predicted_per_second": 54.702311399221635
+            },
+            "token_budget": {
+              "requested": null,
+              "context_size": 4096,
+              "prompt_tokens": 236,
+              "reserve": 8,
+              "effective": 3852,
+              "sampled": 3852
+            }
+          },
+          {
+            "id": "88d92bb29ea84473853281957591f4a6",
+            "answer": "\n\ndef decode_base64_json(encoded_string, type_hint):\n    import base64\n    import json\n    import typing\n\n    # Decode the base64 string\n    decoded_bytes = base64.b64decode(encoded_string)\n    decoded_json = json.loads(decoded_bytes.decode('utf-8'))\n\n    # Validate the JSON data against the type hint\n    # This is a simplified validation; for more robust validation, consider using a library like pydantic or jsonschema\n    if type_hint == typing.List[typing.Dict[str, str]]:\n        if not isinstance(decoded_json, list):\n            raise ValueError(\"Expected a list of dictionaries\")\n        for item in decoded_json:\n            if not isinstance(item, dict):\n                raise ValueError(\"Expected a dictionary in the list\")\n            for key, value in item.items():\n                if not isinstance(key, str) or not isinstance(value, str):\n                    raise ValueError(\"Expected string keys and string values in the dictionary\")\n        return decoded_json\n    else:\n        raise ValueError(\"Unsupported type hint\")\n\n# Example usage\nencoded_string = \"eyJ...\"  # Replace with actual base64 string\ntype_hint = typing.List[typing.Dict[str, str]]\nresult = decode_base64_json(encoded_string, type_hint)\nprint(result)\n",
+            "finish_reason": "eos",
+            "prompt_rows": 239,
+            "decode_rows": 352,
+            "elapsed_ms": 13977.319579,
+            "engine_timings": {
+              "cache_n": 0,
+              "prompt_n": 239,
+              "prompt_ms": 1098.302,
+              "prompt_per_token_ms": 4.595405857740586,
+              "prompt_per_second": 217.60863587610694,
+              "predicted_n": 353,
+              "predicted_ms": 6334.806,
+              "predicted_per_token_ms": 17.996607954545453,
+              "predicted_per_second": 55.56602680492505
+            },
+            "token_budget": {
+              "requested": null,
+              "context_size": 4096,
+              "prompt_tokens": 239,
+              "reserve": 8,
+              "effective": 3849,
+              "sampled": 353
+            }
+          }
+        ]
+      },
+      "resumed": false,
+      "prompt_sha256": "545186117586f691144256933bb8f5dce4aee69c11f826a10be1a1fb392d86d2"
+    }
+  ],
+  "resumed_full_slot_ids": [
+    "a832dea7f748453a8f4a400118a40af9"
+  ],
+  "admission": {
+    "decision": "unrecognized",
+    "reason": "Insufficient reference score or margin"
+  },
+  "feedback": {
+    "decision": "queued",
+    "id": "4787279bfbba8cae18e7c1e6e82db58301106ef7e70618ef12b7822639d10fa3",
+    "work_id": "4787279bfbba8cae18e7c1e6e82db58301106ef7e70618ef12b7822639d10fa3"
+  },
+  "stages": [
+    {
+      "name": "task_facets",
+      "label": "Requested work",
+      "status": "observed",
+      "elapsed_us": 980.502
+    },
+    {
+      "name": "normalize",
+      "label": "Normalize request",
+      "status": "ok",
+      "elapsed_us": 42.424
+    },
+    {
+      "name": "route",
+      "label": "Recognize context and fields",
+      "status": "ok",
+      "elapsed_us": 107.745
+    },
+    {
+      "name": "abstain",
+      "label": "Gate abstained",
+      "status": "abstain",
+      "elapsed_us": 3.149
+    },
+    {
+      "name": "admission",
+      "label": "No supported procedure",
+      "status": "miss",
+      "elapsed_us": 6619.701
+    },
+    {
+      "name": "native_budget_recovery",
+      "label": "Retry after Inkling used its context without a visible answer",
+      "status": "completed",
+      "elapsed_us": 13987669.185
+    },
+    {
+      "name": "native",
+      "label": "Inkling inference",
+      "status": "executed",
+      "elapsed_us": 6.772
+    },
+    {
+      "name": "router_feedback",
+      "label": "Offer ordinary fallback to the offline router trainer",
+      "status": "queued",
+      "elapsed_us": 5796.301
+    }
+  ],
+  "before": {
+    "graph_count": 45,
+    "checkpoint_bytes": 30372,
+    "router_bytes": 6796,
+    "router_sha256": "a81c07e4153aa42a7d1df04283c4e4074b8570ca7a56b2689233d457c6f40c52"
+  },
+  "after": {
+    "graph_count": 45,
+    "checkpoint_bytes": 30372,
+    "router_bytes": 6796,
+    "router_sha256": "a81c07e4153aa42a7d1df04283c4e4074b8570ca7a56b2689233d457c6f40c52"
+  },
+  "graph_changes": {
+    "added": [],
+    "removed": [],
+    "changed": []
+  }
+}

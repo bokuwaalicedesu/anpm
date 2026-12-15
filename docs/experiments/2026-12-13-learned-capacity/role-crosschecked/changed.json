@@ -1,0 +1,662 @@
+[
+  {
+    "expected": "SPARE",
+    "run": {
+      "id": "699350bfdead462e9fd8ecc54ea36ae5",
+      "created_at": "2026-12-13T13:27:30.532+09:00",
+      "prompt": "The job's peak resident footprint comes to 5 GB. My machine is fitted with 17 GB of RAM. Would an upgrade help?",
+      "instant": "2026-12-13T04:27:30.532090+00:00",
+      "clock_source": "live",
+      "default_zone": "Asia/Tokyo",
+      "variant": "capacity_comparison",
+      "graph": {
+        "primitives": {}
+      },
+      "training_junctions": [],
+      "new_junctions": [],
+      "route": "moc",
+      "accepted": true,
+      "answer": "Installed RAM: 17 GB. Total requirement: 5 GB. There is 12 GB of spare capacity. For the stated demand, extra capacity is unnecessary. This comparison uses installed capacity. Hardware reservations can reduce usable RAM.",
+      "reason": null,
+      "bindings": {
+        "resource": "ram",
+        "capacity": "17 GB",
+        "demand": "5 GB",
+        "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416"
+      },
+      "router_work": {},
+      "program": [
+        "read_capacity",
+        "read_requirement",
+        "compare_capacity",
+        "choose_effect_012",
+        "mechanism_paging"
+      ],
+      "candidate_program": [],
+      "prompt_rows": 0,
+      "decode_rows": 0,
+      "stages": [
+        {
+          "name": "capacity_wording",
+          "label": "Bind operands with the learned construction",
+          "status": "ok",
+          "details": {
+            "claim": "verified",
+            "source": "6f5b9277626cc4aec1df78fe5044b5b0f2ae327202a3b654babaf4011c7c1c42",
+            "program": [
+              "demand_first"
+            ],
+            "contract_id": "cd761775c63937c7496e5fde3469bf6c8b99166b305b51380c360930e19e318f"
+          },
+          "elapsed_us": 253.823
+        },
+        {
+          "name": "capacity_bind",
+          "label": "Bind stated supply and simultaneous demand",
+          "status": "ok",
+          "details": {
+            "resource": "ram",
+            "capacity": "17 GB",
+            "demand": "5 GB",
+            "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416"
+          },
+          "elapsed_us": 18.705
+        },
+        {
+          "name": "admission",
+          "label": "Use the verified capacity relationship",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "capacity_comparison",
+              "operation": "resource_fit",
+              "resource": "ram",
+              "dimension": "bytes",
+              "policy": "role-contrast-v1"
+            },
+            "resource": "ram",
+            "capacity": "17 GB",
+            "demand": "5 GB",
+            "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416",
+            "result": "SPARE",
+            "gap": "12 GB",
+            "effect": "UNNEEDED",
+            "node_ids": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "elapsed_us": 31.043
+        },
+        {
+          "name": "read_capacity",
+          "label": "Execute read capacity",
+          "status": "ok",
+          "details": {
+            "node": 0,
+            "output": "17 GB",
+            "operands": []
+          },
+          "elapsed_us": 4.223
+        },
+        {
+          "name": "read_requirement",
+          "label": "Execute read requirement",
+          "status": "ok",
+          "details": {
+            "node": 1,
+            "output": "5 GB",
+            "operands": []
+          },
+          "elapsed_us": 1.691
+        },
+        {
+          "name": "compare_capacity",
+          "label": "Execute compare capacity",
+          "status": "ok",
+          "details": {
+            "node": 2,
+            "output": 1,
+            "operands": [
+              0,
+              1
+            ]
+          },
+          "elapsed_us": 1.016
+        },
+        {
+          "name": "choose_effect_012",
+          "label": "Execute choose effect 012",
+          "status": "ok",
+          "details": {
+            "node": 3,
+            "output": "UNNEEDED",
+            "operands": [
+              2
+            ]
+          },
+          "elapsed_us": 0.598
+        },
+        {
+          "name": "mechanism_paging",
+          "label": "Execute mechanism paging",
+          "status": "ok",
+          "details": {
+            "node": 4,
+            "output": "mechanism_paging",
+            "operands": [
+              3
+            ]
+          },
+          "elapsed_us": 0.589
+        },
+        {
+          "name": "native",
+          "label": "Teacher inference",
+          "status": "skipped",
+          "details": {
+            "teacher_positions": 0
+          },
+          "elapsed_us": 1.67
+        }
+      ],
+      "foreground_teacher_calls": [],
+      "capacity_wording": {
+        "claim": "verified",
+        "source": "6f5b9277626cc4aec1df78fe5044b5b0f2ae327202a3b654babaf4011c7c1c42",
+        "program": [
+          "demand_first"
+        ],
+        "contract_id": "cd761775c63937c7496e5fde3469bf6c8b99166b305b51380c360930e19e318f"
+      },
+      "skill": "capacity_comparison",
+      "capacity_comparison": {
+        "resource": "ram",
+        "capacity": "17 GB",
+        "demand": "5 GB",
+        "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416",
+        "result": "SPARE",
+        "gap": "12 GB",
+        "effect": "UNNEEDED",
+        "node_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "admission": {
+        "decision": "hit",
+        "contract": {
+          "domain": "capacity_comparison",
+          "operation": "resource_fit",
+          "resource": "ram",
+          "dimension": "bytes",
+          "policy": "role-contrast-v1"
+        },
+        "resource": "ram",
+        "capacity": "17 GB",
+        "demand": "5 GB",
+        "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416",
+        "result": "SPARE",
+        "gap": "12 GB",
+        "effect": "UNNEEDED",
+        "node_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "route_kind": "anpm_only",
+      "execution_route": "ANPM only",
+      "elapsed_ms": 0.3238
+    }
+  },
+  {
+    "expected": "SHORTAGE",
+    "run": {
+      "id": "a85a26fe703741a483a8c25cfb45b594",
+      "created_at": "2026-12-13T13:27:30.532+09:00",
+      "prompt": "The job's peak resident footprint comes to 19 GiB. My machine is fitted with 9728 MiB of RAM. Would an upgrade help?",
+      "instant": "2026-12-13T04:27:30.532666+00:00",
+      "clock_source": "live",
+      "default_zone": "Asia/Tokyo",
+      "variant": "capacity_comparison",
+      "graph": {
+        "primitives": {}
+      },
+      "training_junctions": [],
+      "new_junctions": [],
+      "route": "moc",
+      "accepted": true,
+      "answer": "Installed RAM: 9728 MiB. Total requirement: 19456 MiB. The shortfall is 9728 MiB. Extra capacity could ease this constraint. If memory pressure is causing paging, enough additional RAM can reduce paging. It cannot guarantee a speedup. This comparison uses installed capacity. Hardware reservations can reduce usable RAM.",
+      "reason": null,
+      "bindings": {
+        "resource": "ram",
+        "capacity": "9728 MiB",
+        "demand": "19456 MiB",
+        "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416"
+      },
+      "router_work": {},
+      "program": [
+        "read_capacity",
+        "read_requirement",
+        "compare_capacity",
+        "choose_effect_012",
+        "mechanism_paging"
+      ],
+      "candidate_program": [],
+      "prompt_rows": 0,
+      "decode_rows": 0,
+      "stages": [
+        {
+          "name": "capacity_wording",
+          "label": "Bind operands with the learned construction",
+          "status": "ok",
+          "details": {
+            "claim": "verified",
+            "source": "6f5b9277626cc4aec1df78fe5044b5b0f2ae327202a3b654babaf4011c7c1c42",
+            "program": [
+              "demand_first"
+            ],
+            "contract_id": "cd761775c63937c7496e5fde3469bf6c8b99166b305b51380c360930e19e318f"
+          },
+          "elapsed_us": 211.694
+        },
+        {
+          "name": "capacity_bind",
+          "label": "Bind stated supply and simultaneous demand",
+          "status": "ok",
+          "details": {
+            "resource": "ram",
+            "capacity": "9728 MiB",
+            "demand": "19456 MiB",
+            "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416"
+          },
+          "elapsed_us": 15.02
+        },
+        {
+          "name": "admission",
+          "label": "Use the verified capacity relationship",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "capacity_comparison",
+              "operation": "resource_fit",
+              "resource": "ram",
+              "dimension": "bytes",
+              "policy": "role-contrast-v1"
+            },
+            "resource": "ram",
+            "capacity": "9728 MiB",
+            "demand": "19456 MiB",
+            "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416",
+            "result": "SHORTAGE",
+            "gap": "9728 MiB",
+            "effect": "HELP",
+            "node_ids": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "elapsed_us": 28.675
+        },
+        {
+          "name": "read_capacity",
+          "label": "Execute read capacity",
+          "status": "ok",
+          "details": {
+            "node": 0,
+            "output": "9728 MiB",
+            "operands": []
+          },
+          "elapsed_us": 3.001
+        },
+        {
+          "name": "read_requirement",
+          "label": "Execute read requirement",
+          "status": "ok",
+          "details": {
+            "node": 1,
+            "output": "19456 MiB",
+            "operands": []
+          },
+          "elapsed_us": 0.835
+        },
+        {
+          "name": "compare_capacity",
+          "label": "Execute compare capacity",
+          "status": "ok",
+          "details": {
+            "node": 2,
+            "output": -1,
+            "operands": [
+              0,
+              1
+            ]
+          },
+          "elapsed_us": 0.86
+        },
+        {
+          "name": "choose_effect_012",
+          "label": "Execute choose effect 012",
+          "status": "ok",
+          "details": {
+            "node": 3,
+            "output": "HELP",
+            "operands": [
+              2
+            ]
+          },
+          "elapsed_us": 0.527
+        },
+        {
+          "name": "mechanism_paging",
+          "label": "Execute mechanism paging",
+          "status": "ok",
+          "details": {
+            "node": 4,
+            "output": "mechanism_paging",
+            "operands": [
+              3
+            ]
+          },
+          "elapsed_us": 0.482
+        },
+        {
+          "name": "native",
+          "label": "Teacher inference",
+          "status": "skipped",
+          "details": {
+            "teacher_positions": 0
+          },
+          "elapsed_us": 1.667
+        }
+      ],
+      "foreground_teacher_calls": [],
+      "capacity_wording": {
+        "claim": "verified",
+        "source": "6f5b9277626cc4aec1df78fe5044b5b0f2ae327202a3b654babaf4011c7c1c42",
+        "program": [
+          "demand_first"
+        ],
+        "contract_id": "cd761775c63937c7496e5fde3469bf6c8b99166b305b51380c360930e19e318f"
+      },
+      "skill": "capacity_comparison",
+      "capacity_comparison": {
+        "resource": "ram",
+        "capacity": "9728 MiB",
+        "demand": "19456 MiB",
+        "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416",
+        "result": "SHORTAGE",
+        "gap": "9728 MiB",
+        "effect": "HELP",
+        "node_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "admission": {
+        "decision": "hit",
+        "contract": {
+          "domain": "capacity_comparison",
+          "operation": "resource_fit",
+          "resource": "ram",
+          "dimension": "bytes",
+          "policy": "role-contrast-v1"
+        },
+        "resource": "ram",
+        "capacity": "9728 MiB",
+        "demand": "19456 MiB",
+        "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416",
+        "result": "SHORTAGE",
+        "gap": "9728 MiB",
+        "effect": "HELP",
+        "node_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "route_kind": "anpm_only",
+      "execution_route": "ANPM only",
+      "elapsed_ms": 0.271341
+    }
+  },
+  {
+    "expected": "EXACT",
+    "run": {
+      "id": "881075b20cb74005afb584c0d692a560",
+      "created_at": "2026-12-13T13:27:30.533+09:00",
+      "prompt": "The job's peak resident footprint comes to 15 GB. My machine is fitted with 15 GB of RAM. Would an upgrade help?",
+      "instant": "2026-12-13T04:27:30.533336+00:00",
+      "clock_source": "live",
+      "default_zone": "Asia/Tokyo",
+      "variant": "capacity_comparison",
+      "graph": {
+        "primitives": {}
+      },
+      "training_junctions": [],
+      "new_junctions": [],
+      "route": "moc",
+      "accepted": true,
+      "answer": "Installed RAM: 15 GB. Total requirement: 15 GB. The stated requirement fits exactly, with zero headroom. Extra capacity provides a margin for a larger demand. This comparison uses installed capacity. Hardware reservations can reduce usable RAM.",
+      "reason": null,
+      "bindings": {
+        "resource": "ram",
+        "capacity": "15 GB",
+        "demand": "15 GB",
+        "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416"
+      },
+      "router_work": {},
+      "program": [
+        "read_capacity",
+        "read_requirement",
+        "compare_capacity",
+        "choose_effect_012",
+        "mechanism_paging"
+      ],
+      "candidate_program": [],
+      "prompt_rows": 0,
+      "decode_rows": 0,
+      "stages": [
+        {
+          "name": "capacity_wording",
+          "label": "Bind operands with the learned construction",
+          "status": "ok",
+          "details": {
+            "claim": "verified",
+            "source": "6f5b9277626cc4aec1df78fe5044b5b0f2ae327202a3b654babaf4011c7c1c42",
+            "program": [
+              "demand_first"
+            ],
+            "contract_id": "cd761775c63937c7496e5fde3469bf6c8b99166b305b51380c360930e19e318f"
+          },
+          "elapsed_us": 193.303
+        },
+        {
+          "name": "capacity_bind",
+          "label": "Bind stated supply and simultaneous demand",
+          "status": "ok",
+          "details": {
+            "resource": "ram",
+            "capacity": "15 GB",
+            "demand": "15 GB",
+            "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416"
+          },
+          "elapsed_us": 12.894
+        },
+        {
+          "name": "admission",
+          "label": "Use the verified capacity relationship",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "capacity_comparison",
+              "operation": "resource_fit",
+              "resource": "ram",
+              "dimension": "bytes",
+              "policy": "role-contrast-v1"
+            },
+            "resource": "ram",
+            "capacity": "15 GB",
+            "demand": "15 GB",
+            "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416",
+            "result": "EXACT",
+            "gap": "0 GB",
+            "effect": "HEADROOM",
+            "node_ids": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "elapsed_us": 24.746
+        },
+        {
+          "name": "read_capacity",
+          "label": "Execute read capacity",
+          "status": "ok",
+          "details": {
+            "node": 0,
+            "output": "15 GB",
+            "operands": []
+          },
+          "elapsed_us": 2.777
+        },
+        {
+          "name": "read_requirement",
+          "label": "Execute read requirement",
+          "status": "ok",
+          "details": {
+            "node": 1,
+            "output": "15 GB",
+            "operands": []
+          },
+          "elapsed_us": 0.888
+        },
+        {
+          "name": "compare_capacity",
+          "label": "Execute compare capacity",
+          "status": "ok",
+          "details": {
+            "node": 2,
+            "output": 0,
+            "operands": [
+              0,
+              1
+            ]
+          },
+          "elapsed_us": 0.795
+        },
+        {
+          "name": "choose_effect_012",
+          "label": "Execute choose effect 012",
+          "status": "ok",
+          "details": {
+            "node": 3,
+            "output": "HEADROOM",
+            "operands": [
+              2
+            ]
+          },
+          "elapsed_us": 0.779
+        },
+        {
+          "name": "mechanism_paging",
+          "label": "Execute mechanism paging",
+          "status": "ok",
+          "details": {
+            "node": 4,
+            "output": "mechanism_paging",
+            "operands": [
+              3
+            ]
+          },
+          "elapsed_us": 0.507
+        },
+        {
+          "name": "native",
+          "label": "Teacher inference",
+          "status": "skipped",
+          "details": {
+            "teacher_positions": 0
+          },
+          "elapsed_us": 1.46
+        }
+      ],
+      "foreground_teacher_calls": [],
+      "capacity_wording": {
+        "claim": "verified",
+        "source": "6f5b9277626cc4aec1df78fe5044b5b0f2ae327202a3b654babaf4011c7c1c42",
+        "program": [
+          "demand_first"
+        ],
+        "contract_id": "cd761775c63937c7496e5fde3469bf6c8b99166b305b51380c360930e19e318f"
+      },
+      "skill": "capacity_comparison",
+      "capacity_comparison": {
+        "resource": "ram",
+        "capacity": "15 GB",
+        "demand": "15 GB",
+        "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416",
+        "result": "EXACT",
+        "gap": "0 GB",
+        "effect": "HEADROOM",
+        "node_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "admission": {
+        "decision": "hit",
+        "contract": {
+          "domain": "capacity_comparison",
+          "operation": "resource_fit",
+          "resource": "ram",
+          "dimension": "bytes",
+          "policy": "role-contrast-v1"
+        },
+        "resource": "ram",
+        "capacity": "15 GB",
+        "demand": "15 GB",
+        "contract_id": "c45a3e60bc84387615eef4f80906c9a7b7268ff23faf767b463f6680620f6416",
+        "result": "EXACT",
+        "gap": "0 GB",
+        "effect": "HEADROOM",
+        "node_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "route_kind": "anpm_only",
+      "execution_route": "ANPM only",
+      "elapsed_ms": 0.246244
+    }
+  }
+]

@@ -1,0 +1,252 @@
+{
+  "id": "915d4881806749f0b891c577b9398588",
+  "created_at": "2026-12-13T13:19:32.670+09:00",
+  "prompt": "Create a Python command-line app for pin sales with a made-up 5% tax on the pre-tax price. Take unit price in cents and quantity. Show subtotal then total. Use half-up cent rounding on the line.",
+  "instant": "2026-12-13T04:19:32.670474+00:00",
+  "clock_source": "live",
+  "default_zone": "Asia/Tokyo",
+  "variant": "goods_app",
+  "artifact_sha256": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+  "graph": {
+    "primitives": {}
+  },
+  "training_junctions": [],
+  "new_junctions": [],
+  "route": "moc",
+  "accepted": true,
+  "answer": "```python\n#!/usr/bin/env python3\n\"\"\"Receipt for pin sales. Amounts are integer cents. Verified rates span 0 to 10,000 basis points.\"\"\"\nimport sys\n\nfields = ('unit_price_cents', 'quantity')\nlabels = ('subtotal', 'total')\n\ndef calculate(unit_price_cents, quantity):\n    price = unit_price_cents\n    rate = 500\n    subtotal = (price * quantity)\n    tax = (((subtotal * rate) + 5000) // 10000)\n    total = (subtotal + (((subtotal * rate) + 5000) // 10000))\n    return (subtotal, total,)\n\nif __name__ == '__main__':\n    tokens = sys.argv[1:]\n    if len(tokens) != len(fields):\n        sys.exit('usage: ' + ' '.join(fields))\n    if any(not text.isascii() or not (text[1:] if text.startswith('-') else text).isdecimal() for text in tokens):\n        sys.exit('expected unsigned decimal integers')\n    values = tuple(map(int, tokens))\n    if any(value < 0 for value in values):\n        sys.exit('expected nonnegative values')\n    outputs = calculate(*values)\n    if len(labels) != len(outputs):\n        sys.exit('result count mismatch')\n    for label, value in zip(labels, outputs):\n        print(f'{label}={value}')\n```",
+  "reason": null,
+  "bindings": {},
+  "router_work": {},
+  "program": [
+    "math",
+    "economics",
+    "python"
+  ],
+  "candidate_program": [],
+  "prompt_rows": 0,
+  "decode_rows": 0,
+  "stages": [
+    {
+      "name": "goods_bind",
+      "label": "Bind the component lesson or application specification",
+      "status": "ok",
+      "details": {
+        "kind": null,
+        "spec": {
+          "good": "pin",
+          "rate": 500,
+          "outputs": [
+            "subtotal",
+            "total"
+          ]
+        },
+        "reason": null
+      },
+      "elapsed_us": 202.674
+    },
+    {
+      "name": "goods_math",
+      "label": "Use math component",
+      "status": "executed",
+      "details": {
+        "root": "math",
+        "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+        "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+        "source_id": "c89881f360665d683869d728691868015bd6447282bae21a39c99a4b1b78df40"
+      },
+      "elapsed_us": 308.452
+    },
+    {
+      "name": "goods_economics",
+      "label": "Use economics component",
+      "status": "executed",
+      "details": {
+        "root": "economics",
+        "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+        "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+        "source_id": "7c11bc933b42515ce4a2e0244c3cf4610544754e9c2d64dbb5c165d0461aee02"
+      },
+      "elapsed_us": 0.504
+    },
+    {
+      "name": "goods_python",
+      "label": "Use python component",
+      "status": "executed",
+      "details": {
+        "root": "python",
+        "graph_id": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032",
+        "claim_id": "a10cb0269e344540d809be9757e2723882bde03ff55eb8d80643bd9375a6f9b2",
+        "source_id": "f376420649eae066fed18983985ff711d5840a7713482a2105c83aa8951e11e4"
+      },
+      "elapsed_us": 0.305
+    },
+    {
+      "name": "goods_link",
+      "label": "Connect typed outputs to the requested app",
+      "status": "executed",
+      "details": {
+        "links": [
+          {
+            "source": "input:unit_price_cents",
+            "port": "price",
+            "target": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e"
+          },
+          {
+            "source": "input:quantity",
+            "port": "quantity",
+            "target": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e"
+          },
+          {
+            "source": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "port": "subtotal",
+            "target": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e"
+          },
+          {
+            "source": "spec:fixed_rate",
+            "port": "rate",
+            "target": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e"
+          },
+          {
+            "source": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+            "port": "subtotal",
+            "target": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032"
+          },
+          {
+            "source": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+            "port": "total",
+            "target": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032"
+          }
+        ],
+        "outputs": [
+          "subtotal",
+          "total"
+        ]
+      },
+      "elapsed_us": 0.577
+    },
+    {
+      "name": "admission",
+      "label": "Compose the requested Python app",
+      "status": "ok",
+      "details": {
+        "decision": "hit",
+        "component_count": 3
+      },
+      "elapsed_us": 3.471
+    },
+    {
+      "name": "conversation",
+      "label": "Resolve conversation context",
+      "status": "ok",
+      "details": {
+        "id": "0d535b8e19ef48ac992391375928173f",
+        "turn": 1,
+        "before": {},
+        "after": {},
+        "committed": false,
+        "steps": [
+          {
+            "kind": "ordinary",
+            "question": "Create a Python command-line app for pin sales with a made-up 5% tax on the pre-tax price. Take unit price in cents and quantity. Show subtotal then total. Use half-up cent rounding on the line.",
+            "route": "moc"
+          }
+        ],
+        "clarification": null,
+        "prior_turns_sent_to_teacher": [],
+        "explanation_subject": null
+      },
+      "elapsed_us": 631.352
+    }
+  ],
+  "foreground_teacher_calls": [],
+  "skill": "goods_app",
+  "goods_app": {
+    "roots": [
+      {
+        "root": "math",
+        "graph_id": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+        "claim_id": "8246f7b24a0bb542cf2b4adf1df3f4b1ac43eb2961ecfe5df2920516144cfe67",
+        "source_id": "c89881f360665d683869d728691868015bd6447282bae21a39c99a4b1b78df40"
+      },
+      {
+        "root": "economics",
+        "graph_id": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+        "claim_id": "9ebabbaa6191a0b09673b66d2f321c4510be86848db0c8781e5c83af4dff9248",
+        "source_id": "7c11bc933b42515ce4a2e0244c3cf4610544754e9c2d64dbb5c165d0461aee02"
+      },
+      {
+        "root": "python",
+        "graph_id": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032",
+        "claim_id": "a10cb0269e344540d809be9757e2723882bde03ff55eb8d80643bd9375a6f9b2",
+        "source_id": "f376420649eae066fed18983985ff711d5840a7713482a2105c83aa8951e11e4"
+      }
+    ],
+    "links": [
+      {
+        "source": "input:unit_price_cents",
+        "port": "price",
+        "target": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e"
+      },
+      {
+        "source": "input:quantity",
+        "port": "quantity",
+        "target": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e"
+      },
+      {
+        "source": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+        "port": "subtotal",
+        "target": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e"
+      },
+      {
+        "source": "spec:fixed_rate",
+        "port": "rate",
+        "target": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e"
+      },
+      {
+        "source": "77ebd0e294888e42af20a38e40b29d786e77fbe3386b89a1d3b1808b44a5cc9e",
+        "port": "subtotal",
+        "target": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032"
+      },
+      {
+        "source": "0f2f1b508ee39784df5244770e22d9b4d9742abb3979e2c100ddd341dd241a9e",
+        "port": "total",
+        "target": "44f07e87ad7416f5d20fc02bc6e9e2c21884020e4dd5c5c20ed5fa9595dfa032"
+      }
+    ],
+    "source": "#!/usr/bin/env python3\n\"\"\"Receipt for pin sales. Amounts are integer cents. Verified rates span 0 to 10,000 basis points.\"\"\"\nimport sys\n\nfields = ('unit_price_cents', 'quantity')\nlabels = ('subtotal', 'total')\n\ndef calculate(unit_price_cents, quantity):\n    price = unit_price_cents\n    rate = 500\n    subtotal = (price * quantity)\n    tax = (((subtotal * rate) + 5000) // 10000)\n    total = (subtotal + (((subtotal * rate) + 5000) // 10000))\n    return (subtotal, total,)\n\nif __name__ == '__main__':\n    tokens = sys.argv[1:]\n    if len(tokens) != len(fields):\n        sys.exit('usage: ' + ' '.join(fields))\n    if any(not text.isascii() or not (text[1:] if text.startswith('-') else text).isdecimal() for text in tokens):\n        sys.exit('expected unsigned decimal integers')\n    values = tuple(map(int, tokens))\n    if any(value < 0 for value in values):\n        sys.exit('expected nonnegative values')\n    outputs = calculate(*values)\n    if len(labels) != len(outputs):\n        sys.exit('result count mismatch')\n    for label, value in zip(labels, outputs):\n        print(f'{label}={value}')\n",
+    "filename": "pin-receipt.py",
+    "cli_actions": [
+      "ARGS",
+      "ARITY",
+      "PARSE",
+      "NATURAL",
+      "APPLY",
+      "LABEL"
+    ]
+  },
+  "route_kind": "anpm_only",
+  "execution_route": "ANPM only",
+  "admission": {
+    "decision": "hit",
+    "component_count": 3
+  },
+  "elapsed_ms": 0.633389,
+  "conversation": {
+    "id": "0d535b8e19ef48ac992391375928173f",
+    "turn": 1,
+    "before": {},
+    "after": {},
+    "committed": false,
+    "steps": [
+      {
+        "kind": "ordinary",
+        "question": "Create a Python command-line app for pin sales with a made-up 5% tax on the pre-tax price. Take unit price in cents and quantity. Show subtotal then total. Use half-up cent rounding on the line.",
+        "route": "moc"
+      }
+    ],
+    "clarification": null,
+    "prior_turns_sent_to_teacher": [],
+    "explanation_subject": null
+  }
+}

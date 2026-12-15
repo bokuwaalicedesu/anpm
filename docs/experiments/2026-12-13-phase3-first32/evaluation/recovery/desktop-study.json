@@ -1,0 +1,410 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "phase3-first32",
+  "title": "6 · Did a larger teacher budget complete the capped answers?",
+  "description": "What happened when Inkling retried each of the capped teaching requests using the available context?",
+  "overview": {
+    "purpose": "What happened when Inkling retried each of the capped teaching requests using the available context?",
+    "architecture": "The harness tokenizes the complete prompt and computes the remaining output allowance inside the native slot.",
+    "baseline": "Original connected teaching calls with a 1,024-token output cap.",
+    "candidate": "Same original corpus requests with a fitted budget based on the actual tokenized prompt.",
+    "method": "Compare native call times, sampled output and stop markers. Each case includes both complete visible texts and admission decisions.",
+    "result": "4/6 fitted retries reached the normal stop marker. After the bounded continuation calls, 6/6 had visible, completed answers. Experiment 5 checks offline transfer.",
+    "limits": "An EOS marker says how sampling ended. These measurements do not grade the teacher's answer quality."
+  },
+  "arm_names": [
+    "Original teacher call",
+    "Context-fitted teacher retry"
+  ],
+  "metrics": [
+    {
+      "label": "Capped teaching prompts",
+      "value": "6",
+      "scope": "All first-pass fallback answers that ended at the 1,024-token budget."
+    },
+    {
+      "label": "Native stop marker",
+      "value": "0 → 4 of 6",
+      "scope": "Measured on actual retries. Each new allowance fits the native slot after tokenization."
+    },
+    {
+      "label": "Nonempty visible answers",
+      "value": "1 → 4",
+      "scope": "End-of-sequence and visible text are separate from factual correctness and verified student learning."
+    },
+    {
+      "label": "After bounded continuation",
+      "value": "6/6 finished visibly",
+      "scope": "2 full-slot receipts needed one more native call each. The two continuation rows report incremental time."
+    }
+  ],
+  "method": [
+    {
+      "label": "Timing",
+      "value": "Both timing columns use the recorded native inference request within fallback. Queue review and the disconnected student are timed separately."
+    }
+  ],
+  "cases": [
+    {
+      "name": "T05",
+      "group": "smol-constraints",
+      "expected": "Complete a visible answer within the model context.",
+      "predicted": "eos",
+      "correct": null,
+      "outcome": "Stop marker",
+      "details": {
+        "prompt": "Your entire response should be in English, and in all lowercase letters. no capital letters are allowed. in your response, the word 'the' should appear at least 5 times. the response must contain exactly 3 bullet points. use the markdown bullet points such as: * this is point 1. include keywords health benefits, natural remedy, anti-inflammatory. your answer must contain a title, wrapped in double angular brackets, such as <<the power of turmeric>>. there should be 2 paragraphs. paragraphs are separated with the markdown divider: ***\n\nturmeric is a bright yellow spice that has been used for centuries in cooking and traditional medicine. it is known for its numerous health benefits and is considered a natural remedy for various ailments. one of the key active compounds in turmeric is curcumin, which has powerful anti-inflammatory properties. these properties make turmeric an effective natural remedy for reducing inflammation and pain in the body.\n\n*** * this is point 1: turmeric's anti-inflammatory effects are beneficial for conditions like arthritis and joint pain. * this is point 2: the spice can be easily incorporated into daily meals or taken as a supplement for maximum health benefits. * this is point 3: due to its natural remedy status, turmeric is a safe and accessible option for many people seeking alternative treatments.",
+        "first_answer": "No visible answer.",
+        "second_answer": "<<the power of turmeric>>\n\nturmeric is a bright yellow spice that has been used for centuries in cooking and traditional medicine. it is known for its numerous health benefits and is considered a natural remedy for various ailments. one of the key active compounds in turmeric is curcumin, which has powerful anti-inflammatory properties. these properties make turmeric an effective natural remedy for reducing inflammation and pain in the body. the benefits of this spice are broad, and the evidence supports its use in daily cooking.\n\n***\n* this is point 1: turmeric's anti-inflammatory effects are beneficial for conditions like arthritis and joint pain.\n* this is point 2: the spice can be easily incorporated into daily meals or taken as a supplement for maximum health benefits.\n* this is point 3: due to its natural remedy status, turmeric is a safe and accessible option for many people seeking alternative treatments.",
+        "source_characters": 1350,
+        "old_input_gate": "Empty or oversized request",
+        "retry_input_gate": "Empty or oversized request",
+        "native_server_context": 4096,
+        "input_positions": 409,
+        "reserved_positions": 8,
+        "retry_output_allowance": 3679,
+        "old_visible_characters": 0,
+        "new_visible_characters": 926,
+        "original_admission": "unrecognized",
+        "retry_admission": "unrecognized"
+      }
+    },
+    {
+      "name": "T14",
+      "group": "smol-magpie-ultra",
+      "expected": "Complete a visible answer within the model context.",
+      "predicted": "limit",
+      "correct": null,
+      "outcome": "Capped",
+      "details": {
+        "prompt": "I have 500 data points for local home prices which range from 200,000 to 1,000,000 dollars.  The mean of the data is 430,000 dollars and the standard deviation is 150,000 dollars.  95 percent of the data points lie between 200,000 and 660,000 dollars.  How does my data fit the 68 95 99.7 rule?",
+        "first_answer": "No visible answer.",
+        "second_answer": "No visible answer.",
+        "source_characters": 294,
+        "old_input_gate": "The percentage skill could not bind one complete supported change and requested quantity.",
+        "retry_input_gate": "The percentage skill could not bind one complete supported change and requested quantity.",
+        "native_server_context": 4096,
+        "input_positions": 306,
+        "reserved_positions": 8,
+        "retry_output_allowance": 3782,
+        "old_visible_characters": 0,
+        "new_visible_characters": 0,
+        "original_admission": "unrecognized",
+        "retry_admission": "unrecognized"
+      }
+    },
+    {
+      "name": "T20",
+      "group": "self-oss-instruct",
+      "expected": "Complete a visible answer within the model context.",
+      "predicted": "eos",
+      "correct": null,
+      "outcome": "Stop marker",
+      "details": {
+        "prompt": "Write a Python function that takes a filepath and returns the same path but with all the relative parent directory references (e.g., `..`) resolved. The function should also handle the case where the filepath begins with a single leading slash (e.g., `/dir/..`).\n\nYour code should pass the following assertions:\n```python\nassert resolve_relative_references(\"/dir1/dir2/../dir3\") == \"/dir1/dir3\"\nassert resolve_relative_references(\"dir1/dir2/dir3/..\") == \"dir1/dir2\"\nassert resolve_relative_references(\"dir1/../dir2/../dir3\") == \"dir3\"\n```",
+        "first_answer": "No visible answer.",
+        "second_answer": "```python\ndef resolve_relative_references(filepath):\n    if filepath == \"\":\n        return filepath\n\n    leading_slash = filepath.startswith(\"/\")\n    parts = filepath.split(\"/\")\n    stack = []\n\n    for part in parts:\n        if part == \"\":\n            continue\n        if part == \".\":\n            continue\n        if part == \"..\":\n            if stack:\n                stack.pop()\n            elif not leading_slash:\n                # relative path going above the start: keep the ..\n                stack.append(\"..\")\n            # leading-slash path at root: stay at root\n        else:\n            stack.append(part)\n\n    if leading_slash:\n        return \"/\" + \"/\".join(stack) if stack else \"/\"\n    return \"/\".join(stack)\n```\n\nChecks:\n\n```python\nassert resolve_relative_references(\"/dir1/dir2/../dir3\") == \"/dir1/dir3\"\nassert resolve_relative_references(\"dir1/dir2/dir3/..\") == \"dir1/dir2\"\nassert resolve_relative_references(\"dir1/../dir2/../dir3\") == \"dir3\"\nassert resolve_relative_references(\"/dir/..\") == \"/\"\n```",
+        "source_characters": 538,
+        "old_input_gate": "Empty or oversized request",
+        "retry_input_gate": "Empty or oversized request",
+        "native_server_context": 4096,
+        "input_positions": 295,
+        "reserved_positions": 8,
+        "retry_output_allowance": 3793,
+        "old_visible_characters": 0,
+        "new_visible_characters": 1017,
+        "original_admission": "unrecognized",
+        "retry_admission": "unrecognized"
+      }
+    },
+    {
+      "name": "T22",
+      "group": "smol-magpie-ultra",
+      "expected": "Complete a visible answer within the model context.",
+      "predicted": "eos",
+      "correct": null,
+      "outcome": "Stop marker",
+      "details": {
+        "prompt": "Consider a triangle ABC where the measures of the angles opposite sides a, b, and c are denoted A, B, and C respectively, and where the lengths of the sides are integers.  Show that the following relationship holds when A = 90 and one considers side c to be the hypotenuse of this right triangle, and then consider the case where A, B and C are all equal (an equilateral triangle) to see how this relationship changes.\n\nThe relationship is this:  \n\nc^2 = a^2 + b^2 + 2ab * cos(C)\n\nThis is of course the law of cosines fundamental to various trigonometric and geometric relationships.",
+        "first_answer": "No visible answer.",
+        "second_answer": "There is a notational inconsistency: if \\(A=90^\\circ\\), then the side opposite \\(A\\), namely \\(a\\), is the hypotenuse. If \\(c\\) is the hypotenuse, then \\(C=90^\\circ\\).\n\nUsing the standard convention, the law of cosines is\n\n\\[\nc^2=a^2+b^2-2ab\\cos C,\n\\]\n\nnot with a plus sign.\n\n- Right triangle with \\(c\\) as hypotenuse: \\(C=90^\\circ\\), so \\(\\cos C=0\\). Thus\n\n\\[\nc^2=a^2+b^2.\n\\]\n\nWith integer sides, this is the Pythagorean condition, e.g. \\((a,b,c)=(3,4,5)\\). In this special case the plus-sign version also gives \\(c^2=a^2+b^2\\), because \\(\\cos C=0\\).\n\n- Equilateral triangle: \\(A=B=C=60^\\circ\\), so \\(\\cos C=\\tfrac12\\). The correct identity becomes\n\n\\[\nc^2=a^2+b^2-2ab\\cdot \\tfrac12=a^2+b^2-ab.\n\\]\n\nIf \\(a=b=c=s\\), then\n\n\\[\nc^2=s^2+s^2-s^2=s^2,\n\\]\n\nwhich holds. The plus-sign version would give\n\n\\[\nc^2=s^2+s^2+s^2=3s^2,\n\\]\n\nso it does not hold.\n\nSo the relationship changes from the Pythagorean form in the right/hypotenuse case to \\(c^2=a^2+b^2-ab\\) in the equilateral case; the plus sign in the stated formula is the error.",
+        "source_characters": 583,
+        "old_input_gate": "Empty or oversized request",
+        "retry_input_gate": "Empty or oversized request",
+        "native_server_context": 4096,
+        "input_positions": 263,
+        "reserved_positions": 8,
+        "retry_output_allowance": 3825,
+        "old_visible_characters": 0,
+        "new_visible_characters": 1027,
+        "original_admission": "unrecognized",
+        "retry_admission": "unrecognized"
+      }
+    },
+    {
+      "name": "T27",
+      "group": "self-oss-instruct",
+      "expected": "Complete a visible answer within the model context.",
+      "predicted": "limit",
+      "correct": null,
+      "outcome": "Capped",
+      "details": {
+        "prompt": "Write a Python function that takes a base64-encoded string, returns the JSON data stored in the string, and validates the data against a given type.\n\nGiven a base64-encoded JSON string like `\"` and a type hint like `List[Dict[str, str]]`, the function should return the decoded JSON data as a list of dictionaries, each of which has a string key and string value. You can assume that the base64 string is always valid and the JSON data is always well-formed.",
+        "first_answer": "No visible answer.",
+        "second_answer": "No visible answer.",
+        "source_characters": 458,
+        "old_input_gate": "Insufficient reference score or margin",
+        "retry_input_gate": "Insufficient reference score or margin",
+        "native_server_context": 4096,
+        "input_positions": 236,
+        "reserved_positions": 8,
+        "retry_output_allowance": 3852,
+        "old_visible_characters": 0,
+        "new_visible_characters": 0,
+        "original_admission": "unrecognized",
+        "retry_admission": "unrecognized"
+      }
+    },
+    {
+      "name": "T29",
+      "group": "smol-magpie-ultra",
+      "expected": "Complete a visible answer within the model context.",
+      "predicted": "eos",
+      "correct": null,
+      "outcome": "Stop marker",
+      "details": {
+        "prompt": "I have a text that I would like you to help me with. It is a descriptive essay about a location. I am looking for general editing to improve grammar, clarity, and the overall flow of the writing. Here is the essay:\n\n\"The tiny town of Jackson Hole is located in the heart of the Rocky Mountains, surrounded by towering trees and majestic mountains. In the winter time it looks just like a picture postcard, with the snow peaked mountains, frozen lakes and frosty trees. When you enter the town you instantly get this feeling of old western charm, with the old wooden buildings and boardwalks. It makes you feel like you are walking in to the past. In the summer the town comes alive, many tourists come to visit to enjoy the beautiful scenery and the many outdoor activities such as hiking, biking and whitewater rafting that is available. In the evenings you can walk along the boardwalk and visit the many shops, bars and restaurants that line the streets of this quaint little town.\"\n\nI would appreciate your editing suggestions for this essay.",
+        "first_answer": "Here’s a polished version:\n\n“The tiny town of Jackson Hole sits in the heart of the Rocky Mountains, surrounded by towering trees and majestic peaks. In winter, it looks like a postcard: snow-capped mountains, frozen lakes, and frosty trees. As soon as you enter the town, you feel an old Western charm—wooden buildings and boardwalks that make",
+        "second_answer": "Here’s a polished version:\n\n“The tiny town of Jackson Hole sits in the heart of the Rocky Mountains, surrounded by towering trees and majestic peaks. In winter, it looks like a picture postcard: snow-capped mountains, frozen lakes, and frost-covered trees. As soon as you enter the town, you feel an old Western charm—wooden buildings and boardwalks that make you feel as if you are walking into the past. In summer, the town comes alive; tourists come to enjoy the beautiful scenery and the many outdoor activities available—hiking, biking, and white-water rafting. In the evening, you can walk along the boardwalk and visit the shops, bars, and restaurants that line the streets of this quaint little town.”\n\nKey editing suggestions:\n- “located in the heart” → “sits in the heart” for a more active verb.\n- “winter time” → “in winter.”\n- “snow peaked” → “snow-capped.”\n- “instantly get this feeling” → “instantly feel” or “you feel.”\n- “walking in to the past” → “walking into the past.”\n- “many tourists come to visit to enjoy” → “tourists come to enjoy.”\n- “that is available” → “available”; if referring to plural activities, use “are available.”\n- “In the evenings” → “In the evening.”\n- Add an Oxford comma in lists: “shops, bars, and restaurants.”\n- Reduce repetition of “many,” “town,” and “boardwalk”; vary sentence length for flow.\n- Consider replacing “picture postcard” with “postcard-like” if you want a less cliché phrasing.",
+        "source_characters": 1046,
+        "old_input_gate": "Empty or oversized request",
+        "retry_input_gate": "Empty or oversized request",
+        "native_server_context": 4096,
+        "input_positions": 362,
+        "reserved_positions": 8,
+        "retry_output_allowance": 3726,
+        "old_visible_characters": 344,
+        "new_visible_characters": 1439,
+        "original_admission": "unrecognized",
+        "retry_admission": "unrecognized"
+      }
+    },
+    {
+      "name": "T14c",
+      "group": "Bounded continuation",
+      "expected": "Produce a visible answer after a full slot ended empty.",
+      "predicted": "eos",
+      "outcome": "Visible answer",
+      "correct": null,
+      "details": {
+        "prompt": "I have 500 data points for local home prices which range from 200,000 to 1,000,000 dollars.  The mean of the data is 430,000 dollars and the standard deviation is 150,000 dollars.  95 percent of the data points lie between 200,000 and 660,000 dollars.  How does my data fit the 68 95 99.7 rule?",
+        "first_answer": "No visible answer.",
+        "second_answer": "\n\nThe 68-95-99.7 rule is a normal-distribution heuristic: about 68% of data fall within 1 standard deviation of the mean, about 95% within 2 standard deviations, and about 99.7% within 3 standard deviations.\n\nUsing your mean and standard deviation:\n\n- 1 SD: 430,000 ± 150,000 = 280,000 to 580,000\n- 2 SD: 430,000 ± 300,000 = 130,000 to 730,000\n- 3 SD: 430,000 ± 450,000 = -20,000 to 880,000\n\nYour stated 95% range is 200,000 to 660,000, which is only 460,000 wide. That is much narrower than the 2-SD range of 600,000 wide.\n\nSo your data does not fit the 68-95-99.7 rule cleanly. The 95% interval is too narrow for a normal distribution with your mean and standard deviation. Also, the range 200,000 to 1,000,000 is much wider than the 3-SD range, and the mean/SD/range combination suggests the data is not well described by a simple normal distribution.\n\nIn short: the 95% interval is inconsistent with the 68-95-99.7 rule; the data appears non-normal or has a different spread than the rule would predict.",
+        "native_attempts": [
+          "dbec00476bc84038989815173608de65",
+          "19afeee13f564eaab69ea103fae8a5e6"
+        ],
+        "total_native_ms": 76180.40588399999,
+        "incremental_continue_ms": 7226.515678,
+        "admission_after_recovery": "unrecognized"
+      }
+    },
+    {
+      "name": "T27c",
+      "group": "Bounded continuation",
+      "expected": "Produce a visible answer after a full slot ended empty.",
+      "predicted": "eos",
+      "outcome": "Visible answer",
+      "correct": null,
+      "details": {
+        "prompt": "Write a Python function that takes a base64-encoded string, returns the JSON data stored in the string, and validates the data against a given type.\n\nGiven a base64-encoded JSON string like `\"` and a type hint like `List[Dict[str, str]]`, the function should return the decoded JSON data as a list of dictionaries, each of which has a string key and string value. You can assume that the base64 string is always valid and the JSON data is always well-formed.",
+        "first_answer": "No visible answer.",
+        "second_answer": "\n\ndef decode_base64_json(encoded_string, type_hint):\n    import base64\n    import json\n    import typing\n\n    # Decode the base64 string\n    decoded_bytes = base64.b64decode(encoded_string)\n    decoded_json = json.loads(decoded_bytes.decode('utf-8'))\n\n    # Validate the JSON data against the type hint\n    # This is a simplified validation; for more robust validation, consider using a library like pydantic or jsonschema\n    if type_hint == typing.List[typing.Dict[str, str]]:\n        if not isinstance(decoded_json, list):\n            raise ValueError(\"Expected a list of dictionaries\")\n        for item in decoded_json:\n            if not isinstance(item, dict):\n                raise ValueError(\"Expected a dictionary in the list\")\n            for key, value in item.items():\n                if not isinstance(key, str) or not isinstance(value, str):\n                    raise ValueError(\"Expected string keys and string values in the dictionary\")\n        return decoded_json\n    else:\n        raise ValueError(\"Unsupported type hint\")\n\n# Example usage\nencoded_string = \"eyJ...\"  # Replace with actual base64 string\ntype_hint = typing.List[typing.Dict[str, str]]\nresult = decode_base64_json(encoded_string, type_hint)\nprint(result)\n",
+        "native_attempts": [
+          "a832dea7f748453a8f4a400118a40af9",
+          "88d92bb29ea84473853281957591f4a6"
+        ],
+        "total_native_ms": 87869.238046,
+        "incremental_continue_ms": 13977.319579,
+        "admission_after_recovery": "unrecognized"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "T05",
+      "name": "T05 · smol-constraints",
+      "prompt": "Your entire response should be in English, and in all lowercase letters. no capital letters are allowed. in your response, the word 'the' should appear at least 5 times. the response must contain exactly 3 bullet points. use the markdown bullet points such as: * this is point 1. include keywords health benefits, natural remedy, anti-inflammatory. your answer must contain a title, wrapped in double angular brackets, such as <<the power of turmeric>>. there should be 2 paragraphs. paragraphs are separated with the markdown divider: ***\n\nturmeric is a bright yellow spice that has been used for centuries in cooking and traditional medicine. it is known for its numerous health benefits and is considered a natural remedy for various ailments. one of the key active compounds in turmeric is curcumin, which has powerful anti-inflammatory properties. these properties make turmeric an effective natural remedy for reducing inflammation and pain in the body.\n\n*** * this is point 1: turmeric's anti-inflammatory effects are beneficial for conditions like arthritis and joint pain. * this is point 2: the spice can be easily incorporated into daily meals or taken as a supplement for maximum health benefits. * this is point 3: due to its natural remedy status, turmeric is a safe and accessible option for many people seeking alternative treatments.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 20391.517652,
+        "grade": "limit",
+        "positions": 1432,
+        "timing_scope": "Native inference inside the actual fallback",
+        "reason": "The model was allowed 1,024 output tokens. It sampled 1,024 positions and stopped with limit."
+      },
+      "candidate": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 28136.156513,
+        "grade": "eos",
+        "positions": 1968,
+        "timing_scope": "Native inference inside the actual fallback",
+        "reason": "The model was allowed 3,679 output tokens. It sampled 1,560 positions and stopped with eos."
+      }
+    },
+    {
+      "id": "T14",
+      "name": "T14 · smol-magpie-ultra",
+      "prompt": "I have 500 data points for local home prices which range from 200,000 to 1,000,000 dollars.  The mean of the data is 430,000 dollars and the standard deviation is 150,000 dollars.  95 percent of the data points lie between 200,000 and 660,000 dollars.  How does my data fit the 68 95 99.7 rule?",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 19695.327842,
+        "grade": "limit",
+        "positions": 1329,
+        "timing_scope": "Native inference inside the actual fallback",
+        "reason": "The model was allowed 1,024 output tokens. It sampled 1,024 positions and stopped with limit."
+      },
+      "candidate": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 68953.890206,
+        "grade": "limit",
+        "positions": 4087,
+        "timing_scope": "Native inference inside the actual fallback",
+        "reason": "The model was allowed 3,782 output tokens. It sampled 3,782 positions and stopped with limit."
+      }
+    },
+    {
+      "id": "T20",
+      "name": "T20 · self-oss-instruct",
+      "prompt": "Write a Python function that takes a filepath and returns the same path but with all the relative parent directory references (e.g., `..`) resolved. The function should also handle the case where the filepath begins with a single leading slash (e.g., `/dir/..`).\n\nYour code should pass the following assertions:\n```python\nassert resolve_relative_references(\"/dir1/dir2/../dir3\") == \"/dir1/dir3\"\nassert resolve_relative_references(\"dir1/dir2/dir3/..\") == \"dir1/dir2\"\nassert resolve_relative_references(\"dir1/../dir2/../dir3\") == \"dir3\"\n```",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 19840.094554,
+        "grade": "limit",
+        "positions": 1318,
+        "timing_scope": "Native inference inside the actual fallback",
+        "reason": "The model was allowed 1,024 output tokens. It sampled 1,024 positions and stopped with limit."
+      },
+      "candidate": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 83980.458703,
+        "grade": "eos",
+        "positions": 3878,
+        "timing_scope": "Native inference inside the actual fallback",
+        "reason": "The model was allowed 3,793 output tokens. It sampled 3,584 positions and stopped with eos."
+      }
+    },
+    {
+      "id": "T22",
+      "name": "T22 · smol-magpie-ultra",
+      "prompt": "Consider a triangle ABC where the measures of the angles opposite sides a, b, and c are denoted A, B, and C respectively, and where the lengths of the sides are integers.  Show that the following relationship holds when A = 90 and one considers side c to be the hypotenuse of this right triangle, and then consider the case where A, B and C are all equal (an equilateral triangle) to see how this relationship changes.\n\nThe relationship is this:  \n\nc^2 = a^2 + b^2 + 2ab * cos(C)\n\nThis is of course the law of cosines fundamental to various trigonometric and geometric relationships.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 19519.460274,
+        "grade": "limit",
+        "positions": 1286,
+        "timing_scope": "Native inference inside the actual fallback",
+        "reason": "The model was allowed 1,024 output tokens. It sampled 1,024 positions and stopped with limit."
+      },
+      "candidate": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 53009.546879,
+        "grade": "eos",
+        "positions": 2928,
+        "timing_scope": "Native inference inside the actual fallback",
+        "reason": "The model was allowed 3,825 output tokens. It sampled 2,666 positions and stopped with eos."
+      }
+    },
+    {
+      "id": "T27",
+      "name": "T27 · self-oss-instruct",
+      "prompt": "Write a Python function that takes a base64-encoded string, returns the JSON data stored in the string, and validates the data against a given type.\n\nGiven a base64-encoded JSON string like `\"` and a type hint like `List[Dict[str, str]]`, the function should return the decoded JSON data as a list of dictionaries, each of which has a string key and string value. You can assume that the base64 string is always valid and the JSON data is always well-formed.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 19704.998996,
+        "grade": "limit",
+        "positions": 1259,
+        "timing_scope": "Native inference inside the actual fallback",
+        "reason": "The model was allowed 1,024 output tokens. It sampled 1,024 positions and stopped with limit."
+      },
+      "candidate": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 73891.918467,
+        "grade": "limit",
+        "positions": 4087,
+        "timing_scope": "Native inference inside the actual fallback",
+        "reason": "The model was allowed 3,852 output tokens. It sampled 3,852 positions and stopped with limit."
+      }
+    },
+    {
+      "id": "T29",
+      "name": "T29 · smol-magpie-ultra",
+      "prompt": "I have a text that I would like you to help me with. It is a descriptive essay about a location. I am looking for general editing to improve grammar, clarity, and the overall flow of the writing. Here is the essay:\n\n\"The tiny town of Jackson Hole is located in the heart of the Rocky Mountains, surrounded by towering trees and majestic mountains. In the winter time it looks just like a picture postcard, with the snow peaked mountains, frozen lakes and frosty trees. When you enter the town you instantly get this feeling of old western charm, with the old wooden buildings and boardwalks. It makes you feel like you are walking in to the past. In the summer the town comes alive, many tourists come to visit to enjoy the beautiful scenery and the many outdoor activities such as hiking, biking and whitewater rafting that is available. In the evenings you can walk along the boardwalk and visit the many shops, bars and restaurants that line the streets of this quaint little town.\"\n\nI would appreciate your editing suggestions for this essay.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 27647.162177,
+        "grade": "limit",
+        "positions": 1385,
+        "timing_scope": "Native inference inside the actual fallback",
+        "reason": "The model was allowed 1,024 output tokens. It sampled 1,024 positions and stopped with limit."
+      },
+      "candidate": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 38370.008112,
+        "grade": "eos",
+        "positions": 1999,
+        "timing_scope": "Native inference inside the actual fallback",
+        "reason": "The model was allowed 3,726 output tokens. It sampled 1,638 positions and stopped with eos."
+      }
+    },
+    {
+      "id": "T14c",
+      "name": "T14 · bounded continuation",
+      "prompt": "I have 500 data points for local home prices which range from 200,000 to 1,000,000 dollars.  The mean of the data is 430,000 dollars and the standard deviation is 150,000 dollars.  95 percent of the data points lie between 200,000 and 660,000 dollars.  How does my data fit the 68 95 99.7 rule?",
+      "baseline": {
+        "route": "Inkling · fitted",
+        "grade": "limit",
+        "positions": 4087,
+        "elapsed_ms": 68953.890206,
+        "reason": "Saved full-slot attempt, already counted above. No visible answer at its stop."
+      },
+      "candidate": {
+        "route": "Inkling · continuation",
+        "grade": "eos",
+        "positions": 622,
+        "elapsed_ms": 7226.515678,
+        "reason": "Additional measured native call after that saved attempt. Combined native time: 76.180 s."
+      }
+    },
+    {
+      "id": "T27c",
+      "name": "T27 · bounded continuation",
+      "prompt": "Write a Python function that takes a base64-encoded string, returns the JSON data stored in the string, and validates the data against a given type.\n\nGiven a base64-encoded JSON string like `\"` and a type hint like `List[Dict[str, str]]`, the function should return the decoded JSON data as a list of dictionaries, each of which has a string key and string value. You can assume that the base64 string is always valid and the JSON data is always well-formed.",
+      "baseline": {
+        "route": "Inkling · fitted",
+        "grade": "limit",
+        "positions": 4087,
+        "elapsed_ms": 73891.918467,
+        "reason": "Saved full-slot attempt, already counted above. No visible answer at its stop."
+      },
+      "candidate": {
+        "route": "Inkling · continuation",
+        "grade": "eos",
+        "positions": 591,
+        "elapsed_ms": 13977.319579,
+        "reason": "Additional measured native call after that saved attempt. Combined native time: 87.869 s."
+      }
+    }
+  ],
+  "sources": [
+    "../../first-pass/results.json",
+    "../../recovery/05.json",
+    "../../recovery/14.json",
+    "../../recovery/20.json",
+    "../../recovery/22.json",
+    "../../recovery/27.json",
+    "../../recovery/29.json",
+    "../../visible/14.json",
+    "../../visible/27.json"
+  ]
+}

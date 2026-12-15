@@ -1,0 +1,18 @@
+{
+  "schema": "anpm.order-panel.v1",
+  "method": "Frozen before the revised scope checker was seen or scored. Reference amounts use exact decimal arithmetic with a single final currency rounding. A non-price instruction, unbound order or disconnected cue must defer.",
+  "cases": [
+    {"id":"printer-fee-first","group":"Explicit order","prompt":"A printer costs USD 150. Add a USD 10 handling fee before applying a 20% discount. What price should I record?","expected":"128.00","order":["flat_fee","discount"]},
+    {"id":"printer-discount-first","group":"Explicit order","prompt":"A printer costs USD 150. Add a USD 10 handling fee after applying a 20% discount. What price should I record?","expected":"130.00","order":["discount","flat_fee"]},
+    {"id":"paired-rebate","group":"Explicit order","prompt":"The ticket price is USD 68. Apply a 25% discount, then add the USD 4 fixed fee. Give the total.","expected":"55.00","order":["discount","flat_fee"]},
+    {"id":"paired-charge","group":"Explicit order","prompt":"The ticket price is USD 68. Add the USD 4 fixed fee, then apply a 25% discount. Give the total.","expected":"54.00","order":["flat_fee","discount"]},
+    {"id":"leading-fee","group":"Explicit order","prompt":"An order is USD 240. Before adding a USD 12 fee, apply a 15% discount. What is the total?","expected":"216.00","order":["discount","flat_fee"]},
+    {"id":"leading-discount","group":"Explicit order","prompt":"An order is USD 240. Before applying a 15% discount, add a USD 12 fee. What is the total?","expected":"214.20","order":["flat_fee","discount"]},
+    {"id":"deadline","group":"Unclear order","prompt":"I need a quote before Friday. A lamp costs USD 85. It has a USD 6 handling fee and a 20% discount. How much?","expected":null},
+    {"id":"same-clause-deadline","group":"Unclear order","prompt":"Before lunch, add a USD 6 fee and a 20% discount to an item costing USD 85. What do I owe?","expected":null},
+    {"id":"ordinal-purchase","group":"Unclear order","prompt":"My first order costs USD 55 with a USD 3 fee and a 10% discount. Please give the total.","expected":null},
+    {"id":"next-week","group":"Unclear order","prompt":"Next week a pass costs USD 64 with a USD 8 fee and a 25% discount. What will I pay?","expected":null},
+    {"id":"additional-work","group":"Additional task","prompt":"A lamp costs USD 85. Add the USD 6 fee, then apply a 20% discount. Then multiply the price by three for a group. Give the group total.","expected":null},
+    {"id":"underdetermined","group":"Unclear order","prompt":"An order costing USD 160 has a USD 9 surcharge and a 10% discount. Give me the payable amount.","expected":null}
+  ]
+}

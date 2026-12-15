@@ -1,0 +1,11 @@
+# Phase 3 ordinals 57–64
+
+This is the eight-row training interval immediately following ordinals 49–56. The training inputs and changed prompts were frozen before acquisition. The native Inkling connector runs on the owner's growing personal store. Each prompt begins a fresh conversation. The normal automatic teaching queue sees that conversation's completed teacher receipt.
+
+The batch runner preserves each foreground result before waiting for its review, includes the subsequent five-W receipts tied to that teacher call, and can resume after interruption. Separate per-row clocks cover the foreground response and the main background decision. They may overlap with follow-up work from a prior prompt. Any locally served response requires independent inspection against the preregistered output criterion.
+
+The offline control opens a disposable store copy in a network namespace and audits socket attempts. Each of the eight fresh prompts deferred on the pre-study snapshot. The algebra confirmation file is separate from both acquisition and the eight changed prompts. [Fresh prompts and grading criteria](fresh.json) · [Input freeze](freeze.sha256) · [Disconnected baseline](offline-before.json) · [Separate algebra confirmation](factor/confirmation.json)
+
+Once the 57–64 batch has been graded and any bounded mathematical repair verified, continue to the next eight ordered prompts, 65–72. This interval contains a possible missing-input example about a collection increasing by a fixed amount per day. Its original prompt and changed version must be interpreted independently because their assumptions differ. [Third batch input freeze](continued/freeze.sha256) · [Fresh panel and criteria](continued/fresh.json)
+
+The [prospective batch](prospective/freeze.sha256) covers ordinals 73–80 on the repaired system. Its frozen eight changed prompts include a combinatorics question in which colors may repeat across ordered slots; a scalar graph learned for a vector norm must not produce an answer here. We use this final window to check whether targeted improvements begin serving independently selected prompts from the stream. If no task qualifies, we stop the bulk acquisition at that evidence boundary to diagnose the unrepresented work.

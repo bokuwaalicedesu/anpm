@@ -1,0 +1,119 @@
+{
+  "ordinal": 132,
+  "source_id": "45966cf04e38ac225925dafb2aa8dc1649142572254a3e2ad19ff17c3a4fd7a1",
+  "source": "self-oss-instruct",
+  "prompt": "Develop a Python function to detect if two rectangles are colliding. The function should take as input the coordinates of the top-left and bottom-right points of both rectangles. Assume that the rectangles are aligned with the x- and y-axes.",
+  "id": "f5edd87a71f34d67994e6d240f7fd4f2",
+  "answer": "Yes—axis-aligned rectangles collide when their x-ranges and y-ranges overlap.\n\n```python\ndef rectangles_collide(tl1, br1, tl2, br2, touching=False):\n    \"\"\"\n    tl1, br1: top-left and bottom-right of rectangle 1, as (x, y)\n    tl2, br2: top-left and bottom-right of rectangle 2, as (x, y)\n\n    Returns True if the rectangles overlap.\n    touching=False: edge-touching does NOT count as collision.\n    touching=True: edge-touching counts as collision.\n    \"\"\"\n    x1_min, x1_max = sorted([tl1[0], br1[0]])\n    y1_min, y1_max = sorted([tl1[1], br1[1]])\n\n    x2_min, x2_max = sorted([tl2[0], br2[0]])\n    y2_min, y2_max = sorted([tl2[1], br2[1]])\n\n    if touching:\n        return (\n            x1_min <= x2_max and\n            x2_min <= x1_max and\n            y1_min <= y2_max and\n            y2_min <= y1_max\n        )\n\n    return (\n        x1_min < x2_max and\n        x2_min < x1_max and\n        y1_min < y2_max and\n        y2_min < y1_max\n    )\n```\n\nExample:\n\n```python\nrectangles_collide((0, 0), (4, 4), (2, 2), (6, 6))  # True\nrectangles_collide((0, 0), (4, 4), (5, 5), (8, 8))  # False\n```\n\nNote: this uses `sorted`, so it works whether your y-axis increases downward or upward. If you want edge-touching to count as collision, pass `touching=True`.",
+  "route": "inkling",
+  "variant": "teacher_first",
+  "answer_ms": 26326.91409799736,
+  "returned_utc": "2026-12-14T00:33:59.836603+00:00",
+  "finish": "eos",
+  "admission": {
+    "decision": "unrecognized",
+    "reason": "Insufficient reference score or margin"
+  },
+  "reason": "Insufficient reference score or margin",
+  "prompt_rows": 126,
+  "decode_rows": 1334,
+  "native_request": "8c6a7d2b12ac4629a54ff6699a8fee1b",
+  "foreground_teacher_calls": [
+    {
+      "request_id": "8c6a7d2b12ac4629a54ff6699a8fee1b",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 126,
+        "prompt_ms": 596.379,
+        "prompt_per_token_ms": 4.7331666666666665,
+        "prompt_per_second": 211.27504489594702,
+        "predicted_n": 1335,
+        "predicted_ms": 23944.414,
+        "predicted_per_token_ms": 17.949335832083957,
+        "predicted_per_second": 55.712367819901544
+      },
+      "teacher_provider": "Inkling 2 Mini"
+    }
+  ],
+  "router_feedback": {
+    "decision": "queued",
+    "id": "4d7e192cb5a35ef70cdfe91b071d381076495338c409bada387c5363f9d8d523",
+    "work_id": "4d7e192cb5a35ef70cdfe91b071d381076495338c409bada387c5363f9d8d523"
+  },
+  "review": {
+    "kind": "request",
+    "execution_status": "inkling",
+    "curriculum": false,
+    "prompt": "Develop a Python function to detect if two rectangles are colliding. The function should take as input the coordinates of the top-left and bottom-right points of both rectangles. Assume that the rectangles are aligned with the x- and y-axes.",
+    "reference": "2026-12-14T00:33:34.681272+00:00",
+    "default_zone": "Asia/Tokyo",
+    "image_present": false,
+    "admission": {
+      "decision": "unrecognized",
+      "reason": "Insufficient reference score or margin"
+    },
+    "reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+    "bindings": {},
+    "variant": "teacher_first",
+    "count_scope_nomination": null,
+    "concept": {},
+    "request_id": "f5edd87a71f34d67994e6d240f7fd4f2",
+    "teacher_id": "8c6a7d2b12ac4629a54ff6699a8fee1b",
+    "teacher_provider": "Inkling 2 Mini",
+    "teacher_adapter": "native",
+    "teacher_answer": "Yes—axis-aligned rectangles collide when their x-ranges and y-ranges overlap.\n\n```python\ndef rectangles_collide(tl1, br1, tl2, br2, touching=False):\n    \"\"\"\n    tl1, br1: top-left and bottom-right of rectangle 1, as (x, y)\n    tl2, br2: top-left and bottom-right of rectangle 2, as (x, y)\n\n    Returns True if the rectangles overlap.\n    touching=False: edge-touching does NOT count as collision.\n    touching=True: edge-touching counts as collision.\n    \"\"\"\n    x1_min, x1_max = sorted([tl1[0], br1[0]])\n    y1_min, y1_max = sorted([tl1[1], br1[1]])\n\n    x2_min, x2_max = sorted([tl2[0], br2[0]])\n    y2_min, y2_max = sorted([tl2[1], br2[1]])\n\n    if touching:\n        return (\n            x1_min <= x2_max and\n            x2_min <= x1_max and\n            y1_min <= y2_max and\n            y2_min <= y1_max\n        )\n\n    return (\n        x1_min < x2_max and\n        x2_min < x1_max and\n        y1_min < y2_max and\n        y2_min < y1_max\n    )\n```\n\nExample:\n\n```python\nrectangles_collide((0, 0), (4, 4), (2, 2), (6, 6))  # True\nrectangles_collide((0, 0), (4, 4), (5, 5), (8, 8))  # False\n```\n\nNote: this uses `sorted`, so it works whether your y-axis increases downward or upward. If you want edge-touching to count as collision, pass `touching=True`.",
+    "teacher_finish": "eos",
+    "prompt_positions": 126,
+    "decode_positions": 1334,
+    "id": "4d7e192cb5a35ef70cdfe91b071d381076495338c409bada387c5363f9d8d523",
+    "created_at": 1797208439.8284717,
+    "attempts": 0,
+    "decision": "withheld",
+    "proposed_domain": "python_coding",
+    "rules": [],
+    "teaching_issue": "missing verified binding",
+    "probes": [
+      {
+        "request_id": "731d769fa828440c908305d191b9028e",
+        "teacher_provider": "Inkling 2 Mini",
+        "label": "python_coding",
+        "choices": [
+          "basic_economics",
+          "basic_math",
+          "calendar",
+          "capacity_comparison",
+          "capacity_wording",
+          "clarification",
+          "counting_clarification",
+          "explanation",
+          "explanation_boundary",
+          "induced_count",
+          "integer_expression",
+          "inventory_count",
+          "museum",
+          "oven",
+          "percentage_change",
+          "purchase_adjustment",
+          "purchase_clarification",
+          "python_coding",
+          "quantity_reference",
+          "radio",
+          "retail",
+          "scene_generation",
+          "temperature",
+          "temperature_conversion",
+          "UNCLEAR",
+          "NEW",
+          "MULTIPLE"
+        ],
+        "prompt_positions": 250,
+        "decode_positions": 3,
+        "elapsed_ms": 949.812737,
+        "question_sha256": "66080941ffff6cce0a0b1abf9d63c01b0e457a52233b6540f754fe36d06f2f67"
+      }
+    ],
+    "generation": 41,
+    "updated_at": 1797208441.200172
+  },
+  "review_wait_ms": 1363.5690212249756
+}

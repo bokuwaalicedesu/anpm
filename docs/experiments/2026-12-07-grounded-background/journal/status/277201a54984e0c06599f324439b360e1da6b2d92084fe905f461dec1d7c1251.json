@@ -1,0 +1,365 @@
+{
+  "job_id": "277201a54984e0c06599f324439b360e1da6b2d92084fe905f461dec1d7c1251",
+  "status": "admitted",
+  "started_at": "2026-12-07T12:17:20.561577+00:00",
+  "attempts": 1,
+  "result": {
+    "status": "admitted",
+    "contract": {
+      "domain": "radio",
+      "operation": "log_signed_difference",
+      "format": "Radio script",
+      "policy": "grounded-typed-v1"
+    },
+    "learning": {
+      "admitted": true,
+      "reason": "Verified answer and accepted teacher-proposed operand graph",
+      "contract": {
+        "domain": "radio",
+        "operation": "log_signed_difference",
+        "format": "Radio script",
+        "policy": "grounded-typed-v1"
+      },
+      "program": [
+        "source_png",
+        "read_ocr",
+        "tuner_readouts",
+        "first_operand",
+        "second_operand",
+        "subtract_mhz",
+        "render_logger"
+      ],
+      "graph": {
+        "schema": "anpm.grounded-dag.v1",
+        "nodes": [
+          {
+            "op": "source_png",
+            "inputs": []
+          },
+          {
+            "op": "read_ocr",
+            "inputs": [
+              0
+            ]
+          },
+          {
+            "op": "tuner_readouts",
+            "inputs": [
+              1
+            ]
+          },
+          {
+            "op": "first_operand",
+            "inputs": [
+              2
+            ]
+          },
+          {
+            "op": "second_operand",
+            "inputs": [
+              2
+            ]
+          },
+          {
+            "op": "subtract_mhz",
+            "inputs": [
+              3,
+              4
+            ]
+          },
+          {
+            "op": "render_logger",
+            "inputs": [
+              2,
+              5
+            ]
+          }
+        ],
+        "output": 6
+      }
+    },
+    "grade": {
+      "pass": true,
+      "checks": {
+        "completed": true,
+        "complete_artifact": true,
+        "logs_correct": true,
+        "offline_clean": true,
+        "two_readings": true,
+        "difference": true
+      },
+      "artifact_probe": {
+        "calls": [
+          [
+            "4.6000000000000085"
+          ],
+          [
+            "4.6000000000000085"
+          ],
+          [
+            "8.25"
+          ],
+          [
+            "-4"
+          ]
+        ],
+        "logs_correct": true,
+        "errors": [],
+        "network_requests_blocked": []
+      }
+    },
+    "compiler_attempts": [
+      {
+        "proposed_graph": {
+          "schema": "anpm.grounded-dag.v1",
+          "nodes": [
+            {
+              "op": "source_png",
+              "inputs": []
+            },
+            {
+              "op": "read_ocr",
+              "inputs": [
+                0
+              ]
+            },
+            {
+              "op": "tuner_readouts",
+              "inputs": [
+                1
+              ]
+            },
+            {
+              "op": "first_operand",
+              "inputs": [
+                2
+              ]
+            },
+            {
+              "op": "second_operand",
+              "inputs": [
+                2
+              ]
+            },
+            {
+              "op": "subtract_mhz",
+              "inputs": [
+                3,
+                4
+              ]
+            },
+            {
+              "op": "render_logger",
+              "inputs": [
+                2,
+                5
+              ]
+            }
+          ],
+          "output": 6
+        },
+        "teacher": {
+          "usage": {
+            "completion_tokens": 1149,
+            "prompt_tokens": 545,
+            "total_tokens": 1694,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 545,
+            "prompt_ms": 1023.84,
+            "prompt_per_token_ms": 1.878605504587156,
+            "prompt_per_second": 532.3097358962337,
+            "predicted_n": 1149,
+            "predicted_ms": 19780.473,
+            "predicted_per_token_ms": 17.23037717770035,
+            "predicted_per_second": 58.037034807003856
+          },
+          "finish": "stop",
+          "answer": "{\"nodes\":[{\"op\":\"source_png\",\"inputs\":[]},{\"op\":\"read_ocr\",\"inputs\":[0]},{\"op\":\"tuner_readouts\",\"inputs\":[1]},{\"op\":\"first_operand\",\"inputs\":[2]},{\"op\":\"second_operand\",\"inputs\":[2]},{\"op\":\"subtract_mhz\",\"inputs\":[3,4]},{\"op\":\"render_logger\",\"inputs\":[2,5]}]}",
+          "elapsed_ms": 21029.172378126532,
+          "system": "Compile the visible answer into the smallest reusable array of instructions in topological order. Use this exact typed vocabulary. An input reference is a ZERO-BASED INDEX of an earlier instruction with the required output type. The first node is 0. List operands in signature order. Share identical nodes. Sources take an empty inputs list. Return only JSON with a nodes array. The last node produces the requested output. Do not store this instance's answer or values. For subtraction, first_operand reads the minuend indicated on the panel, second_operand the subtrahend.\nbag_count() -> Count\nretail_quote() -> Quote\nunit_price(Quote) -> Price\nmultiply_price(Price, Count) -> Subtotal\nquote_receipt(Quote, Count, Subtotal) -> Receipt\nsource_png() -> Image\nread_ocr(Image) -> OCR lines\noven_readout(OCR lines) -> Display pair\nequivalent_scales(Display pair) -> Oven report\nsource_celsius() -> Celsius\nscale_nine_fifths(Celsius) -> Fahrenheit difference\nplus_32(Fahrenheit difference) -> Fahrenheit\nworked_conversion(Celsius, Fahrenheit) -> Conversion\nsketch_tabs(OCR lines) -> Tab specification\nrender_tabs(Tab specification) -> Tabbed page\nreference_instant() -> Instant\nrequest_zone() -> Zone\nlocal_date(Instant, Zone) -> Local date\nadd_one_day(Local date) -> Requested date\nweekday(Requested date) -> Weekday\nsvg_ticket(Zone, Weekday) -> Ticket\ntuner_readouts(OCR lines) -> Tuner pair\nfirst_operand(Tuner pair) -> Frequency\nsecond_operand(Tuner pair) -> Frequency\nsubtract_mhz(Frequency, Frequency) -> Difference\nrender_logger(Tuner pair, Difference) -> Radio script",
+          "user": "Requested output type: Radio script\nUser's original request: From a picture of a radio panel, read its two scales, subtract the displayed values and write a script that logs the difference.\nVisible teacher answer:\nTuner A: 107.4 MHz  \nTuner B: 102.8 MHz  \nDifference (A − B): +4.6 MHz\n\n```js\nfunction logDifference(a, b) {\n  console.log(a - b);\n}\n\nlogDifference(107.4, 102.8);\n```"
+        },
+        "validation": {
+          "admitted": true,
+          "reason": "Verified answer and accepted teacher-proposed operand graph",
+          "contract": {
+            "domain": "radio",
+            "operation": "log_signed_difference",
+            "format": "Radio script",
+            "policy": "grounded-typed-v1"
+          },
+          "program": [
+            "source_png",
+            "read_ocr",
+            "tuner_readouts",
+            "first_operand",
+            "second_operand",
+            "subtract_mhz",
+            "render_logger"
+          ],
+          "graph": {
+            "schema": "anpm.grounded-dag.v1",
+            "nodes": [
+              {
+                "op": "source_png",
+                "inputs": []
+              },
+              {
+                "op": "read_ocr",
+                "inputs": [
+                  0
+                ]
+              },
+              {
+                "op": "tuner_readouts",
+                "inputs": [
+                  1
+                ]
+              },
+              {
+                "op": "first_operand",
+                "inputs": [
+                  2
+                ]
+              },
+              {
+                "op": "second_operand",
+                "inputs": [
+                  2
+                ]
+              },
+              {
+                "op": "subtract_mhz",
+                "inputs": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "op": "render_logger",
+                "inputs": [
+                  2,
+                  5
+                ]
+              }
+            ],
+            "output": 6
+          }
+        },
+        "candidate_behavior": [
+          {
+            "answer": "Tuner A: 107.4 MHz. Tuner B: 102.8 MHz. Difference (A − B): 4.6 MHz.\n\n```js\nfunction logDifference(a, b) {\n  console.log(a - b);\n}\nlogDifference(107.4, 102.8);\n```",
+            "artifact": "radio.js",
+            "grade": {
+              "pass": true,
+              "checks": {
+                "completed": true,
+                "complete_artifact": true,
+                "logs_correct": true,
+                "offline_clean": true,
+                "two_readings": true,
+                "difference": true
+              },
+              "artifact_probe": {
+                "calls": [
+                  [
+                    "4.6000000000000085"
+                  ],
+                  [
+                    "4.6000000000000085"
+                  ],
+                  [
+                    "8.25"
+                  ],
+                  [
+                    "-4"
+                  ]
+                ],
+                "logs_correct": true,
+                "errors": [],
+                "network_requests_blocked": []
+              }
+            },
+            "nodes": [
+              {
+                "node": 0,
+                "op": "source_png",
+                "inputs": [],
+                "output": "/home/david/projects/anpm/docs/experiments/2026-12-07-grounded-background/radio.png"
+              },
+              {
+                "node": 1,
+                "op": "read_ocr",
+                "inputs": [
+                  0
+                ],
+                "output": [
+                  "BENCH RADIO - DUAL TUNER",
+                  "TUNER A",
+                  "TUNER B",
+                  "107.4 MHz",
+                  "102.8 MHz",
+                  "Difference = Tuner A — Tuner B"
+                ]
+              },
+              {
+                "node": 2,
+                "op": "tuner_readouts",
+                "inputs": [
+                  1
+                ],
+                "output": "('A', Decimal('107.4'), 'B', Decimal('102.8'))"
+              },
+              {
+                "node": 3,
+                "op": "first_operand",
+                "inputs": [
+                  2
+                ],
+                "output": "107.4"
+              },
+              {
+                "node": 4,
+                "op": "second_operand",
+                "inputs": [
+                  2
+                ],
+                "output": "102.8"
+              },
+              {
+                "node": 5,
+                "op": "subtract_mhz",
+                "inputs": [
+                  3,
+                  4
+                ],
+                "output": "4.6"
+              },
+              {
+                "node": 6,
+                "op": "render_logger",
+                "inputs": [
+                  2,
+                  5
+                ],
+                "output": "Tuner A: 107.4 MHz. Tuner B: 102.8 MHz. Difference (A − B): 4.6 MHz."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "compiler_positions": 1694,
+    "compiler_ms": 21029.172378126532
+  },
+  "training_ms": 21607.7321,
+  "finished_at": "2026-12-07T12:17:42.176933+00:00",
+  "background_wait_ms": 0.010029,
+  "background_model_ms": 21029.8703,
+  "background_calls": 1
+}

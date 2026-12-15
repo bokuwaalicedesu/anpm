@@ -1,0 +1,51 @@
+{
+  "schema": "anpm.teacher-answer.v1",
+  "job_id": "abdd180d841417971e6ee4eefe531b8e7f06cbb04463675e166387587fb46a2b",
+  "example": {
+    "id": "fresh-09",
+    "prompt": "Turn the attached museum sketch into an interactive web page and describe how the controls work.",
+    "name": "Build a page from a museum sketch",
+    "curriculum_version": "grounded-six-background-v1"
+  },
+  "answer": {
+    "id": "fresh-09",
+    "prompt": "Turn the attached museum sketch into an interactive web page and describe how the controls work.",
+    "name": "Build a page from a museum sketch",
+    "evidence": [
+      {
+        "attachment": "museum.png",
+        "sha256": "5f7ef7006f17a970ad28b336163c42ec3a1e2a1d4a9f6e17529fefc624eb31f5"
+      }
+    ],
+    "system": "Complete the user's request directly. Implement the pictured page as one self-contained HTML document with accessible buttons for the pictured controls, working offline. Explain the controls in a sentence before the fenced HTML. Do not include external assets or libraries.",
+    "model_request_sha256": "8909c217a4a64cfda1172a15929b2151814ecb95018e2982eafcad0a29bbc86b",
+    "model_call_ms": 38560.156452,
+    "usage": {
+      "completion_tokens": 2172,
+      "prompt_tokens": 456,
+      "total_tokens": 2628,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 456,
+      "prompt_ms": 908.972,
+      "prompt_per_token_ms": 1.993359649122807,
+      "prompt_per_second": 501.6656178628164,
+      "predicted_n": 2172,
+      "predicted_ms": 37635.713,
+      "predicted_per_token_ms": 17.335657761400277,
+      "predicted_per_second": 57.68457209778382
+    },
+    "answer": "The page has two tab buttons — \"Fossils\" and \"Robots\" — that switch the museum panel: the Fossils tab shows the Fossil Hall with the Ammonite spiral, and the Robots tab shows the Robot Lab with the Servo arm, with the interaction notes listed below.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Museum Explorer</title>\n<style>\n  :root {\n    --ink: #2f3a4a;\n    --paper: #fdf8ef;\n    --line: #3a4656;\n    --accent: #2f3a4a;\n  }\n  * { box-sizing: border-box; }\n  body {\n    margin: 0;\n    min-height: 100vh;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    background: var(--paper);\n    font-family: Georgia, \"Times New Roman\", serif;\n    color: var(--ink);\n    padding: 24px;\n  }\n  .frame {\n    width: min(760px, 100%);\n    border: 2px solid var(--line);\n    border-radius: 4px;\n    background: var(--paper);\n    padding: 28px 32px 32px;\n  }\n  h1 {\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-weight: 800;\n    font-size: 2.1rem;\n    letter-spacing: 0.02em;\n    margin: 0 0 14px;\n  }\n  .rule {\n    height: 2px;\n    background: var(--line);\n    margin: 0 0 22px;\n  }\n  .tabs {\n    display: flex;\n    gap: 14px;\n    margin-bottom: 22px;\n  }\n  .tab {\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-size: 1.05rem;\n    padding: 10px 26px;\n    border: 2px solid var(--line);\n    border-radius: 8px;\n    background: var(--paper);\n    color: var(--ink);\n    cursor: pointer;\n    transition: background 0.15s ease, color 0.15s ease;\n  }\n  .tab:hover { background: #f3ecdf; }\n  .tab[aria-selected=\"true\"] {\n    background: var(--ink);\n    color: var(--paper);\n    border-color: var(--ink);\n  }\n  .tab:focus-visible {\n    outline: 3px solid #b3541e;\n    outline-offset: 3px;\n  }\n  .panel {\n    border: 2px solid var(--line);\n    border-radius: 8px;\n    padding: 22px 26px;\n    min-height: 130px;\n  }\n  .panel h2 {\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-weight: 800;\n    font-size: 1.5rem;\n    margin: 0 0 10px;\n  }\n  .panel p {\n    font-size: 1.15rem;\n    margin: 0;\n  }\n  .notes {\n    margin-top: 26px;\n    font-family: \"Helvetica Neue\", Arial, sans-serif;\n    font-size: 1rem;\n    line-height: 1.7;\n  }\n  .notes .label { font-weight: 700; margin-bottom: 6px; }\n  .notes ul { list-style: none; padding: 0; margin: 0; }\n  .notes li { padding: 2px 0; }\n</style>\n</head>\n<body>\n  <main class=\"frame\">\n    <h1>Museum Explorer</h1>\n    <div class=\"rule\" aria-hidden=\"true\"></div>\n\n    <div class=\"tabs\" role=\"tablist\" aria-label=\"Museum sections\">\n      <button class=\"tab\" role=\"tab\" id=\"tab-fossils\" aria-selected=\"true\" aria-controls=\"panel-fossils\">Fossils</button>\n      <button class=\"tab\" role=\"tab\" id=\"tab-robots\" aria-selected=\"false\" aria-controls=\"panel-robots\" tabindex=\"-1\">Robots</button>\n    </div>\n\n    <section class=\"panel\" role=\"tabpanel\" id=\"panel-fossils\" aria-labelledby=\"tab-fossils\">\n      <h2>Fossil Hall</h2>\n      <p>Ammonite spiral</p>\n    </section>\n\n    <section class=\"panel\" role=\"tabpanel\" id=\"panel-robots\" aria-labelledby=\"tab-robots\" hidden>\n      <h2>Robot Lab</h2>\n      <p>Servo arm</p>\n    </section>\n\n    <div class=\"notes\">\n      <div class=\"label\">Interaction notes</div>\n      <ul>\n        <li>Fossils tab → Fossil Hall · Ammonite spiral</li>\n        <li>Robots tab → Robot Lab · Servo arm</li>\n      </ul>\n    </div>\n  </main>\n\n<script>\n  (function () {\n    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));\n    var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));\n\n    function activate(tab) {\n      tabs.forEach(function (t) {\n        var selected = t === tab;\n        t.setAttribute('aria-selected', selected ? 'true' : 'false');\n        t.tabIndex = selected ? 0 : -1;\n      });\n      panels.forEach(function (p) {\n        p.hidden = p.id !== tab.getAttribute('aria-controls');\n      });\n    }\n\n    tabs.forEach(function (tab) {\n      tab.addEventListener('click', function () { activate(tab); });\n      tab.addEventListener('keydown', function (e) {\n        var idx = tabs.indexOf(tab);\n        var next = null;\n        if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];\n        else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];\n        else if (e.key === 'Home') next = tabs[0];\n        else if (e.key === 'End') next = tabs[tabs.length - 1];\n        if (next) {\n          e.preventDefault();\n          activate(next);\n          next.focus();\n        }\n      });\n    });\n  })();\n</script>\n</body>\n</html>\n```",
+    "finish": "stop",
+    "positions": 2628,
+    "artifact": "museum.html",
+    "elapsed_ms": 38561.575647
+  },
+  "teacher_wall_ms": 38561.581419,
+  "foreground_wait_ms": 0.009333,
+  "answer_at": "2026-12-07T12:14:23.509574+00:00"
+}

@@ -1,0 +1,117 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "quantity-teaching",
+  "title": "Inkling alone and the connected ANPM route",
+  "description": "How much time does the learned route take compared with generating a fresh answer with native Inkling?",
+  "overview": {
+    "purpose": "How much time does the learned route take compared with generating a fresh answer with native Inkling?",
+    "architecture": "Use the ordinary ANPM entry point and a separate direct model control on the same question.",
+    "baseline": "Inkling only. Warm the identical input once, then score the independent second call.",
+    "candidate": "ANPM after verified learning. See the actual route and both visible answers in Paired timings.",
+    "method": "Timing includes the complete request for each route. The before/after transfer panel tests capability separately.",
+    "result": "T03: Inkling alone 12.277 s, fallback 12.152 s, warm ANPM 0.327 ms · F03: Inkling alone 3.784 s, fallback 3.711 s, warm ANPM 0.346 ms",
+    "limits": "Observed times are single samples on this GPU. Offline deferrals have a different timing scope."
+  },
+  "arm_names": [
+    "Inkling only",
+    "ANPM enabled"
+  ],
+  "cases": [
+    {
+      "correct": null,
+      "name": "T03",
+      "group": "Connected route timing",
+      "expected": "Compare answers and native positions",
+      "predicted": "ANPM",
+      "outcome": "Measured",
+      "details": {
+        "prompt": "Each slice of cheesecake contains 350 calories.  If there are a total of 2800 calories in every cheesecake, and Kiley ate 25% of the cheesecake, how many slices of cheesecake did Kiley eat?",
+        "first_answer": "2 slices\n(2800 / 350) * 0.25 = 2 slices",
+        "second_answer": "2 slices.",
+        "inkling_only_scored_ms": 12277.292531,
+        "measured_anpm_fallback_ms": 12151.912658,
+        "local_first_dispatch_ms": 38.622841,
+        "local_warm_7_median_ms": 0.326861
+      }
+    },
+    {
+      "correct": null,
+      "name": "F03",
+      "group": "Connected route timing",
+      "expected": "Compare answers and native positions",
+      "predicted": "ANPM",
+      "outcome": "Measured",
+      "details": {
+        "prompt": "An entire cheesecake supplies 2,400 calories. One slice supplies 300. Nora ate three quarters of the cake. How many slices did she eat?",
+        "first_answer": "6 slices.",
+        "second_answer": "6 slices.",
+        "inkling_only_scored_ms": 3784.014624,
+        "measured_anpm_fallback_ms": 3711.358177,
+        "local_first_dispatch_ms": 34.204282,
+        "local_warm_7_median_ms": 0.346407
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "T03",
+      "name": "Cheesecake · original training request",
+      "prompt": "Each slice of cheesecake contains 350 calories.  If there are a total of 2800 calories in every cheesecake, and Kiley ate 25% of the cheesecake, how many slices of cheesecake did Kiley eat?",
+      "baseline": {
+        "route": "Inkling only",
+        "elapsed_ms": 12277.292531,
+        "grade": "Measured",
+        "timing_scope": "Scored direct native control, after a prior identical warm-up."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 38.622841,
+        "grade": "Measured",
+        "timing_scope": "First local dispatch after opening the store in a new process. Median of seven further warm requests: 0.327 ms."
+      }
+    },
+    {
+      "id": "F03",
+      "name": "Cheesecake · changed wording and quantities",
+      "prompt": "An entire cheesecake supplies 2,400 calories. One slice supplies 300. Nora ate three quarters of the cake. How many slices did she eat?",
+      "baseline": {
+        "route": "Inkling only",
+        "elapsed_ms": 3784.014624,
+        "grade": "Measured",
+        "timing_scope": "Scored direct native control, after a prior identical warm-up."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 34.204282,
+        "grade": "Measured",
+        "timing_scope": "First local dispatch after opening the store in a new process. Median of seven further warm requests: 0.346 ms."
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Timed requests",
+      "value": "2",
+      "scope": "Connected production routes"
+    },
+    {
+      "label": "T03 · ANPM fallback",
+      "value": "12.152 s",
+      "scope": "Includes the route decision and generated answer"
+    },
+    {
+      "label": "F03 · ANPM fallback",
+      "value": "3.711 s",
+      "scope": "Includes the route decision and generated answer"
+    }
+  ],
+  "method": [
+    {
+      "label": "Inspect",
+      "value": "Select a row to see the prompt and the two visible outputs."
+    }
+  ],
+  "sources": [
+    "../../online.json"
+  ]
+}

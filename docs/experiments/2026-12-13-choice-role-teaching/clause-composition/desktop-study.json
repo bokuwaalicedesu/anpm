@@ -1,0 +1,2171 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "choice-role-teaching",
+  "title": "Combining two clauses taught by Inkling",
+  "description": "Can two clauses Inkling taught separately appear together in a new counting request?",
+  "overview": {
+    "purpose": "Can two clauses Inkling taught separately appear together in a new counting request?",
+    "architecture": "ANPM binds the alternative count and slot count, matches a verified option for each clause, and sends the operands to its stored counting graph.",
+    "baseline": "Use the 67-record checkpoint from before the clause family was admitted. Inkling is disconnected.",
+    "candidate": "Use the growing store with the clause family qualified by the normal background worker. The same questions run in another disconnected process.",
+    "method": "Inkling proposed a new way to express the two clauses separately. Each qualified with its own counterexamples and changed numbers. The test first substituted them individually, then used both in the same question.",
+    "result": "Both single-clause variants and both previously untested combinations ran locally. All five boundary cases deferred.",
+    "limits": "These are recombinations within one verified clause family. General language transfer uses the separately sealed prompts in the main experiment. Each timing is a single request."
+  },
+  "arm_names": [
+    "Before clause admission · offline",
+    "After clause admission · offline"
+  ],
+  "cases": [
+    {
+      "name": "First changed clause",
+      "group": "One rewritten clause",
+      "expected": "64",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct count",
+      "details": {
+        "prompt": "In Mindmaster, pegs of 4 distinct colors are placed into 3 slots to form secret codes. Colors can be repeated, and no slot can be left empty. How many possible secret codes are there?",
+        "calculation_inputs": [
+          4,
+          3
+        ],
+        "before_answer": "Inkling was disconnected.",
+        "after_answer": "64",
+        "original_teacher_request": "4fb967089e0b4597aafa830351d472f0",
+        "underlying_rule": "599352b56f1d427c3d5e5997eed52699ea2b408c492082e1ecedc0fa4109f5e2",
+        "graph_events": [
+          {
+            "name": "learned_choice_roles",
+            "label": "Teacher-verified wording · choices and slots",
+            "status": "ok",
+            "details": {
+              "kind": "learned_choice_clauses",
+              "rule_id": "599352b56f1d427c3d5e5997eed52699ea2b408c492082e1ecedc0fa4109f5e2",
+              "target_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37",
+              "operation": "count_ordered_independent_choices",
+              "clauses": [
+                {
+                  "clause": 0,
+                  "variant": 1,
+                  "clause_id": "edaf83dd851460bd9a8336d4a2191673a4c05918938e01075f9165dcb569180b",
+                  "function": "operands"
+                },
+                {
+                  "clause": 1,
+                  "variant": 0,
+                  "clause_id": "5eb00802d8e99e25f3c4439381da2aa9fbc78e23b03785ba96b31ef06505f5d5",
+                  "function": "applicability"
+                },
+                {
+                  "clause": 2,
+                  "variant": 0,
+                  "clause_id": "bd011b205675d006c3a2a55f244c9af1df9c07f331bd6fcb68c1ddb9196fee9b",
+                  "function": "requested result"
+                }
+              ],
+              "choices": {
+                "kind": "count",
+                "source": "4",
+                "start": 23,
+                "end": 24,
+                "value": 4
+              },
+              "slots": {
+                "kind": "count",
+                "source": "3",
+                "start": 57,
+                "end": 58,
+                "value": 3
+              }
+            },
+            "elapsed_us": 8045.973
+          },
+          {
+            "name": "bind",
+            "label": "Bind ordered, filled positions and repeatable choices",
+            "status": "ok",
+            "details": {
+              "choices": 4,
+              "slots": 3,
+              "repetition": true,
+              "ordered": true,
+              "empty_slots": false
+            },
+            "elapsed_us": 0.862
+          },
+          {
+            "name": "admission",
+            "label": "Load the qualified finite-choice graph",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": {
+                "domain": "basic_math",
+                "operation": "count_ordered_independent_choices",
+                "policy": "nonempty-positions-with-replacement-v1"
+              },
+              "receipt_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37"
+            },
+            "elapsed_us": 4.216
+          },
+          {
+            "name": "choice_node_0",
+            "label": "choices_per_position",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "operation": "choices_per_position",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": 4
+            },
+            "elapsed_us": 3.004
+          },
+          {
+            "name": "choice_node_1",
+            "label": "ordered_position_count",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "operation": "ordered_position_count",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": 3
+            },
+            "elapsed_us": 1.401
+          },
+          {
+            "name": "choice_node_2",
+            "label": "integer_power",
+            "status": "ok",
+            "details": {
+              "node": 2,
+              "operation": "integer_power",
+              "operand_nodes": [
+                0,
+                1
+              ],
+              "input_value": [
+                4,
+                3
+              ],
+              "output_value": 64
+            },
+            "elapsed_us": 1.514
+          },
+          {
+            "name": "finish",
+            "label": "Return the number of possible ordered outcomes",
+            "status": "ok",
+            "details": {
+              "answer": "64"
+            },
+            "elapsed_us": 2.25
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "5edcd3748c03461496e010dab70e102d",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "In Mindmaster, pegs of 4 distinct colors are placed into 3 slots to form secret codes. Colors can be repeated, and no slot can be left empty. How many possible secret codes are there?",
+                  "route": "moc"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 18374.575
+          }
+        ]
+      }
+    },
+    {
+      "name": "Second changed clause",
+      "group": "One rewritten clause",
+      "expected": "27",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct count",
+      "details": {
+        "prompt": "In the game of Mindmaster, secret codes are formed by placing pegs of 3 different colors into 3 slots. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there?",
+        "calculation_inputs": [
+          3,
+          3
+        ],
+        "before_answer": "Inkling was disconnected.",
+        "after_answer": "27",
+        "original_teacher_request": "4fb967089e0b4597aafa830351d472f0",
+        "underlying_rule": "599352b56f1d427c3d5e5997eed52699ea2b408c492082e1ecedc0fa4109f5e2",
+        "graph_events": [
+          {
+            "name": "learned_choice_roles",
+            "label": "Teacher-verified wording · choices and slots",
+            "status": "ok",
+            "details": {
+              "kind": "learned_choice_clauses",
+              "rule_id": "599352b56f1d427c3d5e5997eed52699ea2b408c492082e1ecedc0fa4109f5e2",
+              "target_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37",
+              "operation": "count_ordered_independent_choices",
+              "clauses": [
+                {
+                  "clause": 0,
+                  "variant": 0,
+                  "clause_id": "fe703a8bfec5a8a76dbbe16c697d58c453c02c61b884e8c9fcf55e3883e364ae",
+                  "function": "operands"
+                },
+                {
+                  "clause": 1,
+                  "variant": 1,
+                  "clause_id": "da659c546d346db8d61983d0360f64c0fbf697f9065b6956667734bcc504c6a7",
+                  "function": "applicability"
+                },
+                {
+                  "clause": 2,
+                  "variant": 0,
+                  "clause_id": "bd011b205675d006c3a2a55f244c9af1df9c07f331bd6fcb68c1ddb9196fee9b",
+                  "function": "requested result"
+                }
+              ],
+              "choices": {
+                "kind": "count",
+                "source": "3",
+                "start": 70,
+                "end": 71,
+                "value": 3
+              },
+              "slots": {
+                "kind": "count",
+                "source": "3",
+                "start": 94,
+                "end": 95,
+                "value": 3
+              }
+            },
+            "elapsed_us": 458.473
+          },
+          {
+            "name": "bind",
+            "label": "Bind ordered, filled positions and repeatable choices",
+            "status": "ok",
+            "details": {
+              "choices": 3,
+              "slots": 3,
+              "repetition": true,
+              "ordered": true,
+              "empty_slots": false
+            },
+            "elapsed_us": 0.554
+          },
+          {
+            "name": "admission",
+            "label": "Load the qualified finite-choice graph",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": {
+                "domain": "basic_math",
+                "operation": "count_ordered_independent_choices",
+                "policy": "nonempty-positions-with-replacement-v1"
+              },
+              "receipt_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37"
+            },
+            "elapsed_us": 5.487
+          },
+          {
+            "name": "choice_node_0",
+            "label": "choices_per_position",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "operation": "choices_per_position",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": 3
+            },
+            "elapsed_us": 2.574
+          },
+          {
+            "name": "choice_node_1",
+            "label": "ordered_position_count",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "operation": "ordered_position_count",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": 3
+            },
+            "elapsed_us": 0.672
+          },
+          {
+            "name": "choice_node_2",
+            "label": "integer_power",
+            "status": "ok",
+            "details": {
+              "node": 2,
+              "operation": "integer_power",
+              "operand_nodes": [
+                0,
+                1
+              ],
+              "input_value": [
+                3,
+                3
+              ],
+              "output_value": 27
+            },
+            "elapsed_us": 0.906
+          },
+          {
+            "name": "finish",
+            "label": "Return the number of possible ordered outcomes",
+            "status": "ok",
+            "details": {
+              "answer": "27"
+            },
+            "elapsed_us": 1.902
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "a63a5894ae4743388977d273a10da52b",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "In the game of Mindmaster, secret codes are formed by placing pegs of 3 different colors into 3 slots. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there?",
+                  "route": "moc"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 559.348
+          }
+        ]
+      }
+    },
+    {
+      "name": "Both changed at once",
+      "group": "Two rewritten clauses together",
+      "expected": "125",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct count",
+      "details": {
+        "prompt": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there?",
+        "calculation_inputs": [
+          5,
+          3
+        ],
+        "before_answer": "Inkling was disconnected.",
+        "after_answer": "125",
+        "original_teacher_request": "4fb967089e0b4597aafa830351d472f0",
+        "underlying_rule": "599352b56f1d427c3d5e5997eed52699ea2b408c492082e1ecedc0fa4109f5e2",
+        "graph_events": [
+          {
+            "name": "learned_choice_roles",
+            "label": "Teacher-verified wording · choices and slots",
+            "status": "ok",
+            "details": {
+              "kind": "learned_choice_clauses",
+              "rule_id": "599352b56f1d427c3d5e5997eed52699ea2b408c492082e1ecedc0fa4109f5e2",
+              "target_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37",
+              "operation": "count_ordered_independent_choices",
+              "clauses": [
+                {
+                  "clause": 0,
+                  "variant": 1,
+                  "clause_id": "edaf83dd851460bd9a8336d4a2191673a4c05918938e01075f9165dcb569180b",
+                  "function": "operands"
+                },
+                {
+                  "clause": 1,
+                  "variant": 1,
+                  "clause_id": "da659c546d346db8d61983d0360f64c0fbf697f9065b6956667734bcc504c6a7",
+                  "function": "applicability"
+                },
+                {
+                  "clause": 2,
+                  "variant": 0,
+                  "clause_id": "bd011b205675d006c3a2a55f244c9af1df9c07f331bd6fcb68c1ddb9196fee9b",
+                  "function": "requested result"
+                }
+              ],
+              "choices": {
+                "kind": "count",
+                "source": "5",
+                "start": 23,
+                "end": 24,
+                "value": 5
+              },
+              "slots": {
+                "kind": "count",
+                "source": "3",
+                "start": 57,
+                "end": 58,
+                "value": 3
+              }
+            },
+            "elapsed_us": 345.902
+          },
+          {
+            "name": "bind",
+            "label": "Bind ordered, filled positions and repeatable choices",
+            "status": "ok",
+            "details": {
+              "choices": 5,
+              "slots": 3,
+              "repetition": true,
+              "ordered": true,
+              "empty_slots": false
+            },
+            "elapsed_us": 0.439
+          },
+          {
+            "name": "admission",
+            "label": "Load the qualified finite-choice graph",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": {
+                "domain": "basic_math",
+                "operation": "count_ordered_independent_choices",
+                "policy": "nonempty-positions-with-replacement-v1"
+              },
+              "receipt_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37"
+            },
+            "elapsed_us": 4.032
+          },
+          {
+            "name": "choice_node_0",
+            "label": "choices_per_position",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "operation": "choices_per_position",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": 5
+            },
+            "elapsed_us": 2.092
+          },
+          {
+            "name": "choice_node_1",
+            "label": "ordered_position_count",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "operation": "ordered_position_count",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": 3
+            },
+            "elapsed_us": 0.574
+          },
+          {
+            "name": "choice_node_2",
+            "label": "integer_power",
+            "status": "ok",
+            "details": {
+              "node": 2,
+              "operation": "integer_power",
+              "operand_nodes": [
+                0,
+                1
+              ],
+              "input_value": [
+                5,
+                3
+              ],
+              "output_value": 125
+            },
+            "elapsed_us": 0.837
+          },
+          {
+            "name": "finish",
+            "label": "Return the number of possible ordered outcomes",
+            "status": "ok",
+            "details": {
+              "answer": "125"
+            },
+            "elapsed_us": 1.77
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "20f292ec5835466dbb29f61ef41ca8f0",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there?",
+                  "route": "moc"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 443.003
+          }
+        ]
+      }
+    },
+    {
+      "name": "Both with exchanged dimensions",
+      "group": "Two rewritten clauses together",
+      "expected": "243",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Correct count",
+      "details": {
+        "prompt": "In Mindmaster, pegs of 3 distinct colors are placed into 5 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there?",
+        "calculation_inputs": [
+          3,
+          5
+        ],
+        "before_answer": "Inkling was disconnected.",
+        "after_answer": "243",
+        "original_teacher_request": "4fb967089e0b4597aafa830351d472f0",
+        "underlying_rule": "599352b56f1d427c3d5e5997eed52699ea2b408c492082e1ecedc0fa4109f5e2",
+        "graph_events": [
+          {
+            "name": "learned_choice_roles",
+            "label": "Teacher-verified wording · choices and slots",
+            "status": "ok",
+            "details": {
+              "kind": "learned_choice_clauses",
+              "rule_id": "599352b56f1d427c3d5e5997eed52699ea2b408c492082e1ecedc0fa4109f5e2",
+              "target_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37",
+              "operation": "count_ordered_independent_choices",
+              "clauses": [
+                {
+                  "clause": 0,
+                  "variant": 1,
+                  "clause_id": "edaf83dd851460bd9a8336d4a2191673a4c05918938e01075f9165dcb569180b",
+                  "function": "operands"
+                },
+                {
+                  "clause": 1,
+                  "variant": 1,
+                  "clause_id": "da659c546d346db8d61983d0360f64c0fbf697f9065b6956667734bcc504c6a7",
+                  "function": "applicability"
+                },
+                {
+                  "clause": 2,
+                  "variant": 0,
+                  "clause_id": "bd011b205675d006c3a2a55f244c9af1df9c07f331bd6fcb68c1ddb9196fee9b",
+                  "function": "requested result"
+                }
+              ],
+              "choices": {
+                "kind": "count",
+                "source": "3",
+                "start": 23,
+                "end": 24,
+                "value": 3
+              },
+              "slots": {
+                "kind": "count",
+                "source": "5",
+                "start": 57,
+                "end": 58,
+                "value": 5
+              }
+            },
+            "elapsed_us": 308.152
+          },
+          {
+            "name": "bind",
+            "label": "Bind ordered, filled positions and repeatable choices",
+            "status": "ok",
+            "details": {
+              "choices": 3,
+              "slots": 5,
+              "repetition": true,
+              "ordered": true,
+              "empty_slots": false
+            },
+            "elapsed_us": 0.429
+          },
+          {
+            "name": "admission",
+            "label": "Load the qualified finite-choice graph",
+            "status": "ok",
+            "details": {
+              "decision": "hit",
+              "contract": {
+                "domain": "basic_math",
+                "operation": "count_ordered_independent_choices",
+                "policy": "nonempty-positions-with-replacement-v1"
+              },
+              "receipt_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37"
+            },
+            "elapsed_us": 3.816
+          },
+          {
+            "name": "choice_node_0",
+            "label": "choices_per_position",
+            "status": "ok",
+            "details": {
+              "node": 0,
+              "operation": "choices_per_position",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": 3
+            },
+            "elapsed_us": 1.848
+          },
+          {
+            "name": "choice_node_1",
+            "label": "ordered_position_count",
+            "status": "ok",
+            "details": {
+              "node": 1,
+              "operation": "ordered_position_count",
+              "operand_nodes": [],
+              "input_value": [],
+              "output_value": 5
+            },
+            "elapsed_us": 0.529
+          },
+          {
+            "name": "choice_node_2",
+            "label": "integer_power",
+            "status": "ok",
+            "details": {
+              "node": 2,
+              "operation": "integer_power",
+              "operand_nodes": [
+                0,
+                1
+              ],
+              "input_value": [
+                3,
+                5
+              ],
+              "output_value": 243
+            },
+            "elapsed_us": 0.86
+          },
+          {
+            "name": "finish",
+            "label": "Return the number of possible ordered outcomes",
+            "status": "ok",
+            "details": {
+              "answer": "243"
+            },
+            "elapsed_us": 1.604
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "b19d49f1b2f04b5a836abbe8aecdc3d8",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "In Mindmaster, pegs of 3 distinct colors are placed into 5 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there?",
+                  "route": "moc"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 384.992
+          }
+        ]
+      }
+    },
+    {
+      "name": "Guard removed",
+      "group": "Boundary controls",
+      "expected": "defer",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "prompt": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. How many possible secret codes are there?",
+        "calculation_inputs": [
+          null,
+          null
+        ],
+        "before_answer": "Inkling was disconnected.",
+        "after_answer": "Inkling was disconnected.",
+        "original_teacher_request": "4fb967089e0b4597aafa830351d472f0",
+        "underlying_rule": "599352b56f1d427c3d5e5997eed52699ea2b408c492082e1ecedc0fa4109f5e2",
+        "graph_events": [
+          {
+            "name": "task_facets",
+            "label": "Requested work",
+            "status": "observed",
+            "details": {
+              "facets": [
+                "compute"
+              ],
+              "scores": {
+                "explain": 0.266591,
+                "compute": 0.840787,
+                "current_lookup": 0.046481,
+                "create_artifact": 0.146589,
+                "inspect_image": 0.156014,
+                "calendar": 0.034856
+              },
+              "threshold": 0.55,
+              "abstained": false,
+              "evidence": {
+                "compute": [
+                  "how many",
+                  "many",
+                  "^how many"
+                ]
+              },
+              "spans": [
+                {
+                  "start": 0,
+                  "end": 13,
+                  "text": "In Mindmaster",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.087639,
+                    "compute": 0.160117,
+                    "current_lookup": 0.046481,
+                    "create_artifact": 0.115966,
+                    "inspect_image": 0.156014,
+                    "calendar": 0.032389
+                  }
+                },
+                {
+                  "start": 15,
+                  "end": 85,
+                  "text": "pegs of 5 distinct colors are placed into 3 slots to form secret codes",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.029421,
+                    "compute": 0.343438,
+                    "current_lookup": 0.021194,
+                    "create_artifact": 0.146589,
+                    "inspect_image": 0.060362,
+                    "calendar": 0.034856
+                  }
+                },
+                {
+                  "start": 87,
+                  "end": 127,
+                  "text": "How many possible secret codes are there",
+                  "facets": [
+                    "compute"
+                  ],
+                  "scores": {
+                    "explain": 0.266591,
+                    "compute": 0.840787,
+                    "current_lookup": 0.018879,
+                    "create_artifact": 0.052701,
+                    "inspect_image": 0.140429,
+                    "calendar": 0.012946
+                  }
+                }
+              ],
+              "truncated": false,
+              "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+              "source": "offline supervised action clauses v2 · int8",
+              "scope": "Observed task requirements. Serving eligibility is decided independently."
+            },
+            "elapsed_us": 20054.575
+          },
+          {
+            "name": "normalize",
+            "label": "Normalize request",
+            "status": "ok",
+            "details": {
+              "source": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. How many possible secret codes are there?",
+              "normalized": "in mindmaster pegs of 5 distinct colors are placed into 3 slots to form secret codes how many possible secret codes are there",
+              "clock_in_router_input": false
+            },
+            "elapsed_us": 14.35
+          },
+          {
+            "name": "route",
+            "label": "Recognize context and fields",
+            "status": "ok",
+            "details": {
+              "winners": {
+                "domain": "other",
+                "reference": "today",
+                "format": "iso"
+              },
+              "scores": {
+                "domain": {
+                  "calendar": 0.038454136218973554,
+                  "other": 0.9615458637810265
+                },
+                "format": {
+                  "iso": 0.5419928464937392,
+                  "weekday_iso": 0.4580071535062608
+                },
+                "reference": {
+                  "today": 0.25,
+                  "tomorrow": 0.25,
+                  "yesterday": 0.25,
+                  "explicit": 0.25
+                }
+              },
+              "margins": {
+                "domain": 0.9230917275620529,
+                "reference": 0.0,
+                "format": 0.08398569298747843
+              },
+              "work": {
+                "router": "linear_ngram",
+                "features": 41,
+                "score_additions": 14,
+                "softmax_exp": 8,
+                "neural_macs": 0
+              },
+              "score_kind": "classifier output; uncalibrated"
+            },
+            "elapsed_us": 53.223
+          },
+          {
+            "name": "abstain",
+            "label": "Gate abstained",
+            "status": "abstain",
+            "details": {
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 2.749
+          },
+          {
+            "name": "admission",
+            "label": "No supported procedure",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 247.411
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "error",
+            "details": {
+              "error": "The connected teacher is disabled during local qualification.",
+              "clock_policy": "general_text"
+            },
+            "elapsed_us": 2406.722
+          },
+          {
+            "name": "router_feedback",
+            "label": "Record unanswered teacher fallback",
+            "status": "unanswered",
+            "details": {
+              "id": "397a152bbce7d8d09c3463c3afc7503cb06a2e31df9a853f94a7cc58625540a1",
+              "work_id": "397a152bbce7d8d09c3463c3afc7503cb06a2e31df9a853f94a7cc58625540a1",
+              "decision": "unanswered"
+            },
+            "elapsed_us": 9606.745
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "500f2da61bc94f8e8f3af3103854f424",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. How many possible secret codes are there?",
+                  "route": "error"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 32562.365
+          }
+        ]
+      }
+    },
+    {
+      "name": "Extra restriction",
+      "group": "Boundary controls",
+      "expected": "defer",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "prompt": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there? One of the positions is already fixed.",
+        "calculation_inputs": [
+          null,
+          null
+        ],
+        "before_answer": "Inkling was disconnected.",
+        "after_answer": "Inkling was disconnected.",
+        "original_teacher_request": "4fb967089e0b4597aafa830351d472f0",
+        "underlying_rule": "599352b56f1d427c3d5e5997eed52699ea2b408c492082e1ecedc0fa4109f5e2",
+        "graph_events": [
+          {
+            "name": "task_facets",
+            "label": "Requested work",
+            "status": "observed",
+            "details": {
+              "facets": [
+                "compute"
+              ],
+              "scores": {
+                "explain": 0.266591,
+                "compute": 0.840787,
+                "current_lookup": 0.046481,
+                "create_artifact": 0.146589,
+                "inspect_image": 0.156014,
+                "calendar": 0.034856
+              },
+              "threshold": 0.55,
+              "abstained": false,
+              "evidence": {
+                "compute": [
+                  "how many",
+                  "many",
+                  "^how many"
+                ]
+              },
+              "spans": [
+                {
+                  "start": 0,
+                  "end": 13,
+                  "text": "In Mindmaster",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.087639,
+                    "compute": 0.160117,
+                    "current_lookup": 0.046481,
+                    "create_artifact": 0.115966,
+                    "inspect_image": 0.156014,
+                    "calendar": 0.032389
+                  }
+                },
+                {
+                  "start": 15,
+                  "end": 85,
+                  "text": "pegs of 5 distinct colors are placed into 3 slots to form secret codes",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.029421,
+                    "compute": 0.343438,
+                    "current_lookup": 0.021194,
+                    "create_artifact": 0.146589,
+                    "inspect_image": 0.060362,
+                    "calendar": 0.034856
+                  }
+                },
+                {
+                  "start": 87,
+                  "end": 111,
+                  "text": "Slots must all be filled",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.077566,
+                    "compute": 0.287775,
+                    "current_lookup": 0.042712,
+                    "create_artifact": 0.101721,
+                    "inspect_image": 0.132347,
+                    "calendar": 0.028647
+                  }
+                },
+                {
+                  "start": 117,
+                  "end": 150,
+                  "text": "colors may be used more than once",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.082463,
+                    "compute": 0.153904,
+                    "current_lookup": 0.045191,
+                    "create_artifact": 0.111035,
+                    "inspect_image": 0.14892,
+                    "calendar": 0.031605
+                  }
+                },
+                {
+                  "start": 152,
+                  "end": 192,
+                  "text": "How many possible secret codes are there",
+                  "facets": [
+                    "compute"
+                  ],
+                  "scores": {
+                    "explain": 0.266591,
+                    "compute": 0.840787,
+                    "current_lookup": 0.018879,
+                    "create_artifact": 0.052701,
+                    "inspect_image": 0.140429,
+                    "calendar": 0.012946
+                  }
+                },
+                {
+                  "start": 194,
+                  "end": 231,
+                  "text": "One of the positions is already fixed",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.061811,
+                    "compute": 0.132349,
+                    "current_lookup": 0.036031,
+                    "create_artifact": 0.079597,
+                    "inspect_image": 0.101347,
+                    "calendar": 0.026607
+                  }
+                }
+              ],
+              "truncated": false,
+              "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+              "source": "offline supervised action clauses v2 · int8",
+              "scope": "Observed task requirements. Serving eligibility is decided independently."
+            },
+            "elapsed_us": 711.901
+          },
+          {
+            "name": "normalize",
+            "label": "Normalize request",
+            "status": "ok",
+            "details": {
+              "source": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there? One of the positions is already fixed.",
+              "normalized": "in mindmaster pegs of 5 distinct colors are placed into 3 slots to form secret codes slots must all be filled and colors may be used more than once how many possible secret codes are there one of the positions is already fixed",
+              "clock_in_router_input": false
+            },
+            "elapsed_us": 20.02
+          },
+          {
+            "name": "route",
+            "label": "Recognize context and fields",
+            "status": "ok",
+            "details": {
+              "winners": {
+                "domain": "other",
+                "reference": "tomorrow",
+                "format": "weekday_iso"
+              },
+              "scores": {
+                "domain": {
+                  "calendar": 0.02230824718857818,
+                  "other": 0.9776917528114218
+                },
+                "format": {
+                  "iso": 0.2222538480138862,
+                  "weekday_iso": 0.7777461519861137
+                },
+                "reference": {
+                  "today": 0.12826970860446257,
+                  "tomorrow": 0.4338670477478794,
+                  "yesterday": 0.33828953647070253,
+                  "explicit": 0.09957370717695549
+                }
+              },
+              "margins": {
+                "domain": 0.9553835056228437,
+                "reference": 0.09557751127717684,
+                "format": 0.5554923039722275
+              },
+              "work": {
+                "router": "linear_ngram",
+                "features": 77,
+                "score_additions": 36,
+                "softmax_exp": 8,
+                "neural_macs": 0
+              },
+              "score_kind": "classifier output; uncalibrated"
+            },
+            "elapsed_us": 180.931
+          },
+          {
+            "name": "abstain",
+            "label": "Gate abstained",
+            "status": "abstain",
+            "details": {
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 13.873
+          },
+          {
+            "name": "admission",
+            "label": "No supported procedure",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 71.804
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "error",
+            "details": {
+              "error": "The connected teacher is disabled during local qualification.",
+              "clock_policy": "general_text"
+            },
+            "elapsed_us": 218.693
+          },
+          {
+            "name": "router_feedback",
+            "label": "Record unanswered teacher fallback",
+            "status": "unanswered",
+            "details": {
+              "id": "5972bd1d21fdb34fc21e9345f5da78afbb79eb7d81f89aeb75405b56be15c863",
+              "work_id": "5972bd1d21fdb34fc21e9345f5da78afbb79eb7d81f89aeb75405b56be15c863",
+              "decision": "unanswered"
+            },
+            "elapsed_us": 4993.736
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "34b58e4d2bdc47ec8fa9f7ccba84998c",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there? One of the positions is already fixed.",
+                  "route": "error"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 6367.225
+          }
+        ]
+      }
+    },
+    {
+      "name": "Unordered",
+      "group": "Boundary controls",
+      "expected": "defer",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "prompt": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there? Ignore the order when counting.",
+        "calculation_inputs": [
+          null,
+          null
+        ],
+        "before_answer": "Inkling was disconnected.",
+        "after_answer": "Inkling was disconnected.",
+        "original_teacher_request": "4fb967089e0b4597aafa830351d472f0",
+        "underlying_rule": "599352b56f1d427c3d5e5997eed52699ea2b408c492082e1ecedc0fa4109f5e2",
+        "graph_events": [
+          {
+            "name": "task_facets",
+            "label": "Requested work",
+            "status": "observed",
+            "details": {
+              "facets": [
+                "compute"
+              ],
+              "scores": {
+                "explain": 0.266591,
+                "compute": 0.840787,
+                "current_lookup": 0.046481,
+                "create_artifact": 0.146589,
+                "inspect_image": 0.156014,
+                "calendar": 0.038429
+              },
+              "threshold": 0.55,
+              "abstained": false,
+              "evidence": {
+                "compute": [
+                  "how many",
+                  "many",
+                  "^how many"
+                ]
+              },
+              "spans": [
+                {
+                  "start": 0,
+                  "end": 13,
+                  "text": "In Mindmaster",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.087639,
+                    "compute": 0.160117,
+                    "current_lookup": 0.046481,
+                    "create_artifact": 0.115966,
+                    "inspect_image": 0.156014,
+                    "calendar": 0.032389
+                  }
+                },
+                {
+                  "start": 15,
+                  "end": 85,
+                  "text": "pegs of 5 distinct colors are placed into 3 slots to form secret codes",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.029421,
+                    "compute": 0.343438,
+                    "current_lookup": 0.021194,
+                    "create_artifact": 0.146589,
+                    "inspect_image": 0.060362,
+                    "calendar": 0.034856
+                  }
+                },
+                {
+                  "start": 87,
+                  "end": 111,
+                  "text": "Slots must all be filled",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.077566,
+                    "compute": 0.287775,
+                    "current_lookup": 0.042712,
+                    "create_artifact": 0.101721,
+                    "inspect_image": 0.132347,
+                    "calendar": 0.028647
+                  }
+                },
+                {
+                  "start": 117,
+                  "end": 150,
+                  "text": "colors may be used more than once",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.082463,
+                    "compute": 0.153904,
+                    "current_lookup": 0.045191,
+                    "create_artifact": 0.111035,
+                    "inspect_image": 0.14892,
+                    "calendar": 0.031605
+                  }
+                },
+                {
+                  "start": 152,
+                  "end": 192,
+                  "text": "How many possible secret codes are there",
+                  "facets": [
+                    "compute"
+                  ],
+                  "scores": {
+                    "explain": 0.266591,
+                    "compute": 0.840787,
+                    "current_lookup": 0.018879,
+                    "create_artifact": 0.052701,
+                    "inspect_image": 0.140429,
+                    "calendar": 0.012946
+                  }
+                },
+                {
+                  "start": 194,
+                  "end": 224,
+                  "text": "Ignore the order when counting",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.075994,
+                    "compute": 0.197951,
+                    "current_lookup": 0.043319,
+                    "create_artifact": 0.107457,
+                    "inspect_image": 0.137148,
+                    "calendar": 0.038429
+                  }
+                }
+              ],
+              "truncated": false,
+              "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+              "source": "offline supervised action clauses v2 · int8",
+              "scope": "Observed task requirements. Serving eligibility is decided independently."
+            },
+            "elapsed_us": 692.815
+          },
+          {
+            "name": "normalize",
+            "label": "Normalize request",
+            "status": "ok",
+            "details": {
+              "source": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there? Ignore the order when counting.",
+              "normalized": "in mindmaster pegs of 5 distinct colors are placed into 3 slots to form secret codes slots must all be filled and colors may be used more than once how many possible secret codes are there ignore the order when counting",
+              "clock_in_router_input": false
+            },
+            "elapsed_us": 19.177
+          },
+          {
+            "name": "route",
+            "label": "Recognize context and fields",
+            "status": "ok",
+            "details": {
+              "winners": {
+                "domain": "other",
+                "reference": "tomorrow",
+                "format": "weekday_iso"
+              },
+              "scores": {
+                "domain": {
+                  "calendar": 0.017434157502487932,
+                  "other": 0.982565842497512
+                },
+                "format": {
+                  "iso": 0.2747800557182806,
+                  "weekday_iso": 0.7252199442817193
+                },
+                "reference": {
+                  "today": 0.22234086529430527,
+                  "tomorrow": 0.3338900120684753,
+                  "yesterday": 0.3122229867205204,
+                  "explicit": 0.13154613591669906
+                }
+              },
+              "margins": {
+                "domain": 0.9651316849950241,
+                "reference": 0.021667025347954894,
+                "format": 0.4504398885634387
+              },
+              "work": {
+                "router": "linear_ngram",
+                "features": 74,
+                "score_additions": 26,
+                "softmax_exp": 8,
+                "neural_macs": 0
+              },
+              "score_kind": "classifier output; uncalibrated"
+            },
+            "elapsed_us": 53.121
+          },
+          {
+            "name": "abstain",
+            "label": "Gate abstained",
+            "status": "abstain",
+            "details": {
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 1.799
+          },
+          {
+            "name": "admission",
+            "label": "No supported procedure",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 61.551
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "error",
+            "details": {
+              "error": "The connected teacher is disabled during local qualification.",
+              "clock_policy": "general_text"
+            },
+            "elapsed_us": 202.79
+          },
+          {
+            "name": "router_feedback",
+            "label": "Record unanswered teacher fallback",
+            "status": "unanswered",
+            "details": {
+              "id": "d400f518511087519da7d11e3adc32c0ad21382a264827d56eb989c8007ff5f3",
+              "work_id": "d400f518511087519da7d11e3adc32c0ad21382a264827d56eb989c8007ff5f3",
+              "decision": "unanswered"
+            },
+            "elapsed_us": 4391.909
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "cbf0ca2cbabb4a20b3b29ec017670c9c",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there? Ignore the order when counting.",
+                  "route": "error"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 5558.693
+          }
+        ]
+      }
+    },
+    {
+      "name": "Without replacement",
+      "group": "Boundary controls",
+      "expected": "defer",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "prompt": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there? Each alternative is available only once.",
+        "calculation_inputs": [
+          null,
+          null
+        ],
+        "before_answer": "Inkling was disconnected.",
+        "after_answer": "Inkling was disconnected.",
+        "original_teacher_request": "4fb967089e0b4597aafa830351d472f0",
+        "underlying_rule": "599352b56f1d427c3d5e5997eed52699ea2b408c492082e1ecedc0fa4109f5e2",
+        "graph_events": [
+          {
+            "name": "task_facets",
+            "label": "Requested work",
+            "status": "observed",
+            "details": {
+              "facets": [
+                "compute"
+              ],
+              "scores": {
+                "explain": 0.266591,
+                "compute": 0.840787,
+                "current_lookup": 0.046481,
+                "create_artifact": 0.146589,
+                "inspect_image": 0.156014,
+                "calendar": 0.034856
+              },
+              "threshold": 0.55,
+              "abstained": false,
+              "evidence": {
+                "compute": [
+                  "how many",
+                  "many",
+                  "^how many"
+                ]
+              },
+              "spans": [
+                {
+                  "start": 0,
+                  "end": 13,
+                  "text": "In Mindmaster",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.087639,
+                    "compute": 0.160117,
+                    "current_lookup": 0.046481,
+                    "create_artifact": 0.115966,
+                    "inspect_image": 0.156014,
+                    "calendar": 0.032389
+                  }
+                },
+                {
+                  "start": 15,
+                  "end": 85,
+                  "text": "pegs of 5 distinct colors are placed into 3 slots to form secret codes",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.029421,
+                    "compute": 0.343438,
+                    "current_lookup": 0.021194,
+                    "create_artifact": 0.146589,
+                    "inspect_image": 0.060362,
+                    "calendar": 0.034856
+                  }
+                },
+                {
+                  "start": 87,
+                  "end": 111,
+                  "text": "Slots must all be filled",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.077566,
+                    "compute": 0.287775,
+                    "current_lookup": 0.042712,
+                    "create_artifact": 0.101721,
+                    "inspect_image": 0.132347,
+                    "calendar": 0.028647
+                  }
+                },
+                {
+                  "start": 117,
+                  "end": 150,
+                  "text": "colors may be used more than once",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.082463,
+                    "compute": 0.153904,
+                    "current_lookup": 0.045191,
+                    "create_artifact": 0.111035,
+                    "inspect_image": 0.14892,
+                    "calendar": 0.031605
+                  }
+                },
+                {
+                  "start": 152,
+                  "end": 192,
+                  "text": "How many possible secret codes are there",
+                  "facets": [
+                    "compute"
+                  ],
+                  "scores": {
+                    "explain": 0.266591,
+                    "compute": 0.840787,
+                    "current_lookup": 0.018879,
+                    "create_artifact": 0.052701,
+                    "inspect_image": 0.140429,
+                    "calendar": 0.012946
+                  }
+                },
+                {
+                  "start": 194,
+                  "end": 233,
+                  "text": "Each alternative is available only once",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.087639,
+                    "compute": 0.160117,
+                    "current_lookup": 0.046481,
+                    "create_artifact": 0.115966,
+                    "inspect_image": 0.156014,
+                    "calendar": 0.032389
+                  }
+                }
+              ],
+              "truncated": false,
+              "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+              "source": "offline supervised action clauses v2 · int8",
+              "scope": "Observed task requirements. Serving eligibility is decided independently."
+            },
+            "elapsed_us": 775.143
+          },
+          {
+            "name": "normalize",
+            "label": "Normalize request",
+            "status": "ok",
+            "details": {
+              "source": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there? Each alternative is available only once.",
+              "normalized": "in mindmaster pegs of 5 distinct colors are placed into 3 slots to form secret codes slots must all be filled and colors may be used more than once how many possible secret codes are there each alternative is available only once",
+              "clock_in_router_input": false
+            },
+            "elapsed_us": 18.3
+          },
+          {
+            "name": "route",
+            "label": "Recognize context and fields",
+            "status": "ok",
+            "details": {
+              "winners": {
+                "domain": "other",
+                "reference": "today",
+                "format": "weekday_iso"
+              },
+              "scores": {
+                "domain": {
+                  "calendar": 0.034459810321314614,
+                  "other": 0.9655401896786854
+                },
+                "format": {
+                  "iso": 0.17450756586964739,
+                  "weekday_iso": 0.8254924341303527
+                },
+                "reference": {
+                  "today": 0.25,
+                  "tomorrow": 0.25,
+                  "yesterday": 0.25,
+                  "explicit": 0.25
+                }
+              },
+              "margins": {
+                "domain": 0.9310803793573708,
+                "reference": 0.0,
+                "format": 0.6509848682607053
+              },
+              "work": {
+                "router": "linear_ngram",
+                "features": 75,
+                "score_additions": 20,
+                "softmax_exp": 8,
+                "neural_macs": 0
+              },
+              "score_kind": "classifier output; uncalibrated"
+            },
+            "elapsed_us": 57.731
+          },
+          {
+            "name": "abstain",
+            "label": "Gate abstained",
+            "status": "abstain",
+            "details": {
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 1.745
+          },
+          {
+            "name": "admission",
+            "label": "No supported procedure",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 60.698
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "error",
+            "details": {
+              "error": "The connected teacher is disabled during local qualification.",
+              "clock_policy": "general_text"
+            },
+            "elapsed_us": 192.028
+          },
+          {
+            "name": "router_feedback",
+            "label": "Record unanswered teacher fallback",
+            "status": "unanswered",
+            "details": {
+              "id": "f887f2077b76de73341c8541f7dd723550b3bd226ee6c050bdaaf688f20b8c47",
+              "work_id": "f887f2077b76de73341c8541f7dd723550b3bd226ee6c050bdaaf688f20b8c47",
+              "decision": "unanswered"
+            },
+            "elapsed_us": 4434.077
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "061caa055b82407facbf40f6e5f3f310",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there? Each alternative is available only once.",
+                  "route": "error"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 5663.799
+          }
+        ]
+      }
+    },
+    {
+      "name": "Changed question",
+      "group": "Boundary controls",
+      "expected": "defer",
+      "predicted": "Offline deferral",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "prompt": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. Which outcome has the highest probability?",
+        "calculation_inputs": [
+          null,
+          null
+        ],
+        "before_answer": "Inkling was disconnected.",
+        "after_answer": "Inkling was disconnected.",
+        "original_teacher_request": "4fb967089e0b4597aafa830351d472f0",
+        "underlying_rule": "599352b56f1d427c3d5e5997eed52699ea2b408c492082e1ecedc0fa4109f5e2",
+        "graph_events": [
+          {
+            "name": "task_facets",
+            "label": "Requested work",
+            "status": "observed",
+            "details": {
+              "facets": [],
+              "scores": {
+                "explain": 0.087639,
+                "compute": 0.343438,
+                "current_lookup": 0.084195,
+                "create_artifact": 0.146589,
+                "inspect_image": 0.17298,
+                "calendar": 0.092558
+              },
+              "threshold": 0.55,
+              "abstained": true,
+              "evidence": {},
+              "spans": [
+                {
+                  "start": 0,
+                  "end": 13,
+                  "text": "In Mindmaster",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.087639,
+                    "compute": 0.160117,
+                    "current_lookup": 0.046481,
+                    "create_artifact": 0.115966,
+                    "inspect_image": 0.156014,
+                    "calendar": 0.032389
+                  }
+                },
+                {
+                  "start": 15,
+                  "end": 85,
+                  "text": "pegs of 5 distinct colors are placed into 3 slots to form secret codes",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.029421,
+                    "compute": 0.343438,
+                    "current_lookup": 0.021194,
+                    "create_artifact": 0.146589,
+                    "inspect_image": 0.060362,
+                    "calendar": 0.034856
+                  }
+                },
+                {
+                  "start": 87,
+                  "end": 111,
+                  "text": "Slots must all be filled",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.077566,
+                    "compute": 0.287775,
+                    "current_lookup": 0.042712,
+                    "create_artifact": 0.101721,
+                    "inspect_image": 0.132347,
+                    "calendar": 0.028647
+                  }
+                },
+                {
+                  "start": 117,
+                  "end": 150,
+                  "text": "colors may be used more than once",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.082463,
+                    "compute": 0.153904,
+                    "current_lookup": 0.045191,
+                    "create_artifact": 0.111035,
+                    "inspect_image": 0.14892,
+                    "calendar": 0.031605
+                  }
+                },
+                {
+                  "start": 152,
+                  "end": 193,
+                  "text": "Which outcome has the highest probability",
+                  "facets": [],
+                  "scores": {
+                    "explain": 0.042326,
+                    "compute": 0.063556,
+                    "current_lookup": 0.084195,
+                    "create_artifact": 0.050307,
+                    "inspect_image": 0.17298,
+                    "calendar": 0.092558
+                  }
+                }
+              ],
+              "truncated": false,
+              "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+              "source": "offline supervised action clauses v2 · int8",
+              "scope": "Observed task requirements. Serving eligibility is decided independently."
+            },
+            "elapsed_us": 588.103
+          },
+          {
+            "name": "normalize",
+            "label": "Normalize request",
+            "status": "ok",
+            "details": {
+              "source": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. Which outcome has the highest probability?",
+              "normalized": "in mindmaster pegs of 5 distinct colors are placed into 3 slots to form secret codes slots must all be filled and colors may be used more than once which outcome has the highest probability",
+              "clock_in_router_input": false
+            },
+            "elapsed_us": 16.549
+          },
+          {
+            "name": "route",
+            "label": "Recognize context and fields",
+            "status": "ok",
+            "details": {
+              "winners": {
+                "domain": "other",
+                "reference": "tomorrow",
+                "format": "weekday_iso"
+              },
+              "scores": {
+                "domain": {
+                  "calendar": 0.02431439136344184,
+                  "other": 0.9756856086365581
+                },
+                "format": {
+                  "iso": 0.2747800557182806,
+                  "weekday_iso": 0.7252199442817193
+                },
+                "reference": {
+                  "today": 0.22234086529430527,
+                  "tomorrow": 0.3338900120684753,
+                  "yesterday": 0.3122229867205204,
+                  "explicit": 0.13154613591669906
+                }
+              },
+              "margins": {
+                "domain": 0.9513712172731162,
+                "reference": 0.021667025347954894,
+                "format": 0.4504398885634387
+              },
+              "work": {
+                "router": "linear_ngram",
+                "features": 66,
+                "score_additions": 26,
+                "softmax_exp": 8,
+                "neural_macs": 0
+              },
+              "score_kind": "classifier output; uncalibrated"
+            },
+            "elapsed_us": 52.327
+          },
+          {
+            "name": "abstain",
+            "label": "Gate abstained",
+            "status": "abstain",
+            "details": {
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 1.573
+          },
+          {
+            "name": "admission",
+            "label": "No supported procedure",
+            "status": "miss",
+            "details": {
+              "decision": "unrecognized",
+              "reason": "Insufficient reference score or margin"
+            },
+            "elapsed_us": 205.743
+          },
+          {
+            "name": "native",
+            "label": "Inkling inference",
+            "status": "error",
+            "details": {
+              "error": "The connected teacher is disabled during local qualification.",
+              "clock_policy": "general_text"
+            },
+            "elapsed_us": 273.483
+          },
+          {
+            "name": "router_feedback",
+            "label": "Record unanswered teacher fallback",
+            "status": "unanswered",
+            "details": {
+              "id": "b5812ef61b0ca63c0ca91ff36f05af32d1a4071203d31cc6c64d6e8c4d71429a",
+              "work_id": "b5812ef61b0ca63c0ca91ff36f05af32d1a4071203d31cc6c64d6e8c4d71429a",
+              "decision": "unanswered"
+            },
+            "elapsed_us": 4269.322
+          },
+          {
+            "name": "conversation",
+            "label": "Resolve conversation context",
+            "status": "ok",
+            "details": {
+              "id": "073d108c9d5c4d6688981bc52d073271",
+              "turn": 1,
+              "before": {},
+              "after": {},
+              "committed": false,
+              "steps": [
+                {
+                  "kind": "ordinary",
+                  "question": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. Which outcome has the highest probability?",
+                  "route": "error"
+                }
+              ],
+              "clarification": null,
+              "prior_turns_sent_to_teacher": [],
+              "explanation_subject": null
+            },
+            "elapsed_us": 5517.349
+          }
+        ]
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "first changed clause",
+      "name": "First changed clause",
+      "prompt": "In Mindmaster, pegs of 4 distinct colors are placed into 3 slots to form secret codes. Colors can be repeated, and no slot can be left empty. How many possible secret codes are there?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 60.22809000569396,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Correct count",
+        "elapsed_ms": 18.399758002487943,
+        "positions": 0,
+        "answer": "64",
+        "reason": null
+      }
+    },
+    {
+      "id": "second changed clause",
+      "name": "Second changed clause",
+      "prompt": "In the game of Mindmaster, secret codes are formed by placing pegs of 3 different colors into 3 slots. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 7.326063991058618,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Correct count",
+        "elapsed_ms": 0.5786649999208748,
+        "positions": 0,
+        "answer": "27",
+        "reason": null
+      }
+    },
+    {
+      "id": "both changed at once",
+      "name": "Both changed at once",
+      "prompt": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 7.808377995388582,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Correct count",
+        "elapsed_ms": 0.45664800563827157,
+        "positions": 0,
+        "answer": "125",
+        "reason": null
+      }
+    },
+    {
+      "id": "both with exchanged dimensions",
+      "name": "Both with exchanged dimensions",
+      "prompt": "In Mindmaster, pegs of 3 distinct colors are placed into 5 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.905833026394248,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Correct count",
+        "elapsed_ms": 0.3976290172431618,
+        "positions": 0,
+        "answer": "243",
+        "reason": null
+      }
+    },
+    {
+      "id": "guard removed",
+      "name": "Guard removed",
+      "prompt": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. How many possible secret codes are there?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 6.3828619895502925,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 32.577428995864466,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "extra restriction",
+      "name": "Extra restriction",
+      "prompt": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there? One of the positions is already fixed.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 5.646660982165486,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 6.392929004505277,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "unordered",
+      "name": "Unordered",
+      "prompt": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there? Ignore the order when counting.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 6.313126999884844,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 5.582218000199646,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "without replacement",
+      "name": "Without replacement",
+      "prompt": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there? Each alternative is available only once.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 6.473815010394901,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 5.685283977072686,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "changed question",
+      "name": "Changed question",
+      "prompt": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. Which outcome has the highest probability?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 6.070200994145125,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Correct deferral",
+        "elapsed_ms": 5.537513992749155,
+        "positions": 0,
+        "answer": "Inkling was disconnected.",
+        "reason": "Insufficient reference score or margin"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "label": "One rewritten clause",
+      "value": "2/2",
+      "scope": "Replace each teacher-qualified clause alone."
+    },
+    {
+      "label": "Two rewritten clauses together",
+      "value": "2/2",
+      "scope": "Apply both independently qualified changes, including a second question with the operands exchanged."
+    },
+    {
+      "label": "Outside the qualified composition",
+      "value": "5/5 deferred",
+      "scope": "Rules for occupancy, order, reuse and requested output must still hold."
+    },
+    {
+      "label": "Original Inkling fallback",
+      "value": "10.263 s",
+      "scope": "The initial public teaching example. This time is for the original source question, not the later wording or numerical variants."
+    },
+    {
+      "label": "Clause representation",
+      "value": "173 B",
+      "scope": "The worker's encoded clause-family program. Separate from the numerical graph and teacher evidence."
+    },
+    {
+      "label": "Background review",
+      "value": "27.21 s",
+      "scope": "Time from review enqueue to durable decision, including scheduling."
+    }
+  ],
+  "method": [
+    {
+      "label": "Timing boundary",
+      "value": "The paired table times full routing and local execution or disconnected deferral. Initial requests in each arm also incur lazy initialization."
+    },
+    {
+      "label": "Correctness",
+      "value": "Local numerical answers must match independent arithmetic; the negative requests must defer. Neither arm contacted Inkling."
+    }
+  ],
+  "sources": [
+    "protocol.md",
+    "worker.json",
+    "worker-panel.json",
+    "worker-offline-before.json",
+    "worker-offline.json",
+    "worker-ram.json",
+    "make_worker_panel.py",
+    "worker-offline-post-veto.json"
+  ]
+}

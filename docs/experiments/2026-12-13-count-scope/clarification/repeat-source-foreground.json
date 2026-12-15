@@ -1,0 +1,3528 @@
+{
+  "run": {
+    "id": "bd35fc68c977452291e96db0be251b03",
+    "created_at": "2026-12-13T21:30:53.671+09:00",
+    "prompt": "A code has 3 ordered slots and 5 symbols. Every slot is filled. The rules say each symbol may be reused freely, and also that a symbol cannot be reused. How many codes are possible?",
+    "instant": "2026-12-13T12:30:53.671475+00:00",
+    "clock_source": "live",
+    "default_zone": "Asia/Tokyo",
+    "variant": "teacher_first",
+    "artifact_sha256": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+    "graph": {
+      "primitives": {
+        "explicit_date": {
+          "input_type": "frame",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 32,
+          "example_id": "demo-049"
+        },
+        "iso": {
+          "input_type": "date",
+          "output_type": "text",
+          "provenance": "supplied calendar primitive",
+          "training_count": 64,
+          "example_id": "demo-001"
+        },
+        "local_date": {
+          "input_type": "frame",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 54,
+          "example_id": "demo-001"
+        },
+        "shift_days": {
+          "input_type": "date",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 32,
+          "example_id": "demo-017"
+        },
+        "weekday_iso": {
+          "input_type": "date",
+          "output_type": "text",
+          "provenance": "supplied calendar primitive",
+          "training_count": 22,
+          "example_id": "demo-065"
+        }
+      },
+      "training_programs": [
+        [
+          "explicit_date",
+          "iso"
+        ],
+        [
+          "explicit_date",
+          "weekday_iso"
+        ],
+        [
+          "local_date",
+          "iso"
+        ],
+        [
+          "local_date",
+          "shift_days",
+          "iso"
+        ],
+        [
+          "local_date",
+          "weekday_iso"
+        ]
+      ],
+      "training_junctions": [
+        [
+          "explicit_date",
+          "iso"
+        ],
+        [
+          "explicit_date",
+          "weekday_iso"
+        ],
+        [
+          "local_date",
+          "iso"
+        ],
+        [
+          "local_date",
+          "shift_days"
+        ],
+        [
+          "local_date",
+          "weekday_iso"
+        ],
+        [
+          "shift_days",
+          "iso"
+        ]
+      ]
+    },
+    "training_junctions": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ],
+      [
+        "shift_days",
+        "iso"
+      ]
+    ],
+    "new_junctions": [],
+    "route": "inkling",
+    "accepted": false,
+    "answer": "The rules are ambiguous/contradictory.\n\n- If symbols may be reused freely: \\(5^3 = 125\\) codes.\n- If a symbol cannot be reused: \\(5 \\times 4 \\times 3 = 60\\) codes.\n\nIf both are imposed together, the binding restriction is “no reuse,” so the answer is **60**. If you meant the two rules as mutually exclusive alternatives, there is no single number.",
+    "reason": "Insufficient reference score or margin",
+    "bindings": {},
+    "router_work": {
+      "router": "linear_ngram",
+      "features": 63,
+      "score_additions": 22,
+      "softmax_exp": 8,
+      "neural_macs": 0
+    },
+    "program": [],
+    "candidate_program": [],
+    "prompt_rows": 95,
+    "decode_rows": 696,
+    "stages": [
+      {
+        "name": "task_facets",
+        "label": "Requested work",
+        "status": "observed",
+        "details": {
+          "facets": [
+            "compute"
+          ],
+          "scores": {
+            "explain": 0.302685,
+            "compute": 0.799379,
+            "current_lookup": 0.046481,
+            "create_artifact": 0.148128,
+            "inspect_image": 0.178951,
+            "calendar": 0.038429
+          },
+          "threshold": 0.55,
+          "abstained": false,
+          "evidence": {
+            "compute": [
+              "how many",
+              "many",
+              "^how many"
+            ]
+          },
+          "spans": [
+            {
+              "start": 0,
+              "end": 26,
+              "text": "A code has 3 ordered slots",
+              "facets": [],
+              "scores": {
+                "explain": 0.034194,
+                "compute": 0.38972,
+                "current_lookup": 0.023787,
+                "create_artifact": 0.076079,
+                "inspect_image": 0.052345,
+                "calendar": 0.038429
+              }
+            },
+            {
+              "start": 31,
+              "end": 40,
+              "text": "5 symbols",
+              "facets": [],
+              "scores": {
+                "explain": 0.032759,
+                "compute": 0.398126,
+                "current_lookup": 0.023111,
+                "create_artifact": 0.064863,
+                "inspect_image": 0.066899,
+                "calendar": 0.037504
+              }
+            },
+            {
+              "start": 42,
+              "end": 62,
+              "text": "Every slot is filled",
+              "facets": [],
+              "scores": {
+                "explain": 0.087639,
+                "compute": 0.160117,
+                "current_lookup": 0.046481,
+                "create_artifact": 0.115966,
+                "inspect_image": 0.156014,
+                "calendar": 0.032389
+              }
+            },
+            {
+              "start": 64,
+              "end": 110,
+              "text": "The rules say each symbol may be reused freely",
+              "facets": [],
+              "scores": {
+                "explain": 0.074451,
+                "compute": 0.137833,
+                "current_lookup": 0.042113,
+                "create_artifact": 0.142049,
+                "inspect_image": 0.171025,
+                "calendar": 0.030091
+              }
+            },
+            {
+              "start": 121,
+              "end": 151,
+              "text": "that a symbol cannot be reused",
+              "facets": [],
+              "scores": {
+                "explain": 0.079168,
+                "compute": 0.143508,
+                "current_lookup": 0.043319,
+                "create_artifact": 0.148128,
+                "inspect_image": 0.178951,
+                "calendar": 0.030839
+              }
+            },
+            {
+              "start": 153,
+              "end": 180,
+              "text": "How many codes are possible",
+              "facets": [
+                "compute"
+              ],
+              "scores": {
+                "explain": 0.302685,
+                "compute": 0.799379,
+                "current_lookup": 0.019434,
+                "create_artifact": 0.055202,
+                "inspect_image": 0.156014,
+                "calendar": 0.013273
+              }
+            }
+          ],
+          "truncated": false,
+          "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+          "source": "offline supervised action clauses v2 · int8",
+          "scope": "Observed task requirements. Serving eligibility is decided independently."
+        },
+        "elapsed_us": 3654.433
+      },
+      {
+        "name": "normalize",
+        "label": "Normalize request",
+        "status": "ok",
+        "details": {
+          "source": "A code has 3 ordered slots and 5 symbols. Every slot is filled. The rules say each symbol may be reused freely, and also that a symbol cannot be reused. How many codes are possible?",
+          "normalized": "a code has 3 ordered slots and 5 symbols every slot is filled the rules say each symbol may be reused freely and also that a symbol cannot be reused how many codes are possible",
+          "clock_in_router_input": false
+        },
+        "elapsed_us": 21.402
+      },
+      {
+        "name": "route",
+        "label": "Recognize context and fields",
+        "status": "ok",
+        "details": {
+          "winners": {
+            "domain": "other",
+            "reference": "tomorrow",
+            "format": "weekday_iso"
+          },
+          "scores": {
+            "domain": {
+              "calendar": 0.05315234423725132,
+              "other": 0.9468476557627487
+            },
+            "format": {
+              "iso": 0.4553016472413007,
+              "weekday_iso": 0.5446983527586993
+            },
+            "reference": {
+              "today": 0.22234086529430527,
+              "tomorrow": 0.3338900120684753,
+              "yesterday": 0.3122229867205204,
+              "explicit": 0.13154613591669906
+            }
+          },
+          "margins": {
+            "domain": 0.8936953115254973,
+            "reference": 0.021667025347954894,
+            "format": 0.08939670551739859
+          },
+          "work": {
+            "router": "linear_ngram",
+            "features": 63,
+            "score_additions": 22,
+            "softmax_exp": 8,
+            "neural_macs": 0
+          },
+          "score_kind": "classifier output; uncalibrated"
+        },
+        "elapsed_us": 750.293
+      },
+      {
+        "name": "abstain",
+        "label": "Gate abstained",
+        "status": "abstain",
+        "details": {
+          "reason": "Insufficient reference score or margin"
+        },
+        "elapsed_us": 3.058
+      },
+      {
+        "name": "admission",
+        "label": "No supported procedure",
+        "status": "miss",
+        "details": {
+          "decision": "unrecognized",
+          "reason": "Insufficient reference score or margin"
+        },
+        "elapsed_us": 41.937
+      },
+      {
+        "name": "native",
+        "label": "Inkling inference",
+        "status": "executed",
+        "details": {
+          "request_id": "2c6a2464bf454183a768d59d2dda10c3",
+          "prompt_rows": 95,
+          "decode_rows": 696,
+          "stop": "eos",
+          "llama_cpp_timings": {
+            "cache_n": 0,
+            "prompt_n": 95,
+            "prompt_ms": 388.71,
+            "prompt_per_token_ms": 4.091684210526315,
+            "prompt_per_second": 244.3981374289316,
+            "predicted_n": 697,
+            "predicted_ms": 10963.507,
+            "predicted_per_token_ms": 15.752165229885057,
+            "predicted_per_second": 63.48333612593124
+          },
+          "output": "The rules are ambiguous/contradictory.\n\n- If symbols may be reused freely: \\(5^3 = 125\\) codes.\n- If a symbol cannot be reused: \\(5 \\times 4 \\times 3 = 60\\) codes.\n\nIf both are imposed together, the binding restriction is “no reuse,” so the answer is **60**. If you meant the two rules as mutually exclusive alternatives, there is no single number.",
+          "clock_policy": "general_text",
+          "max_tokens": 3993
+        },
+        "elapsed_us": 23950554.618
+      },
+      {
+        "name": "router_feedback",
+        "label": "Offer ordinary fallback to the offline router trainer",
+        "status": "queued",
+        "details": {
+          "decision": "queued",
+          "id": "a82bc705311f87433e6fe3a2f122b7c409b836b6c6c3f7efb88ed594132ec73d",
+          "work_id": "a82bc705311f87433e6fe3a2f122b7c409b836b6c6c3f7efb88ed594132ec73d"
+        },
+        "elapsed_us": 5597.154
+      },
+      {
+        "name": "conversation",
+        "label": "Resolve conversation context",
+        "status": "ok",
+        "details": {
+          "id": "b76ad92f45b94d18969e200a07db3b1b",
+          "turn": 1,
+          "before": {},
+          "after": {},
+          "committed": false,
+          "steps": [
+            {
+              "kind": "ordinary",
+              "question": "A code has 3 ordered slots and 5 symbols. Every slot is filled. The rules say each symbol may be reused freely, and also that a symbol cannot be reused. How many codes are possible?",
+              "route": "inkling"
+            }
+          ],
+          "clarification": null,
+          "prior_turns_sent_to_teacher": [],
+          "explanation_subject": null
+        },
+        "elapsed_us": 23961048.278
+      }
+    ],
+    "foreground_teacher_calls": [
+      {
+        "request_id": "2c6a2464bf454183a768d59d2dda10c3",
+        "engine_timings": {
+          "cache_n": 0,
+          "prompt_n": 95,
+          "prompt_ms": 388.71,
+          "prompt_per_token_ms": 4.091684210526315,
+          "prompt_per_second": 244.3981374289316,
+          "predicted_n": 697,
+          "predicted_ms": 10963.507,
+          "predicted_per_token_ms": 15.752165229885057,
+          "predicted_per_second": 63.48333612593124
+        },
+        "teacher_provider": "Inkling 2 Mini"
+      }
+    ],
+    "task_facets": {
+      "facets": [
+        "compute"
+      ],
+      "scores": {
+        "explain": 0.302685,
+        "compute": 0.799379,
+        "current_lookup": 0.046481,
+        "create_artifact": 0.148128,
+        "inspect_image": 0.178951,
+        "calendar": 0.038429
+      },
+      "threshold": 0.55,
+      "abstained": false,
+      "evidence": {
+        "compute": [
+          "how many",
+          "many",
+          "^how many"
+        ]
+      },
+      "spans": [
+        {
+          "start": 0,
+          "end": 26,
+          "text": "A code has 3 ordered slots",
+          "facets": [],
+          "scores": {
+            "explain": 0.034194,
+            "compute": 0.38972,
+            "current_lookup": 0.023787,
+            "create_artifact": 0.076079,
+            "inspect_image": 0.052345,
+            "calendar": 0.038429
+          }
+        },
+        {
+          "start": 31,
+          "end": 40,
+          "text": "5 symbols",
+          "facets": [],
+          "scores": {
+            "explain": 0.032759,
+            "compute": 0.398126,
+            "current_lookup": 0.023111,
+            "create_artifact": 0.064863,
+            "inspect_image": 0.066899,
+            "calendar": 0.037504
+          }
+        },
+        {
+          "start": 42,
+          "end": 62,
+          "text": "Every slot is filled",
+          "facets": [],
+          "scores": {
+            "explain": 0.087639,
+            "compute": 0.160117,
+            "current_lookup": 0.046481,
+            "create_artifact": 0.115966,
+            "inspect_image": 0.156014,
+            "calendar": 0.032389
+          }
+        },
+        {
+          "start": 64,
+          "end": 110,
+          "text": "The rules say each symbol may be reused freely",
+          "facets": [],
+          "scores": {
+            "explain": 0.074451,
+            "compute": 0.137833,
+            "current_lookup": 0.042113,
+            "create_artifact": 0.142049,
+            "inspect_image": 0.171025,
+            "calendar": 0.030091
+          }
+        },
+        {
+          "start": 121,
+          "end": 151,
+          "text": "that a symbol cannot be reused",
+          "facets": [],
+          "scores": {
+            "explain": 0.079168,
+            "compute": 0.143508,
+            "current_lookup": 0.043319,
+            "create_artifact": 0.148128,
+            "inspect_image": 0.178951,
+            "calendar": 0.030839
+          }
+        },
+        {
+          "start": 153,
+          "end": 180,
+          "text": "How many codes are possible",
+          "facets": [
+            "compute"
+          ],
+          "scores": {
+            "explain": 0.302685,
+            "compute": 0.799379,
+            "current_lookup": 0.019434,
+            "create_artifact": 0.055202,
+            "inspect_image": 0.156014,
+            "calendar": 0.013273
+          }
+        }
+      ],
+      "truncated": false,
+      "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+      "source": "offline supervised action clauses v2 · int8",
+      "scope": "Observed task requirements. Serving eligibility is decided independently."
+    },
+    "admission": {
+      "decision": "unrecognized",
+      "reason": "Insufficient reference score or margin"
+    },
+    "teacher_provider": "Inkling 2 Mini",
+    "ordinary_wall_ms": 23950.52725,
+    "native": {
+      "id": "2c6a2464bf454183a768d59d2dda10c3",
+      "created_at": "2026-12-13T21:30:53.678+09:00",
+      "namespace": "moc-control",
+      "mode": "control",
+      "prompt": "A code has 3 ordered slots and 5 symbols. Every slot is filled. The rules say each symbol may be reused freely, and also that a symbol cannot be reused. How many codes are possible?",
+      "rendered_prompt": "<|message_system|><|content_text|>Answer the user's request directly. This is a text conversation without a connected live-data tool or an image attachment. If necessary inputs are missing, identify them.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>A code has 3 ordered slots and 5 symbols. Every slot is filled. The rules say each symbol may be reused freely, and also that a symbol cannot be reused. How many codes are possible?<|end_message|>",
+      "answer": "The rules are ambiguous/contradictory.\n\n- If symbols may be reused freely: \\(5^3 = 125\\) codes.\n- If a symbol cannot be reused: \\(5 \\times 4 \\times 3 = 60\\) codes.\n\nIf both are imposed together, the binding restriction is “no reuse,” so the answer is **60**. If you meant the two rules as mutually exclusive alternatives, there is no single number.",
+      "finish_reason": "eos",
+      "route": "inkling",
+      "elapsed_ms": 23943.697012,
+      "tokens": [
+        {
+          "token_id": 200001,
+          "position": 95
+        },
+        {
+          "token_id": 200008,
+          "position": 96
+        },
+        {
+          "token_id": 371,
+          "position": 97
+        },
+        {
+          "token_id": 150409,
+          "position": 98
+        },
+        {
+          "token_id": 171960,
+          "position": 99
+        },
+        {
+          "token_id": 25,
+          "position": 100
+        },
+        {
+          "token_id": 196980,
+          "position": 101
+        },
+        {
+          "token_id": 32,
+          "position": 102
+        },
+        {
+          "token_id": 150406,
+          "position": 103
+        },
+        {
+          "token_id": 150008,
+          "position": 104
+        },
+        {
+          "token_id": 220,
+          "position": 105
+        },
+        {
+          "token_id": 18,
+          "position": 106
+        },
+        {
+          "token_id": 160995,
+          "position": 107
+        },
+        {
+          "token_id": 158167,
+          "position": 108
+        },
+        {
+          "token_id": 82,
+          "position": 109
+        },
+        {
+          "token_id": 149880,
+          "position": 110
+        },
+        {
+          "token_id": 220,
+          "position": 111
+        },
+        {
+          "token_id": 20,
+          "position": 112
+        },
+        {
+          "token_id": 165269,
+          "position": 113
+        },
+        {
+          "token_id": 13,
+          "position": 114
+        },
+        {
+          "token_id": 157621,
+          "position": 115
+        },
+        {
+          "token_id": 158167,
+          "position": 116
+        },
+        {
+          "token_id": 149884,
+          "position": 117
+        },
+        {
+          "token_id": 161189,
+          "position": 118
+        },
+        {
+          "token_id": 13,
+          "position": 119
+        },
+        {
+          "token_id": 149917,
+          "position": 120
+        },
+        {
+          "token_id": 153551,
+          "position": 121
+        },
+        {
+          "token_id": 150657,
+          "position": 122
+        },
+        {
+          "token_id": 150154,
+          "position": 123
+        },
+        {
+          "token_id": 152845,
+          "position": 124
+        },
+        {
+          "token_id": 150124,
+          "position": 125
+        },
+        {
+          "token_id": 149895,
+          "position": 126
+        },
+        {
+          "token_id": 187669,
+          "position": 127
+        },
+        {
+          "token_id": 67,
+          "position": 128
+        },
+        {
+          "token_id": 187539,
+          "position": 129
+        },
+        {
+          "token_id": 11,
+          "position": 130
+        },
+        {
+          "token_id": 149880,
+          "position": 131
+        },
+        {
+          "token_id": 150056,
+          "position": 132
+        },
+        {
+          "token_id": 149890,
+          "position": 133
+        },
+        {
+          "token_id": 149878,
+          "position": 134
+        },
+        {
+          "token_id": 152845,
+          "position": 135
+        },
+        {
+          "token_id": 151599,
+          "position": 136
+        },
+        {
+          "token_id": 149895,
+          "position": 137
+        },
+        {
+          "token_id": 187669,
+          "position": 138
+        },
+        {
+          "token_id": 67,
+          "position": 139
+        },
+        {
+          "token_id": 13,
+          "position": 140
+        },
+        {
+          "token_id": 151337,
+          "position": 141
+        },
+        {
+          "token_id": 150332,
+          "position": 142
+        },
+        {
+          "token_id": 160621,
+          "position": 143
+        },
+        {
+          "token_id": 149914,
+          "position": 144
+        },
+        {
+          "token_id": 150564,
+          "position": 145
+        },
+        {
+          "token_id": 30,
+          "position": 146
+        },
+        {
+          "token_id": 1,
+          "position": 147
+        },
+        {
+          "token_id": 68014,
+          "position": 148
+        },
+        {
+          "token_id": 1072,
+          "position": 149
+        },
+        {
+          "token_id": 149884,
+          "position": 150
+        },
+        {
+          "token_id": 149878,
+          "position": 151
+        },
+        {
+          "token_id": 179636,
+          "position": 152
+        },
+        {
+          "token_id": 1543,
+          "position": 153
+        },
+        {
+          "token_id": 14,
+          "position": 154
+        },
+        {
+          "token_id": 79138,
+          "position": 155
+        },
+        {
+          "token_id": 157282,
+          "position": 156
+        },
+        {
+          "token_id": 13,
+          "position": 157
+        },
+        {
+          "token_id": 170289,
+          "position": 158
+        },
+        {
+          "token_id": 150893,
+          "position": 159
+        },
+        {
+          "token_id": 152721,
+          "position": 160
+        },
+        {
+          "token_id": 13,
+          "position": 161
+        },
+        {
+          "token_id": 170289,
+          "position": 162
+        },
+        {
+          "token_id": 154506,
+          "position": 163
+        },
+        {
+          "token_id": 13,
+          "position": 164
+        },
+        {
+          "token_id": 68014,
+          "position": 165
+        },
+        {
+          "token_id": 1896,
+          "position": 166
+        },
+        {
+          "token_id": 149914,
+          "position": 167
+        },
+        {
+          "token_id": 220,
+          "position": 168
+        },
+        {
+          "token_id": 18,
+          "position": 169
+        },
+        {
+          "token_id": 160995,
+          "position": 170
+        },
+        {
+          "token_id": 158167,
+          "position": 171
+        },
+        {
+          "token_id": 82,
+          "position": 172
+        },
+        {
+          "token_id": 11,
+          "position": 173
+        },
+        {
+          "token_id": 220,
+          "position": 174
+        },
+        {
+          "token_id": 20,
+          "position": 175
+        },
+        {
+          "token_id": 165269,
+          "position": 176
+        },
+        {
+          "token_id": 11,
+          "position": 177
+        },
+        {
+          "token_id": 150710,
+          "position": 178
+        },
+        {
+          "token_id": 158167,
+          "position": 179
+        },
+        {
+          "token_id": 161189,
+          "position": 180
+        },
+        {
+          "token_id": 13,
+          "position": 181
+        },
+        {
+          "token_id": 174149,
+          "position": 182
+        },
+        {
+          "token_id": 150657,
+          "position": 183
+        },
+        {
+          "token_id": 150154,
+          "position": 184
+        },
+        {
+          "token_id": 152845,
+          "position": 185
+        },
+        {
+          "token_id": 150124,
+          "position": 186
+        },
+        {
+          "token_id": 149895,
+          "position": 187
+        },
+        {
+          "token_id": 187669,
+          "position": 188
+        },
+        {
+          "token_id": 67,
+          "position": 189
+        },
+        {
+          "token_id": 187539,
+          "position": 190
+        },
+        {
+          "token_id": 11,
+          "position": 191
+        },
+        {
+          "token_id": 149880,
+          "position": 192
+        },
+        {
+          "token_id": 150056,
+          "position": 193
+        },
+        {
+          "token_id": 149890,
+          "position": 194
+        },
+        {
+          "token_id": 149878,
+          "position": 195
+        },
+        {
+          "token_id": 152845,
+          "position": 196
+        },
+        {
+          "token_id": 151599,
+          "position": 197
+        },
+        {
+          "token_id": 149895,
+          "position": 198
+        },
+        {
+          "token_id": 187669,
+          "position": 199
+        },
+        {
+          "token_id": 67,
+          "position": 200
+        },
+        {
+          "token_id": 13,
+          "position": 201
+        },
+        {
+          "token_id": 150078,
+          "position": 202
+        },
+        {
+          "token_id": 149884,
+          "position": 203
+        },
+        {
+          "token_id": 179636,
+          "position": 204
+        },
+        {
+          "token_id": 1543,
+          "position": 205
+        },
+        {
+          "token_id": 25,
+          "position": 206
+        },
+        {
+          "token_id": 196980,
+          "position": 207
+        },
+        {
+          "token_id": 1171,
+          "position": 208
+        },
+        {
+          "token_id": 149895,
+          "position": 209
+        },
+        {
+          "token_id": 187669,
+          "position": 210
+        },
+        {
+          "token_id": 67,
+          "position": 211
+        },
+        {
+          "token_id": 187539,
+          "position": 212
+        },
+        {
+          "token_id": 1,
+          "position": 213
+        },
+        {
+          "token_id": 150825,
+          "position": 214
+        },
+        {
+          "token_id": 188936,
+          "position": 215
+        },
+        {
+          "token_id": 154421,
+          "position": 216
+        },
+        {
+          "token_id": 26,
+          "position": 217
+        },
+        {
+          "token_id": 196980,
+          "position": 218
+        },
+        {
+          "token_id": 72249,
+          "position": 219
+        },
+        {
+          "token_id": 149895,
+          "position": 220
+        },
+        {
+          "token_id": 187669,
+          "position": 221
+        },
+        {
+          "token_id": 67,
+          "position": 222
+        },
+        {
+          "token_id": 1,
+          "position": 223
+        },
+        {
+          "token_id": 150825,
+          "position": 224
+        },
+        {
+          "token_id": 149923,
+          "position": 225
+        },
+        {
+          "token_id": 188936,
+          "position": 226
+        },
+        {
+          "token_id": 13,
+          "position": 227
+        },
+        {
+          "token_id": 150860,
+          "position": 228
+        },
+        {
+          "token_id": 151599,
+          "position": 229
+        },
+        {
+          "token_id": 150334,
+          "position": 230
+        },
+        {
+          "token_id": 149895,
+          "position": 231
+        },
+        {
+          "token_id": 150302,
+          "position": 232
+        },
+        {
+          "token_id": 13,
+          "position": 233
+        },
+        {
+          "token_id": 170289,
+          "position": 234
+        },
+        {
+          "token_id": 152198,
+          "position": 235
+        },
+        {
+          "token_id": 196868,
+          "position": 236
+        },
+        {
+          "token_id": 149880,
+          "position": 237
+        },
+        {
+          "token_id": 150865,
+          "position": 238
+        },
+        {
+          "token_id": 167049,
+          "position": 239
+        },
+        {
+          "token_id": 150156,
+          "position": 240
+        },
+        {
+          "token_id": 150154,
+          "position": 241
+        },
+        {
+          "token_id": 153595,
+          "position": 242
+        },
+        {
+          "token_id": 13,
+          "position": 243
+        },
+        {
+          "token_id": 68014,
+          "position": 244
+        },
+        {
+          "token_id": 1425,
+          "position": 245
+        },
+        {
+          "token_id": 188936,
+          "position": 246
+        },
+        {
+          "token_id": 154421,
+          "position": 247
+        },
+        {
+          "token_id": 25,
+          "position": 248
+        },
+        {
+          "token_id": 220,
+          "position": 249
+        },
+        {
+          "token_id": 20,
+          "position": 250
+        },
+        {
+          "token_id": 61,
+          "position": 251
+        },
+        {
+          "token_id": 18,
+          "position": 252
+        },
+        {
+          "token_id": 196977,
+          "position": 253
+        },
+        {
+          "token_id": 220,
+          "position": 254
+        },
+        {
+          "token_id": 70935,
+          "position": 255
+        },
+        {
+          "token_id": 13,
+          "position": 256
+        },
+        {
+          "token_id": 198,
+          "position": 257
+        },
+        {
+          "token_id": 1425,
+          "position": 258
+        },
+        {
+          "token_id": 149923,
+          "position": 259
+        },
+        {
+          "token_id": 187669,
+          "position": 260
+        },
+        {
+          "token_id": 196976,
+          "position": 261
+        },
+        {
+          "token_id": 1350,
+          "position": 262
+        },
+        {
+          "token_id": 152845,
+          "position": 263
+        },
+        {
+          "token_id": 150145,
+          "position": 264
+        },
+        {
+          "token_id": 149922,
+          "position": 265
+        },
+        {
+          "token_id": 150230,
+          "position": 266
+        },
+        {
+          "token_id": 151705,
+          "position": 267
+        },
+        {
+          "token_id": 8,
+          "position": 268
+        },
+        {
+          "token_id": 25,
+          "position": 269
+        },
+        {
+          "token_id": 150107,
+          "position": 270
+        },
+        {
+          "token_id": 149879,
+          "position": 271
+        },
+        {
+          "token_id": 160995,
+          "position": 272
+        },
+        {
+          "token_id": 220,
+          "position": 273
+        },
+        {
+          "token_id": 18,
+          "position": 274
+        },
+        {
+          "token_id": 12,
+          "position": 275
+        },
+        {
+          "token_id": 31997,
+          "position": 276
+        },
+        {
+          "token_id": 159689,
+          "position": 277
+        },
+        {
+          "token_id": 149899,
+          "position": 278
+        },
+        {
+          "token_id": 152459,
+          "position": 279
+        },
+        {
+          "token_id": 165269,
+          "position": 280
+        },
+        {
+          "token_id": 149920,
+          "position": 281
+        },
+        {
+          "token_id": 220,
+          "position": 282
+        },
+        {
+          "token_id": 20,
+          "position": 283
+        },
+        {
+          "token_id": 196977,
+          "position": 284
+        },
+        {
+          "token_id": 220,
+          "position": 285
+        },
+        {
+          "token_id": 20,
+          "position": 286
+        },
+        {
+          "token_id": 9,
+          "position": 287
+        },
+        {
+          "token_id": 19,
+          "position": 288
+        },
+        {
+          "token_id": 9,
+          "position": 289
+        },
+        {
+          "token_id": 18,
+          "position": 290
+        },
+        {
+          "token_id": 196977,
+          "position": 291
+        },
+        {
+          "token_id": 220,
+          "position": 292
+        },
+        {
+          "token_id": 68273,
+          "position": 293
+        },
+        {
+          "token_id": 196976,
+          "position": 294
+        },
+        {
+          "token_id": 338,
+          "position": 295
+        },
+        {
+          "token_id": 102078,
+          "position": 296
+        },
+        {
+          "token_id": 149967,
+          "position": 297
+        },
+        {
+          "token_id": 7,
+          "position": 298
+        },
+        {
+          "token_id": 20,
+          "position": 299
+        },
+        {
+          "token_id": 11,
+          "position": 300
+        },
+        {
+          "token_id": 18,
+          "position": 301
+        },
+        {
+          "token_id": 8,
+          "position": 302
+        },
+        {
+          "token_id": 28,
+          "position": 303
+        },
+        {
+          "token_id": 68273,
+          "position": 304
+        },
+        {
+          "token_id": 8,
+          "position": 305
+        },
+        {
+          "token_id": 13,
+          "position": 306
+        },
+        {
+          "token_id": 198,
+          "position": 307
+        },
+        {
+          "token_id": 1425,
+          "position": 308
+        },
+        {
+          "token_id": 150334,
+          "position": 309
+        },
+        {
+          "token_id": 153551,
+          "position": 310
+        },
+        {
+          "token_id": 169247,
+          "position": 311
+        },
+        {
+          "token_id": 25,
+          "position": 312
+        },
+        {
+          "token_id": 159629,
+          "position": 313
+        },
+        {
+          "token_id": 14,
+          "position": 314
+        },
+        {
+          "token_id": 256,
+          "position": 315
+        },
+        {
+          "token_id": 74331,
+          "position": 316
+        },
+        {
+          "token_id": 11,
+          "position": 317
+        },
+        {
+          "token_id": 149982,
+          "position": 318
+        },
+        {
+          "token_id": 220,
+          "position": 319
+        },
+        {
+          "token_id": 15,
+          "position": 320
+        },
+        {
+          "token_id": 30,
+          "position": 321
+        },
+        {
+          "token_id": 170289,
+          "position": 322
+        },
+        {
+          "token_id": 149895,
+          "position": 323
+        },
+        {
+          "token_id": 162944,
+          "position": 324
+        },
+        {
+          "token_id": 25,
+          "position": 325
+        },
+        {
+          "token_id": 149917,
+          "position": 326
+        },
+        {
+          "token_id": 155982,
+          "position": 327
+        },
+        {
+          "token_id": 196980,
+          "position": 328
+        },
+        {
+          "token_id": 276,
+          "position": 329
+        },
+        {
+          "token_id": 150056,
+          "position": 330
+        },
+        {
+          "token_id": 149890,
+          "position": 331
+        },
+        {
+          "token_id": 149878,
+          "position": 332
+        },
+        {
+          "token_id": 152845,
+          "position": 333
+        },
+        {
+          "token_id": 151599,
+          "position": 334
+        },
+        {
+          "token_id": 149895,
+          "position": 335
+        },
+        {
+          "token_id": 187669,
+          "position": 336
+        },
+        {
+          "token_id": 67,
+          "position": 337
+        },
+        {
+          "token_id": 1,
+          "position": 338
+        },
+        {
+          "token_id": 150288,
+          "position": 339
+        },
+        {
+          "token_id": 150788,
+          "position": 340
+        },
+        {
+          "token_id": 150334,
+          "position": 341
+        },
+        {
+          "token_id": 161264,
+          "position": 342
+        },
+        {
+          "token_id": 25,
+          "position": 343
+        },
+        {
+          "token_id": 150154,
+          "position": 344
+        },
+        {
+          "token_id": 152845,
+          "position": 345
+        },
+        {
+          "token_id": 150124,
+          "position": 346
+        },
+        {
+          "token_id": 149895,
+          "position": 347
+        },
+        {
+          "token_id": 187669,
+          "position": 348
+        },
+        {
+          "token_id": 67,
+          "position": 349
+        },
+        {
+          "token_id": 187539,
+          "position": 350
+        },
+        {
+          "token_id": 198274,
+          "position": 351
+        },
+        {
+          "token_id": 151599,
+          "position": 352
+        },
+        {
+          "token_id": 149895,
+          "position": 353
+        },
+        {
+          "token_id": 187669,
+          "position": 354
+        },
+        {
+          "token_id": 67,
+          "position": 355
+        },
+        {
+          "token_id": 13,
+          "position": 356
+        },
+        {
+          "token_id": 151787,
+          "position": 357
+        },
+        {
+          "token_id": 149884,
+          "position": 358
+        },
+        {
+          "token_id": 149878,
+          "position": 359
+        },
+        {
+          "token_id": 173883,
+          "position": 360
+        },
+        {
+          "token_id": 26,
+          "position": 361
+        },
+        {
+          "token_id": 149923,
+          "position": 362
+        },
+        {
+          "token_id": 160621,
+          "position": 363
+        },
+        {
+          "token_id": 159349,
+          "position": 364
+        },
+        {
+          "token_id": 150334,
+          "position": 365
+        },
+        {
+          "token_id": 30,
+          "position": 366
+        },
+        {
+          "token_id": 151217,
+          "position": 367
+        },
+        {
+          "token_id": 6,
+          "position": 368
+        },
+        {
+          "token_id": 82,
+          "position": 369
+        },
+        {
+          "token_id": 152134,
+          "position": 370
+        },
+        {
+          "token_id": 25,
+          "position": 371
+        },
+        {
+          "token_id": 149897,
+          "position": 372
+        },
+        {
+          "token_id": 150406,
+          "position": 373
+        },
+        {
+          "token_id": 149899,
+          "position": 374
+        },
+        {
+          "token_id": 220,
+          "position": 375
+        },
+        {
+          "token_id": 18,
+          "position": 376
+        },
+        {
+          "token_id": 158167,
+          "position": 377
+        },
+        {
+          "token_id": 82,
+          "position": 378
+        },
+        {
+          "token_id": 149880,
+          "position": 379
+        },
+        {
+          "token_id": 220,
+          "position": 380
+        },
+        {
+          "token_id": 20,
+          "position": 381
+        },
+        {
+          "token_id": 165269,
+          "position": 382
+        },
+        {
+          "token_id": 13,
+          "position": 383
+        },
+        {
+          "token_id": 161146,
+          "position": 384
+        },
+        {
+          "token_id": 149897,
+          "position": 385
+        },
+        {
+          "token_id": 25,
+          "position": 386
+        },
+        {
+          "token_id": 150154,
+          "position": 387
+        },
+        {
+          "token_id": 152845,
+          "position": 388
+        },
+        {
+          "token_id": 150124,
+          "position": 389
+        },
+        {
+          "token_id": 149895,
+          "position": 390
+        },
+        {
+          "token_id": 187669,
+          "position": 391
+        },
+        {
+          "token_id": 67,
+          "position": 392
+        },
+        {
+          "token_id": 187539,
+          "position": 393
+        },
+        {
+          "token_id": 196976,
+          "position": 394
+        },
+        {
+          "token_id": 72,
+          "position": 395
+        },
+        {
+          "token_id": 13,
+          "position": 396
+        },
+        {
+          "token_id": 68,
+          "position": 397
+        },
+        {
+          "token_id": 13,
+          "position": 398
+        },
+        {
+          "token_id": 11,
+          "position": 399
+        },
+        {
+          "token_id": 188936,
+          "position": 400
+        },
+        {
+          "token_id": 82,
+          "position": 401
+        },
+        {
+          "token_id": 149914,
+          "position": 402
+        },
+        {
+          "token_id": 154421,
+          "position": 403
+        },
+        {
+          "token_id": 8,
+          "position": 404
+        },
+        {
+          "token_id": 13,
+          "position": 405
+        },
+        {
+          "token_id": 161146,
+          "position": 406
+        },
+        {
+          "token_id": 149939,
+          "position": 407
+        },
+        {
+          "token_id": 25,
+          "position": 408
+        },
+        {
+          "token_id": 149878,
+          "position": 409
+        },
+        {
+          "token_id": 152845,
+          "position": 410
+        },
+        {
+          "token_id": 151599,
+          "position": 411
+        },
+        {
+          "token_id": 149895,
+          "position": 412
+        },
+        {
+          "token_id": 187669,
+          "position": 413
+        },
+        {
+          "token_id": 67,
+          "position": 414
+        },
+        {
+          "token_id": 196976,
+          "position": 415
+        },
+        {
+          "token_id": 72,
+          "position": 416
+        },
+        {
+          "token_id": 13,
+          "position": 417
+        },
+        {
+          "token_id": 68,
+          "position": 418
+        },
+        {
+          "token_id": 13,
+          "position": 419
+        },
+        {
+          "token_id": 11,
+          "position": 420
+        },
+        {
+          "token_id": 149923,
+          "position": 421
+        },
+        {
+          "token_id": 152845,
+          "position": 422
+        },
+        {
+          "token_id": 156090,
+          "position": 423
+        },
+        {
+          "token_id": 150033,
+          "position": 424
+        },
+        {
+          "token_id": 150112,
+          "position": 425
+        },
+        {
+          "token_id": 151705,
+          "position": 426
+        },
+        {
+          "token_id": 8,
+          "position": 427
+        },
+        {
+          "token_id": 13,
+          "position": 428
+        },
+        {
+          "token_id": 150271,
+          "position": 429
+        },
+        {
+          "token_id": 150334,
+          "position": 430
+        },
+        {
+          "token_id": 149914,
+          "position": 431
+        },
+        {
+          "token_id": 174629,
+          "position": 432
+        },
+        {
+          "token_id": 11,
+          "position": 433
+        },
+        {
+          "token_id": 150126,
+          "position": 434
+        },
+        {
+          "token_id": 149878,
+          "position": 435
+        },
+        {
+          "token_id": 150406,
+          "position": 436
+        },
+        {
+          "token_id": 150390,
+          "position": 437
+        },
+        {
+          "token_id": 149952,
+          "position": 438
+        },
+        {
+          "token_id": 149923,
+          "position": 439
+        },
+        {
+          "token_id": 159978,
+          "position": 440
+        },
+        {
+          "token_id": 152845,
+          "position": 441
+        },
+        {
+          "token_id": 196976,
+          "position": 442
+        },
+        {
+          "token_id": 33,
+          "position": 443
+        },
+        {
+          "token_id": 8,
+          "position": 444
+        },
+        {
+          "token_id": 149880,
+          "position": 445
+        },
+        {
+          "token_id": 150056,
+          "position": 446
+        },
+        {
+          "token_id": 151842,
+          "position": 447
+        },
+        {
+          "token_id": 187669,
+          "position": 448
+        },
+        {
+          "token_id": 187539,
+          "position": 449
+        },
+        {
+          "token_id": 196976,
+          "position": 450
+        },
+        {
+          "token_id": 32,
+          "position": 451
+        },
+        {
+          "token_id": 8,
+          "position": 452
+        },
+        {
+          "token_id": 13,
+          "position": 453
+        },
+        {
+          "token_id": 149897,
+          "position": 454
+        },
+        {
+          "token_id": 149884,
+          "position": 455
+        },
+        {
+          "token_id": 149878,
+          "position": 456
+        },
+        {
+          "token_id": 157848,
+          "position": 457
+        },
+        {
+          "token_id": 11,
+          "position": 458
+        },
+        {
+          "token_id": 149935,
+          "position": 459
+        },
+        {
+          "token_id": 149878,
+          "position": 460
+        },
+        {
+          "token_id": 175651,
+          "position": 461
+        },
+        {
+          "token_id": 26,
+          "position": 462
+        },
+        {
+          "token_id": 149939,
+          "position": 463
+        },
+        {
+          "token_id": 149884,
+          "position": 464
+        },
+        {
+          "token_id": 149878,
+          "position": 465
+        },
+        {
+          "token_id": 175651,
+          "position": 466
+        },
+        {
+          "token_id": 13,
+          "position": 467
+        },
+        {
+          "token_id": 173706,
+          "position": 468
+        },
+        {
+          "token_id": 149882,
+          "position": 469
+        },
+        {
+          "token_id": 187669,
+          "position": 470
+        },
+        {
+          "token_id": 187539,
+          "position": 471
+        },
+        {
+          "token_id": 152548,
+          "position": 472
+        },
+        {
+          "token_id": 6,
+          "position": 473
+        },
+        {
+          "token_id": 83,
+          "position": 474
+        },
+        {
+          "token_id": 151625,
+          "position": 475
+        },
+        {
+          "token_id": 187669,
+          "position": 476
+        },
+        {
+          "token_id": 26,
+          "position": 477
+        },
+        {
+          "token_id": 149921,
+          "position": 478
+        },
+        {
+          "token_id": 150239,
+          "position": 479
+        },
+        {
+          "token_id": 152912,
+          "position": 480
+        },
+        {
+          "token_id": 187669,
+          "position": 481
+        },
+        {
+          "token_id": 149884,
+          "position": 482
+        },
+        {
+          "token_id": 154421,
+          "position": 483
+        },
+        {
+          "token_id": 13,
+          "position": 484
+        },
+        {
+          "token_id": 150397,
+          "position": 485
+        },
+        {
+          "token_id": 150334,
+          "position": 486
+        },
+        {
+          "token_id": 149951,
+          "position": 487
+        },
+        {
+          "token_id": 149895,
+          "position": 488
+        },
+        {
+          "token_id": 169704,
+          "position": 489
+        },
+        {
+          "token_id": 149910,
+          "position": 490
+        },
+        {
+          "token_id": 160621,
+          "position": 491
+        },
+        {
+          "token_id": 149899,
+          "position": 492
+        },
+        {
+          "token_id": 149923,
+          "position": 493
+        },
+        {
+          "token_id": 156063,
+          "position": 494
+        },
+        {
+          "token_id": 82,
+          "position": 495
+        },
+        {
+          "token_id": 25,
+          "position": 496
+        },
+        {
+          "token_id": 149897,
+          "position": 497
+        },
+        {
+          "token_id": 149884,
+          "position": 498
+        },
+        {
+          "token_id": 169704,
+          "position": 499
+        },
+        {
+          "token_id": 196976,
+          "position": 500
+        },
+        {
+          "token_id": 59549,
+          "position": 501
+        },
+        {
+          "token_id": 149884,
+          "position": 502
+        },
+        {
+          "token_id": 154421,
+          "position": 503
+        },
+        {
+          "token_id": 11,
+          "position": 504
+        },
+        {
+          "token_id": 152401,
+          "position": 505
+        },
+        {
+          "token_id": 149935,
+          "position": 506
+        },
+        {
+          "token_id": 150145,
+          "position": 507
+        },
+        {
+          "token_id": 8,
+          "position": 508
+        },
+        {
+          "token_id": 11,
+          "position": 509
+        },
+        {
+          "token_id": 149939,
+          "position": 510
+        },
+        {
+          "token_id": 149884,
+          "position": 511
+        },
+        {
+          "token_id": 169704,
+          "position": 512
+        },
+        {
+          "token_id": 196976,
+          "position": 513
+        },
+        {
+          "token_id": 316,
+          "position": 514
+        },
+        {
+          "token_id": 187669,
+          "position": 515
+        },
+        {
+          "token_id": 8,
+          "position": 516
+        },
+        {
+          "token_id": 13,
+          "position": 517
+        },
+        {
+          "token_id": 152987,
+          "position": 518
+        },
+        {
+          "token_id": 149876,
+          "position": 519
+        },
+        {
+          "token_id": 150076,
+          "position": 520
+        },
+        {
+          "token_id": 149884,
+          "position": 521
+        },
+        {
+          "token_id": 220,
+          "position": 522
+        },
+        {
+          "token_id": 68273,
+          "position": 523
+        },
+        {
+          "token_id": 11,
+          "position": 524
+        },
+        {
+          "token_id": 149935,
+          "position": 525
+        },
+        {
+          "token_id": 220,
+          "position": 526
+        },
+        {
+          "token_id": 15,
+          "position": 527
+        },
+        {
+          "token_id": 13,
+          "position": 528
+        },
+        {
+          "token_id": 150793,
+          "position": 529
+        },
+        {
+          "token_id": 149876,
+          "position": 530
+        },
+        {
+          "token_id": 151290,
+          "position": 531
+        },
+        {
+          "token_id": 279,
+          "position": 532
+        },
+        {
+          "token_id": 196980,
+          "position": 533
+        },
+        {
+          "token_id": 276,
+          "position": 534
+        },
+        {
+          "token_id": 150056,
+          "position": 535
+        },
+        {
+          "token_id": 149890,
+          "position": 536
+        },
+        {
+          "token_id": 149878,
+          "position": 537
+        },
+        {
+          "token_id": 152845,
+          "position": 538
+        },
+        {
+          "token_id": 151599,
+          "position": 539
+        },
+        {
+          "token_id": 149895,
+          "position": 540
+        },
+        {
+          "token_id": 187669,
+          "position": 541
+        },
+        {
+          "token_id": 67,
+          "position": 542
+        },
+        {
+          "token_id": 1,
+          "position": 543
+        },
+        {
+          "token_id": 159072,
+          "position": 544
+        },
+        {
+          "token_id": 158676,
+          "position": 545
+        },
+        {
+          "token_id": 149891,
+          "position": 546
+        },
+        {
+          "token_id": 179636,
+          "position": 547
+        },
+        {
+          "token_id": 1543,
+          "position": 548
+        },
+        {
+          "token_id": 153551,
+          "position": 549
+        },
+        {
+          "token_id": 13,
+          "position": 550
+        },
+        {
+          "token_id": 170289,
+          "position": 551
+        },
+        {
+          "token_id": 150893,
+          "position": 552
+        },
+        {
+          "token_id": 152482,
+          "position": 553
+        },
+        {
+          "token_id": 25,
+          "position": 554
+        },
+        {
+          "token_id": 158158,
+          "position": 555
+        },
+        {
+          "token_id": 26,
+          "position": 556
+        },
+        {
+          "token_id": 150003,
+          "position": 557
+        },
+        {
+          "token_id": 149941,
+          "position": 558
+        },
+        {
+          "token_id": 150788,
+          "position": 559
+        },
+        {
+          "token_id": 150334,
+          "position": 560
+        },
+        {
+          "token_id": 161264,
+          "position": 561
+        },
+        {
+          "token_id": 11,
+          "position": 562
+        },
+        {
+          "token_id": 149876,
+          "position": 563
+        },
+        {
+          "token_id": 150130,
+          "position": 564
+        },
+        {
+          "token_id": 154092,
+          "position": 565
+        },
+        {
+          "token_id": 153103,
+          "position": 566
+        },
+        {
+          "token_id": 149884,
+          "position": 567
+        },
+        {
+          "token_id": 149923,
+          "position": 568
+        },
+        {
+          "token_id": 187669,
+          "position": 569
+        },
+        {
+          "token_id": 11,
+          "position": 570
+        },
+        {
+          "token_id": 149982,
+          "position": 571
+        },
+        {
+          "token_id": 220,
+          "position": 572
+        },
+        {
+          "token_id": 68273,
+          "position": 573
+        },
+        {
+          "token_id": 26,
+          "position": 574
+        },
+        {
+          "token_id": 150003,
+          "position": 575
+        },
+        {
+          "token_id": 149941,
+          "position": 576
+        },
+        {
+          "token_id": 150788,
+          "position": 577
+        },
+        {
+          "token_id": 149876,
+          "position": 578
+        },
+        {
+          "token_id": 150103,
+          "position": 579
+        },
+        {
+          "token_id": 153551,
+          "position": 580
+        },
+        {
+          "token_id": 149914,
+          "position": 581
+        },
+        {
+          "token_id": 170141,
+          "position": 582
+        },
+        {
+          "token_id": 31146,
+          "position": 583
+        },
+        {
+          "token_id": 179311,
+          "position": 584
+        },
+        {
+          "token_id": 11,
+          "position": 585
+        },
+        {
+          "token_id": 149876,
+          "position": 586
+        },
+        {
+          "token_id": 150383,
+          "position": 587
+        },
+        {
+          "token_id": 149884,
+          "position": 588
+        },
+        {
+          "token_id": 155198,
+          "position": 589
+        },
+        {
+          "token_id": 12,
+          "position": 590
+        },
+        {
+          "token_id": 70965,
+          "position": 591
+        },
+        {
+          "token_id": 13,
+          "position": 592
+        },
+        {
+          "token_id": 170289,
+          "position": 593
+        },
+        {
+          "token_id": 153522,
+          "position": 594
+        },
+        {
+          "token_id": 13,
+          "position": 595
+        },
+        {
+          "token_id": 68014,
+          "position": 596
+        },
+        {
+          "token_id": 33175,
+          "position": 597
+        },
+        {
+          "token_id": 150893,
+          "position": 598
+        },
+        {
+          "token_id": 150934,
+          "position": 599
+        },
+        {
+          "token_id": 13,
+          "position": 600
+        },
+        {
+          "token_id": 179027,
+          "position": 601
+        },
+        {
+          "token_id": 150657,
+          "position": 602
+        },
+        {
+          "token_id": 25,
+          "position": 603
+        },
+        {
+          "token_id": 149917,
+          "position": 604
+        },
+        {
+          "token_id": 153551,
+          "position": 605
+        },
+        {
+          "token_id": 149914,
+          "position": 606
+        },
+        {
+          "token_id": 179636,
+          "position": 607
+        },
+        {
+          "token_id": 1543,
+          "position": 608
+        },
+        {
+          "token_id": 14,
+          "position": 609
+        },
+        {
+          "token_id": 79138,
+          "position": 610
+        },
+        {
+          "token_id": 13,
+          "position": 611
+        },
+        {
+          "token_id": 154342,
+          "position": 612
+        },
+        {
+          "token_id": 196980,
+          "position": 613
+        },
+        {
+          "token_id": 1171,
+          "position": 614
+        },
+        {
+          "token_id": 149895,
+          "position": 615
+        },
+        {
+          "token_id": 187669,
+          "position": 616
+        },
+        {
+          "token_id": 67,
+          "position": 617
+        },
+        {
+          "token_id": 187539,
+          "position": 618
+        },
+        {
+          "token_id": 1,
+          "position": 619
+        },
+        {
+          "token_id": 25,
+          "position": 620
+        },
+        {
+          "token_id": 220,
+          "position": 621
+        },
+        {
+          "token_id": 70935,
+          "position": 622
+        },
+        {
+          "token_id": 13,
+          "position": 623
+        },
+        {
+          "token_id": 154342,
+          "position": 624
+        },
+        {
+          "token_id": 196980,
+          "position": 625
+        },
+        {
+          "token_id": 72249,
+          "position": 626
+        },
+        {
+          "token_id": 149895,
+          "position": 627
+        },
+        {
+          "token_id": 187669,
+          "position": 628
+        },
+        {
+          "token_id": 67,
+          "position": 629
+        },
+        {
+          "token_id": 1,
+          "position": 630
+        },
+        {
+          "token_id": 25,
+          "position": 631
+        },
+        {
+          "token_id": 220,
+          "position": 632
+        },
+        {
+          "token_id": 68273,
+          "position": 633
+        },
+        {
+          "token_id": 13,
+          "position": 634
+        },
+        {
+          "token_id": 150271,
+          "position": 635
+        },
+        {
+          "token_id": 150334,
+          "position": 636
+        },
+        {
+          "token_id": 149914,
+          "position": 637
+        },
+        {
+          "token_id": 174629,
+          "position": 638
+        },
+        {
+          "token_id": 149891,
+          "position": 639
+        },
+        {
+          "token_id": 170698,
+          "position": 640
+        },
+        {
+          "token_id": 11,
+          "position": 641
+        },
+        {
+          "token_id": 149876,
+          "position": 642
+        },
+        {
+          "token_id": 157589,
+          "position": 643
+        },
+        {
+          "token_id": 153320,
+          "position": 644
+        },
+        {
+          "token_id": 149884,
+          "position": 645
+        },
+        {
+          "token_id": 149923,
+          "position": 646
+        },
+        {
+          "token_id": 187669,
+          "position": 647
+        },
+        {
+          "token_id": 11,
+          "position": 648
+        },
+        {
+          "token_id": 149982,
+          "position": 649
+        },
+        {
+          "token_id": 220,
+          "position": 650
+        },
+        {
+          "token_id": 68273,
+          "position": 651
+        },
+        {
+          "token_id": 196976,
+          "position": 652
+        },
+        {
+          "token_id": 799,
+          "position": 653
+        },
+        {
+          "token_id": 220,
+          "position": 654
+        },
+        {
+          "token_id": 70935,
+          "position": 655
+        },
+        {
+          "token_id": 8,
+          "position": 656
+        },
+        {
+          "token_id": 13,
+          "position": 657
+        },
+        {
+          "token_id": 150271,
+          "position": 658
+        },
+        {
+          "token_id": 149941,
+          "position": 659
+        },
+        {
+          "token_id": 158676,
+          "position": 660
+        },
+        {
+          "token_id": 150190,
+          "position": 661
+        },
+        {
+          "token_id": 149891,
+          "position": 662
+        },
+        {
+          "token_id": 170141,
+          "position": 663
+        },
+        {
+          "token_id": 31146,
+          "position": 664
+        },
+        {
+          "token_id": 179311,
+          "position": 665
+        },
+        {
+          "token_id": 174005,
+          "position": 666
+        },
+        {
+          "token_id": 11,
+          "position": 667
+        },
+        {
+          "token_id": 150102,
+          "position": 668
+        },
+        {
+          "token_id": 149884,
+          "position": 669
+        },
+        {
+          "token_id": 149923,
+          "position": 670
+        },
+        {
+          "token_id": 150971,
+          "position": 671
+        },
+        {
+          "token_id": 150107,
+          "position": 672
+        },
+        {
+          "token_id": 13,
+          "position": 673
+        },
+        {
+          "token_id": 68014,
+          "position": 674
+        },
+        {
+          "token_id": 33175,
+          "position": 675
+        },
+        {
+          "token_id": 150400,
+          "position": 676
+        },
+        {
+          "token_id": 149911,
+          "position": 677
+        },
+        {
+          "token_id": 4123,
+          "position": 678
+        },
+        {
+          "token_id": 13,
+          "position": 679
+        },
+        {
+          "token_id": 174520,
+          "position": 680
+        },
+        {
+          "token_id": 149923,
+          "position": 681
+        },
+        {
+          "token_id": 158366,
+          "position": 682
+        },
+        {
+          "token_id": 151955,
+          "position": 683
+        },
+        {
+          "token_id": 153522,
+          "position": 684
+        },
+        {
+          "token_id": 13,
+          "position": 685
+        },
+        {
+          "token_id": 200010,
+          "position": 686
+        },
+        {
+          "token_id": 200001,
+          "position": 687
+        },
+        {
+          "token_id": 200004,
+          "position": 688
+        },
+        {
+          "token_id": 371,
+          "position": 689
+        },
+        {
+          "token_id": 153551,
+          "position": 690
+        },
+        {
+          "token_id": 149914,
+          "position": 691
+        },
+        {
+          "token_id": 158158,
+          "position": 692
+        },
+        {
+          "token_id": 14,
+          "position": 693
+        },
+        {
+          "token_id": 31891,
+          "position": 694
+        },
+        {
+          "token_id": 1633,
+          "position": 695
+        },
+        {
+          "token_id": 1543,
+          "position": 696
+        },
+        {
+          "token_id": 13,
+          "position": 697
+        },
+        {
+          "token_id": 68014,
+          "position": 698
+        },
+        {
+          "token_id": 12,
+          "position": 699
+        },
+        {
+          "token_id": 150271,
+          "position": 700
+        },
+        {
+          "token_id": 165269,
+          "position": 701
+        },
+        {
+          "token_id": 150124,
+          "position": 702
+        },
+        {
+          "token_id": 149895,
+          "position": 703
+        },
+        {
+          "token_id": 187669,
+          "position": 704
+        },
+        {
+          "token_id": 67,
+          "position": 705
+        },
+        {
+          "token_id": 187539,
+          "position": 706
+        },
+        {
+          "token_id": 25,
+          "position": 707
+        },
+        {
+          "token_id": 196978,
+          "position": 708
+        },
+        {
+          "token_id": 7,
+          "position": 709
+        },
+        {
+          "token_id": 20,
+          "position": 710
+        },
+        {
+          "token_id": 61,
+          "position": 711
+        },
+        {
+          "token_id": 18,
+          "position": 712
+        },
+        {
+          "token_id": 196977,
+          "position": 713
+        },
+        {
+          "token_id": 220,
+          "position": 714
+        },
+        {
+          "token_id": 70935,
+          "position": 715
+        },
+        {
+          "token_id": 59,
+          "position": 716
+        },
+        {
+          "token_id": 8,
+          "position": 717
+        },
+        {
+          "token_id": 160621,
+          "position": 718
+        },
+        {
+          "token_id": 13,
+          "position": 719
+        },
+        {
+          "token_id": 198,
+          "position": 720
+        },
+        {
+          "token_id": 12,
+          "position": 721
+        },
+        {
+          "token_id": 150271,
+          "position": 722
+        },
+        {
+          "token_id": 149878,
+          "position": 723
+        },
+        {
+          "token_id": 152845,
+          "position": 724
+        },
+        {
+          "token_id": 151599,
+          "position": 725
+        },
+        {
+          "token_id": 149895,
+          "position": 726
+        },
+        {
+          "token_id": 187669,
+          "position": 727
+        },
+        {
+          "token_id": 67,
+          "position": 728
+        },
+        {
+          "token_id": 25,
+          "position": 729
+        },
+        {
+          "token_id": 196978,
+          "position": 730
+        },
+        {
+          "token_id": 7,
+          "position": 731
+        },
+        {
+          "token_id": 20,
+          "position": 732
+        },
+        {
+          "token_id": 196978,
+          "position": 733
+        },
+        {
+          "token_id": 68507,
+          "position": 734
+        },
+        {
+          "token_id": 220,
+          "position": 735
+        },
+        {
+          "token_id": 19,
+          "position": 736
+        },
+        {
+          "token_id": 196978,
+          "position": 737
+        },
+        {
+          "token_id": 68507,
+          "position": 738
+        },
+        {
+          "token_id": 220,
+          "position": 739
+        },
+        {
+          "token_id": 18,
+          "position": 740
+        },
+        {
+          "token_id": 196977,
+          "position": 741
+        },
+        {
+          "token_id": 220,
+          "position": 742
+        },
+        {
+          "token_id": 68273,
+          "position": 743
+        },
+        {
+          "token_id": 59,
+          "position": 744
+        },
+        {
+          "token_id": 8,
+          "position": 745
+        },
+        {
+          "token_id": 160621,
+          "position": 746
+        },
+        {
+          "token_id": 13,
+          "position": 747
+        },
+        {
+          "token_id": 68014,
+          "position": 748
+        },
+        {
+          "token_id": 1425,
+          "position": 749
+        },
+        {
+          "token_id": 150334,
+          "position": 750
+        },
+        {
+          "token_id": 149914,
+          "position": 751
+        },
+        {
+          "token_id": 174629,
+          "position": 752
+        },
+        {
+          "token_id": 151652,
+          "position": 753
+        },
+        {
+          "token_id": 11,
+          "position": 754
+        },
+        {
+          "token_id": 149876,
+          "position": 755
+        },
+        {
+          "token_id": 157589,
+          "position": 756
+        },
+        {
+          "token_id": 175651,
+          "position": 757
+        },
+        {
+          "token_id": 149884,
+          "position": 758
+        },
+        {
+          "token_id": 150060,
+          "position": 759
+        },
+        {
+          "token_id": 316,
+          "position": 760
+        },
+        {
+          "token_id": 187669,
+          "position": 761
+        },
+        {
+          "token_id": 11,
+          "position": 762
+        },
+        {
+          "token_id": 23068,
+          "position": 763
+        },
+        {
+          "token_id": 149982,
+          "position": 764
+        },
+        {
+          "token_id": 149876,
+          "position": 765
+        },
+        {
+          "token_id": 150893,
+          "position": 766
+        },
+        {
+          "token_id": 149884,
+          "position": 767
+        },
+        {
+          "token_id": 197033,
+          "position": 768
+        },
+        {
+          "token_id": 68273,
+          "position": 769
+        },
+        {
+          "token_id": 145054,
+          "position": 770
+        },
+        {
+          "token_id": 13,
+          "position": 771
+        },
+        {
+          "token_id": 150271,
+          "position": 772
+        },
+        {
+          "token_id": 149941,
+          "position": 773
+        },
+        {
+          "token_id": 159578,
+          "position": 774
+        },
+        {
+          "token_id": 149876,
+          "position": 775
+        },
+        {
+          "token_id": 150103,
+          "position": 776
+        },
+        {
+          "token_id": 153551,
+          "position": 777
+        },
+        {
+          "token_id": 149891,
+          "position": 778
+        },
+        {
+          "token_id": 170141,
+          "position": 779
+        },
+        {
+          "token_id": 31146,
+          "position": 780
+        },
+        {
+          "token_id": 179311,
+          "position": 781
+        },
+        {
+          "token_id": 174005,
+          "position": 782
+        },
+        {
+          "token_id": 11,
+          "position": 783
+        },
+        {
+          "token_id": 150102,
+          "position": 784
+        },
+        {
+          "token_id": 149884,
+          "position": 785
+        },
+        {
+          "token_id": 149923,
+          "position": 786
+        },
+        {
+          "token_id": 150971,
+          "position": 787
+        },
+        {
+          "token_id": 150107,
+          "position": 788
+        },
+        {
+          "token_id": 13,
+          "position": 789
+        },
+        {
+          "token_id": 200010,
+          "position": 790
+        },
+        {
+          "token_id": 200006,
+          "position": 791
+        }
+      ],
+      "native": {
+        "request_id": "2c6a2464bf454183a768d59d2dda10c3",
+        "namespace": "moc-control",
+        "route": "inkling",
+        "runtime": "inkling-observer-v1",
+        "eligible": false,
+        "recorded": false,
+        "lookup_us": 0,
+        "record_us": 0,
+        "before": {
+          "paths": 0,
+          "edges": 0,
+          "nodes": 0,
+          "file_bytes": 0,
+          "payload_bytes": 0,
+          "reserved_bytes": 0
+        },
+        "after": {
+          "paths": 0,
+          "edges": 0,
+          "nodes": 0,
+          "file_bytes": 0,
+          "payload_bytes": 0,
+          "reserved_bytes": 0
+        },
+        "prompt_rows": 95,
+        "decode_rows": 696,
+        "prompt_ids": [
+          200002,
+          200004,
+          3256,
+          149876,
+          150409,
+          6,
+          82,
+          151501,
+          152721,
+          13,
+          150078,
+          149884,
+          149878,
+          150311,
+          162956,
+          150471,
+          149878,
+          153457,
+          152206,
+          12,
+          822,
+          151955,
+          149918,
+          149916,
+          150641,
+          175585,
+          13,
+          150271,
+          151528,
+          161371,
+          149914,
+          154621,
+          11,
+          151967,
+          150190,
+          13,
+          200010,
+          200002,
+          200004,
+          34182,
+          279,
+          154554,
+          150628,
+          25,
+          220,
+          15,
+          200010,
+          200000,
+          200004,
+          32,
+          150406,
+          150008,
+          220,
+          18,
+          160995,
+          158167,
+          82,
+          149880,
+          220,
+          20,
+          165269,
+          13,
+          157621,
+          158167,
+          149884,
+          161189,
+          13,
+          149917,
+          153551,
+          150657,
+          150154,
+          152845,
+          150124,
+          149895,
+          187669,
+          67,
+          187539,
+          11,
+          149880,
+          150056,
+          149890,
+          149878,
+          152845,
+          151599,
+          149895,
+          187669,
+          67,
+          13,
+          151337,
+          150332,
+          160621,
+          149914,
+          150564,
+          30,
+          200010
+        ],
+        "elapsed_us": 11352326
+      },
+      "response_model": "anpm-inkling-2-mini",
+      "engine_timings": {
+        "cache_n": 0,
+        "prompt_n": 95,
+        "prompt_ms": 388.71,
+        "prompt_per_token_ms": 4.091684210526315,
+        "prompt_per_second": 244.3981374289316,
+        "predicted_n": 697,
+        "predicted_ms": 10963.507,
+        "predicted_per_token_ms": 15.752165229885057,
+        "predicted_per_second": 63.48333612593124
+      },
+      "prompt_rows": 95,
+      "decode_rows": 696,
+      "before": {
+        "paths": 0,
+        "edges": 0,
+        "nodes": 0,
+        "file_bytes": 0,
+        "payload_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "after": {
+        "paths": 0,
+        "edges": 0,
+        "nodes": 0,
+        "file_bytes": 0,
+        "payload_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "lookup_us": 0,
+      "record_us": 0,
+      "token_budget": {
+        "requested": null,
+        "context_size": 4096,
+        "prompt_tokens": 95,
+        "reserve": 8,
+        "effective": 3993,
+        "sampled": 697
+      },
+      "teacher_provider": "Inkling 2 Mini",
+      "teacher_adapter": "native"
+    },
+    "elapsed_ms": 23961.051531,
+    "router_feedback": {
+      "decision": "queued",
+      "id": "a82bc705311f87433e6fe3a2f122b7c409b836b6c6c3f7efb88ed594132ec73d",
+      "work_id": "a82bc705311f87433e6fe3a2f122b7c409b836b6c6c3f7efb88ed594132ec73d"
+    },
+    "conversation": {
+      "id": "b76ad92f45b94d18969e200a07db3b1b",
+      "turn": 1,
+      "before": {},
+      "after": {},
+      "committed": false,
+      "steps": [
+        {
+          "kind": "ordinary",
+          "question": "A code has 3 ordered slots and 5 symbols. Every slot is filled. The rules say each symbol may be reused freely, and also that a symbol cannot be reused. How many codes are possible?",
+          "route": "inkling"
+        }
+      ],
+      "clarification": null,
+      "prior_turns_sent_to_teacher": [],
+      "explanation_subject": null
+    }
+  },
+  "ms": 23961.118117993465
+}

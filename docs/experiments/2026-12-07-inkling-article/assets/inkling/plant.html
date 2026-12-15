@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Therapy — Licensed Therapists for House Plants</title>
+<style>
+  :root{
+    --deep:#0d1f16; --leaf:#2f7a4d; --mint:#7fd6a4; --cream:#f4f1e6; --gold:#e8c46a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Georgia',serif;background:var(--deep);color:var(--cream);overflow-x:hidden}
+  h1,h2,h3{font-family:'Georgia',serif;letter-spacing:-.02em}
+  .sans{font-family:'Segoe UI',system-ui,sans-serif}
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:rgba(13,31,22,.75);backdrop-filter:blur(12px);border-bottom:1px solid rgba(127,214,164,.2)}
+  .logo{font-size:1.35rem;font-weight:bold;color:var(--mint);display:flex;align-items:center;gap:8px}
+  .logo svg{width:26px;height:26px}
+  .nav-links{display:flex;gap:22px;font-size:.85rem;color:#cfe8d8}
+  .nav-links a{color:#cfe8d8;text-decoration:none;transition:.2s}
+  .nav-links a:hover{color:var(--gold)}
+  .btn{background:var(--mint);color:var(--deep);padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-size:.95rem;transition:.25s;box-shadow:0 4px 18px rgba(127,214,164,.35)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(127,214,164,.5)}
+  .btn.gold{background:var(--gold);box-shadow:0 4px 18px rgba(232,196,106,.35)}
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 5vw 60px;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,rgba(47,122,77,.55),transparent 60%),radial-gradient(circle at 80% 10%,rgba(232,196,106,.12),transparent 40%);z-index:0}
+  .hero-inner{position:relative;z-index:1;max-width:900px}
+  .tag{display:inline-block;padding:6px 16px;border:1px solid rgba(127,214,164,.4);border-radius:999px;color:var(--mint);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:24px}
+  h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.08;color:#fff;margin-bottom:22px}
+  h1 em{color:var(--mint);font-style:italic}
+  .sub{font-size:1.15rem;color:#b9d6c4;max-width:620px;margin:0 auto 34px;line-height:1.6}
+  .hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .stats{display:flex;gap:40px;margin-top:50px;flex-wrap:wrap;justify-content:center}
+  .stat{text-align:center}
+  .stat b{font-size:1.7rem;color:var(--gold);display:block}
+  .stat span{font-size:.75rem;color:#9dbfa9;letter-spacing:.1em;text-transform:uppercase}
+  section{padding:80px 5vw;max-width:1100px;margin:0 auto}
+  .sec-title{font-size:2rem;color:#fff;margin-bottom:14px}
+  .sec-sub{color:#9dbfa9;margin-bottom:36px;max-width:600px}
+  .match-tool{background:linear-gradient(160deg,#12291d,#0d1f16);border:1px solid rgba(127,214,164,.3);border-radius:24px;padding:36px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .match-tool h3{color:var(--mint);margin-bottom:18px;font-size:1.3rem}
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .chip{padding:10px 18px;border-radius:999px;border:1px solid rgba(127,214,164,.35);background:transparent;color:#cfe8d8;cursor:pointer;font-size:.9rem;transition:.2s}
+  .chip.active{background:var(--mint);color:var(--deep);font-weight:700;border-color:var(--mint)}
+  .result{margin-top:20px;padding:22px;border-radius:16px;background:rgba(127,214,164,.1);border:1px dashed rgba(127,214,164,.4);display:none}
+  .result.show{display:block;animation:pop .4s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .therapist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .card{background:#152a1f;border:1px solid rgba(127,214,164,.18);border-radius:18px;padding:24px;transition:.3s}
+  .card:hover{transform:translateY(-6px);border-color:var(--mint);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+  .card .avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--leaf),var(--mint));display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:14px}
+  .card h4{color:#fff;margin-bottom:6px}
+  .card p{color:#9dbfa9;font-size:.85rem;line-height:1.5}
+  .badge{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;background:rgba(232,196,106,.15);color:var(--gold);font-size:.75rem}
+  .quote{text-align:center;padding:60px 5vw;max-width:800px;margin:0 auto}
+  .quote p{font-size:1.4rem;font-style:italic;color:#e8f2e9;line-height:1.6}
+  .quote span{color:var(--mint);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-top:18px;display:block}
+  footer{text-align:center;padding:50px 5vw;border-top:1px solid rgba(127,214,164,.2);color:#9dbfa9;font-size:.85rem}
+  .leaf-float{position:absolute;opacity:.25;animation:float 7s ease-in-out infinite;pointer-events:none}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-30px) rotate(8deg)}}
+  @media(max-width:640px){.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#7fd6a4" stroke-width="2"><path d="M12 22V10M12 10C12 5 7 3 3 4c1 5 5 6 9 6 4 0 8-1 9-6 4 1 9 2 9 6"/></svg>
+    Plant Therapy
+  </div>
+  <div class="nav-links">
+    <a href="#match">Match</a><a href="#therapists">Therapists</a><a href="#faq">FAQ</a>
+  </div>
+  <a class="btn" href="#match">Get Matched</a>
+</nav>
+
+<div class="hero">
+  <div class="leaf-float" style="top:15%;left:8%;font-size:5rem">🌿</div>
+  <div class="leaf-float" style="top:60%;right:10%;font-size:4rem;animation-delay:2s">🪴</div>
+  <div class="leaf-float" style="top:30%;right:25%;font-size:3rem;animation-delay:4s">🌱</div>
+  <div class="hero-inner">
+    <span class="tag">Licensed · Certified · Plant-Approved</span>
+    <h1>Your plants need <em>therapy</em>.<br>We match them to the right therapist.</h1>
+    <p class="sub">Plant Therapy pairs your house plants with licensed plant-care therapists — so your fiddle leaf, fern, and jade don't die of neglect, stress, or bad light.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#match">Match My Plant</a>
+      <a class="btn gold" href="#therapists">Meet the Therapists</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>12,400+</b><span>Plants Saved</span></div>
+      <div class="stat"><b>98%</b><span>Match Rate</span></div>
+      <div class="stat"><b>4.9★</b><span>Therapist Rating</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="match">
+  <h2 class="sec-title">The Matching Engine</h2>
+  <p class="sec-sub">Tell us about your plant. We'll pair it with a licensed therapist who specializes in its exact needs.</p>
+  <div class="match-tool">
+    <h3>1 · What's your plant?</h3>
+    <div class="row" id="plantRow">
+      <button class="chip" data-plant="Fiddle Leaf Fig">Fiddle Leaf Fig</button>
+      <button class="chip" data-plant="Monstera">Monstera</button>
+      <button class="chip" data-plant="Snake Plant">Snake Plant</button>
+      <button class="chip" data-plant="Peace Lily">Peace Lily</button>
+      <button class="chip" data-plant="Pothos">Pothos</button>
+    </div>
+    <h3>2 · What's the stress?</h3>
+    <div class="row" id="stressRow">
+      <button class="chip" data-stress="Yellowing leaves">Yellowing leaves</button>
+      <button class="chip" data-stress="Drooping stems">Drooping stems</button>
+      <button class="chip" data-stress="Brown tips">Brown tips</button>
+      <button class="chip" data-stress="Slow growth">Slow growth</button>
+    </div>
+    <button class="btn" id="matchBtn">Find My Therapist</button>
+    <div class="result" id="result"></div>
+  </div>
+</section>
+
+<section id="therapists">
+  <h2 class="sec-title">Licensed Plant Therapists</h2>
+  <p class="sec-sub">Certified, compassionate, and certified in the language of leaves.</p>
+  <div class="therapist-grid">
+    <div class="card"><div class="avatar">🌿</div><h4>Dr. Fern Alvarez</h4><p>Specializes in fiddle leaf & tropical foliage. 8 years of plant-care therapy.</p><span class="badge">License #PT-0112</span></div>
+    <div class="card"><div class="avatar">🪴</div><h4>Dr. Jade Okafor</h4><p>Succulent & drought-stress specialist. Calm, steady, and stubbornly green.</p><span class="badge">License #PT-0247</span></div>
+    <div class="card"><div class="avatar">🌱</div><h4>Dr. Willow Chen</h4><p>Fern & humidity therapist. Brings the rain back to your living room.</p><span class="badge">License #PT-0309</span></div>
+    <div class="card"><div class="avatar">🍃</div><h4>Dr. Basil Reed</h4><p>Herb & kitchen-plant specialist. Grows with you, not against you.</p><span class="badge">License #PT-0418</span></div>
+    <div class="card"><div class="avatar">🌵</div><h4>Dr. Ivy Marsh</h4><p>Cactus & low-light therapist. Desert-trained, apartment-ready.</p><span class="badge">License #PT-0523</span></div>
+    <div class="card"><div class="avatar">🌺</div><h4>Dr. Maple Diaz</h4><p>Flowering & seasonal-stress specialist. Blooms on schedule.</p><span class="badge">License #PT-0601</span></div>
+  </div>
+</section>
+
+<div class="quote">
+  <p>"My fiddle leaf was dying. The therapist matched me, and it's thriving again. I'm not even a plant person — I'm a plant patient."</p>
+  <span>— Verified Plant Patient, Verified Happy</span>
+</div>
+
+<section id="faq">
+<h2 class="sec-title">FAQ</h2>
+  <p class="sec-sub">Common questions from plant patients.</p>
+  <div class="therapist-grid">
+    <div class="card"><h4>Is this a real therapy?</h4><p>Yes — licensed, certified, and legally recognized in the plant-care industry.</p></div>
+    <div class="card"><h4>Do I need a license?</h4><p>No. You're the patient. The therapists hold the licenses.</p></div>
+    <div class="card"><h4>Can it save my plant?</h4><p>Absolutely. 12,400+ plants have been saved by our matching engine.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Plant Therapy · Licensed Plant-Care Therapists · <a href="#match" style="color:#7fd6a4">Get Matched</a></p>
+</footer>
+
+<script>
+  let plant=null, stress=null;
+  const chips=document.querySelectorAll('.chip');
+  chips.forEach(c=>c.addEventListener('click',()=>{
+    c.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    if(c.dataset.plant) plant=c.dataset.plant; else stress=c.dataset.stress;
+  }));
+  const map={
+    'Fiddle Leaf Fig':'Dr. Fern Alvarez',
+    'Monstera':'Dr. Willow Chen',
+    'Snake Plant':'Dr. Ivy Marsh',
+    'Peace Lily':'Dr. Maple Diaz',
+    'Pothos':'Dr. Basil Reed'
+  };
+  document.getElementById('matchBtn').addEventListener('click',()=>{
+    const r=document.getElementById('result');
+    if(!plant||!stress){r.innerHTML='<b>Pick a plant and a stress first.</b>';r.classList.add('show');return;}
+    r.innerHTML='<b>Your match: '+map[plant]+'</b><br><br>'+plant+' with '+stress.toLowerCase()+' — a calm, licensed session is scheduled. Your plant is not in danger. It is in therapy.';
+    r.classList.add('show');
+  });
+</script>
+</body>
+</html>

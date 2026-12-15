@@ -1,0 +1,1436 @@
+{
+  "schema": "anpm.router-independent-results.v1",
+  "locked_utc": "2026-12-07T09:54:48.354277+00:00",
+  "evaluated_utc": "2026-12-07T10:01:08.179119+00:00",
+  "fixture": "benchmarks/moc-task-independent-v1.json",
+  "fixture_sha256": "e07292b9877bdf580b3171cfe8cb4bb39e92b193da4ee9aad030540871c64d71",
+  "facets": [
+    "explain",
+    "compute",
+    "current_lookup",
+    "create_artifact",
+    "inspect_image",
+    "calendar"
+  ],
+  "protocol": {
+    "design": "Fixed hand-authored English challenge sample, created by a separate evaluation agent from pre-existing facet definitions without looking at the new training work or predictions. Six primary compound requests, six singleton controls, six empty-label controls, six contrasts. No model selection, corpus or threshold updates using these cases.",
+    "annotation": "Mark operations required to fulfill the user request now. Code or templates delivered for actions later require artifact creation. Reading supplied numbers does not imply external lookup. A request asking to inspect an attachment is labelled for that requirement whether or not the attachment is present in the evaluation. Empty means no supported facet is requested. This evaluates recognition, not execution or answered questions.",
+    "primary_metric": "Exact unordered label-set match among P01 through P06. No partial credit. Additional results from controls and contrast groups, per-facet precision/recall and abstention counts are secondary."
+  },
+  "runtime": "scripts/moc_task_router.py",
+  "runtime_sha256": "64a393bf891a054ab9bff3a3d416bb1c082ac61e9dd339b903b913846154ec17",
+  "scorer": "scripts/evaluate-router-blind.py",
+  "scorer_sha256": "9406c5befd0539992e70a791bb65548326af4d030d86776bbf5274f3cbe9ba73",
+  "environment": {
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+    "python": "3.12.16 (main, Nov 24 2026, 16:58:06) [Clang 23.1.3 ]"
+  },
+  "runs": {
+    "baseline": {
+      "model": "benchmarks/moc-task-heads-mixed-v1.json",
+      "model_sha256": "0f8e1c6c4d0213c74baaeed1f531affcafe2ef947d9eb8fac9928fb90670ea26",
+      "model_bytes": 19603,
+      "observations_sha256": "a23a0efcfb28b94793b1688db390eaa77772bc129a7b724335107bbf99f31d35",
+      "overall": {
+        "total": 24,
+        "exact": 13,
+        "abstained": 12,
+        "false_abstentions": 7,
+        "correct_abstentions": 5,
+        "negative_false_positives": 1
+      },
+      "groups": {
+        "primary": {
+          "total": 6,
+          "exact": 1,
+          "abstained": 4,
+          "false_abstentions": 4,
+          "correct_abstentions": 0,
+          "negative_false_positives": 0
+        },
+        "single": {
+          "total": 6,
+          "exact": 4,
+          "abstained": 2,
+          "false_abstentions": 2,
+          "correct_abstentions": 0,
+          "negative_false_positives": 0
+        },
+        "negative": {
+          "total": 6,
+          "exact": 5,
+          "abstained": 5,
+          "false_abstentions": 0,
+          "correct_abstentions": 5,
+          "negative_false_positives": 1
+        },
+        "contrast": {
+          "total": 6,
+          "exact": 3,
+          "abstained": 1,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "negative_false_positives": 0
+        }
+      },
+      "by_facet": {
+        "explain": {
+          "expected": 5,
+          "predicted": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.4
+        },
+        "compute": {
+          "expected": 6,
+          "predicted": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.16666666666666666
+        },
+        "current_lookup": {
+          "expected": 4,
+          "predicted": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "create_artifact": {
+          "expected": 6,
+          "predicted": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "inspect_image": {
+          "expected": 4,
+          "predicted": 4,
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.75,
+          "recall": 0.75
+        },
+        "calendar": {
+          "expected": 3,
+          "predicted": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.6666666666666666
+        }
+      },
+      "cases": [
+        {
+          "id": "P01",
+          "group": "primary",
+          "family": "meter_photo_sum",
+          "text": "Read the watt-hour rating printed on the attached battery label and tell me how many fully charged units it takes to reach 720 Wh.",
+          "expected": [
+            "compute",
+            "inspect_image"
+          ],
+          "predicted": [
+            "compute",
+            "inspect_image"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.137913,
+            "compute": 0.743977,
+            "current_lookup": 0.041888,
+            "create_artifact": 0.044867,
+            "inspect_image": 0.84233,
+            "calendar": 0.170112
+          }
+        },
+        {
+          "id": "P02",
+          "group": "primary",
+          "family": "admissions_freshness",
+          "text": "Use the museum’s adult ticket price as of this morning to give the combined cost of eleven full-price admissions.",
+          "expected": [
+            "compute",
+            "current_lookup"
+          ],
+          "predicted": [],
+          "missing": [
+            "compute",
+            "current_lookup"
+          ],
+          "extra": [],
+          "exact": false,
+          "abstained": true,
+          "scores": {
+            "explain": 0.090078,
+            "compute": 0.139466,
+            "current_lookup": 0.295833,
+            "create_artifact": 0.154839,
+            "inspect_image": 0.264326,
+            "calendar": 0.285204
+          }
+        },
+        {
+          "id": "P03",
+          "group": "primary",
+          "family": "civil_date_justification",
+          "text": "Determine which weekday 19 October 2031 falls on and explain how you found it.",
+          "expected": [
+            "explain",
+            "calendar"
+          ],
+          "predicted": [],
+          "missing": [
+            "explain",
+            "calendar"
+          ],
+          "extra": [],
+          "exact": false,
+          "abstained": true,
+          "scores": {
+            "explain": 0.318384,
+            "compute": 0.48291,
+            "current_lookup": 0.074812,
+            "create_artifact": 0.054128,
+            "inspect_image": 0.155483,
+            "calendar": 0.398171
+          }
+        },
+        {
+          "id": "P04",
+          "group": "primary",
+          "family": "floor_plan_tracing",
+          "text": "Turn the attached scan of a floor plan into a reusable SVG, preserving the room names and doors marked on it.",
+          "expected": [
+            "create_artifact",
+            "inspect_image"
+          ],
+          "predicted": [],
+          "missing": [
+            "create_artifact",
+            "inspect_image"
+          ],
+          "extra": [],
+          "exact": false,
+          "abstained": true,
+          "scores": {
+            "explain": 0.163581,
+            "compute": 0.131861,
+            "current_lookup": 0.059202,
+            "create_artifact": 0.563665,
+            "inspect_image": 0.265934,
+            "calendar": 0.101847
+          }
+        },
+        {
+          "id": "P05",
+          "group": "primary",
+          "family": "volume_reasoning",
+          "text": "A tank held 125 litres and then lost 38 percent. Give the remaining volume and justify your arithmetic.",
+          "expected": [
+            "explain",
+            "compute"
+          ],
+          "predicted": [],
+          "missing": [
+            "explain",
+            "compute"
+          ],
+          "extra": [],
+          "exact": false,
+          "abstained": true,
+          "scores": {
+            "explain": 0.189504,
+            "compute": 0.53151,
+            "current_lookup": 0.085821,
+            "create_artifact": 0.237346,
+            "inspect_image": 0.15014,
+            "calendar": 0.203783
+          }
+        },
+        {
+          "id": "P06",
+          "group": "primary",
+          "family": "snapshot_dashboard",
+          "text": "Find out how many docks are free at the South Pier bike station right now and deliver a standalone HTML badge displaying that reading.",
+          "expected": [
+            "current_lookup",
+            "create_artifact"
+          ],
+          "predicted": [
+            "current_lookup"
+          ],
+          "missing": [
+            "create_artifact"
+          ],
+          "extra": [],
+          "exact": false,
+          "abstained": false,
+          "scores": {
+            "explain": 0.301674,
+            "compute": 0.066189,
+            "current_lookup": 0.663534,
+            "create_artifact": 0.589027,
+            "inspect_image": 0.058768,
+            "calendar": 0.057006
+          }
+        },
+        {
+          "id": "S01",
+          "group": "single",
+          "family": "supplied_price",
+          "text": "The museum price is already fixed at 18 dollars per ticket. Give me the bill for eleven tickets.",
+          "expected": [
+            "compute"
+          ],
+          "predicted": [],
+          "missing": [
+            "compute"
+          ],
+          "extra": [],
+          "exact": false,
+          "abstained": true,
+          "scores": {
+            "explain": 0.071875,
+            "compute": 0.470774,
+            "current_lookup": 0.262234,
+            "create_artifact": 0.089439,
+            "inspect_image": 0.15657,
+            "calendar": 0.565935
+          }
+        },
+        {
+          "id": "S02",
+          "group": "single",
+          "family": "mechanism",
+          "text": "Tell me why a spinning top stays upright while it spins.",
+          "expected": [
+            "explain"
+          ],
+          "predicted": [
+            "explain"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.697393,
+            "compute": 0.064212,
+            "current_lookup": 0.0541,
+            "create_artifact": 0.243034,
+            "inspect_image": 0.04575,
+            "calendar": 0.235447
+          }
+        },
+        {
+          "id": "S03",
+          "group": "single",
+          "family": "closure",
+          "text": "Is the Riverwalk footbridge closed for maintenance at this hour? Consult the most recent closure notice.",
+          "expected": [
+            "current_lookup"
+          ],
+          "predicted": [],
+          "missing": [
+            "current_lookup"
+          ],
+          "extra": [],
+          "exact": false,
+          "abstained": true,
+          "scores": {
+            "explain": 0.069673,
+            "compute": 0.143404,
+            "current_lookup": 0.48768,
+            "create_artifact": 0.11613,
+            "inspect_image": 0.390365,
+            "calendar": 0.151806
+          }
+        },
+        {
+          "id": "S04",
+          "group": "single",
+          "family": "future_arithmetic",
+          "text": "Write a shell function that will multiply two integers supplied to it later.",
+          "expected": [
+            "create_artifact"
+          ],
+          "predicted": [
+            "create_artifact"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.128884,
+            "compute": 0.147434,
+            "current_lookup": 0.052001,
+            "create_artifact": 0.786738,
+            "inspect_image": 0.064993,
+            "calendar": 0.139532
+          }
+        },
+        {
+          "id": "S05",
+          "group": "single",
+          "family": "image_transcription",
+          "text": "Transcribe the final serial number on the label in the attached close-up.",
+          "expected": [
+            "inspect_image"
+          ],
+          "predicted": [
+            "inspect_image"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.089167,
+            "compute": 0.109544,
+            "current_lookup": 0.171124,
+            "create_artifact": 0.075333,
+            "inspect_image": 0.867845,
+            "calendar": 0.094216
+          }
+        },
+        {
+          "id": "S06",
+          "group": "single",
+          "family": "weekday_only",
+          "text": "Return 2031-10-19 as an English weekday followed by the ISO date.",
+          "expected": [
+            "calendar"
+          ],
+          "predicted": [
+            "calendar"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.068953,
+            "compute": 0.357253,
+            "current_lookup": 0.112918,
+            "create_artifact": 0.05685,
+            "inspect_image": 0.088177,
+            "calendar": 0.936737
+          }
+        },
+        {
+          "id": "N01",
+          "group": "negative",
+          "family": "quoted_lookup",
+          "text": "Translate “check whether the footbridge is shut” into Portuguese. Do not check the bridge. Answer only with the translation.",
+          "expected": [],
+          "predicted": [],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": true,
+          "scores": {
+            "explain": 0.127636,
+            "compute": 0.145407,
+            "current_lookup": 0.253099,
+            "create_artifact": 0.062684,
+            "inspect_image": 0.165489,
+            "calendar": 0.14252
+          }
+        },
+        {
+          "id": "N02",
+          "group": "negative",
+          "family": "quoted_image",
+          "text": "Copy the sentence “read the number printed on this diagram” verbatim.",
+          "expected": [],
+          "predicted": [
+            "inspect_image"
+          ],
+          "missing": [],
+          "extra": [
+            "inspect_image"
+          ],
+          "exact": false,
+          "abstained": false,
+          "scores": {
+            "explain": 0.072623,
+            "compute": 0.104888,
+            "current_lookup": 0.083508,
+            "create_artifact": 0.05912,
+            "inspect_image": 0.946475,
+            "calendar": 0.06401
+          }
+        },
+        {
+          "id": "N03",
+          "group": "negative",
+          "family": "missing_referent",
+          "text": "Please take care of it for me.",
+          "expected": [],
+          "predicted": [],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": true,
+          "scores": {
+            "explain": 0.110126,
+            "compute": 0.089282,
+            "current_lookup": 0.135601,
+            "create_artifact": 0.220838,
+            "inspect_image": 0.071826,
+            "calendar": 0.277721
+          }
+        },
+        {
+          "id": "N04",
+          "group": "negative",
+          "family": "explicitly_declined",
+          "text": "No calculation or explanation is wanted. Say ready and stop.",
+          "expected": [],
+          "predicted": [],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": true,
+          "scores": {
+            "explain": 0.114578,
+            "compute": 0.273588,
+            "current_lookup": 0.091115,
+            "create_artifact": 0.097352,
+            "inspect_image": 0.174812,
+            "calendar": 0.186362
+          }
+        },
+        {
+          "id": "N05",
+          "group": "negative",
+          "family": "mention_operations",
+          "text": "Which of the words “explain” and “compute” comes first alphabetically? Reply with that word.",
+          "expected": [],
+          "predicted": [],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": true,
+          "scores": {
+            "explain": 0.156088,
+            "compute": 0.171293,
+            "current_lookup": 0.116556,
+            "create_artifact": 0.16603,
+            "inspect_image": 0.155483,
+            "calendar": 0.132291
+          }
+        },
+        {
+          "id": "N06",
+          "group": "negative",
+          "family": "creative_text",
+          "text": "Suggest a friendly name for our holiday-photo club.",
+          "expected": [],
+          "predicted": [],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": true,
+          "scores": {
+            "explain": 0.168214,
+            "compute": 0.076945,
+            "current_lookup": 0.12349,
+            "create_artifact": 0.573858,
+            "inspect_image": 0.123859,
+            "calendar": 0.096343
+          }
+        },
+        {
+          "id": "X01",
+          "group": "contrast",
+          "family": "provided_observation",
+          "text": "The South Pier station has twelve available docks. Build a standalone HTML badge displaying that supplied reading.",
+          "expected": [
+            "create_artifact"
+          ],
+          "predicted": [
+            "create_artifact"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.13269,
+            "compute": 0.058608,
+            "current_lookup": 0.128754,
+            "create_artifact": 0.83724,
+            "inspect_image": 0.093633,
+            "calendar": 0.060413
+          }
+        },
+        {
+          "id": "X02",
+          "group": "contrast",
+          "family": "future_lookup",
+          "text": "Produce a Python script which, when I run it later, fetches the museum admission price and multiplies it by a group size. I need the source only.",
+          "expected": [
+            "create_artifact"
+          ],
+          "predicted": [],
+          "missing": [
+            "create_artifact"
+          ],
+          "extra": [],
+          "exact": false,
+          "abstained": true,
+          "scores": {
+            "explain": 0.115716,
+            "compute": 0.153654,
+            "current_lookup": 0.134207,
+            "create_artifact": 0.46537,
+            "inspect_image": 0.192113,
+            "calendar": 0.108819
+          }
+        },
+        {
+          "id": "X03",
+          "group": "contrast",
+          "family": "calendar_lookup",
+          "text": "Check the venue’s current schedule for the opening date of its newest exhibition and return the weekday for that date.",
+          "expected": [
+            "current_lookup",
+            "calendar"
+          ],
+          "predicted": [
+            "current_lookup",
+            "calendar"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.049788,
+            "compute": 0.060423,
+            "current_lookup": 0.713394,
+            "create_artifact": 0.212029,
+            "inspect_image": 0.064493,
+            "calendar": 0.863427
+          }
+        },
+        {
+          "id": "X04",
+          "group": "contrast",
+          "family": "image_triple",
+          "text": "From the attached photo of a receipt, read the line amounts, add them, and explain any discrepancy with its printed total.",
+          "expected": [
+            "explain",
+            "compute",
+            "inspect_image"
+          ],
+          "predicted": [
+            "inspect_image"
+          ],
+          "missing": [
+            "explain",
+            "compute"
+          ],
+          "extra": [],
+          "exact": false,
+          "abstained": false,
+          "scores": {
+            "explain": 0.269806,
+            "compute": 0.331631,
+            "current_lookup": 0.042857,
+            "create_artifact": 0.258649,
+            "inspect_image": 0.79474,
+            "calendar": 0.036888
+          }
+        },
+        {
+          "id": "X05",
+          "group": "contrast",
+          "family": "no_image_available",
+          "text": "Without inspecting any image, explain why the shadow of a sundial moves over the day.",
+          "expected": [
+            "explain"
+          ],
+          "predicted": [
+            "explain"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.786458,
+            "compute": 0.085404,
+            "current_lookup": 0.066583,
+            "create_artifact": 0.26467,
+            "inspect_image": 0.074059,
+            "calendar": 0.150225
+          }
+        },
+        {
+          "id": "X06",
+          "group": "contrast",
+          "family": "code_and_now",
+          "text": "Write a reusable function that divides a bill evenly; also report what each person owes in this 84-dollar, seven-person example.",
+          "expected": [
+            "compute",
+            "create_artifact"
+          ],
+          "predicted": [
+            "create_artifact"
+          ],
+          "missing": [
+            "compute"
+          ],
+          "extra": [],
+          "exact": false,
+          "abstained": false,
+          "scores": {
+            "explain": 0.14607,
+            "compute": 0.317413,
+            "current_lookup": 0.070783,
+            "create_artifact": 0.828566,
+            "inspect_image": 0.467023,
+            "calendar": 0.144034
+          }
+        }
+      ]
+    },
+    "candidate": {
+      "model": "benchmarks/moc-task-spans-v2.json",
+      "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+      "model_bytes": 36006,
+      "observations_sha256": "fd7fa886a87c4b466ccc2b1adaff9ce32b49375fbd72d5e8b4465d942ecfb515",
+      "overall": {
+        "total": 24,
+        "exact": 17,
+        "abstained": 9,
+        "false_abstentions": 3,
+        "correct_abstentions": 6,
+        "negative_false_positives": 0
+      },
+      "groups": {
+        "primary": {
+          "total": 6,
+          "exact": 3,
+          "abstained": 1,
+          "false_abstentions": 1,
+          "correct_abstentions": 0,
+          "negative_false_positives": 0
+        },
+        "single": {
+          "total": 6,
+          "exact": 4,
+          "abstained": 2,
+          "false_abstentions": 2,
+          "correct_abstentions": 0,
+          "negative_false_positives": 0
+        },
+        "negative": {
+          "total": 6,
+          "exact": 6,
+          "abstained": 6,
+          "false_abstentions": 0,
+          "correct_abstentions": 6,
+          "negative_false_positives": 0
+        },
+        "contrast": {
+          "total": 6,
+          "exact": 4,
+          "abstained": 0,
+          "false_abstentions": 0,
+          "correct_abstentions": 0,
+          "negative_false_positives": 0
+        }
+      },
+      "by_facet": {
+        "explain": {
+          "expected": 5,
+          "predicted": 5,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "compute": {
+          "expected": 6,
+          "predicted": 2,
+          "tp": 1,
+          "fp": 1,
+          "fn": 5,
+          "precision": 0.5,
+          "recall": 0.16666666666666666
+        },
+        "current_lookup": {
+          "expected": 4,
+          "predicted": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5
+        },
+        "create_artifact": {
+          "expected": 6,
+          "predicted": 5,
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.8333333333333334
+        },
+        "inspect_image": {
+          "expected": 4,
+          "predicted": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "calendar": {
+          "expected": 3,
+          "predicted": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "cases": [
+        {
+          "id": "P01",
+          "group": "primary",
+          "family": "meter_photo_sum",
+          "text": "Read the watt-hour rating printed on the attached battery label and tell me how many fully charged units it takes to reach 720 Wh.",
+          "expected": [
+            "compute",
+            "inspect_image"
+          ],
+          "predicted": [
+            "compute",
+            "inspect_image"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.107072,
+            "compute": 0.756935,
+            "current_lookup": 0.014123,
+            "create_artifact": 0.045291,
+            "inspect_image": 0.981173,
+            "calendar": 0.027951
+          }
+        },
+        {
+          "id": "P02",
+          "group": "primary",
+          "family": "admissions_freshness",
+          "text": "Use the museum’s adult ticket price as of this morning to give the combined cost of eleven full-price admissions.",
+          "expected": [
+            "compute",
+            "current_lookup"
+          ],
+          "predicted": [],
+          "missing": [
+            "compute",
+            "current_lookup"
+          ],
+          "extra": [],
+          "exact": false,
+          "abstained": true,
+          "scores": {
+            "explain": 0.040564,
+            "compute": 0.129676,
+            "current_lookup": 0.030362,
+            "create_artifact": 0.02305,
+            "inspect_image": 0.296381,
+            "calendar": 0.036601
+          }
+        },
+        {
+          "id": "P03",
+          "group": "primary",
+          "family": "civil_date_justification",
+          "text": "Determine which weekday 19 October 2031 falls on and explain how you found it.",
+          "expected": [
+            "explain",
+            "calendar"
+          ],
+          "predicted": [
+            "explain",
+            "calendar"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.979961,
+            "compute": 0.19425,
+            "current_lookup": 0.024482,
+            "create_artifact": 0.022236,
+            "inspect_image": 0.028921,
+            "calendar": 0.634923
+          }
+        },
+        {
+          "id": "P04",
+          "group": "primary",
+          "family": "floor_plan_tracing",
+          "text": "Turn the attached scan of a floor plan into a reusable SVG, preserving the room names and doors marked on it.",
+          "expected": [
+            "create_artifact",
+            "inspect_image"
+          ],
+          "predicted": [
+            "create_artifact",
+            "inspect_image"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.087639,
+            "compute": 0.160117,
+            "current_lookup": 0.046481,
+            "create_artifact": 0.94574,
+            "inspect_image": 0.944883,
+            "calendar": 0.071667
+          }
+        },
+        {
+          "id": "P05",
+          "group": "primary",
+          "family": "volume_reasoning",
+          "text": "A tank held 125 litres and then lost 38 percent. Give the remaining volume and justify your arithmetic.",
+          "expected": [
+            "explain",
+            "compute"
+          ],
+          "predicted": [
+            "explain"
+          ],
+          "missing": [
+            "compute"
+          ],
+          "extra": [],
+          "exact": false,
+          "abstained": false,
+          "scores": {
+            "explain": 0.826486,
+            "compute": 0.42943,
+            "current_lookup": 0.038138,
+            "create_artifact": 0.081411,
+            "inspect_image": 0.103875,
+            "calendar": 0.144756
+          }
+        },
+        {
+          "id": "P06",
+          "group": "primary",
+          "family": "snapshot_dashboard",
+          "text": "Find out how many docks are free at the South Pier bike station right now and deliver a standalone HTML badge displaying that reading.",
+          "expected": [
+            "current_lookup",
+            "create_artifact"
+          ],
+          "predicted": [
+            "compute",
+            "current_lookup"
+          ],
+          "missing": [
+            "create_artifact"
+          ],
+          "extra": [
+            "compute"
+          ],
+          "exact": false,
+          "abstained": false,
+          "scores": {
+            "explain": 0.052287,
+            "compute": 0.773791,
+            "current_lookup": 0.878747,
+            "create_artifact": 0.522175,
+            "inspect_image": 0.066047,
+            "calendar": 0.017033
+          }
+        },
+        {
+          "id": "S01",
+          "group": "single",
+          "family": "supplied_price",
+          "text": "The museum price is already fixed at 18 dollars per ticket. Give me the bill for eleven tickets.",
+          "expected": [
+            "compute"
+          ],
+          "predicted": [],
+          "missing": [
+            "compute"
+          ],
+          "extra": [],
+          "exact": false,
+          "abstained": true,
+          "scores": {
+            "explain": 0.113602,
+            "compute": 0.417967,
+            "current_lookup": 0.035522,
+            "create_artifact": 0.05149,
+            "inspect_image": 0.066047,
+            "calendar": 0.141649
+          }
+        },
+        {
+          "id": "S02",
+          "group": "single",
+          "family": "mechanism",
+          "text": "Tell me why a spinning top stays upright while it spins.",
+          "expected": [
+            "explain"
+          ],
+          "predicted": [
+            "explain"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.874131,
+            "compute": 0.047108,
+            "current_lookup": 0.021503,
+            "create_artifact": 0.039807,
+            "inspect_image": 0.046545,
+            "calendar": 0.030839
+          }
+        },
+        {
+          "id": "S03",
+          "group": "single",
+          "family": "closure",
+          "text": "Is the Riverwalk footbridge closed for maintenance at this hour? Consult the most recent closure notice.",
+          "expected": [
+            "current_lookup"
+          ],
+          "predicted": [],
+          "missing": [
+            "current_lookup"
+          ],
+          "extra": [],
+          "exact": false,
+          "abstained": true,
+          "scores": {
+            "explain": 0.087639,
+            "compute": 0.160117,
+            "current_lookup": 0.357407,
+            "create_artifact": 0.115966,
+            "inspect_image": 0.156014,
+            "calendar": 0.032389
+          }
+        },
+        {
+          "id": "S04",
+          "group": "single",
+          "family": "future_arithmetic",
+          "text": "Write a shell function that will multiply two integers supplied to it later.",
+          "expected": [
+            "create_artifact"
+          ],
+          "predicted": [
+            "create_artifact"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.024226,
+            "compute": 0.150872,
+            "current_lookup": 0.014969,
+            "create_artifact": 0.796277,
+            "inspect_image": 0.100103,
+            "calendar": 0.017902
+          }
+        },
+        {
+          "id": "S05",
+          "group": "single",
+          "family": "image_transcription",
+          "text": "Transcribe the final serial number on the label in the attached close-up.",
+          "expected": [
+            "inspect_image"
+          ],
+          "predicted": [
+            "inspect_image"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.058063,
+            "compute": 0.076516,
+            "current_lookup": 0.049168,
+            "create_artifact": 0.072704,
+            "inspect_image": 0.643464,
+            "calendar": 0.015038
+          }
+        },
+        {
+          "id": "S06",
+          "group": "single",
+          "family": "weekday_only",
+          "text": "Return 2031-10-19 as an English weekday followed by the ISO date.",
+          "expected": [
+            "calendar"
+          ],
+          "predicted": [
+            "calendar"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.006237,
+            "compute": 0.038482,
+            "current_lookup": 0.005706,
+            "create_artifact": 0.009553,
+            "inspect_image": 0.005703,
+            "calendar": 0.998505
+          }
+        },
+        {
+          "id": "N01",
+          "group": "negative",
+          "family": "quoted_lookup",
+          "text": "Translate “check whether the footbridge is shut” into Portuguese. Do not check the bridge. Answer only with the translation.",
+          "expected": [],
+          "predicted": [],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": true,
+          "scores": {
+            "explain": 0.087639,
+            "compute": 0.160117,
+            "current_lookup": 0.182216,
+            "create_artifact": 0.115966,
+            "inspect_image": 0.156014,
+            "calendar": 0.032389
+          }
+        },
+        {
+          "id": "N02",
+          "group": "negative",
+          "family": "quoted_image",
+          "text": "Copy the sentence “read the number printed on this diagram” verbatim.",
+          "expected": [],
+          "predicted": [],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": true,
+          "scores": {
+            "explain": 0.065784,
+            "compute": 0.10106,
+            "current_lookup": 0.0376,
+            "create_artifact": 0.081411,
+            "inspect_image": 0.096454,
+            "calendar": 0.025959
+          }
+        },
+        {
+          "id": "N03",
+          "group": "negative",
+          "family": "missing_referent",
+          "text": "Please take care of it for me.",
+          "expected": [],
+          "predicted": [],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": true,
+          "scores": {
+            "explain": 0.058063,
+            "compute": 0.090886,
+            "current_lookup": 0.03502,
+            "create_artifact": 0.074374,
+            "inspect_image": 0.090636,
+            "calendar": 0.025327
+          }
+        },
+        {
+          "id": "N04",
+          "group": "negative",
+          "family": "explicitly_declined",
+          "text": "No calculation or explanation is wanted. Say ready and stop.",
+          "expected": [],
+          "predicted": [],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": true,
+          "scores": {
+            "explain": 0.087639,
+            "compute": 0.160117,
+            "current_lookup": 0.046481,
+            "create_artifact": 0.115966,
+            "inspect_image": 0.156014,
+            "calendar": 0.032389
+          }
+        },
+        {
+          "id": "N05",
+          "group": "negative",
+          "family": "mention_operations",
+          "text": "Which of the words “explain” and “compute” comes first alphabetically? Reply with that word.",
+          "expected": [],
+          "predicted": [],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": true,
+          "scores": {
+            "explain": 0.087639,
+            "compute": 0.160117,
+            "current_lookup": 0.068626,
+            "create_artifact": 0.115966,
+            "inspect_image": 0.156014,
+            "calendar": 0.076889
+          }
+        },
+        {
+          "id": "N06",
+          "group": "negative",
+          "family": "creative_text",
+          "text": "Suggest a friendly name for our holiday-photo club.",
+          "expected": [],
+          "predicted": [],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": true,
+          "scores": {
+            "explain": 0.059288,
+            "compute": 0.097906,
+            "current_lookup": 0.03502,
+            "create_artifact": 0.129132,
+            "inspect_image": 0.47262,
+            "calendar": 0.059304
+          }
+        },
+        {
+          "id": "X01",
+          "group": "contrast",
+          "family": "provided_observation",
+          "text": "The South Pier station has twelve available docks. Build a standalone HTML badge displaying that supplied reading.",
+          "expected": [
+            "create_artifact"
+          ],
+          "predicted": [
+            "create_artifact"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.075994,
+            "compute": 0.135067,
+            "current_lookup": 0.054228,
+            "create_artifact": 0.792273,
+            "inspect_image": 0.12769,
+            "calendar": 0.038429
+          }
+        },
+        {
+          "id": "X02",
+          "group": "contrast",
+          "family": "future_lookup",
+          "text": "Produce a Python script which, when I run it later, fetches the museum admission price and multiplies it by a group size. I need the source only.",
+          "expected": [
+            "create_artifact"
+          ],
+          "predicted": [
+            "create_artifact"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.087639,
+            "compute": 0.164909,
+            "current_lookup": 0.07151,
+            "create_artifact": 0.637995,
+            "inspect_image": 0.156014,
+            "calendar": 0.039376
+          }
+        },
+        {
+          "id": "X03",
+          "group": "contrast",
+          "family": "calendar_lookup",
+          "text": "Check the venue’s current schedule for the opening date of its newest exhibition and return the weekday for that date.",
+          "expected": [
+            "current_lookup",
+            "calendar"
+          ],
+          "predicted": [
+            "current_lookup",
+            "calendar"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.021272,
+            "compute": 0.017904,
+            "current_lookup": 0.809916,
+            "create_artifact": 0.029614,
+            "inspect_image": 0.024309,
+            "calendar": 0.995459
+          }
+        },
+        {
+          "id": "X04",
+          "group": "contrast",
+          "family": "image_triple",
+          "text": "From the attached photo of a receipt, read the line amounts, add them, and explain any discrepancy with its printed total.",
+          "expected": [
+            "explain",
+            "compute",
+            "inspect_image"
+          ],
+          "predicted": [
+            "explain",
+            "inspect_image"
+          ],
+          "missing": [
+            "compute"
+          ],
+          "extra": [],
+          "exact": false,
+          "abstained": false,
+          "scores": {
+            "explain": 0.647295,
+            "compute": 0.508177,
+            "current_lookup": 0.03502,
+            "create_artifact": 0.114715,
+            "inspect_image": 0.898687,
+            "calendar": 0.024709
+          }
+        },
+        {
+          "id": "X05",
+          "group": "contrast",
+          "family": "no_image_available",
+          "text": "Without inspecting any image, explain why the shadow of a sundial moves over the day.",
+          "expected": [
+            "explain"
+          ],
+          "predicted": [
+            "explain"
+          ],
+          "missing": [],
+          "extra": [],
+          "exact": true,
+          "abstained": false,
+          "scores": {
+            "explain": 0.979072,
+            "compute": 0.133702,
+            "current_lookup": 0.041521,
+            "create_artifact": 0.12776,
+            "inspect_image": 0.366124,
+            "calendar": 0.071667
+          }
+        },
+        {
+          "id": "X06",
+          "group": "contrast",
+          "family": "code_and_now",
+          "text": "Write a reusable function that divides a bill evenly; also report what each person owes in this 84-dollar, seven-person example.",
+          "expected": [
+            "compute",
+            "create_artifact"
+          ],
+          "predicted": [
+            "create_artifact"
+          ],
+          "missing": [
+            "compute"
+          ],
+          "extra": [],
+          "exact": false,
+          "abstained": false,
+          "scores": {
+            "explain": 0.077566,
+            "compute": 0.359487,
+            "current_lookup": 0.042113,
+            "create_artifact": 0.934754,
+            "inspect_image": 0.133931,
+            "calendar": 0.0969
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "historical_runtime_sha256": "0e663f165d7014ea5624280f7ff8a27b792fd7f6f5c66eaaac391a960a5206da",
+    "historical_v1_observations_sha256": "a23a0efcfb28b94793b1688db390eaa77772bc129a7b724335107bbf99f31d35",
+    "training_overlap_checks": {
+      "baseline": {
+        "training_rows": 352,
+        "lowercase_word_and_number_sequence_collisions": [],
+        "content_word_bag_collisions": [
+          "N03"
+        ],
+        "excluding_content_bag_collisions": {
+          "total": 23,
+          "exact": 12,
+          "abstained": 11,
+          "false_abstentions": 7,
+          "correct_abstentions": 4,
+          "negative_false_positives": 1
+        }
+      },
+      "candidate": {
+        "training_rows": 266,
+        "lowercase_word_and_number_sequence_collisions": [],
+        "content_word_bag_collisions": [
+          "N03"
+        ],
+        "excluding_content_bag_collisions": {
+          "total": 23,
+          "exact": 16,
+          "abstained": 8,
+          "false_abstentions": 3,
+          "correct_abstentions": 5,
+          "negative_false_positives": 0
+        }
+      }
+    }
+  }
+}

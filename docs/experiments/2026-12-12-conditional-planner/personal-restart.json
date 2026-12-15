@@ -1,0 +1,861 @@
+{
+  "answer": "401 °F, 4 bags of oats, USD 13.00 before tax.",
+  "accepted": true,
+  "route": "moc",
+  "route_kind": "conditional_plan",
+  "execution_route": "ANPM + OCR",
+  "reason": "Selected one temperature branch and bound the user's price to an admitted subtotal port",
+  "planner": {
+    "kind": "conditional",
+    "steps": [
+      {
+        "op": "bind",
+        "status": "executed",
+        "value": "conditional",
+        "bindings": {
+          "unit": "F",
+          "reference": "it",
+          "comparison": "below",
+          "threshold": "402",
+          "threshold_unit": "F",
+          "yes": 4,
+          "no": 9,
+          "price": "3.25"
+        },
+        "requested_outputs": [
+          "temperature",
+          "bag_count",
+          "subtotal"
+        ]
+      },
+      {
+        "op": "read_oven",
+        "status": "executed",
+        "value": "401",
+        "unit": "F",
+        "nodes": [
+          "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+          "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3"
+        ],
+        "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph",
+        "depends_on": [
+          "image"
+        ]
+      },
+      {
+        "op": "compare_temperature",
+        "status": "executed",
+        "value": true,
+        "reference": "it",
+        "inputs": [
+          "401",
+          "402"
+        ],
+        "unit": "F",
+        "comparison": "below",
+        "depends_on": [
+          "read_oven",
+          "threshold"
+        ]
+      },
+      {
+        "op": "branch_true",
+        "status": "executed",
+        "value": 4,
+        "item": "oats",
+        "unit": "bags",
+        "depends_on": [
+          "then_count",
+          "compare_temperature"
+        ]
+      },
+      {
+        "op": "branch_false",
+        "status": "skipped",
+        "value": null,
+        "depends_on": [
+          "else_count",
+          "compare_temperature"
+        ]
+      },
+      {
+        "op": "selected_count",
+        "status": "executed",
+        "value": 4,
+        "depends_on": [
+          "compare_temperature",
+          "branch_true",
+          "branch_false"
+        ]
+      },
+      {
+        "op": "resolve_subtotal",
+        "status": "executed",
+        "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+        "method": "dendrite",
+        "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+        "role": "plan.v1.subtotal.multiply_price",
+        "source_contract": {
+          "domain": "request_plan",
+          "operation": "selected_oat_quantity",
+          "format": "Count",
+          "policy": "conditional-oats-v1"
+        },
+        "target_contract": {
+          "domain": "retail",
+          "operation": "priced_subtotal",
+          "format": "Receipt",
+          "policy": "grounded-typed-v1"
+        },
+        "input_type": "USD per bag,Count of oat bags",
+        "output_type": "USD subtotal",
+        "depends_on": [
+          "selected_count"
+        ]
+      },
+      {
+        "op": "multiply_price",
+        "status": "executed",
+        "value": "13.00",
+        "inputs": [
+          "3.25",
+          4
+        ],
+        "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+        "price_source": "user",
+        "currency": "USD",
+        "depends_on": [
+          "unit_price",
+          "selected_count",
+          "resolve_subtotal"
+        ]
+      },
+      {
+        "op": "gather",
+        "status": "executed",
+        "value": "401 °F, 4 bags of oats, USD 13.00 before tax.",
+        "outputs": {
+          "temperature": "401",
+          "bag_count": 4,
+          "subtotal": "13.00"
+        },
+        "depends_on": [
+          "read_oven",
+          "selected_count",
+          "multiply_price"
+        ]
+      }
+    ],
+    "directory_lookups": 0,
+    "dendrite_hits": 1,
+    "bindings": {
+      "unit": "F",
+      "reference": "it",
+      "comparison": "below",
+      "threshold": "402",
+      "threshold_unit": "F",
+      "yes": 4,
+      "no": 9,
+      "price": "3.25",
+      "temperature": "401",
+      "bag_count": 4,
+      "price_source": "user",
+      "currency": "USD"
+    },
+    "requested_outputs": [
+      "temperature",
+      "bag_count",
+      "subtotal"
+    ]
+  },
+  "context_trace": {
+    "pathways": [
+      {
+        "role": "oven pixels",
+        "contract": {
+          "domain": "oven",
+          "operation": "explain_dual_scale",
+          "format": "Oven report",
+          "policy": "grounded-typed-v1"
+        },
+        "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+      },
+      {
+        "role": "temperature conversion",
+        "contract": {
+          "domain": "temperature",
+          "operation": "worked_celsius_conversion",
+          "format": "Conversion",
+          "policy": "grounded-typed-v1"
+        },
+        "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b"
+      },
+      {
+        "role": "quoted oat subtotal",
+        "contract": {
+          "domain": "retail",
+          "operation": "priced_subtotal",
+          "format": "Receipt",
+          "policy": "grounded-typed-v1"
+        },
+        "contract_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+        "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+        "local_index": 0,
+        "op": "source_png",
+        "inputs": [],
+        "value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/c205.png",
+        "execution_us": 4.682
+      },
+      {
+        "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+        "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+        "local_index": 1,
+        "op": "read_ocr",
+        "inputs": [
+          "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+        ],
+        "value": [
+          "CONVECTION OVEN",
+          "SET TEMPERATURE",
+          "205 °C"
+        ],
+        "execution_us": 148905.006
+      },
+      {
+        "id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+        "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b",
+        "local_index": 0,
+        "op": "source_celsius",
+        "inputs": [],
+        "value": "205",
+        "execution_us": 2.063
+      },
+      {
+        "id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+        "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b",
+        "local_index": 1,
+        "op": "scale_nine_fifths",
+        "inputs": [
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0"
+        ],
+        "value": "369",
+        "execution_us": 2.29
+      },
+      {
+        "id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+        "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b",
+        "local_index": 2,
+        "op": "plus_32",
+        "inputs": [
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1"
+        ],
+        "value": "401",
+        "execution_us": 0.832
+      },
+      {
+        "id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+        "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b",
+        "local_index": 3,
+        "op": "worked_conversion",
+        "inputs": [
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2"
+        ],
+        "value": "205 °C × 9/5 + 32 = 401 °F.",
+        "execution_us": 2.332
+      },
+      {
+        "id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+        "contract_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583",
+        "local_index": 3,
+        "op": "multiply_price",
+        "inputs": [],
+        "value": "13.00"
+      }
+    ],
+    "edges": [
+      {
+        "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+        "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+        "type": "operand"
+      },
+      {
+        "from": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+        "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+        "type": "operand"
+      },
+      {
+        "from": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+        "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+        "type": "operand"
+      },
+      {
+        "from": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+        "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+        "type": "operand"
+      },
+      {
+        "from": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+        "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+        "type": "operand"
+      },
+      {
+        "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+        "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+        "type": "Celsius",
+        "role": "convert_oven_C_to_F",
+        "adapter": "single labelled setting from OCR lines"
+      }
+    ],
+    "bindings": {
+      "source_unit": "C",
+      "target_unit": "F",
+      "number": "205"
+    },
+    "candidate_only": false,
+    "link": {
+      "role": "convert_oven_C_to_F",
+      "registered": true,
+      "used": true,
+      "accepted": true
+    },
+    "result": "401"
+  },
+  "stages": [
+    {
+      "name": "planner_bind",
+      "label": "Bind",
+      "status": "executed",
+      "details": {
+        "op": "bind",
+        "status": "executed",
+        "value": "conditional",
+        "bindings": {
+          "unit": "F",
+          "reference": "it",
+          "comparison": "below",
+          "threshold": "402",
+          "threshold_unit": "F",
+          "yes": 4,
+          "no": 9,
+          "price": "3.25"
+        },
+        "requested_outputs": [
+          "temperature",
+          "bag_count",
+          "subtotal"
+        ]
+      },
+      "elapsed_us": 5644.146
+    },
+    {
+      "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+      "label": "Source png",
+      "status": "ok",
+      "details": {
+        "node": 0,
+        "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+        "operation": "source_png",
+        "operand_nodes": [],
+        "output_value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/c205.png",
+        "execution_us": 4.682,
+        "candidate_only": false
+      },
+      "elapsed_us": 149556.056
+    },
+    {
+      "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+      "label": "Read ocr",
+      "status": "ok",
+      "details": {
+        "node": 1,
+        "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+        "operation": "read_ocr",
+        "operand_nodes": [
+          "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+        ],
+        "output_value": [
+          "CONVECTION OVEN",
+          "SET TEMPERATURE",
+          "205 °C"
+        ],
+        "execution_us": 148905.006,
+        "candidate_only": false
+      },
+      "elapsed_us": 1.875
+    },
+    {
+      "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+      "label": "Source celsius",
+      "status": "ok",
+      "details": {
+        "node": 0,
+        "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+        "operation": "source_celsius",
+        "operand_nodes": [],
+        "output_value": "205",
+        "execution_us": 2.063,
+        "candidate_only": false
+      },
+      "elapsed_us": 1.128
+    },
+    {
+      "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+      "label": "Scale nine fifths",
+      "status": "ok",
+      "details": {
+        "node": 1,
+        "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+        "operation": "scale_nine_fifths",
+        "operand_nodes": [
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0"
+        ],
+        "output_value": "369",
+        "execution_us": 2.29,
+        "candidate_only": false
+      },
+      "elapsed_us": 2.459
+    },
+    {
+      "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+      "label": "Plus 32",
+      "status": "ok",
+      "details": {
+        "node": 2,
+        "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+        "operation": "plus_32",
+        "operand_nodes": [
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1"
+        ],
+        "output_value": "401",
+        "execution_us": 0.832,
+        "candidate_only": false
+      },
+      "elapsed_us": 0.709
+    },
+    {
+      "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+      "label": "Worked conversion",
+      "status": "ok",
+      "details": {
+        "node": 3,
+        "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+        "operation": "worked_conversion",
+        "operand_nodes": [
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2"
+        ],
+        "output_value": "205 °C × 9/5 + 32 = 401 °F.",
+        "execution_us": 2.332,
+        "candidate_only": false
+      },
+      "elapsed_us": 0.551
+    },
+    {
+      "name": "planner_read_oven",
+      "label": "Read oven",
+      "status": "executed",
+      "details": {
+        "op": "read_oven",
+        "status": "executed",
+        "value": "401",
+        "unit": "F",
+        "nodes": [
+          "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+          "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3"
+        ],
+        "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph",
+        "depends_on": [
+          "image"
+        ]
+      },
+      "elapsed_us": 9.109
+    },
+    {
+      "name": "planner_compare_temperature",
+      "label": "Compare temperature",
+      "status": "executed",
+      "details": {
+        "op": "compare_temperature",
+        "status": "executed",
+        "value": true,
+        "reference": "it",
+        "inputs": [
+          "401",
+          "402"
+        ],
+        "unit": "F",
+        "comparison": "below",
+        "depends_on": [
+          "read_oven",
+          "threshold"
+        ]
+      },
+      "elapsed_us": 29.513
+    },
+    {
+      "name": "planner_branch_true",
+      "label": "Branch true",
+      "status": "executed",
+      "details": {
+        "op": "branch_true",
+        "status": "executed",
+        "value": 4,
+        "item": "oats",
+        "unit": "bags",
+        "depends_on": [
+          "then_count",
+          "compare_temperature"
+        ]
+      },
+      "elapsed_us": 7.329
+    },
+    {
+      "name": "planner_branch_false",
+      "label": "Branch false",
+      "status": "skipped",
+      "details": {
+        "op": "branch_false",
+        "status": "skipped",
+        "value": null,
+        "depends_on": [
+          "else_count",
+          "compare_temperature"
+        ]
+      },
+      "elapsed_us": 3.694
+    },
+    {
+      "name": "planner_selected_count",
+      "label": "Selected count",
+      "status": "executed",
+      "details": {
+        "op": "selected_count",
+        "status": "executed",
+        "value": 4,
+        "depends_on": [
+          "compare_temperature",
+          "branch_true",
+          "branch_false"
+        ]
+      },
+      "elapsed_us": 2.957
+    },
+    {
+      "name": "planner_resolve_subtotal",
+      "label": "Resolve subtotal",
+      "status": "executed",
+      "details": {
+        "op": "resolve_subtotal",
+        "status": "executed",
+        "value": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+        "method": "dendrite",
+        "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+        "role": "plan.v1.subtotal.multiply_price",
+        "source_contract": {
+          "domain": "request_plan",
+          "operation": "selected_oat_quantity",
+          "format": "Count",
+          "policy": "conditional-oats-v1"
+        },
+        "target_contract": {
+          "domain": "retail",
+          "operation": "priced_subtotal",
+          "format": "Receipt",
+          "policy": "grounded-typed-v1"
+        },
+        "input_type": "USD per bag,Count of oat bags",
+        "output_type": "USD subtotal",
+        "depends_on": [
+          "selected_count"
+        ]
+      },
+      "elapsed_us": 110.983
+    },
+    {
+      "name": "node_e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+      "label": "Multiply quoted price by selected count",
+      "status": "ok",
+      "details": {
+        "node": 3,
+        "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+        "operation": "multiply_price",
+        "input_value": [
+          "3.25",
+          4
+        ],
+        "output_value": "13.00",
+        "operand_nodes": [
+          "unit_price",
+          "selected_count"
+        ],
+        "candidate_only": false
+      },
+      "elapsed_us": 11.876
+    },
+    {
+      "name": "planner_multiply_price",
+      "label": "Multiply price",
+      "status": "executed",
+      "details": {
+        "op": "multiply_price",
+        "status": "executed",
+        "value": "13.00",
+        "inputs": [
+          "3.25",
+          4
+        ],
+        "node_id": "e6f9c4ad7ece9c2078c92921cfaf1a47475bedfdc2d2ba5b7ae58a067e64c583/3",
+        "price_source": "user",
+        "currency": "USD",
+        "depends_on": [
+          "unit_price",
+          "selected_count",
+          "resolve_subtotal"
+        ]
+      },
+      "elapsed_us": 3.675
+    },
+    {
+      "name": "planner_gather",
+      "label": "Gather",
+      "status": "executed",
+      "details": {
+        "op": "gather",
+        "status": "executed",
+        "value": "401 °F, 4 bags of oats, USD 13.00 before tax.",
+        "outputs": {
+          "temperature": "401",
+          "bag_count": 4,
+          "subtotal": "13.00"
+        },
+        "depends_on": [
+          "read_oven",
+          "selected_count",
+          "multiply_price"
+        ]
+      },
+      "elapsed_us": 5.475
+    },
+    {
+      "name": "admission",
+      "label": "Verified retail subtotal port",
+      "status": "ok",
+      "details": {
+        "decision": "hit",
+        "contract": {
+          "domain": "retail",
+          "operation": "priced_subtotal",
+          "format": "Receipt",
+          "policy": "grounded-typed-v1"
+        },
+        "execution_route": "ANPM + OCR"
+      },
+      "elapsed_us": 5.509
+    },
+    {
+      "name": "native",
+      "label": "Inkling inference",
+      "status": "skipped",
+      "details": {
+        "execution": "Selected one temperature branch and bound the user's price to an admitted subtotal port"
+      },
+      "elapsed_us": 0.438
+    },
+    {
+      "name": "finish",
+      "label": "Answer from conditional plan",
+      "status": "ok",
+      "details": {
+        "answer": "401 °F, 4 bags of oats, USD 13.00 before tax."
+      },
+      "elapsed_us": 0.186
+    }
+  ],
+  "prompt_rows": 0,
+  "decode_rows": 0,
+  "admission": {
+    "decision": "hit",
+    "contract": {
+      "domain": "retail",
+      "operation": "priced_subtotal",
+      "format": "Receipt",
+      "policy": "grounded-typed-v1"
+    },
+    "execution_route": "ANPM + OCR"
+  },
+  "bindings": {
+    "unit": "F",
+    "reference": "it",
+    "comparison": "below",
+    "threshold": "402",
+    "threshold_unit": "F",
+    "yes": 4,
+    "no": 9,
+    "price": "3.25"
+  },
+  "name": "Restart and changed bindings",
+  "prompt": "I am baking granola. Read the oven temperature in Fahrenheit from the attached display. If it is below 402 °F, I need four bags of oats; otherwise I need nine. Janie's Mill quotes USD 3.25 per bag. Give me the temperature, the number of bags to buy and the subtotal before tax.",
+  "image": "benchmarks/context-roots/oven-images/c205.png",
+  "mode": "local",
+  "expected": {
+    "fahrenheit": "401",
+    "bags": 4,
+    "subtotal": "13.00",
+    "branch": true
+  },
+  "wall_ms": 156.851925,
+  "teacher": {},
+  "urls": [],
+  "links_before": {
+    "1be1cd893521c19787b88134525fd1dcfc7e182e8a8aad14aa1cb33c9156b951": {
+      "role": "expr.v1.4.4.ea917b2deb2d9baade22e933d3bb7705144fd2ddc32578b9c1960273e62631f8",
+      "bytes": 168
+    },
+    "30734074f46b067954572ad20cc4af63c1b0d8393f2b7a51498ac0214fad3558": {
+      "role": "expr.v1.4.4.ea917b2deb2d9baade22e933d3bb7705144fd2ddc32578b9c1960273e62631f8",
+      "bytes": 168
+    },
+    "7957bf70031aa7334ebd4b7ba793003f358b5348746ee5b6658cfe75d778f43a": {
+      "role": "expr.v1.3.4.69ad246d555e22e868d80bac41759643329f9ed72d998a0cc8bfd4555eaaaf9b",
+      "bytes": 160
+    },
+    "846f06260483c7589e2e62031ba3b37a575a5191442135e09e90793687b411c9": {
+      "role": "plan.v1.subtotal.multiply_price",
+      "bytes": 147
+    },
+    "b7f7d89bfeecb78c29c8c0ec3239231adf545fef625762bc6a7d4ad37e44c8f2": {
+      "role": "convert_oven_C_to_F",
+      "bytes": 111
+    },
+    "e8dbfdd725bf42b66ac7e2563f88aeffa180ae77ec57eb3bfda130e2d5051296": {
+      "role": "discounted_price",
+      "bytes": 139
+    },
+    "eca0cbcddcabb2742bca74443963ac03d74f2360b3923c125c1c766f8536f0c9": {
+      "role": "convert_oven_F_to_C",
+      "bytes": 111
+    }
+  },
+  "links_after": {
+    "1be1cd893521c19787b88134525fd1dcfc7e182e8a8aad14aa1cb33c9156b951": {
+      "role": "expr.v1.4.4.ea917b2deb2d9baade22e933d3bb7705144fd2ddc32578b9c1960273e62631f8",
+      "bytes": 168
+    },
+    "30734074f46b067954572ad20cc4af63c1b0d8393f2b7a51498ac0214fad3558": {
+      "role": "expr.v1.4.4.ea917b2deb2d9baade22e933d3bb7705144fd2ddc32578b9c1960273e62631f8",
+      "bytes": 168
+    },
+    "7957bf70031aa7334ebd4b7ba793003f358b5348746ee5b6658cfe75d778f43a": {
+      "role": "expr.v1.3.4.69ad246d555e22e868d80bac41759643329f9ed72d998a0cc8bfd4555eaaaf9b",
+      "bytes": 160
+    },
+    "846f06260483c7589e2e62031ba3b37a575a5191442135e09e90793687b411c9": {
+      "role": "plan.v1.subtotal.multiply_price",
+      "bytes": 147
+    },
+    "b7f7d89bfeecb78c29c8c0ec3239231adf545fef625762bc6a7d4ad37e44c8f2": {
+      "role": "convert_oven_C_to_F",
+      "bytes": 111
+    },
+    "e8dbfdd725bf42b66ac7e2563f88aeffa180ae77ec57eb3bfda130e2d5051296": {
+      "role": "discounted_price",
+      "bytes": 139
+    },
+    "eca0cbcddcabb2742bca74443963ac03d74f2360b3923c125c1c766f8536f0c9": {
+      "role": "convert_oven_F_to_C",
+      "bytes": 111
+    }
+  },
+  "memory_before": {
+    "schema": "anpm.pathway-memory.v1",
+    "checkpoint_errors": {},
+    "measured_at_utc": "2026-12-12T10:57:56.154238+00:00",
+    "last_learning_at_utc": null,
+    "resident_bytes": 4915,
+    "breakdown": {
+      "contract": 0,
+      "program": 0,
+      "provenance": 0,
+      "nodes": 592,
+      "edges": 556,
+      "contract_ids": 975,
+      "index_and_bookkeeping": 2792
+    },
+    "contract_id_payload_bytes": 480,
+    "resident_records": 15,
+    "checkpoint_records": 15,
+    "checkpoint_bytes": 7324,
+    "pending_records": 0,
+    "budget_bytes": 67108864,
+    "process_rss_bytes": 25690112,
+    "sync_policy": "always",
+    "batch_size": 16,
+    "root_policies": {},
+    "operation_policies": {},
+    "shared_opcode_table_bytes": 9166,
+    "graph_opcode_bytes": 67,
+    "graph_header_bytes": 30,
+    "graph_operand_bytes": 61,
+    "graph_nodes": 67,
+    "graph_edges": 61
+  },
+  "memory_after": {
+    "schema": "anpm.pathway-memory.v1",
+    "checkpoint_errors": {},
+    "measured_at_utc": "2026-12-12T10:57:56.313089+00:00",
+    "last_learning_at_utc": null,
+    "resident_bytes": 4915,
+    "breakdown": {
+      "contract": 0,
+      "program": 0,
+      "provenance": 0,
+      "nodes": 592,
+      "edges": 556,
+      "contract_ids": 975,
+      "index_and_bookkeeping": 2792
+    },
+    "contract_id_payload_bytes": 480,
+    "resident_records": 15,
+    "checkpoint_records": 15,
+    "checkpoint_bytes": 7324,
+    "pending_records": 0,
+    "budget_bytes": 67108864,
+    "process_rss_bytes": 26476544,
+    "sync_policy": "always",
+    "batch_size": 16,
+    "root_policies": {},
+    "operation_policies": {},
+    "shared_opcode_table_bytes": 9166,
+    "graph_opcode_bytes": 67,
+    "graph_header_bytes": 30,
+    "graph_operand_bytes": 61,
+    "graph_nodes": 67,
+    "graph_edges": 61
+  },
+  "headroom": {
+    "linux": {
+      "available_bytes": 13823344640,
+      "total_bytes": 16657866752,
+      "available_percent": 82.984
+    },
+    "windows_host": {
+      "available_bytes": 16313425920,
+      "total_bytes": 34138931200,
+      "available_percent": 47.785
+    }
+  }
+}

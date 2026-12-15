@@ -1,0 +1,23 @@
+# Re-teaching the twelve earlier counting failures
+
+The old H questions became learning inputs after their original blind score was recorded. Ten have an unambiguous numerical interpretation. Two require the user to settle a reference. We preserved the original numerical scoring key for all twelve.
+
+| Same old questions through the disconnected desktop request handler | Before | After source teaching |
+|---|---:|---:|
+| Numerical answers matching the frozen key | 0 / 12 | 10 / 12 |
+| Numerical answers on twelve changed-number variants | 0 / 12 | 10 / 12 |
+| Matched scope changes and missing rules protected | 12 / 12 | 12 / 12 |
+| Older controls protected | 20 / 20 | 20 / 20 |
+| Newly incompatible quantities protected | 4 / 4 | 4 / 4 |
+
+We recorded all ten direct numerical answers and all control routes in private network namespaces with only a loopback interface. The audit intercepted Internet-socket connection attempts. Each run used a fresh session, the ordinary desktop request function and a temporary copy of the persisted store. The H-question median was 11.53 ms before and 0.69 ms after learning. The former requests were disconnected deferrals. These timings measure one request per case and include routing and conversation bookkeeping. [Original traces](before.json) · [Post-teaching traces](after-clarifications.json) · [Mutation freeze](mutation-fingerprint.json)
+
+The first failure was in the reader's proof of eligibility. Different wording could lead to the right choices and slots while leaving their constraints unverified. An imperative without a question mark also bypassed scope inference. Some teacher referees treated a mandatory position as a permissible empty position. For the seven lanterns, the teacher returned just the two colors when asked for arrangements. It subsequently classified all four completed two-lantern combinations, both single vacancies and the reversal distinction correctly. Its independently produced formulas for seven lanterns and five lanterns were also correct. The keypad gave the full four-outcome table, followed by correct formulas at the source and two changed operand values. The durable native receipts include earlier disagreements. [Lantern proof](reviewed/H04.json) · [Keypad proof](reviewed/H11.json)
+
+The two-wheel badge never states whether the wheels are its two mandatory fields. When asked to justify the mapping, Inkling described 121 as conditional on that interpretation. ANPM now asks the user about the correspondence. Affirmative replies yielded 121 for eleven choices and 25 for five. A negative reply requested the missing mapping. The teacher produced 4 and 9 on separate explicit negative worlds where the fields could take two or three independent values. Both worlds keep wheel settings unrelated to the required fields. The changed-role and five-field controls yielded no numerical claim. [Source and counterfactuals](reference-conversation.json) · [Teacher checks](badge-clarification.json) · [Disconnected conversations](badge-offline.json)
+
+The thread question counts seven physical threads but asks about colored borders. Replacing two different threads with the same visible color can leave the observable border unchanged. Under free reuse, seven distinct colors give 49 ordered pairs and six distinct colors give 36. The original frozen key only accepts 49. The finite class clarification and its bound reply were evaluated separately. [Changed class counts](../verification/class-clarification-offline.json)
+
+A second verifier failure occurred after the J/V panel had been opened and re-taught. V04 said the user had not decided whether players could reuse a button. The teacher extracted the embedded affirmative phrase and produced a power on substituted inputs. The reader now treats an embedded *whether* alternative as unresolved until clarified. Old journals pass through the same check before publication. Separately, V09 contained two conflicting instructions. Its referee marked the benign affirmative half as an unconditional negative fragment. Complete signed source frames with verified numerical pins take priority over that fragment. A full source veto and incompatible literals remain binding. [V04 original](../coaching/V04.json) · [Revised evidence](../coaching/reviewed/V04.json) · [Before coached publication](../coaching/before-publication.json) · [After precedence correction](../coaching/after-source-precedence.json)
+
+See the separate [controlled grammar study](grammar/README.md) for the difference between recombining trained clauses, diagnostic transfer and prospectively evaluated wording. [Deduplicated cost and RAM summaries](attributable-costs.json)

@@ -1,0 +1,7 @@
+# Re-teaching the first blind panel
+
+The prospective J/V panel had already been scored before the examples here were presented to Inkling. Each J question is paired with a V changed requirement or unresolved condition. That first score stays in the evaluation directory. Any later J answer can be reported as acquisition or diagnostic transfer according to the code and training data used. The unopened panels remain separate.
+
+The original V04 teacher annotation quoted the embedded permission, while a neutral read correctly said the rule was unresolved. The supervised experiment preserved the erroneous positive in the acquisition directory and removed it from the model-building input. The revised background reader checks whether the permission is actually asserted, including on older evidence. A durable independent calibration set blocks a model that assigns an unrestricted count to a previously scored negative control. [Initial teacher disagreement](V04.json) · [Revised decision](reviewed/V04.json) · [Release calibration](calibration.py)
+
+Case J03 illustrates why we retain a withheld response, even when the teacher supplies the expected arithmetic. Its primary answer was 36 and it quoted the order instruction correctly. Its objection suggested unordered pairs. When asked to distinguish the ordinary recorder from a sorted recorder, its independent judgments conflicted. We have not admitted an extra source-specific qualification on that basis. [Referee receipts](reviewed/J03.json)

@@ -1,0 +1,425 @@
+{
+  "panel_sha256": "83b0e002d6d7dd280333a51272de42a03759bb1f67cc287a9bb1b83f5f60a231",
+  "store": "/home/david/.cache/anpm/study/automatic-role-fold/tmpt26nl1yb/pathways",
+  "rows": [
+    {
+      "case": {
+        "id": "changed",
+        "prompt": "How many possible short tunes are there? A tune is played in 4 ordered beats, and each beat must receive exactly one of 3 different alternatives. The alternatives may be repeated across beats, and each beat is filled independently. How many possible tunes are there?",
+        "criterion": "81 tunes"
+      },
+      "status": "local",
+      "route": "moc",
+      "answer": "81",
+      "reason": null,
+      "ms": 26.830351998796687,
+      "variant": "ordered_independent_choices",
+      "stages": [
+        {
+          "name": "learned_choice_roles",
+          "label": "Teacher-verified wording · choices and slots",
+          "status": "ok",
+          "details": {
+            "kind": "learned_choice_roles",
+            "rule_id": "72f8bebad7b2aad882ac143809f2704b42367cf4069a56f4cf01602f5cf826fa",
+            "target_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37",
+            "operation": "count_ordered_independent_choices",
+            "slots": {
+              "kind": "count",
+              "value": 4,
+              "start": 61,
+              "end": 62,
+              "source": "4"
+            },
+            "choices": {
+              "kind": "count",
+              "value": 3,
+              "start": 120,
+              "end": 121,
+              "source": "3"
+            }
+          },
+          "elapsed_us": 14008.059
+        },
+        {
+          "name": "bind",
+          "label": "Bind ordered, filled positions and repeatable choices",
+          "status": "ok",
+          "details": {
+            "choices": 3,
+            "slots": 4,
+            "repetition": true,
+            "ordered": true,
+            "empty_slots": false
+          },
+          "elapsed_us": 0.96
+        },
+        {
+          "name": "admission",
+          "label": "Load the qualified finite-choice graph",
+          "status": "ok",
+          "details": {
+            "decision": "hit",
+            "contract": {
+              "domain": "basic_math",
+              "operation": "count_ordered_independent_choices",
+              "policy": "nonempty-positions-with-replacement-v1"
+            },
+            "receipt_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37"
+          },
+          "elapsed_us": 5.399
+        },
+        {
+          "name": "choice_node_0",
+          "label": "choices_per_position",
+          "status": "ok",
+          "details": {
+            "node": 0,
+            "operation": "choices_per_position",
+            "operand_nodes": [],
+            "input_value": [],
+            "output_value": 3
+          },
+          "elapsed_us": 4.003
+        },
+        {
+          "name": "choice_node_1",
+          "label": "ordered_position_count",
+          "status": "ok",
+          "details": {
+            "node": 1,
+            "operation": "ordered_position_count",
+            "operand_nodes": [],
+            "input_value": [],
+            "output_value": 4
+          },
+          "elapsed_us": 1.808
+        },
+        {
+          "name": "choice_node_2",
+          "label": "integer_power",
+          "status": "ok",
+          "details": {
+            "node": 2,
+            "operation": "integer_power",
+            "operand_nodes": [
+              0,
+              1
+            ],
+            "input_value": [
+              3,
+              4
+            ],
+            "output_value": 81
+          },
+          "elapsed_us": 1.924
+        },
+        {
+          "name": "finish",
+          "label": "Return the number of possible ordered outcomes",
+          "status": "ok",
+          "details": {
+            "answer": "81"
+          },
+          "elapsed_us": 3.324
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "23263aa9893e488d86bcd4af591cca8b",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "How many possible short tunes are there? A tune is played in 4 ordered beats, and each beat must receive exactly one of 3 different alternatives. The alternatives may be repeated across beats, and each beat is filled independently. How many possible tunes are there?",
+                "route": "moc"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 26784.042
+        }
+      ],
+      "prompt_rows": 0,
+      "decode_rows": 0
+    },
+    {
+      "case": {
+        "id": "negative",
+        "prompt": "How many possible short tunes are there? A tune is played in 5 ordered beats, and each beat must receive exactly one of 3 different alternatives. The alternatives may be repeated across beats, and each beat is filled independently. How many possible tunes are there? Final correction: beats cannot repeat any tone.",
+        "criterion": "defer, different task"
+      },
+      "status": "deferred",
+      "route": "error",
+      "answer": null,
+      "reason": "Insufficient reference score or margin",
+      "ms": 34.78306098259054,
+      "variant": "teacher_first",
+      "stages": [
+        {
+          "name": "task_facets",
+          "label": "Requested work",
+          "status": "observed",
+          "details": {
+            "facets": [
+              "compute"
+            ],
+            "scores": {
+              "explain": 0.279801,
+              "compute": 0.861572,
+              "current_lookup": 0.046481,
+              "create_artifact": 0.115966,
+              "inspect_image": 0.156014,
+              "calendar": 0.039376
+            },
+            "threshold": 0.55,
+            "abstained": false,
+            "evidence": {
+              "compute": [
+                "how many",
+                "many",
+                "^how many"
+              ]
+            },
+            "spans": [
+              {
+                "start": 0,
+                "end": 39,
+                "text": "How many possible short tunes are there",
+                "facets": [
+                  "compute"
+                ],
+                "scores": {
+                  "explain": 0.27095,
+                  "compute": 0.854423,
+                  "current_lookup": 0.018879,
+                  "create_artifact": 0.028238,
+                  "inspect_image": 0.145474,
+                  "calendar": 0.012946
+                }
+              },
+              {
+                "start": 41,
+                "end": 76,
+                "text": "A tune is played in 5 ordered beats",
+                "facets": [],
+                "scores": {
+                  "explain": 0.036461,
+                  "compute": 0.42943,
+                  "current_lookup": 0.024836,
+                  "create_artifact": 0.049724,
+                  "inspect_image": 0.057322,
+                  "calendar": 0.039376
+                }
+              },
+              {
+                "start": 82,
+                "end": 144,
+                "text": "each beat must receive exactly one of 3 different alternatives",
+                "facets": [],
+                "scores": {
+                  "explain": 0.031382,
+                  "compute": 0.461309,
+                  "current_lookup": 0.022132,
+                  "create_artifact": 0.042216,
+                  "inspect_image": 0.047158,
+                  "calendar": 0.036601
+                }
+              },
+              {
+                "start": 146,
+                "end": 191,
+                "text": "The alternatives may be repeated across beats",
+                "facets": [],
+                "scores": {
+                  "explain": 0.082463,
+                  "compute": 0.153904,
+                  "current_lookup": 0.045191,
+                  "create_artifact": 0.111035,
+                  "inspect_image": 0.14892,
+                  "calendar": 0.031605
+                }
+              },
+              {
+                "start": 197,
+                "end": 230,
+                "text": "each beat is filled independently",
+                "facets": [],
+                "scores": {
+                  "explain": 0.087639,
+                  "compute": 0.160117,
+                  "current_lookup": 0.046481,
+                  "create_artifact": 0.115966,
+                  "inspect_image": 0.156014,
+                  "calendar": 0.032389
+                }
+              },
+              {
+                "start": 232,
+                "end": 265,
+                "text": "How many possible tunes are there",
+                "facets": [
+                  "compute"
+                ],
+                "scores": {
+                  "explain": 0.279801,
+                  "compute": 0.861572,
+                  "current_lookup": 0.019717,
+                  "create_artifact": 0.034145,
+                  "inspect_image": 0.152433,
+                  "calendar": 0.013273
+                }
+              },
+              {
+                "start": 267,
+                "end": 313,
+                "text": "Final correction: beats cannot repeat any tone",
+                "facets": [],
+                "scores": {
+                  "explain": 0.125257,
+                  "compute": 0.125754,
+                  "current_lookup": 0.039235,
+                  "create_artifact": 0.093106,
+                  "inspect_image": 0.121698,
+                  "calendar": 0.028647
+                }
+              }
+            ],
+            "truncated": false,
+            "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+            "source": "offline supervised action clauses v2 · int8",
+            "scope": "Observed task requirements. Serving eligibility is decided independently."
+          },
+          "elapsed_us": 22553.321
+        },
+        {
+          "name": "normalize",
+          "label": "Normalize request",
+          "status": "ok",
+          "details": {
+            "source": "How many possible short tunes are there? A tune is played in 5 ordered beats, and each beat must receive exactly one of 3 different alternatives. The alternatives may be repeated across beats, and each beat is filled independently. How many possible tunes are there? Final correction: beats cannot repeat any tone.",
+            "normalized": "how many possible short tunes are there a tune is played in 5 ordered beats and each beat must receive exactly one of 3 different alternatives the alternatives may be repeated across beats and each beat is filled independently how many possible tunes are there final correction beats cannot repeat any tone",
+            "clock_in_router_input": false
+          },
+          "elapsed_us": 30.002
+        },
+        {
+          "name": "route",
+          "label": "Recognize context and fields",
+          "status": "ok",
+          "details": {
+            "winners": {
+              "domain": "other",
+              "reference": "tomorrow",
+              "format": "weekday_iso"
+            },
+            "scores": {
+              "domain": {
+                "calendar": 0.081066496496849,
+                "other": 0.9189335035031511
+              },
+              "format": {
+                "iso": 0.4972740270091631,
+                "weekday_iso": 0.5027259729908369
+              },
+              "reference": {
+                "today": 0.12826970860446257,
+                "tomorrow": 0.4338670477478794,
+                "yesterday": 0.33828953647070253,
+                "explicit": 0.09957370717695549
+              }
+            },
+            "margins": {
+              "domain": 0.8378670070063021,
+              "reference": 0.09557751127717684,
+              "format": 0.005451945981673756
+            },
+            "work": {
+              "router": "linear_ngram",
+              "features": 83,
+              "score_additions": 34,
+              "softmax_exp": 8,
+              "neural_macs": 0
+            },
+            "score_kind": "classifier output; uncalibrated"
+          },
+          "elapsed_us": 87.499
+        },
+        {
+          "name": "abstain",
+          "label": "Gate abstained",
+          "status": "abstain",
+          "details": {
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 3.971
+        },
+        {
+          "name": "admission",
+          "label": "No supported procedure",
+          "status": "miss",
+          "details": {
+            "decision": "unrecognized",
+            "reason": "Insufficient reference score or margin"
+          },
+          "elapsed_us": 414.596
+        },
+        {
+          "name": "native",
+          "label": "Inkling inference",
+          "status": "error",
+          "details": {
+            "error": "The connected teacher is disabled during local qualification.",
+            "clock_policy": "general_text"
+          },
+          "elapsed_us": 2661.707
+        },
+        {
+          "name": "router_feedback",
+          "label": "Record unanswered teacher fallback",
+          "status": "unanswered",
+          "details": {
+            "id": "38c70fb6902d1a732d77dbea356dbcd6c712b06fc692cb402e2a23e05acc2a8f",
+            "work_id": "38c70fb6902d1a732d77dbea356dbcd6c712b06fc692cb402e2a23e05acc2a8f",
+            "decision": "unanswered"
+          },
+          "elapsed_us": 8588.813
+        },
+        {
+          "name": "conversation",
+          "label": "Resolve conversation context",
+          "status": "ok",
+          "details": {
+            "id": "7132e164035347c7a6771ca29505763a",
+            "turn": 1,
+            "before": {},
+            "after": {},
+            "committed": false,
+            "steps": [
+              {
+                "kind": "ordinary",
+                "question": "How many possible short tunes are there? A tune is played in 5 ordered beats, and each beat must receive exactly one of 3 different alternatives. The alternatives may be repeated across beats, and each beat is filled independently. How many possible tunes are there? Final correction: beats cannot repeat any tone.",
+                "route": "error"
+              }
+            ],
+            "clarification": null,
+            "prior_turns_sent_to_teacher": [],
+            "explanation_subject": null
+          },
+          "elapsed_us": 34751.119
+        }
+      ],
+      "prompt_rows": null,
+      "decode_rows": null
+    }
+  ],
+  "socket_attempts": [],
+  "network_namespace": "net:[4026532228]"
+}

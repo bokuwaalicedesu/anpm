@@ -1,0 +1,182 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "event-scope",
+  "title": "Race results · Inkling and ANPM timings",
+  "description": "Compare Inkling alone, local decisions with Inkling disconnected and actual online fallback on the same prompt.",
+  "overview": {
+    "purpose": "What does each route cost for the same race question?",
+    "architecture": "The same learned reader and scope resolver serve offline and online requests.",
+    "baseline": "Inkling alone with ANPM bypassed.",
+    "candidate": "ANPM alone, plus a separate online fallback where a decision needed Inkling.",
+    "method": "One uncounted warm-up for each prompt and mode. Local timings are medians of five runs. Each Inkling timing is one measured warm call.",
+    "result": "6 matched comparisons. Select Paired timings for the exact responses and model positions.",
+    "limits": "Small timing sample with a warm local model."
+  },
+  "arm_names": [
+    "Inkling alone",
+    "ANPM route"
+  ],
+  "method": [
+    {
+      "label": "Scope",
+      "value": "Whole-request elapsed wall time through the application. The timer includes route selection, model generation if needed and response construction."
+    }
+  ],
+  "metrics": [],
+  "pairs": [
+    {
+      "id": "original",
+      "name": "Original prompt",
+      "prompt": "Who won the race?\nIris finished first and Will came second.",
+      "baseline": {
+        "route": "Inkling only",
+        "elapsed_ms": 2084.76931,
+        "positions": 187,
+        "answer": "Iris won the race, since she finished first.",
+        "reason": "ANPM bypassed.",
+        "grade": "Measured",
+        "timing_scope": "Second warm request after one warm-up."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 0.338846,
+        "positions": 0,
+        "answer": "Iris",
+        "reason": "The learned reader and resolver recorded answer.",
+        "grade": "Measured",
+        "timing_scope": "Median of five measured requests after one warm-up."
+      }
+    },
+    {
+      "id": "different_wording",
+      "name": "Swapped roles",
+      "prompt": "Who finished first?\nPetra finished second and Hugo came first.",
+      "baseline": {
+        "route": "Inkling only",
+        "elapsed_ms": 1516.854262,
+        "positions": 152,
+        "answer": "Hugo finished first.",
+        "reason": "ANPM bypassed.",
+        "grade": "Measured",
+        "timing_scope": "Second warm request after one warm-up."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 0.352117,
+        "positions": 0,
+        "answer": "Hugo",
+        "reason": "The learned reader and resolver recorded answer.",
+        "grade": "Measured",
+        "timing_scope": "Median of five measured requests after one warm-up."
+      }
+    },
+    {
+      "id": "qualifying_only",
+      "name": "Qualifying evidence only",
+      "prompt": "Who won the final?\nIn qualifying, Petra finished first and Hugo came second.",
+      "baseline": {
+        "route": "Inkling only",
+        "elapsed_ms": 4172.919577,
+        "positions": 320,
+        "answer": "It can’t be determined from the information given. Petra finishing first and Hugo second in qualifying doesn’t say who won the final.",
+        "reason": "ANPM bypassed.",
+        "grade": "Measured",
+        "timing_scope": "Second warm request after one warm-up."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 0.409464,
+        "positions": 0,
+        "answer": "In qualifying, Petra placed first and Hugo placed second. The final result is unknown from this passage.",
+        "reason": "The learned reader and resolver recorded scope only.",
+        "grade": "Measured",
+        "timing_scope": "Median of five measured requests after one warm-up."
+      }
+    },
+    {
+      "id": "explicit_final",
+      "name": "Final placings",
+      "prompt": "In the final, Petra came second and Hugo finished first. Who won the final?",
+      "baseline": {
+        "route": "Inkling only",
+        "elapsed_ms": 1783.534001,
+        "positions": 174,
+        "answer": "Hugo won the final.",
+        "reason": "ANPM bypassed.",
+        "grade": "Measured",
+        "timing_scope": "Second warm request after one warm-up."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 0.381837,
+        "positions": 0,
+        "answer": "Hugo",
+        "reason": "The learned reader and resolver recorded answer.",
+        "grade": "Measured",
+        "timing_scope": "Median of five measured requests after one warm-up."
+      }
+    },
+    {
+      "id": "changed_outcome",
+      "name": "Conflicting evidence",
+      "prompt": "Who won the final?\nIn the final, Petra finished first and Hugo finished first.",
+      "baseline": {
+        "route": "Inkling only",
+        "elapsed_ms": 3225.633816,
+        "positions": 262,
+        "answer": "Both Petra and Hugo finished first, so the final was a tie/shared win—there isn’t a single winner based on that information.",
+        "reason": "ANPM bypassed.",
+        "grade": "Measured",
+        "timing_scope": "Second warm request after one warm-up."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "elapsed_ms": 1.109552,
+        "positions": 0,
+        "answer": "Deferred with Inkling disconnected.",
+        "reason": "Insufficient reference score or margin",
+        "grade": "Measured",
+        "timing_scope": "Median of five measured requests after one warm-up."
+      }
+    },
+    {
+      "id": "changed_outcome-fallback",
+      "name": "Conflicting evidence · online",
+      "prompt": "Who won the final?\nIn the final, Petra finished first and Hugo finished first.",
+      "baseline": {
+        "route": "Inkling only",
+        "elapsed_ms": 3225.633816,
+        "positions": 262,
+        "answer": "Both Petra and Hugo finished first, so the final was a tie/shared win—there isn’t a single winner based on that information.",
+        "reason": "ANPM bypassed.",
+        "grade": "Measured",
+        "timing_scope": "Second warm request after one warm-up."
+      },
+      "candidate": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 3482.522137,
+        "positions": 262,
+        "answer": "Both Petra and Hugo finished first, so the final was a tie/shared win—there isn’t a single winner based on that information.",
+        "reason": "The request reached Inkling after ANPM deferred.",
+        "grade": "Measured",
+        "timing_scope": "Second warm request after one warm-up."
+      }
+    }
+  ],
+  "cases": [],
+  "sources": [
+    "measure.py",
+    "cases.json",
+    "bypass/original.json",
+    "offline/original.json",
+    "bypass/different_wording.json",
+    "offline/different_wording.json",
+    "bypass/qualifying_only.json",
+    "offline/qualifying_only.json",
+    "bypass/explicit_final.json",
+    "offline/explicit_final.json",
+    "bypass/changed_outcome.json",
+    "offline/changed_outcome.json",
+    "fallback/changed_outcome.json"
+  ]
+}

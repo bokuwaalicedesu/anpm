@@ -1,0 +1,260 @@
+{
+  "id": "99c687ebd6ef4aea9861af46b1ce2362",
+  "created_at": "2026-12-13T14:00:44.045+09:00",
+  "prompt": "How does the dietary calcium from cheese support the structure of bones?",
+  "instant": "2026-12-13T05:00:44.045321+00:00",
+  "clock_source": "live",
+  "default_zone": "Asia/Tokyo",
+  "variant": "food_science",
+  "artifact_sha256": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+  "graph": {
+    "primitives": {
+      "explicit_date": {
+        "input_type": "frame",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 32,
+        "example_id": "demo-049"
+      },
+      "iso": {
+        "input_type": "date",
+        "output_type": "text",
+        "provenance": "supplied calendar primitive",
+        "training_count": 64,
+        "example_id": "demo-001"
+      },
+      "local_date": {
+        "input_type": "frame",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 54,
+        "example_id": "demo-001"
+      },
+      "shift_days": {
+        "input_type": "date",
+        "output_type": "date",
+        "provenance": "supplied calendar primitive",
+        "training_count": 32,
+        "example_id": "demo-017"
+      },
+      "weekday_iso": {
+        "input_type": "date",
+        "output_type": "text",
+        "provenance": "supplied calendar primitive",
+        "training_count": 22,
+        "example_id": "demo-065"
+      }
+    },
+    "training_programs": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days",
+        "iso"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ]
+    ],
+    "training_junctions": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ],
+      [
+        "shift_days",
+        "iso"
+      ]
+    ]
+  },
+  "training_junctions": [
+    [
+      "explicit_date",
+      "iso"
+    ],
+    [
+      "explicit_date",
+      "weekday_iso"
+    ],
+    [
+      "local_date",
+      "iso"
+    ],
+    [
+      "local_date",
+      "shift_days"
+    ],
+    [
+      "local_date",
+      "weekday_iso"
+    ],
+    [
+      "shift_days",
+      "iso"
+    ]
+  ],
+  "new_junctions": [],
+  "route": "moc",
+  "accepted": true,
+  "answer": "Cheese provides dietary calcium. Calcium is a constituent of hydroxyapatite. Hydroxyapatite helps give bones their hard mineral structure.",
+  "reason": null,
+  "bindings": {},
+  "router_work": {},
+  "program": [
+    "supplies",
+    "constituent of",
+    "structural mineral in"
+  ],
+  "candidate_program": [],
+  "prompt_rows": 0,
+  "decode_rows": 0,
+  "stages": [
+    {
+      "name": "admission",
+      "label": "Compose verified food-science relationships",
+      "status": "ok",
+      "details": {
+        "decision": "hit",
+        "roots": [
+          "nutrition",
+          "chemistry",
+          "human anatomy"
+        ],
+        "edges": 3
+      },
+      "elapsed_us": 1094.315
+    },
+    {
+      "name": "food_science_0",
+      "label": "cheese → calcium",
+      "status": "ok",
+      "details": {
+        "start": "cheese",
+        "relation": "supplies",
+        "end": "calcium",
+        "root": "nutrition",
+        "claim_id": "fa2f24dda9eba9dd85986a034dbbc7efbbbb7f90f532e8c7c7cfc03be1ef6900",
+        "source_id": "f9c96055f8456b64870f1fd2cb638085b82dacd6eaab1173f81f32f1cecac5d6",
+        "citation": "ods-calcium"
+      },
+      "elapsed_us": 2.242
+    },
+    {
+      "name": "food_science_1",
+      "label": "calcium → hydroxyapatite",
+      "status": "ok",
+      "details": {
+        "start": "calcium",
+        "relation": "constituent of",
+        "end": "hydroxyapatite",
+        "root": "chemistry",
+        "claim_id": "51fe467882e4307bd56526e283a0a5ac282bcabcecf4447cc28d436c7016008f",
+        "source_id": "e02235a8519c0d428764e86316e6a65250ac0a9b893cb4df71b1d0c746a148d8",
+        "citation": "ods-calcium"
+      },
+      "elapsed_us": 0.826
+    },
+    {
+      "name": "food_science_2",
+      "label": "hydroxyapatite → bones",
+      "status": "ok",
+      "details": {
+        "start": "hydroxyapatite",
+        "relation": "structural mineral in",
+        "end": "bones",
+        "root": "human anatomy",
+        "claim_id": "9bb4d7c2d99ed69bc15e5b76e510c8db2909a544fd0045de110f7d5f51aafa0b",
+        "source_id": "29cf5f976c5607d37f54bc6085cb061f7aba6f55948c7e4d80a563dd7463b8c5",
+        "citation": "ods-calcium"
+      },
+      "elapsed_us": 0.576
+    },
+    {
+      "name": "native",
+      "label": "Teacher inference",
+      "status": "skipped",
+      "details": {
+        "execution": "All three subject relationships were verified."
+      },
+      "elapsed_us": 0.625
+    }
+  ],
+  "foreground_teacher_calls": [],
+  "route_kind": "anpm_only",
+  "execution_route": "ANPM only",
+  "skill": "food_science",
+  "food_science": {
+    "paths": [
+      [
+        {
+          "start": "cheese",
+          "relation": "supplies",
+          "end": "calcium",
+          "root": "nutrition",
+          "claim_id": "fa2f24dda9eba9dd85986a034dbbc7efbbbb7f90f532e8c7c7cfc03be1ef6900",
+          "source_id": "f9c96055f8456b64870f1fd2cb638085b82dacd6eaab1173f81f32f1cecac5d6",
+          "citation": "ods-calcium"
+        },
+        {
+          "start": "calcium",
+          "relation": "constituent of",
+          "end": "hydroxyapatite",
+          "root": "chemistry",
+          "claim_id": "51fe467882e4307bd56526e283a0a5ac282bcabcecf4447cc28d436c7016008f",
+          "source_id": "e02235a8519c0d428764e86316e6a65250ac0a9b893cb4df71b1d0c746a148d8",
+          "citation": "ods-calcium"
+        },
+        {
+          "start": "hydroxyapatite",
+          "relation": "structural mineral in",
+          "end": "bones",
+          "root": "human anatomy",
+          "claim_id": "9bb4d7c2d99ed69bc15e5b76e510c8db2909a544fd0045de110f7d5f51aafa0b",
+          "source_id": "29cf5f976c5607d37f54bc6085cb061f7aba6f55948c7e4d80a563dd7463b8c5",
+          "citation": "ods-calcium"
+        }
+      ]
+    ],
+    "citations": {
+      "ods-calcium": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+    }
+  },
+  "admission": {
+    "decision": "hit",
+    "roots": [
+      "nutrition",
+      "chemistry",
+      "human anatomy"
+    ],
+    "edges": 3
+  },
+  "elapsed_ms": 1.109853
+}

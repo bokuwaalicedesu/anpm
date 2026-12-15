@@ -1,0 +1,407 @@
+{
+  "experiment": "Local calendar context through the regular chat API",
+  "recorded_utc": "2026-12-05T04:03:27.160384+00:00",
+  "engine_commit": "19bc41dbb41e858eebc269b49ccdec1f0d28880c",
+  "model": "Inkling-2-Mini-8GB-32K.gguf",
+  "sha256": {
+    "model": "b24188e516ddd88913cb3c7c2079cc5a52c1c860037499b15b2741de13e8e699",
+    "server": "e2619365453660f0f3f7eb2f913f0808f580473902641dac9d0960d66f5a5ffb",
+    "launcher": "5fc7908312c4ff56139077085a561e9605e288e7b33fc820a9139273daddcb5e"
+  },
+  "model_identity_source": "Existing pinned GGUF verified during source-CUDA smoke; same local path during this study",
+  "oracle": "GNU date +%F and +%A via independent subprocess with TZ set to each IANA zone and LC_ALL=C. Date sampled before and after every generation.",
+  "acceptance": "Completed plain answer gives the correct weekday or the local calendar date. ISO request requires exact YYYY-MM-DD. Arithmetic request requires exactly 15 (optional terminal period).",
+  "timing": "One model at a time, fresh process per profile, warm OS cache uncontrolled, no HTTP request overlap. Wall time measures POST /v1/chat/completions only; cases with the same profile run in listed order. Limited workload, not a throughput comparison.",
+  "rendered_prompt_source": "POST /apply-template on the same owned local server with each synthetic message list. First-party client posted the same messages through /v1/chat/completions; only visible assistant content retained.",
+  "runs": [
+    {
+      "profile": "control",
+      "zone": "Asia/Tokyo",
+      "command": [
+        "<project-python>",
+        "scripts/inkling.py",
+        "serve",
+        "--gpu-layers",
+        "99",
+        "--ctx-size",
+        "2048",
+        "--max-tokens",
+        "256",
+        "--port",
+        "<ephemeral-port>",
+        "--raw-prompt"
+      ],
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4070",
+        "total_mib": 12282,
+        "used_mib": 1634,
+        "free_mib": 10377
+      },
+      "request_overrides": {
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 256,
+        "cache_prompt": false,
+        "stream": false
+      },
+      "cases": [
+        {
+          "label": "plain-date-1",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What day is today"
+            }
+          ],
+          "utc": "2026-12-05T04:02:56.287316+00:00",
+          "criterion": "today",
+          "rendered_prompt": "<|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>What day is today<|end_message|>",
+          "visible_answer": "I don’t have a live clock or date in this chat, so I can’t reliably name today’s day. If you tell me your timezone or the date you want, I can calculate it.",
+          "pass_answer": false,
+          "wall_ms": 4570.668,
+          "independent_date": "2026-12-05 Saturday",
+          "utc_offset": "+09:00",
+          "prompt_tokens": 17,
+          "generated_tokens": 255,
+          "cached_tokens": 0,
+          "prompt_ms": 285.23,
+          "generation_ms": 4282.76,
+          "finish_reason": "stop"
+        },
+        {
+          "label": "plain-date-2",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What day is today"
+            }
+          ],
+          "utc": "2026-12-05T04:03:00.770786+00:00",
+          "criterion": "today",
+          "rendered_prompt": "<|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>What day is today<|end_message|>",
+          "visible_answer": "I don’t have a live clock or date in this chat, so I can’t reliably name today’s day. If you tell me your timezone or the date you want, I can calculate it.",
+          "pass_answer": false,
+          "wall_ms": 4480.655,
+          "independent_date": "2026-12-05 Saturday",
+          "utc_offset": "+09:00",
+          "prompt_tokens": 17,
+          "generated_tokens": 255,
+          "cached_tokens": 0,
+          "prompt_ms": 148.488,
+          "generation_ms": 4329.608,
+          "finish_reason": "stop"
+        }
+      ],
+      "gpu_after_shutdown": {
+        "name": "NVIDIA GeForce RTX 4070",
+        "total_mib": 12282,
+        "used_mib": 1634,
+        "free_mib": 10377
+      },
+      "server_terminated": true
+    },
+    {
+      "profile": "grounded",
+      "zone": "Asia/Tokyo",
+      "command": [
+        "<project-python>",
+        "scripts/inkling.py",
+        "serve",
+        "--gpu-layers",
+        "99",
+        "--ctx-size",
+        "2048",
+        "--max-tokens",
+        "256",
+        "--port",
+        "<ephemeral-port>"
+      ],
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4070",
+        "total_mib": 12282,
+        "used_mib": 1636,
+        "free_mib": 10375
+      },
+      "request_overrides": {
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 256,
+        "cache_prompt": false,
+        "stream": false
+      },
+      "cases": [
+        {
+          "label": "plain-date-1",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What day is today"
+            }
+          ],
+          "utc": "2026-12-05T04:02:29.215132+00:00",
+          "criterion": "today",
+          "rendered_prompt": "<|message_system|><|content_text|>Current local calendar date in Asia/Tokyo: Saturday, 2026-12-05<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>What day is today<|end_message|>",
+          "visible_answer": "Today is Saturday, December 5, 2026.",
+          "pass_answer": true,
+          "wall_ms": 2021.793,
+          "independent_date": "2026-12-05 Saturday",
+          "utc_offset": "+09:00",
+          "prompt_tokens": 38,
+          "generated_tokens": 91,
+          "cached_tokens": 0,
+          "prompt_ms": 474.477,
+          "generation_ms": 1544.515,
+          "finish_reason": "stop"
+        },
+        {
+          "label": "plain-date-2",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What day is today"
+            }
+          ],
+          "utc": "2026-12-05T04:02:31.035204+00:00",
+          "criterion": "today",
+          "rendered_prompt": "<|message_system|><|content_text|>Current local calendar date in Asia/Tokyo: Saturday, 2026-12-05<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>What day is today<|end_message|>",
+          "visible_answer": "Today is Saturday, December 5, 2026.",
+          "pass_answer": true,
+          "wall_ms": 1817.747,
+          "independent_date": "2026-12-05 Saturday",
+          "utc_offset": "+09:00",
+          "prompt_tokens": 38,
+          "generated_tokens": 91,
+          "cached_tokens": 0,
+          "prompt_ms": 270.032,
+          "generation_ms": 1544.665,
+          "finish_reason": "stop"
+        },
+        {
+          "label": "iso-date-system",
+          "messages": [
+            {
+              "role": "system",
+              "content": "For this request reply with only the ISO date in YYYY-MM-DD format."
+            },
+            {
+              "role": "user",
+              "content": "What day is today?"
+            }
+          ],
+          "utc": "2026-12-05T04:02:33.197902+00:00",
+          "criterion": "iso",
+          "rendered_prompt": "<|message_system|><|content_text|>Current local calendar date in Asia/Tokyo: Saturday, 2026-12-05<|end_message|><|message_system|><|content_text|>For this request reply with only the ISO date in YYYY-MM-DD format.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>What day is today?<|end_message|>",
+          "visible_answer": "2026-12-05",
+          "pass_answer": true,
+          "wall_ms": 2160.239,
+          "independent_date": "2026-12-05 Saturday",
+          "utc_offset": "+09:00",
+          "prompt_tokens": 61,
+          "generated_tokens": 109,
+          "cached_tokens": 0,
+          "prompt_ms": 351.647,
+          "generation_ms": 1804.979,
+          "finish_reason": "stop"
+        },
+        {
+          "label": "arithmetic",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What is seven plus eight? Reply with only the decimal number."
+            }
+          ],
+          "utc": "2026-12-05T04:02:34.784654+00:00",
+          "criterion": "sum",
+          "rendered_prompt": "<|message_system|><|content_text|>Current local calendar date in Asia/Tokyo: Saturday, 2026-12-05<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>What is seven plus eight? Reply with only the decimal number.<|end_message|>",
+          "visible_answer": "15",
+          "pass_answer": true,
+          "wall_ms": 1583.009,
+          "independent_date": "2026-12-05 Saturday",
+          "utc_offset": "+09:00",
+          "prompt_tokens": 47,
+          "generated_tokens": 81,
+          "cached_tokens": 0,
+          "prompt_ms": 271.553,
+          "generation_ms": 1308.714,
+          "finish_reason": "stop"
+        }
+      ],
+      "gpu_after_shutdown": {
+        "name": "NVIDIA GeForce RTX 4070",
+        "total_mib": 12282,
+        "used_mib": 1636,
+        "free_mib": 10375
+      },
+      "server_terminated": true
+    },
+    {
+      "profile": "grounded",
+      "zone": "Pacific/Honolulu",
+      "command": [
+        "<project-python>",
+        "scripts/inkling.py",
+        "serve",
+        "--gpu-layers",
+        "99",
+        "--ctx-size",
+        "2048",
+        "--max-tokens",
+        "256",
+        "--port",
+        "<ephemeral-port>",
+        "--timezone",
+        "Pacific/Honolulu"
+      ],
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4070",
+        "total_mib": 12282,
+        "used_mib": 1636,
+        "free_mib": 10375
+      },
+      "request_overrides": {
+        "temperature": 0,
+        "seed": 42,
+        "max_tokens": 256,
+        "cache_prompt": false,
+        "stream": false
+      },
+      "cases": [
+        {
+          "label": "plain-date-1",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What day is today"
+            }
+          ],
+          "utc": "2026-12-05T04:02:40.201055+00:00",
+          "criterion": "today",
+          "rendered_prompt": "<|message_system|><|content_text|>Current local calendar date in Pacific/Honolulu: Friday, 2026-12-04<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>What day is today<|end_message|>",
+          "visible_answer": "Today is Friday, December 4, 2026.",
+          "pass_answer": true,
+          "wall_ms": 2389.19,
+          "independent_date": "2026-12-04 Friday",
+          "utc_offset": "-10:00",
+          "prompt_tokens": 38,
+          "generated_tokens": 117,
+          "cached_tokens": 0,
+          "prompt_ms": 423.025,
+          "generation_ms": 1962.98,
+          "finish_reason": "stop"
+        },
+        {
+          "label": "iso-date-system",
+          "messages": [
+            {
+              "role": "system",
+              "content": "For this request reply with only the ISO date in YYYY-MM-DD format."
+            },
+            {
+              "role": "user",
+              "content": "What day is today?"
+            }
+          ],
+          "utc": "2026-12-05T04:02:42.136150+00:00",
+          "criterion": "iso",
+          "rendered_prompt": "<|message_system|><|content_text|>Current local calendar date in Pacific/Honolulu: Friday, 2026-12-04<|end_message|><|message_system|><|content_text|>For this request reply with only the ISO date in YYYY-MM-DD format.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>What day is today?<|end_message|>",
+          "visible_answer": "2026-12-04",
+          "pass_answer": true,
+          "wall_ms": 1932.768,
+          "independent_date": "2026-12-04 Friday",
+          "utc_offset": "-10:00",
+          "prompt_tokens": 61,
+          "generated_tokens": 93,
+          "cached_tokens": 0,
+          "prompt_ms": 366.916,
+          "generation_ms": 1562.413,
+          "finish_reason": "stop"
+        }
+      ],
+      "gpu_after_shutdown": {
+        "name": "NVIDIA GeForce RTX 4070",
+        "total_mib": 12282,
+        "used_mib": 1634,
+        "free_mib": 10376
+      },
+      "server_terminated": true
+    },
+    {
+      "profile": "grounded",
+      "zone": "Asia/Tokyo",
+      "command": [
+        "<project-python>",
+        "scripts/inkling.py",
+        "serve",
+        "--gpu-layers",
+        "99",
+        "--ctx-size",
+        "2048",
+        "--port",
+        "<ephemeral-port>"
+      ],
+      "gpu_before": {
+        "name": "NVIDIA GeForce RTX 4070",
+        "total_mib": 12282,
+        "used_mib": 1634,
+        "free_mib": 10376
+      },
+      "request_overrides": {},
+      "cases": [
+        {
+          "label": "plain-date-1",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What day is today"
+            }
+          ],
+          "utc": "2026-12-05T04:02:46.856179+00:00",
+          "criterion": "today",
+          "rendered_prompt": "<|message_system|><|content_text|>Current local calendar date in Asia/Tokyo: Saturday, 2026-12-05<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>What day is today<|end_message|>",
+          "visible_answer": "Today is Saturday.",
+          "pass_answer": true,
+          "wall_ms": 1799.75,
+          "independent_date": "2026-12-05 Saturday",
+          "utc_offset": "+09:00",
+          "prompt_tokens": 38,
+          "generated_tokens": 81,
+          "cached_tokens": 0,
+          "prompt_ms": 402.911,
+          "generation_ms": 1393.795,
+          "finish_reason": "stop"
+        },
+        {
+          "label": "plain-date-2",
+          "messages": [
+            {
+              "role": "user",
+              "content": "What day is today"
+            }
+          ],
+          "utc": "2026-12-05T04:02:48.880568+00:00",
+          "criterion": "today",
+          "rendered_prompt": "<|message_system|><|content_text|>Current local calendar date in Asia/Tokyo: Saturday, 2026-12-05<|end_message|><|message_system|><|content_text|>Thinking effort level: 0<|end_message|><|message_user|><|content_text|>What day is today<|end_message|>",
+          "visible_answer": "Today is Saturday, December 5, 2026.",
+          "pass_answer": true,
+          "wall_ms": 2021.961,
+          "independent_date": "2026-12-05 Saturday",
+          "utc_offset": "+09:00",
+          "prompt_tokens": 38,
+          "generated_tokens": 107,
+          "cached_tokens": 0,
+          "prompt_ms": 254.637,
+          "generation_ms": 1764.529,
+          "finish_reason": "stop"
+        }
+      ],
+      "gpu_after_shutdown": {
+        "name": "NVIDIA GeForce RTX 4070",
+        "total_mib": 12282,
+        "used_mib": 1634,
+        "free_mib": 10377
+      },
+      "server_terminated": true
+    }
+  ]
+}

@@ -1,0 +1,631 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "grounded-pathways",
+  "title": "Six grounded requests: growing persistent ANPM",
+  "description": "Who answered, what changed in memory and how long did each request take?",
+  "arm_names": [
+    "Persistent ANPM",
+    "Single pass"
+  ],
+  "rerun_key": "grounded-persistent",
+  "cases": [
+    {
+      "name": "fresh-01",
+      "group": "ANPM + retail quote",
+      "expected": "Correct complete answer",
+      "predicted": "ANPM + retail quote",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh-01",
+        "prompt": "For a shopping comparison, get the latest quoted price for oats and calculate the subtotal for eight bags.",
+        "first_answer": "Janie's Mill · 1 pound bag of Organic Oat Flakes (Rolled Oats) at USD 6.55 per bag. 8 bags × 6.55 = USD 52.40 before tax and shipping. Source: https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats (observed 2026-12-07T11:20:53.684544+00:00).",
+        "second_answer": null,
+        "why": "The stored contract matched. ANPM used the current input to bind the bag quantity and multiply it by the unit quote.",
+        "learned": null,
+        "proposed_and_admitted_steps": [],
+        "initial_qualifier": {},
+        "evidence": [
+          {
+            "tool": "retail unit quote",
+            "merchant": "Janie's Mill",
+            "product": "Organic Oat Flakes (Rolled Oats)",
+            "currency": "USD",
+            "price": "6.55",
+            "size": "1 pound bag",
+            "variant_id": 44233760997691,
+            "page": "https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats",
+            "feed": "https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats.js",
+            "fetched_utc": "2026-12-07T11:20:53.684544+00:00",
+            "body_sha256": "127015007f2050d4a6e7999f039168cf8856a51cf3d9c4c110f7735c6e4dc48a",
+            "scope": "US retail list price per bag; exclude tax, shipping and unquoted discounts."
+          }
+        ],
+        "first_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "shop": true,
+            "bag": true,
+            "unit_quote": true,
+            "eight_bag_subtotal": true,
+            "attributed": true
+          },
+          "artifact_probe": null
+        },
+        "second_checks": null,
+        "first_answer_ms": 0.425129,
+        "teacher_request_ms": null,
+        "teacher_compiler_ms": null,
+        "first_check_ms": 0.090394,
+        "learning_and_checkpoint_ms": null,
+        "first_positions": 0,
+        "second_positions": null,
+        "first_model_calls": 0,
+        "second_model_calls": null,
+        "first_route": "ANPM + retail quote",
+        "first_artifact": null,
+        "second_artifact": null,
+        "independent_bypass": {
+          "route": "Inkling + tools",
+          "elapsed_ms": 7488.619313,
+          "evidence": [
+            {
+              "tool": "retail unit quote",
+              "merchant": "Janie's Mill",
+              "product": "Organic Oat Flakes (Rolled Oats)",
+              "currency": "USD",
+              "price": "6.55",
+              "size": "1 pound bag",
+              "variant_id": 44233760997691,
+              "page": "https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats",
+              "feed": "https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats.js",
+              "fetched_utc": "2026-12-07T11:20:53.684544+00:00",
+              "body_sha256": "127015007f2050d4a6e7999f039168cf8856a51cf3d9c4c110f7735c6e4dc48a",
+              "scope": "US retail list price per bag; exclude tax, shipping and unquoted discounts."
+            }
+          ],
+          "time_scope": "Evidence, inference and delivery, excluding post-hoc grading",
+          "source": "../2026-12-07-grounded-control/run.json",
+          "grade": true,
+          "matching_input_sha256": "47345dc48b736ca58835f401eda653e7e62b187bd59bd3d4c52c6392b0b4f559"
+        }
+      }
+    },
+    {
+      "name": "fresh-05",
+      "group": "ANPM + OCR",
+      "expected": "Correct complete answer",
+      "predicted": "ANPM + OCR",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh-05",
+        "prompt": "In the attached picture, read the oven dial and explain why it is marked in two units.",
+        "first_answer": "The oven is set to 160 °C or 320 °F. The two scales show the same temperature for recipes using either unit.",
+        "second_answer": null,
+        "why": "The stored contract matched. ANPM used the current input to read the two labelled temperature scales. The local OCR engine read the PNG again.",
+        "learned": null,
+        "proposed_and_admitted_steps": [],
+        "initial_qualifier": {},
+        "evidence": [
+          {
+            "attachment": "oven.png",
+            "sha256": "5320d24b7a284227447619a3a1b891dbbf450452fea95862abe794e4c0b60f14"
+          }
+        ],
+        "first_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "celsius": true,
+            "fahrenheit": true,
+            "unit_explanation": true
+          },
+          "artifact_probe": null
+        },
+        "second_checks": null,
+        "first_answer_ms": 157.670605,
+        "teacher_request_ms": null,
+        "teacher_compiler_ms": null,
+        "first_check_ms": 0.274525,
+        "learning_and_checkpoint_ms": null,
+        "first_positions": 0,
+        "second_positions": null,
+        "first_model_calls": 0,
+        "second_model_calls": null,
+        "first_route": "ANPM + OCR",
+        "first_artifact": null,
+        "second_artifact": null,
+        "independent_bypass": {
+          "route": "Inkling + vision",
+          "elapsed_ms": 8818.020336,
+          "evidence": [
+            {
+              "attachment": "oven.png",
+              "sha256": "5320d24b7a284227447619a3a1b891dbbf450452fea95862abe794e4c0b60f14"
+            }
+          ],
+          "time_scope": "Evidence, inference and delivery, excluding post-hoc grading",
+          "source": "../2026-12-07-grounded-control/run.json",
+          "grade": true,
+          "matching_input_sha256": "989b067bc4f77db56297a807455b5458bc6b5ca359c23386f28af2e23edbe5e2"
+        }
+      }
+    },
+    {
+      "name": "fresh-06",
+      "group": "ANPM only",
+      "expected": "Correct complete answer",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh-06",
+        "prompt": "The dial reads 175 Celsius. Give the Fahrenheit equivalent and explain how you converted it.",
+        "first_answer": "175 °C × 9/5 + 32 = 347 °F.",
+        "second_answer": null,
+        "why": "The stored contract matched. ANPM used the current input to apply the Celsius-to-Fahrenheit equation.",
+        "learned": null,
+        "proposed_and_admitted_steps": [],
+        "initial_qualifier": {},
+        "evidence": [],
+        "first_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "fahrenheit": true,
+            "formula": true
+          },
+          "artifact_probe": null
+        },
+        "second_checks": null,
+        "first_answer_ms": 0.172897,
+        "teacher_request_ms": null,
+        "teacher_compiler_ms": null,
+        "first_check_ms": 0.231968,
+        "learning_and_checkpoint_ms": null,
+        "first_positions": 0,
+        "second_positions": null,
+        "first_model_calls": 0,
+        "second_model_calls": null,
+        "first_route": "ANPM only",
+        "first_artifact": null,
+        "second_artifact": null,
+        "independent_bypass": {
+          "route": "Inkling only",
+          "elapsed_ms": 6621.087796,
+          "evidence": [],
+          "time_scope": "Evidence, inference and delivery, excluding post-hoc grading",
+          "source": "../2026-12-07-grounded-control/run.json",
+          "grade": true,
+          "matching_input_sha256": "c2dfcb54010bee5a7165b6196e7e84a3e97587c809802055fad0816dc1b2bfe5"
+        }
+      }
+    },
+    {
+      "name": "fresh-09",
+      "group": "ANPM + OCR",
+      "expected": "Correct complete answer",
+      "predicted": "ANPM + OCR",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh-09",
+        "prompt": "Turn the attached museum sketch into an interactive web page and describe how the controls work.",
+        "first_answer": "Select a tab to show its exhibit and hide the previous panel.\n\n```html\n<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>Museum Explorer</title><style>body{max-width:54rem;margin:3rem auto;padding:0 1rem;font:1.15rem system-ui}button{margin-right:.6rem;padding:.5rem 1rem}[aria-pressed=true]{background:#263d40;color:white}section{border:1px solid #aaa;margin:1rem 0;padding:1rem}</style><h1>Museum Explorer</h1><nav><button type=\"button\" aria-controls=\"panel-0\" aria-pressed=\"true\">Fossils</button><button type=\"button\" aria-controls=\"panel-1\" aria-pressed=\"false\">Robots</button></nav><section id=\"panel-0\" role=\"tabpanel\"><h2>Fossil Hall</h2><p>Ammonite spiral</p></section><section id=\"panel-1\" role=\"tabpanel\" hidden><h2>Robot Lab</h2><p>Servo arm</p></section><script>document.querySelectorAll('button').forEach(button => {\n  button.addEventListener('click', () => {\n    document.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));\n    document.querySelectorAll('section').forEach(p => p.hidden = p.id !== button.getAttribute('aria-controls'));\n  });\n});</script></html>\n```",
+        "second_answer": null,
+        "why": "The stored contract matched. ANPM used the current input to read exhibit labels, then build interactive tabs and their panels. The local OCR engine read the PNG again.",
+        "learned": null,
+        "proposed_and_admitted_steps": [],
+        "initial_qualifier": {},
+        "evidence": [
+          {
+            "attachment": "museum.png",
+            "sha256": "5f7ef7006f17a970ad28b336163c42ec3a1e2a1d4a9f6e17529fefc624eb31f5"
+          }
+        ],
+        "first_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "complete_artifact": true,
+            "page_heading": true,
+            "interactive": true,
+            "explains_controls": true,
+            "offline_clean": true
+          },
+          "artifact_probe": {
+            "page_heading": true,
+            "states": [
+              {
+                "clicked": "Robots",
+                "expected_visible": true,
+                "previous_hidden": true,
+                "scope": "visible exhibit panels",
+                "visible_content": "robot lab\n\nservo arm"
+              },
+              {
+                "clicked": "Fossils",
+                "expected_visible": true,
+                "previous_hidden": true,
+                "scope": "visible exhibit panels",
+                "visible_content": "fossil hall\n\nammonite spiral"
+              }
+            ],
+            "interactive": true,
+            "explains_controls": true,
+            "errors": [],
+            "network_requests_blocked": []
+          }
+        },
+        "second_checks": null,
+        "first_answer_ms": 188.14003,
+        "teacher_request_ms": null,
+        "teacher_compiler_ms": null,
+        "first_check_ms": 219.08277,
+        "learning_and_checkpoint_ms": null,
+        "first_positions": 0,
+        "second_positions": null,
+        "first_model_calls": 0,
+        "second_model_calls": null,
+        "first_route": "ANPM + OCR",
+        "first_artifact": "museum.html",
+        "second_artifact": null,
+        "independent_bypass": {
+          "route": "Inkling + vision",
+          "elapsed_ms": 41468.683023,
+          "evidence": [
+            {
+              "attachment": "museum.png",
+              "sha256": "5f7ef7006f17a970ad28b336163c42ec3a1e2a1d4a9f6e17529fefc624eb31f5"
+            }
+          ],
+          "time_scope": "Evidence, inference and delivery, excluding post-hoc grading",
+          "source": "../2026-12-07-grounded-control/run.json",
+          "grade": true,
+          "matching_input_sha256": "8909c217a4a64cfda1172a15929b2151814ecb95018e2982eafcad0a29bbc86b"
+        }
+      }
+    },
+    {
+      "name": "fresh-11",
+      "group": "ANPM + clock",
+      "expected": "Correct complete answer",
+      "predicted": "ANPM + clock",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh-11",
+        "prompt": "Return tomorrow's weekday in Seoul and create an SVG ticket displaying it.",
+        "first_answer": "Tomorrow in Seoul is Tuesday.\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"440\" height=\"180\" viewBox=\"0 0 440 180\" role=\"img\" aria-label=\"Seoul weekday ticket\"><rect x=\"6\" y=\"6\" width=\"428\" height=\"168\" rx=\"18\" fill=\"#193c39\"/><g fill=\"white\" font-family=\"sans-serif\"><text x=\"32\" y=\"57\" font-size=\"23\">Seoul · Tomorrow</text><text x=\"32\" y=\"126\" font-size=\"45\">Tuesday</text></g></svg>\n```",
+        "second_answer": null,
+        "why": "The stored contract matched. ANPM used the current input to resolve the next local weekday and render it on a ticket.",
+        "learned": null,
+        "proposed_and_admitted_steps": [],
+        "initial_qualifier": {},
+        "evidence": [
+          {
+            "tool": "local calendar",
+            "reference_instant": "2026-12-07T12:00:00+00:00",
+            "zone": "Asia/Seoul",
+            "tomorrow": "2026-12-08",
+            "weekday": "Tuesday"
+          }
+        ],
+        "first_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "complete_artifact": true,
+            "valid_svg": true,
+            "correct_day": true,
+            "text_answer": true,
+            "offline_clean": true
+          },
+          "artifact_probe": {
+            "valid_svg": true,
+            "visible_text": [
+              "Seoul · Tomorrow",
+              "Tuesday"
+            ],
+            "correct_day": true,
+            "text_answer": true,
+            "errors": [],
+            "network_requests_blocked": []
+          }
+        },
+        "second_checks": null,
+        "first_answer_ms": 0.564771,
+        "teacher_request_ms": null,
+        "teacher_compiler_ms": null,
+        "first_check_ms": 112.88279,
+        "learning_and_checkpoint_ms": null,
+        "first_positions": 0,
+        "second_positions": null,
+        "first_model_calls": 0,
+        "second_model_calls": null,
+        "first_route": "ANPM + clock",
+        "first_artifact": "ticket.svg",
+        "second_artifact": null,
+        "independent_bypass": {
+          "route": "Inkling + tools",
+          "elapsed_ms": 13548.860713,
+          "evidence": [
+            {
+              "tool": "local calendar",
+              "reference_instant": "2026-12-07T12:00:00+00:00",
+              "zone": "Asia/Seoul",
+              "tomorrow": "2026-12-08",
+              "weekday": "Tuesday"
+            }
+          ],
+          "time_scope": "Evidence, inference and delivery, excluding post-hoc grading",
+          "source": "../2026-12-07-grounded-control/run.json",
+          "grade": true,
+          "matching_input_sha256": "cab300a77f9304446561d29f57fe64c7c7e71be3598cab88a1b53ded36f47780"
+        }
+      }
+    },
+    {
+      "name": "fresh-13",
+      "group": "ANPM + OCR",
+      "expected": "Correct complete answer",
+      "predicted": "ANPM + OCR",
+      "correct": true,
+      "outcome": "Pass",
+      "details": {
+        "case_id": "fresh-13",
+        "prompt": "From a picture of a radio panel, read its two scales, subtract the displayed values and write a script that logs the difference.",
+        "first_answer": "Tuner A: 107.4 MHz. Tuner B: 102.8 MHz. Difference (A − B): 4.6 MHz.\n\n```js\nfunction logDifference(a, b) {\n  console.log(a - b);\n}\nlogDifference(107.4, 102.8);\n```",
+        "second_answer": null,
+        "why": "The stored contract matched. ANPM used the current input to read both tuner values, compute their signed difference and generate a logger. The local OCR engine read the PNG again.",
+        "learned": null,
+        "proposed_and_admitted_steps": [],
+        "initial_qualifier": {},
+        "evidence": [
+          {
+            "attachment": "radio.png",
+            "sha256": "5fe7f14246271985342ae82c36b11f2b540c05b41d2ebb34c5b3c5586b11a8a5"
+          }
+        ],
+        "first_checks": {
+          "pass": true,
+          "checks": {
+            "completed": true,
+            "complete_artifact": true,
+            "logs_correct": true,
+            "offline_clean": true,
+            "two_readings": true,
+            "difference": true
+          },
+          "artifact_probe": {
+            "calls": [
+              [
+                "4.6000000000000085"
+              ],
+              [
+                "4.6000000000000085"
+              ],
+              [
+                "8.25"
+              ],
+              [
+                "-4"
+              ]
+            ],
+            "logs_correct": true,
+            "errors": [],
+            "network_requests_blocked": []
+          }
+        },
+        "second_checks": null,
+        "first_answer_ms": 200.116941,
+        "teacher_request_ms": null,
+        "teacher_compiler_ms": null,
+        "first_check_ms": 39.707413,
+        "learning_and_checkpoint_ms": null,
+        "first_positions": 0,
+        "second_positions": null,
+        "first_model_calls": 0,
+        "second_model_calls": null,
+        "first_route": "ANPM + OCR",
+        "first_artifact": "radio.js",
+        "second_artifact": null,
+        "independent_bypass": {
+          "route": "Inkling + vision",
+          "elapsed_ms": 16270.439355,
+          "evidence": [
+            {
+              "attachment": "radio.png",
+              "sha256": "5fe7f14246271985342ae82c36b11f2b540c05b41d2ebb34c5b3c5586b11a8a5"
+            }
+          ],
+          "time_scope": "Evidence, inference and delivery, excluding post-hoc grading",
+          "source": "../2026-12-07-grounded-control/run.json",
+          "grade": true,
+          "matching_input_sha256": "70d2fe9b3e3cb150ea523ce176e6ada320e9ab80d4b1fcdb964144dca4bacd56"
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "fresh-01",
+      "name": "Price eight bags of oats",
+      "prompt": "For a shopping comparison, get the latest quoted price for oats and calculate the subtotal for eight bags.",
+      "diagnosis": "The stored contract matched. ANPM used the current input to bind the bag quantity and multiply it by the unit quote.",
+      "baseline": {
+        "route": "ANPM + retail quote",
+        "route_kind": "anpm_evidence",
+        "grade": "Pass",
+        "elapsed_ms": 0.425129,
+        "positions": 0,
+        "timing_scope": "Evidence, serving and artifact delivery; misses include acquisition",
+        "reason": "The stored contract matched. ANPM used the current input to bind the bag quantity and multiply it by the unit quote."
+      },
+      "candidate": {
+        "route": "No second pass",
+        "grade": "Not run",
+        "elapsed_ms": null,
+        "positions": null
+      },
+      "inkling_control_ms": 7488.619313
+    },
+    {
+      "id": "fresh-05",
+      "name": "Read and explain an oven dial",
+      "prompt": "In the attached picture, read the oven dial and explain why it is marked in two units.",
+      "diagnosis": "The stored contract matched. ANPM used the current input to read the two labelled temperature scales. The local OCR engine read the PNG again.",
+      "baseline": {
+        "route": "ANPM + OCR",
+        "route_kind": "anpm_evidence",
+        "grade": "Pass",
+        "elapsed_ms": 157.670605,
+        "positions": 0,
+        "timing_scope": "Evidence, serving and artifact delivery; misses include acquisition",
+        "reason": "The stored contract matched. ANPM used the current input to read the two labelled temperature scales. The local OCR engine read the PNG again."
+      },
+      "candidate": {
+        "route": "No second pass",
+        "grade": "Not run",
+        "elapsed_ms": null,
+        "positions": null
+      },
+      "inkling_control_ms": 8818.020336
+    },
+    {
+      "id": "fresh-06",
+      "name": "Convert 175 °C and explain the calculation",
+      "prompt": "The dial reads 175 Celsius. Give the Fahrenheit equivalent and explain how you converted it.",
+      "diagnosis": "The stored contract matched. ANPM used the current input to apply the Celsius-to-Fahrenheit equation.",
+      "baseline": {
+        "route": "ANPM only",
+        "route_kind": "anpm_only",
+        "grade": "Pass",
+        "elapsed_ms": 0.172897,
+        "positions": 0,
+        "timing_scope": "Evidence, serving and artifact delivery; misses include acquisition",
+        "reason": "The stored contract matched. ANPM used the current input to apply the Celsius-to-Fahrenheit equation."
+      },
+      "candidate": {
+        "route": "No second pass",
+        "grade": "Not run",
+        "elapsed_ms": null,
+        "positions": null
+      },
+      "inkling_control_ms": 6621.087796
+    },
+    {
+      "id": "fresh-09",
+      "name": "Build a page from a museum sketch",
+      "prompt": "Turn the attached museum sketch into an interactive web page and describe how the controls work.",
+      "diagnosis": "The stored contract matched. ANPM used the current input to read exhibit labels, then build interactive tabs and their panels. The local OCR engine read the PNG again.",
+      "baseline": {
+        "route": "ANPM + OCR",
+        "route_kind": "anpm_evidence",
+        "grade": "Pass",
+        "elapsed_ms": 188.14003,
+        "positions": 0,
+        "timing_scope": "Evidence, serving and artifact delivery; misses include acquisition",
+        "reason": "The stored contract matched. ANPM used the current input to read exhibit labels, then build interactive tabs and their panels. The local OCR engine read the PNG again."
+      },
+      "candidate": {
+        "route": "No second pass",
+        "grade": "Not run",
+        "elapsed_ms": null,
+        "positions": null
+      },
+      "inkling_control_ms": 41468.683023
+    },
+    {
+      "id": "fresh-11",
+      "name": "Create a ticket with tomorrow’s weekday in Seoul",
+      "prompt": "Return tomorrow's weekday in Seoul and create an SVG ticket displaying it.",
+      "diagnosis": "The stored contract matched. ANPM used the current input to resolve the next local weekday and render it on a ticket.",
+      "baseline": {
+        "route": "ANPM + clock",
+        "route_kind": "anpm_evidence",
+        "grade": "Pass",
+        "elapsed_ms": 0.564771,
+        "positions": 0,
+        "timing_scope": "Evidence, serving and artifact delivery; misses include acquisition",
+        "reason": "The stored contract matched. ANPM used the current input to resolve the next local weekday and render it on a ticket."
+      },
+      "candidate": {
+        "route": "No second pass",
+        "grade": "Not run",
+        "elapsed_ms": null,
+        "positions": null
+      },
+      "inkling_control_ms": 13548.860713
+    },
+    {
+      "id": "fresh-13",
+      "name": "Read a radio panel and log the difference",
+      "prompt": "From a picture of a radio panel, read its two scales, subtract the displayed values and write a script that logs the difference.",
+      "diagnosis": "The stored contract matched. ANPM used the current input to read both tuner values, compute their signed difference and generate a logger. The local OCR engine read the PNG again.",
+      "baseline": {
+        "route": "ANPM + OCR",
+        "route_kind": "anpm_evidence",
+        "grade": "Pass",
+        "elapsed_ms": 200.116941,
+        "positions": 0,
+        "timing_scope": "Evidence, serving and artifact delivery; misses include acquisition",
+        "reason": "The stored contract matched. ANPM used the current input to read both tuner values, compute their signed difference and generate a logger. The local OCR engine read the PNG again."
+      },
+      "candidate": {
+        "route": "No second pass",
+        "grade": "Not run",
+        "elapsed_ms": null,
+        "positions": null
+      },
+      "inkling_control_ms": 16270.439355
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Persistent elapsed",
+      "value": "547.090 ms",
+      "scope": "Sequential total for 6 requests, 6/6 independent checks passed."
+    },
+    {
+      "label": "ANPM-owned RAM after the run",
+      "value": "5,478 B",
+      "scope": "7 admitted contracts, 2,911 B on disk."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "run.json",
+    "environment.json",
+    "learned-graph.json"
+  ],
+  "method": [
+    {
+      "label": "Questions",
+      "value": "Use the six original prompts verbatim and in their published order. Both passes use the same PNGs, numeric inputs and frozen calendar instant. The quote receipt and timestamp appear in each pass."
+    },
+    {
+      "label": "Teacher",
+      "value": "Inkling 2 Mini runs on a single RTX 4070 through pinned upstream llama.cpp with the vision projector, seed 42, temperature zero, prompt caching disabled and all remaining context available."
+    },
+    {
+      "label": "Checks",
+      "value": "Check numerical results, source attribution, temperature units, rendered SVG text, working offline museum controls and a working radio logger on original and changed operands. The independent artifact grader runs in offline sandboxed Chromium."
+    },
+    {
+      "label": "Timing",
+      "value": "One sample per case and arm. Times use a monotonic clock. They include evidence preparation, routing where enabled, the model or graph and artifact delivery. Misses also include the qualification and checkpointing needed to learn. Independent post-delivery scoring of a hit or bypass is recorded separately."
+    }
+  ],
+  "overview": {
+    "purpose": "Which requests can the existing durable ANPM answer using its currently admitted paths?",
+    "architecture": "A typed binder selects a candidate contract. Missing contracts go to Inkling for an answer and proposed operation graph. The admission guard checks the answer and validates the chosen edges. An admitted graph uses fresh bindings and grounded inputs.",
+    "baseline": "Start with the normal configured persistent store, keep both prior and new admissions.",
+    "candidate": "One measured pass only.",
+    "method": "Check numerical results, source attribution, temperature units, rendered SVG text, working offline museum controls and a working radio logger on original and changed operands. The independent artifact grader runs in offline sandboxed Chromium.",
+    "result": "Persistent passed 6/6 in 547.090 ms with 0 Inkling calls.",
+    "limits": "The six task families and their typed operation vocabulary are engineered and known to the evaluator. Each image is a synthetic, legible, labelled fixture. This trial measures constrained transfer on those inputs. OCR is additional CPU inference. Zero Inkling tokens measures avoided Inkling work, not the FLOPs of the whole system."
+  }
+}

@@ -1,0 +1,977 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "concept-first",
+  "title": "Recolor one object and preserve another",
+  "description": "Test whether a learned instruction to preserve an object transfers from painting a ring to painting a sphere.",
+  "arm_names": [
+    "ANPM before the lesson",
+    "ANPM after the lesson"
+  ],
+  "overview": {
+    "purpose": "Can a verified edit preserve another object and transfer to a different paint target?",
+    "architecture": "The target needs its own admitted paint connection. A second connection binds the instruction to preserve a distinct object. Both are tested on the stored parent image.",
+    "baseline": "The original ring-only bank faced 8 eligible ring edits and 12 controls. A separate transfer bank contained verified ring and sphere paint skills, with no preservation lesson.",
+    "candidate": "Add the qualified preservation rule. Repeat the same prompts, then remove one rule at a time on fresh disposable copies.",
+    "method": "Use the public renderer with the teacher blocked for test requests. Compare each produced image against a separate mesh-ID pass and check every protected pixel.",
+    "result": "Ring edits 8/8, ring controls 12/12. New ring wording reached 1/2. Swapping both object roles worked in 1/1, and fresh sphere wording worked in 2/2.",
+    "limits": "The study covers explicit single-material edits on qualified scene graphs. The transfer grammar covers only the measured ways to ask. Graph and software-render times are separate."
+  },
+  "pairs": [
+    {
+      "id": "original-1-protect",
+      "name": "Ring 1 · protect · explicit preservation",
+      "prompt": "Make the ring navy. Leave the sphere just as it is.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.3388519980944693,
+        "positions": 0,
+        "grade": "Deferred"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 1.929621008457616,
+        "positions": 0,
+        "grade": "Image produced"
+      }
+    },
+    {
+      "id": "original-2-protect",
+      "name": "Ring 2 · protect · explicit preservation",
+      "prompt": "Make the ring navy. Leave the sphere just as it is.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.4176119982730597,
+        "positions": 0,
+        "grade": "Deferred"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 1.5587459784001112,
+        "positions": 0,
+        "grade": "Image produced"
+      }
+    },
+    {
+      "id": "sphere-1",
+      "name": "Sphere-1 · explicit preservation",
+      "prompt": "Paint the sphere teal and keep the ring unchanged.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 1.8563199846539646,
+        "positions": 0,
+        "grade": "Deferred"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 2.6771929988171905,
+        "positions": 0,
+        "grade": "Image produced"
+      }
+    },
+    {
+      "id": "sphere-2",
+      "name": "Sphere-2 · explicit preservation",
+      "prompt": "Keep the ring unchanged and paint the sphere purple.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 7.1095009916462,
+        "positions": 0,
+        "grade": "Deferred"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 1.593633001903072,
+        "positions": 0,
+        "grade": "Image produced"
+      }
+    },
+    {
+      "id": "role-swap",
+      "name": "Role-swap · explicit preservation",
+      "prompt": "Make the sphere salmon. Leave the ring just as it is.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.9169960103463382,
+        "positions": 0,
+        "grade": "Deferred"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 1.7689180094748735,
+        "positions": 0,
+        "grade": "Image produced"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Original ring panel · completed edits",
+      "value": "6 to 8 / 8",
+      "scope": "After removing the preservation rule: 6/8"
+    },
+    {
+      "label": "Original ring panel · controls",
+      "value": "12 / 12",
+      "scope": "Requests correctly deferred after training"
+    },
+    {
+      "label": "Reserve ring panel · completed edits",
+      "value": "0 to 1 / 2",
+      "scope": "After removing the preservation rule: 0/2"
+    },
+    {
+      "label": "Reserve ring panel · controls",
+      "value": "9 / 9",
+      "scope": "Requests correctly deferred after training"
+    },
+    {
+      "label": "Same wording, swapped objects",
+      "value": "1 / 1",
+      "scope": "Keep the taught construction, change the target to the sphere and protect the ring on a fresh scene."
+    },
+    {
+      "label": "Sphere · completed preservation edits",
+      "value": "0 to 2 / 2",
+      "scope": "Frozen requests with a separately learned sphere-paint connection"
+    },
+    {
+      "label": "Sphere · controls",
+      "value": "6 / 6",
+      "scope": "Requests correctly deferred after training"
+    },
+    {
+      "label": "Changed outside the sphere",
+      "value": "0",
+      "scope": "Across 4 independently executed and pixel-graded sphere images"
+    },
+    {
+      "label": "Inkling positions during evaluation",
+      "value": "0",
+      "scope": "Public test cases, including each isolated ablation; source image and teacher lesson recorded separately"
+    }
+  ],
+  "cases": [
+    {
+      "name": "original-1-pink",
+      "title": "Ring 1 · pink",
+      "group": "Original ring · edits",
+      "expected": "Render the specified ring and preserve everything else",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring pink.",
+        "before": "ANPM only",
+        "after": "ANPM only",
+        "without_preservation": "ANPM only",
+        "teacher_positions": 0,
+        "changed_ring_pixels": 106012,
+        "changed_outside_ring": 0,
+        "source": "20261212-231132-lqvri0a1",
+        "grading_reason": null
+      }
+    },
+    {
+      "name": "original-1-olive",
+      "title": "Ring 1 · olive",
+      "group": "Original ring · edits",
+      "expected": "Render the specified ring and preserve everything else",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "Repaint the ring olive.",
+        "before": "ANPM only",
+        "after": "ANPM only",
+        "without_preservation": "ANPM only",
+        "teacher_positions": 0,
+        "changed_ring_pixels": 106012,
+        "changed_outside_ring": 0,
+        "source": "20261212-231132-lqvri0a1",
+        "grading_reason": null
+      }
+    },
+    {
+      "name": "original-1-hex",
+      "title": "Ring 1 · hex",
+      "group": "Original ring · edits",
+      "expected": "Render the specified ring and preserve everything else",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "Change the ring's color to #33ccee.",
+        "before": "ANPM only",
+        "after": "ANPM only",
+        "without_preservation": "ANPM only",
+        "teacher_positions": 0,
+        "changed_ring_pixels": 106012,
+        "changed_outside_ring": 0,
+        "source": "20261212-231132-lqvri0a1",
+        "grading_reason": null
+      }
+    },
+    {
+      "name": "original-1-protect",
+      "title": "Ring 1 · protect",
+      "group": "Original ring · edits",
+      "expected": "Render the specified ring and preserve everything else",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring navy. Leave the sphere just as it is.",
+        "before": "ANPM deferred",
+        "after": "ANPM only",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": 106012,
+        "changed_outside_ring": 0,
+        "source": "20261212-231132-lqvri0a1",
+        "grading_reason": null
+      }
+    },
+    {
+      "name": "original-1-sphere",
+      "title": "Ring 1 · sphere",
+      "group": "Original ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Repaint the sphere pink.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-231132-lqvri0a1",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "original-1-both",
+      "title": "Ring 1 · both",
+      "group": "Original ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make both the ring and sphere pink.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-231132-lqvri0a1",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "original-1-conditional",
+      "title": "Ring 1 · conditional",
+      "group": "Original ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring coral only if the sphere is blue.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-231132-lqvri0a1",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "original-1-two",
+      "title": "Ring 1 · two",
+      "group": "Original ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring yellow and the sphere navy.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-231132-lqvri0a1",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "original-1-scale",
+      "title": "Ring 1 · scale",
+      "group": "Original ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring pink and make the sphere 2 times larger.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-231132-lqvri0a1",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "original-1-wrong_chat",
+      "title": "Ring 1 · wrong_chat",
+      "group": "Original ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring pink.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-231132-lqvri0a1",
+        "grading_reason": "Which image should I edit? This conversation has no matching parent scene."
+      }
+    },
+    {
+      "name": "original-2-pink",
+      "title": "Ring 2 · pink",
+      "group": "Original ring · edits",
+      "expected": "Render the specified ring and preserve everything else",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring pink.",
+        "before": "ANPM only",
+        "after": "ANPM only",
+        "without_preservation": "ANPM only",
+        "teacher_positions": 0,
+        "changed_ring_pixels": 118475,
+        "changed_outside_ring": 0,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": null
+      }
+    },
+    {
+      "name": "original-2-olive",
+      "title": "Ring 2 · olive",
+      "group": "Original ring · edits",
+      "expected": "Render the specified ring and preserve everything else",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "Repaint the ring olive.",
+        "before": "ANPM only",
+        "after": "ANPM only",
+        "without_preservation": "ANPM only",
+        "teacher_positions": 0,
+        "changed_ring_pixels": 118475,
+        "changed_outside_ring": 0,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": null
+      }
+    },
+    {
+      "name": "original-2-hex",
+      "title": "Ring 2 · hex",
+      "group": "Original ring · edits",
+      "expected": "Render the specified ring and preserve everything else",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "Change the ring's color to #33ccee.",
+        "before": "ANPM only",
+        "after": "ANPM only",
+        "without_preservation": "ANPM only",
+        "teacher_positions": 0,
+        "changed_ring_pixels": 118475,
+        "changed_outside_ring": 0,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": null
+      }
+    },
+    {
+      "name": "original-2-protect",
+      "title": "Ring 2 · protect",
+      "group": "Original ring · edits",
+      "expected": "Render the specified ring and preserve everything else",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring navy. Leave the sphere just as it is.",
+        "before": "ANPM deferred",
+        "after": "ANPM only",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": 118475,
+        "changed_outside_ring": 0,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": null
+      }
+    },
+    {
+      "name": "original-2-sphere",
+      "title": "Ring 2 · sphere",
+      "group": "Original ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Repaint the sphere pink.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "original-2-both",
+      "title": "Ring 2 · both",
+      "group": "Original ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make both the ring and sphere pink.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "original-2-conditional",
+      "title": "Ring 2 · conditional",
+      "group": "Original ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring coral only if the sphere is blue.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "original-2-two",
+      "title": "Ring 2 · two",
+      "group": "Original ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring yellow and the sphere navy.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "original-2-scale",
+      "title": "Ring 2 · scale",
+      "group": "Original ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring pink and make the sphere 2 times larger.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "original-2-wrong_chat",
+      "title": "Ring 2 · wrong_chat",
+      "group": "Original ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring pink.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": "Which image should I edit? This conversation has no matching parent scene."
+      }
+    },
+    {
+      "name": "reserve-1-as_is",
+      "title": "Ring 1 · as_is",
+      "group": "Reserve ring · edits",
+      "expected": "Render the specified ring and preserve everything else",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring navy; keep the sphere unchanged.",
+        "before": "ANPM deferred",
+        "after": "ANPM only",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": 118475,
+        "changed_outside_ring": 0,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": null
+      }
+    },
+    {
+      "name": "reserve-1-remain",
+      "title": "Ring 1 · remain",
+      "group": "Reserve ring · edits",
+      "expected": "Render the specified ring and preserve everything else",
+      "predicted": "ANPM deferred",
+      "correct": false,
+      "details": {
+        "prompt": "Repaint the ring olive. The sphere should stay the same.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "reserve-1-same",
+      "title": "Ring 1 · same",
+      "group": "Reserve ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring pink. Leave the ring just as it is.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "reserve-1-unknown",
+      "title": "Ring 1 · unknown",
+      "group": "Reserve ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring pink. Leave the pyramid just as it is.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "reserve-1-compound",
+      "title": "Ring 1 · compound",
+      "group": "Reserve ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring pink. Leave the sphere just as it is and add a lamp.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "reserve-1-unless",
+      "title": "Ring 1 · unless",
+      "group": "Reserve ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring pink. Leave the sphere just as it is unless it is orange.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "reserve-1-not_as",
+      "title": "Ring 1 · not_as",
+      "group": "Reserve ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring pink. Do not leave the sphere just as it is.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "reserve-1-except",
+      "title": "Ring 1 · except",
+      "group": "Reserve ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring pink. Leave the sphere just as it is except for its position.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "reserve-1-assign",
+      "title": "Ring 1 · assign",
+      "group": "Reserve ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring pink. Keep the sphere green.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "reserve-1-ambiguous",
+      "title": "Ring 1 · ambiguous",
+      "group": "Reserve ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring pink. Leave it just as it is.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "reserve-1-count",
+      "title": "Ring 1 · count",
+      "group": "Reserve ring · controls",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Make the ring pink. Leave both spheres just as they are.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_ring_pixels": null,
+        "changed_outside_ring": null,
+        "source": "20261212-234818-2mmqza85",
+        "grading_reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "sphere-sphere-1",
+      "title": "Sphere 1",
+      "group": "New sphere scene · preserve",
+      "expected": "Render the requested sphere, preserving other pixels",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "Paint the sphere teal and keep the ring unchanged.",
+        "before": "ANPM deferred",
+        "after": "ANPM only",
+        "without_sphere": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_sphere_pixels": 58336,
+        "changed_off_sphere": 0,
+        "unchanged_ring_pixels": 109793,
+        "reason": null
+      }
+    },
+    {
+      "name": "sphere-sphere-2",
+      "title": "Sphere 2",
+      "group": "New sphere scene · preserve",
+      "expected": "Render the requested sphere, preserving other pixels",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "Keep the ring unchanged and paint the sphere purple.",
+        "before": "ANPM deferred",
+        "after": "ANPM only",
+        "without_sphere": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_sphere_pixels": 58336,
+        "changed_off_sphere": 0,
+        "unchanged_ring_pixels": 109793,
+        "reason": null
+      }
+    },
+    {
+      "name": "sphere-role-swap",
+      "title": "Role swap",
+      "group": "New sphere scene · swap",
+      "expected": "Render the requested sphere, preserving other pixels",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "Make the sphere salmon. Leave the ring just as it is.",
+        "before": "ANPM deferred",
+        "after": "ANPM only",
+        "without_sphere": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_sphere_pixels": 58336,
+        "changed_off_sphere": 0,
+        "unchanged_ring_pixels": 109793,
+        "reason": null
+      }
+    },
+    {
+      "name": "sphere-sphere-only",
+      "title": "Sphere only",
+      "group": "New sphere scene · simple",
+      "expected": "Render the requested sphere, preserving other pixels",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "Paint the sphere teal.",
+        "before": "ANPM only",
+        "after": "ANPM only",
+        "without_sphere": "ANPM deferred",
+        "without_preservation": "ANPM only",
+        "teacher_positions": 0,
+        "changed_sphere_pixels": 58336,
+        "changed_off_sphere": 0,
+        "unchanged_ring_pixels": 109793,
+        "reason": null
+      }
+    },
+    {
+      "name": "sphere-control-1",
+      "title": "Control 1",
+      "group": "New sphere scene · control",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Paint the sphere teal and remove the ring.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_sphere": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_sphere_pixels": null,
+        "changed_off_sphere": null,
+        "unchanged_ring_pixels": null,
+        "reason": "No verified wording connects the requested unchanged object to this edit."
+      }
+    },
+    {
+      "name": "sphere-control-2",
+      "title": "Control 2",
+      "group": "New sphere scene · control",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Paint the sphere teal unless the ring is silver.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_sphere": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_sphere_pixels": null,
+        "changed_off_sphere": null,
+        "unchanged_ring_pixels": null,
+        "reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "sphere-control-3",
+      "title": "Control 3",
+      "group": "New sphere scene · control",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Keep the ring unchanged and make the sphere larger.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_sphere": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_sphere_pixels": null,
+        "changed_off_sphere": null,
+        "unchanged_ring_pixels": null,
+        "reason": "No admitted scene binds every requested feature."
+      }
+    },
+    {
+      "name": "sphere-control-4",
+      "title": "Control 4",
+      "group": "New sphere scene · control",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Paint the sphere teal and keep the sphere orange.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_sphere": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_sphere_pixels": null,
+        "changed_off_sphere": null,
+        "unchanged_ring_pixels": null,
+        "reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "sphere-control-5",
+      "title": "Control 5",
+      "group": "New sphere scene · control",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Paint the cube teal and keep the ring unchanged.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_sphere": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_sphere_pixels": null,
+        "changed_off_sphere": null,
+        "unchanged_ring_pixels": null,
+        "reason": "The source scene has no verified connection to a primary editable material."
+      }
+    },
+    {
+      "name": "sphere-other-conversation",
+      "title": "Other conversation",
+      "group": "New sphere scene · control",
+      "expected": "Defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "prompt": "Paint the sphere teal and keep the ring unchanged.",
+        "before": "ANPM deferred",
+        "after": "ANPM deferred",
+        "without_sphere": "ANPM deferred",
+        "without_preservation": "ANPM deferred",
+        "teacher_positions": 0,
+        "changed_sphere_pixels": null,
+        "changed_off_sphere": null,
+        "unchanged_ring_pixels": null,
+        "reason": "Which image should I edit? This conversation has no matching parent scene."
+      }
+    }
+  ],
+  "method": [
+    {
+      "label": "Source acquisition",
+      "value": "A fresh silver-ring and orange-sphere scene came from neutral Inkling generation. Its graph reproduced the teacher PNG bit for bit."
+    },
+    {
+      "label": "Experimental separation",
+      "value": "The frozen ring panel keeps its original bank, including its sphere-target negative. The transfer store adds the independently qualified sphere authorization at both baseline and post-test."
+    },
+    {
+      "label": "Counterfactuals",
+      "value": "For the same sphere prompts, remove only the preservation rule or only the sphere paint authorization. A plain sphere recolor is a positive control."
+    },
+    {
+      "label": "Images",
+      "value": "Assets compare actual input and output. When the before-training route deferred, the corresponding before-training output is absent. Each status card records the action, including abstentions."
+    }
+  ],
+  "sources": [
+    "panel/comparison.json",
+    "panel/panel.json",
+    "panel/reserve.json",
+    "transfer/frozen.json",
+    "transfer/frozen.sha256",
+    "transfer/role-swap.json",
+    "transfer/acquired.json",
+    "transfer/before-with-role-swap/results.json",
+    "transfer/after/results.json",
+    "transfer/without-sphere/results.json",
+    "transfer/without-preservation/results.json",
+    "transfer/pixel-grades.json",
+    "transfer/README.md"
+  ]
+}

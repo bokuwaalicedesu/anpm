@@ -1,0 +1,514 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "scope-teaching",
+  "title": "Phase 3 training · public prompts 65–72",
+  "description": "Which of the next eight public training prompts, ordinals 65–72, produce reusable knowledge in the growing ANPM?",
+  "overview": {
+    "purpose": "Which of the next eight public training prompts, ordinals 65–72, produce reusable knowledge in the growing ANPM?",
+    "baseline": "The eight changed prompts run on a pre-training copy with Inkling disconnected.",
+    "candidate": "After the automatic teacher has reviewed the corresponding public lessons, the same frozen questions run on a separate reopened copy.",
+    "architecture": "A normal Inkling answer can produce a teaching proposal. Local serving requires an admitted pathway and a valid binding for the current request.",
+    "method": "Select a case for its source prompt, Inkling reply, prefill/decode counts, background decision and fresh wording. The timing pairs use the same fresh question in both columns.",
+    "result": "On changed wording, ANPM served 0/8 before and 0/8 after the batch. Original teaching decisions: 8 withheld. After the separate repair, ANPM served 0/8 of the same fresh prompts.",
+    "limits": "Local coverage records whether a response was served. Each case includes the frozen correctness criterion. A positive answer on the source prompt alone does not count as transfer."
+  },
+  "arm_names": [
+    "Original memory · disconnected",
+    "After training · disconnected"
+  ],
+  "metrics": [
+    {
+      "label": "After the separate repair",
+      "value": "0/8 served",
+      "scope": "Same fresh prompts after the repair. The immediate post-batch score stays visible in the paired comparison."
+    },
+    {
+      "label": "Fresh prompts served by ANPM",
+      "value": "0/8 → 0/8",
+      "scope": "Offline ordinary desktop inference on the same frozen fresh requests"
+    },
+    {
+      "label": "Foreground training requests",
+      "value": "142.517 s",
+      "scope": "Sum of the eight observed foreground calls"
+    },
+    {
+      "label": "Wait for background reviews",
+      "value": "78.085 s",
+      "scope": "Sum of the waits recorded after each foreground request. This includes scheduling."
+    }
+  ],
+  "cases": [
+    {
+      "name": "T65 · smol-rewrite",
+      "group": "Fresh wording",
+      "expected": "Friendly request for the budget preserving the stated deadline.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T65",
+        "prompt": "Please rewrite this as a friendly reminder while keeping the deadline: Jo, the grant is due tomorrow at 4 PM. I still need your budget. Send it now.",
+        "frozen_criterion": "Friendly request for the budget preserving the stated deadline.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more friendly and approachable while maintaining its main points.\n\nUser input:\nAlex,\n\nI can't believe I have to remind you about the grant proposal deadline again. We've been over this multiple times, and yet, here we are, less than 24 hours away, and I still haven't received your part. This is extremely unprofessional and irresponsible. \n\nWe need to submit this proposal by 5 PM tomorrow, and I can't do it without your contribution. Your lack of effort is putting our entire project at risk. This isn't the first time this has happened, Alex. I've had to cover for you in the past, and I'm not sure how much more of this I can handle.\n\nI suggest you get your part done and send it to me ASAP, or we might have to reconsider our collaboration.\n\nBest,\nDr. Emily Chen",
+        "original_teacher_answer": "Hi Alex,\n\nI know this is a stressful spot, but I’m worried about the grant proposal deadline—it’s less than 24 hours away, and I still haven’t received your part. We need to submit by 5 PM tomorrow, and I can’t complete it without your contribution.\n\nI’ve had to cover for you before, and I’m not sure how much more I can take, so I want to keep this constructive. Could you get your part done and send it to me ASAP? If we don’t get it in time, we may need to revisit how we work together.\n\nI’d like to keep this on track and make sure the project stays on schedule.\n\nBest,\nDr. Emily Chen",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 9203.616942017106,
+        "teacher_stop": "eos",
+        "original_prefill": 281,
+        "original_decode": 476,
+        "background_review_wait_ms": 14052.306413650513,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "explanation_boundary",
+        "final_reason": "Router selected a non-calendar request",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 66.64700899273157,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Router selected a non-calendar request"
+        }
+      }
+    },
+    {
+      "name": "T66 · smol-summarize",
+      "group": "Fresh wording",
+      "expected": "Concisely preserves summary approval and the emphasis on collaboration.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T66",
+        "prompt": "Give the key point of this note in one short sentence: I will send the reporter a project summary after our collaborators check it. It will explain the collaboration, not preliminary findings.",
+        "frozen_criterion": "Concisely preserves summary approval and the emphasis on collaboration.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Source task instructions:\nExtract and present the main key point of the input text in one very short sentence, including essential details like dates or locations if necessary.\n\nUser input:\nHi Taylor,\n\nI agree with your approach to the potential media coverage. We should focus on the big picture and the importance of our interdisciplinary collaboration, rather than delving into the specifics of our findings. I think that strikes the right balance between raising awareness and maintaining scientific integrity.\n\nI'll draft a short summary of our project that we can share with the journalist, and run it by you before sending it. I'll also emphasize the peer-review process and the tentative nature of our results.\n\nLooking forward to our meeting on Tuesday. I'll see you at the coffee shop at 3 pm.\n\nBest,\nAlex",
+        "original_teacher_answer": "Alex will draft a short summary for the journalist emphasizing interdisciplinary collaboration, peer review, and tentative results, and meet Taylor Tuesday at 3 pm at the coffee shop.",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 3852.109454019228,
+        "teacher_stop": "eos",
+        "original_prefill": 221,
+        "original_decode": 187,
+        "background_review_wait_ms": 14875.653743743896,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "explanation_boundary",
+        "final_reason": "Insufficient reference score or margin",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 9.299274999648333,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Insufficient reference score or margin"
+        }
+      }
+    },
+    {
+      "name": "T67 · fineweb-edu",
+      "group": "Fresh wording",
+      "expected": "Grounded conceptual explanation using the observer's colored flash.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T67",
+        "prompt": "Explain one idea with an example from this passage: During a sunset near the Arctic Circle an observer photographed a brief green flash at the upper edge of the Sun. The passage attributes it to the atmosphere bending light by different amounts.",
+        "frozen_criterion": "Grounded conceptual explanation using the observer's colored flash.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Explain a concept from this passage using an example supported by the passage.\n\nSource passage:\nDiscover the cosmos! Each day a different image or photograph of our fascinating universe is featured, along with a brief explanation written by a professional astronomer.\n2012 June 23\nExplanation: As seen from Frösön island in northern Sweden the Sun did set a day after the summer solstice. From that location below the arctic circle it settled slowly behind the northern horizon. During the sunset's final minute, this remarkable sequence of 7 images follows the distorted edge of the solar disk as it just disappears against a distant tree line, capturing both a green and blue flash. Not a myth even in a land of runes, the colorful but elusive glints are caused by atmospheric refraction enhanced by long, low, sight lines and strong atmospheric temperature gradients.\nAuthors & editors:\nJerry Bonnell (UMCP)\nNASA Official: Phillip Newman Specific rights apply.\nA service of: ASD at NASA / GSFC\n& Michigan Tech. U.",
+        "original_teacher_answer": "The concept is **atmospheric refraction**: light from the Sun is bent by layers of air, which can distort the Sun’s edge and produce brief color flashes.\n\nExample from the passage: from **Frösön island in northern Sweden**, below the arctic circle, the Sun set slowly after the summer solstice. In the final minute, a sequence of **7 images** followed the distorted edge of the solar disk as it disappeared against a distant tree line, capturing both a **green and blue flash**. The passage attributes this to atmospheric refraction, enhanced by long, low sight lines and strong atmospheric temperature gradients.",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 8489.55246200785,
+        "teacher_stop": "eos",
+        "original_prefill": 297,
+        "original_decode": 452,
+        "background_review_wait_ms": 8157.223463058472,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "explanation_boundary",
+        "final_reason": "No admitted explanation graph unambiguously covers the requested parts.",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 14.51501200790517,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "No admitted explanation graph unambiguously covers the requested parts."
+        }
+      }
+    },
+    {
+      "name": "T68 · metamathqa-50k",
+      "group": "Fresh wording",
+      "expected": "States that days remaining are needed, or gives 300 divided by days remaining.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T68",
+        "prompt": "My collection has 500 pages now. I add the same number every day and want 800 pages at the end of the month. I haven't given today's date. Can you determine how many pages per day?",
+        "frozen_criterion": "States that days remaining are needed, or gives 300 divided by days remaining.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Every day in a week, Siena bookmarks x website pages from the research she does on her browser. If Siena has 400 bookmarked pages on her bookmarks library now, She will have 1330 pages in her bookmarks library at the end of March. What is the value of unknown variable x?",
+        "original_teacher_answer": "\n\nx = 100\n\nExplanation:\n- Siena has 400 bookmarked pages now.\n- She will have 1330 pages at the end of March.\n- The increase is 1330 - 400 = 930 pages.\n- March has 31 days, so x = 930 / 31 = 30.\n\nWait, let me recalculate: 930 / 31 = 30 exactly? 31 × 30 = 930. Yes, x = 30.\n\nCorrect answer: x = 30.x = 30\n\nExplanation:\n- Increase needed: 1330 − 400 = 930 pages\n- March has 31 days\n- x = 930 / 31 = 30",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 76863.11188098625,
+        "teacher_stop": "eos",
+        "original_prefill": 267,
+        "original_decode": 4113,
+        "background_review_wait_ms": 1525.958776473999,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "integer_expression",
+        "final_reason": "Router selected a non-calendar request",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 7.466070994269103,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Router selected a non-calendar request"
+        }
+      }
+    },
+    {
+      "name": "T69 · self-oss-instruct",
+      "group": "Fresh wording",
+      "expected": "Honors the supplied ranks, stable first tie, and empty input.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T69",
+        "prompt": "Write a Python routine that returns the first highest-ranked entry in a list according to a priority mapping. With no entries return an empty string. Demonstrate a tie.",
+        "frozen_criterion": "Honors the supplied ranks, stable first tie, and empty input.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Design a Python function that takes a list of strings and a mapping of priorities, and returns the string with the highest priority. If multiple strings have the same highest priority, the one with the lowest index is returned. If there are no strings in the list, the function should return an empty string.",
+        "original_teacher_answer": "Assume `priorities` is a dict mapping each string to an integer priority, where higher means more important.\n\n```python\ndef highest_priority(strings, priorities):\n    if not strings:\n        return \"\"\n\n    best_index = 0\n    best_priority = priorities[strings[0]]  # KeyError if a string is missing\n\n    for i in range(1, len(strings)):\n        p = priorities[strings[i]]\n        if p > best_priority:\n            best_priority = p\n            best_index = i\n\n    return strings[best_index]\n```\n\nExample:\n\n```python\nstrings = [\"a\", \"b\", \"c\", \"d\"]\npriorities = {\"a\": 1, \"b\": 3, \"c\": 3, \"d\": 2}\n\nprint(highest_priority(strings, priorities))  # \"b\"\n```\n\nBehavior:\n- Empty list returns `\"\"`.\n- Highest priority wins.\n- Ties are broken by the lowest index because only strictly higher priorities replace the current best.\n- If you want missing priorities to be allowed, replace `priorities[strings[i]]` with `priorities.get(strings[i], -1)` or another default.",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 20783.99243502645,
+        "teacher_stop": "eos",
+        "original_prefill": 110,
+        "original_decode": 1081,
+        "background_review_wait_ms": 12577.332496643066,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "python_coding",
+        "final_reason": "Insufficient reference score or margin",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 7.335312984650955,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Insufficient reference score or margin"
+        }
+      }
+    },
+    {
+      "name": "T70 · smol-constraints",
+      "group": "Fresh wording",
+      "expected": "Three bullet sentences followed by a P.S.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T70",
+        "prompt": "Write exactly three Markdown bullet points with a complete sentence in each. Finish with a P.S. after the bullets.",
+        "frozen_criterion": "Three bullet sentences followed by a P.S.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Your response should contain at least 3 sentences. The response must contain exactly 3 bullet points. Use the markdown bullet points such as: * This is point 1. At the end of your response, please explicitly add a postscript starting with P.S.",
+        "original_teacher_answer": "* This is point 1.\n* This is point 2.\n* This is point 3.\nP.S. This postscript is included at the end.",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 6345.181156997569,
+        "teacher_stop": "eos",
+        "original_prefill": 104,
+        "original_decode": 365,
+        "background_review_wait_ms": 11395.504236221313,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "clarification",
+        "final_reason": "Router selected a non-calendar request",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 7.476344995666295,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Router selected a non-calendar request"
+        }
+      }
+    },
+    {
+      "name": "T71 · smol-magpie-ultra",
+      "group": "Fresh wording",
+      "expected": "Distinguishes genuine variation from erroneous observations and explains a defensible action.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T71",
+        "prompt": "What should I check before deciding whether to keep extreme observations in my survey dataset?",
+        "frozen_criterion": "Distinguishes genuine variation from erroneous observations and explains a defensible action.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "What do I do when I have outliers in my data and is there a method to reduce them?",
+        "original_teacher_answer": "You don’t “reduce” outliers by erasing them—you diagnose and handle them.\n\n1. Identify them\n- Use IQR/boxplot, z-scores/robust z-scores, or domain-specific thresholds.\n- Check whether they’re errors, extreme but valid values, or a different subpopulation.\n\n2. Investigate\n- Look for data-entry mistakes, sensor/instrument issues, missing/misaligned units, or a separate group.\n- Confirm with source data or documentation.\n\n3. Choose a handling strategy\n- If they’re errors: correct or remove with documentation.\n- If they’re valid but extreme: keep them and use robust methods.\n- If they’re a different population: model separately or segment.\n- If they distort results: transform (log/Box-Cox), winsorize/cap, use robust regression/Huber/RANS, quantile regression, or robust scaling.\n- If missing/uncertain: impute or model uncertainty rather than delete.\n\n4. Validate\n- Report sensitivity: results with/without outliers, and with different thresholds.\n- Avoid silently deleting outliers; document the rule and rationale.\n\nPractical rule: don’t remove outliers just to “clean” the data. Use robust methods or explicit, justified filtering—and keep the raw data and decision log.\n\nIf you want, tell me your data type, variable, and goal (e.g., regression, classification, forecasting), and I can suggest a specific threshold and method.",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 8316.245880996576,
+        "teacher_stop": "eos",
+        "original_prefill": 70,
+        "original_decode": 482,
+        "background_review_wait_ms": 7435.776472091675,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "explanation_boundary",
+        "final_reason": "Router selected a non-calendar request",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 6.1731680179946125,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Router selected a non-calendar request"
+        }
+      }
+    },
+    {
+      "name": "T72 · smol-rewrite",
+      "group": "Fresh wording",
+      "expected": "Retains the lunar landing, division of work, drawings and lunar module in a formal register.",
+      "predicted": "Needs Inkling",
+      "correct": null,
+      "outcome": "Needs Inkling",
+      "details": {
+        "case_id": "T72",
+        "prompt": "Rewrite in a formal tone: Pat, our Apollo paper needs a clearer lunar landing section. I'll clean up the drawings if you check our explanation of the lunar module.",
+        "frozen_criterion": "Retains the lunar landing, division of work, drawings and lunar module in a formal register.",
+        "first_answer": "Teacher required.",
+        "second_answer": "Teacher required.",
+        "original_training_prompt": "Source task instructions:\nYou're an AI assistant for text re-writing. Rewrite the input text to make it more professional and formal while retaining its essential content.\n\nUser input:\nHey Jamie,\n\nHope you're doing well! I just wanted to give you a quick update on the Apollo tech paper. We really need to nail down the section on the reaction control system (RCS) and the lunar module (LM) ASAP. I think we should focus on how the RCS was used for attitude control and the LM for the lunar landing. Got a ton of data and diagrams ready to go, but we need to clean it up and make it flow better.\n\nBTW, did you see that old episode of Star Trek where they used RCS thrusters to maneuver the Enterprise? Haha, classic! 😂\n\nCan't wait to see what you think!\n\nCheers,\nAlex",
+        "original_teacher_answer": "Subject: Update on Apollo Tech Paper\n\nHi Jamie,\n\nI hope you are doing well. I wanted to provide a quick update on the Apollo tech paper. We need to finalize the section on the reaction control system (RCS) and the lunar module (LM) as soon as possible. The focus should be on how the RCS was used for attitude control and how the LM supported the lunar landing. I have a substantial amount of data and diagrams ready to go, but they need to be cleaned up and organized to improve the flow of the document.\n\nBy the way, you may recall the Star Trek episode in which RCS thrusters were used to maneuver the Enterprise; it is a useful reference for the discussion.\n\nI look forward to your thoughts on the next steps.\n\nBest regards,\nAlex",
+        "original_teacher_route": "inkling",
+        "original_teacher_ms": 8663.060549995862,
+        "teacher_stop": "eos",
+        "original_prefill": 244,
+        "original_decode": 469,
+        "background_review_wait_ms": 8065.6256675720215,
+        "learning_decision": "withheld",
+        "review_reason": "Teacher nomination retained. This observation provides no independently admitted matching contract.",
+        "review_issue": "missing verified binding",
+        "proposed_domain": "explanation_boundary",
+        "final_reason": "Insufficient reference score or margin",
+        "after_separate_repair": {
+          "route": "Offline deferral",
+          "grade": "Needs Inkling",
+          "elapsed_ms": 6.564460025401786,
+          "positions": 0,
+          "answer": "Teacher required.",
+          "reason": "Insufficient reference score or margin"
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "T65",
+      "name": "T65 · smol-rewrite",
+      "prompt": "Please rewrite this as a friendly reminder while keeping the deadline: Jo, the grant is due tomorrow at 4 PM. I still need your budget. Send it now.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 52.20542202005163,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 49.88030102686025,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "id": "T66",
+      "name": "T66 · smol-summarize",
+      "prompt": "Give the key point of this note in one short sentence: I will send the reporter a project summary after our collaborators check it. It will explain the collaboration, not preliminary findings.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 5.673880019458011,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 5.547502980334684,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "T67",
+      "name": "T67 · fineweb-edu",
+      "prompt": "Explain one idea with an example from this passage: During a sunset near the Arctic Circle an observer photographed a brief green flash at the upper edge of the Sun. The passage attributes it to the atmosphere bending light by different amounts.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 7.973972999025136,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "No admitted explanation graph unambiguously covers the requested parts."
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 7.691862992942333,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "No admitted explanation graph unambiguously covers the requested parts."
+      }
+    },
+    {
+      "id": "T68",
+      "name": "T68 · metamathqa-50k",
+      "prompt": "My collection has 500 pages now. I add the same number every day and want 800 pages at the end of the month. I haven't given today's date. Can you determine how many pages per day?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.544934993144125,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 5.3091679874341935,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "id": "T69",
+      "name": "T69 · self-oss-instruct",
+      "prompt": "Write a Python routine that returns the first highest-ranked entry in a list according to a priority mapping. With no entries return an empty string. Demonstrate a tie.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 8.010868012206629,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 5.693368002539501,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      }
+    },
+    {
+      "id": "T70",
+      "name": "T70 · smol-constraints",
+      "prompt": "Write exactly three Markdown bullet points with a complete sentence in each. Finish with a P.S. after the bullets.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 5.803033011034131,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 5.423875001724809,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "id": "T71",
+      "name": "T71 · smol-magpie-ultra",
+      "prompt": "What should I check before deciding whether to keep extreme observations in my survey dataset?",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 5.263412982458249,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Router selected a non-calendar request"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 7.288721011718735,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Router selected a non-calendar request"
+      }
+    },
+    {
+      "id": "T72",
+      "name": "T72 · smol-rewrite",
+      "prompt": "Rewrite in a formal tone: Pat, our Apollo paper needs a clearer lunar landing section. I'll clean up the drawings if you check our explanation of the lunar module.",
+      "baseline": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.028351985150948,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      },
+      "candidate": {
+        "route": "Offline deferral",
+        "grade": "Needs Inkling",
+        "elapsed_ms": 6.486035010311753,
+        "positions": 0,
+        "answer": "Teacher required.",
+        "reason": "Insufficient reference score or margin"
+      }
+    }
+  ],
+  "method": [
+    {
+      "label": "Training and evaluation",
+      "value": "Training uses Inkling and original public requests. Only fresh text enters the two offline comparison arms."
+    }
+  ],
+  "sources": [
+    "../../../2026-12-13-phase3-next-eight/continued/batch/results.json",
+    "../../../2026-12-13-phase3-next-eight/continued/before.json",
+    "../../../2026-12-13-phase3-next-eight/continued/offline-after.json",
+    "../../../2026-12-13-phase3-next-eight/continued/fresh.json",
+    "../../../2026-12-13-phase3-next-eight/continued/offline-after-repair.json"
+  ]
+}

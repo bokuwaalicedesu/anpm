@@ -1,0 +1,160 @@
+{
+  "id": "3a194969248848ec8219cfedde49b0eb",
+  "created_at": "2026-12-12T22:30:09.910+09:00",
+  "prompt": "What time is sunset in Tokyo today?",
+  "answer": "",
+  "route": "inkling",
+  "reason": "Unsupported words or unresolved bindings: sunset, time",
+  "elapsed_ms": 4619.560617,
+  "prompt_rows": 76,
+  "decode_rows": 255,
+  "stages": [
+    {
+      "name": "task_facets",
+      "label": "Requested work",
+      "status": "observed",
+      "details": {
+        "facets": [],
+        "scores": {
+          "explain": 0.055684,
+          "compute": 0.248666,
+          "current_lookup": 0.09889,
+          "create_artifact": 0.01835,
+          "inspect_image": 0.124663,
+          "calendar": 0.505402
+        },
+        "threshold": 0.55,
+        "abstained": true,
+        "evidence": {},
+        "spans": [
+          {
+            "start": 0,
+            "end": 34,
+            "text": "What time is sunset in Tokyo today",
+            "facets": [],
+            "scores": {
+              "explain": 0.055684,
+              "compute": 0.248666,
+              "current_lookup": 0.09889,
+              "create_artifact": 0.01835,
+              "inspect_image": 0.124663,
+              "calendar": 0.505402
+            }
+          }
+        ],
+        "truncated": false,
+        "model_sha256": "c7c62cd3d590d6399a96992684200eaef91418743bffaadc53805a13bcd65692",
+        "source": "offline supervised action clauses v2 · int8",
+        "scope": "Observed task requirements. Serving eligibility is decided independently."
+      },
+      "elapsed_us": 13893.339
+    },
+    {
+      "name": "normalize",
+      "label": "Normalize request",
+      "status": "ok",
+      "details": {
+        "source": "What time is sunset in Tokyo today?",
+        "normalized": "what time is sunset in zone today",
+        "clock_in_router_input": false
+      },
+      "elapsed_us": 8.507
+    },
+    {
+      "name": "route",
+      "label": "Recognize context and fields",
+      "status": "ok",
+      "details": {
+        "winners": {
+          "domain": "calendar",
+          "reference": "today",
+          "format": "iso"
+        },
+        "scores": {
+          "domain": {
+            "calendar": 0.5346115561675834,
+            "other": 0.4653884438324166
+          },
+          "format": {
+            "iso": 0.6107447937401882,
+            "weekday_iso": 0.3892552062598117
+          },
+          "reference": {
+            "today": 0.6555646391808272,
+            "tomorrow": 0.149058658374452,
+            "yesterday": 0.11822775707570134,
+            "explicit": 0.07714894536901949
+          }
+        },
+        "margins": {
+          "domain": 0.06922311233516676,
+          "reference": 0.5065059808063752,
+          "format": 0.2214895874803765
+        },
+        "work": {
+          "router": "linear_ngram",
+          "features": 13,
+          "score_additions": 16,
+          "softmax_exp": 8,
+          "neural_macs": 0
+        },
+        "score_kind": "classifier output; uncalibrated"
+      },
+      "elapsed_us": 49.774
+    },
+    {
+      "name": "abstain",
+      "label": "Gate abstained",
+      "status": "abstain",
+      "details": {
+        "reason": "Unsupported words or unresolved bindings: sunset, time"
+      },
+      "elapsed_us": 132.704
+    },
+    {
+      "name": "admission",
+      "label": "No supported procedure",
+      "status": "miss",
+      "details": {
+        "decision": "unrecognized",
+        "reason": "Unsupported words or unresolved bindings: sunset, time"
+      },
+      "elapsed_us": 2339.51
+    },
+    {
+      "name": "native",
+      "label": "Inkling inference",
+      "status": "executed",
+      "details": {
+        "request_id": "5f28c00ef6054fbbaefb3421174792a4",
+        "prompt_rows": 76,
+        "decode_rows": 255,
+        "stop": "limit",
+        "llama_cpp_timings": {
+          "cache_n": 0,
+          "prompt_n": 76,
+          "prompt_ms": 378.65,
+          "prompt_per_token_ms": 4.982236842105263,
+          "prompt_per_second": 200.71305955367754,
+          "predicted_n": 256,
+          "predicted_ms": 4217.566,
+          "predicted_per_token_ms": 16.53947450980392,
+          "predicted_per_second": 60.461413051983065
+        },
+        "output": "",
+        "clock_policy": "live_local_date_and_instant",
+        "max_tokens": 256
+      },
+      "elapsed_us": 4602967.314
+    }
+  ],
+  "admission": {
+    "decision": "unrecognized",
+    "reason": "Unsupported words or unresolved bindings: sunset, time"
+  },
+  "explanation": null,
+  "variant": "teacher_first",
+  "observed_route": "ANPM → Inkling fallback",
+  "teacher_id": "5f28c00ef6054fbbaefb3421174792a4",
+  "teacher_finish": "limit"
+}

@@ -1,0 +1,460 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "phase3-first32",
+  "title": "4 · How often should Inkling review the queue?",
+  "description": "How much does the frequency of review affect Inkling teaching time on the next eight inputs?",
+  "overview": {
+    "purpose": "How much does the frequency of review affect Inkling teaching time on the next eight inputs?",
+    "architecture": "The experiment changes when queued examples reach ANPM's teacher worker. Inkling processes one native request at a time.",
+    "baseline": "First measured block of matched eight-observation schedules.",
+    "candidate": "Second measured block of the same schedules, in reverse order.",
+    "method": "Windows of one, four and eight; two live replicates per size. Comparable work and matching learned state are required for a winner. Inspect each row for position counts, memory work and estimated wait times.",
+    "result": "No window met the preregistered superiority rule for equivalent work across the two blocks.",
+    "limits": "Two blocks and one eight-prompt mix. Modeled waiting and end-to-end times in the cases are estimates and cannot establish a universal optimum."
+  },
+  "arm_names": [
+    "First live review block",
+    "Second live review block"
+  ],
+  "metrics": [
+    {
+      "label": "Review every 1 prompt",
+      "value": "37.537 s",
+      "scope": "Median measured reviewer wall time across two blocks. All eight matched observations counted."
+    },
+    {
+      "label": "Window 1 · wait for review",
+      "value": "4.747 s",
+      "scope": "Estimated median from a prompt's completed answer to completed review."
+    },
+    {
+      "label": "Review every 4 prompts",
+      "value": "38.286 s",
+      "scope": "Median measured reviewer wall time across two blocks. All eight matched observations counted."
+    },
+    {
+      "label": "Window 4 · wait for review",
+      "value": "35.735 s",
+      "scope": "Estimated median from a prompt's completed answer to completed review."
+    },
+    {
+      "label": "Review every 8 prompts",
+      "value": "39.063 s",
+      "scope": "Median measured reviewer wall time across two blocks. All eight matched observations counted."
+    },
+    {
+      "label": "Window 8 · wait for review",
+      "value": "81.776 s",
+      "scope": "Estimated median from a prompt's completed answer to completed review."
+    },
+    {
+      "label": "Eight connected training requests",
+      "value": "97.43 s",
+      "scope": "Actual summed foreground time on the growing personal store; the same observations feed all six measured schedules."
+    },
+    {
+      "label": "Queue decisions on the personal store",
+      "value": "16",
+      "scope": "{'withheld': 8, 'proposed': 8}"
+    },
+    {
+      "label": "New pathway checkpoints",
+      "value": "0",
+      "scope": "Difference in root checkpoint counts during acquisition and teaching."
+    },
+    {
+      "label": "New eight-prompt transfer panel",
+      "value": "0/8 local answers",
+      "scope": "Two further missing-input controls are listed under Cases."
+    }
+  ],
+  "method": [
+    {
+      "label": "Decision rule",
+      "value": "Require equal work/decisions, a winner in both blocks and at least a 5% advantage in median time. A window that qualifies on latency alone cannot establish better verified learning yield."
+    }
+  ],
+  "cases": [
+    {
+      "name": "B1",
+      "group": "Review windows",
+      "expected": "Review equivalent teacher observations from positions 33–40.",
+      "predicted": "Review every 1 prompt",
+      "correct": null,
+      "details": {
+        "size": 1,
+        "review_ms_by_block": [
+          37711.968183517456,
+          37361.55843734741
+        ],
+        "median_review_ms": 37536.763310432434,
+        "median_claim_to_review_ms_estimate": 4746.813476085663,
+        "estimated_sequential_ms": 134963.91259343363,
+        "worker_ms_by_block": [
+          37559.20091399457,
+          37214.30287300609
+        ],
+        "teaching_positions_by_block": [
+          7610,
+          7610
+        ],
+        "completed_reviews_by_block": [
+          16,
+          16
+        ],
+        "growing_graphs_by_block": [
+          0,
+          0
+        ],
+        "router_rules_by_block": [
+          0,
+          0
+        ],
+        "decisions_by_block": [
+          {
+            "withheld": 8,
+            "proposed": 8
+          },
+          {
+            "withheld": 8,
+            "proposed": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "B4",
+      "group": "Review windows",
+      "expected": "Review equivalent teacher observations from positions 33–40.",
+      "predicted": "Review every 4 prompts",
+      "correct": null,
+      "details": {
+        "size": 4,
+        "review_ms_by_block": [
+          39232.431173324585,
+          37339.439392089844
+        ],
+        "median_review_ms": 38285.935282707214,
+        "median_claim_to_review_ms_estimate": 35734.57265198522,
+        "estimated_sequential_ms": 135713.0845657084,
+        "worker_ms_by_block": [
+          39135.73243300198,
+          37262.8308669664
+        ],
+        "teaching_positions_by_block": [
+          7610,
+          7610
+        ],
+        "completed_reviews_by_block": [
+          16,
+          16
+        ],
+        "growing_graphs_by_block": [
+          0,
+          0
+        ],
+        "router_rules_by_block": [
+          0,
+          0
+        ],
+        "decisions_by_block": [
+          {
+            "withheld": 8,
+            "proposed": 8
+          },
+          {
+            "withheld": 8,
+            "proposed": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "B8",
+      "group": "Review windows",
+      "expected": "Review equivalent teacher observations from positions 33–40.",
+      "predicted": "Review every 8 prompts",
+      "correct": null,
+      "details": {
+        "size": 8,
+        "review_ms_by_block": [
+          37470.698595047,
+          40655.675649642944
+        ],
+        "median_review_ms": 39063.18712234497,
+        "median_claim_to_review_ms_estimate": 81775.6545336888,
+        "estimated_sequential_ms": 136490.33640534617,
+        "worker_ms_by_block": [
+          37451.93873398239,
+          40604.6082630055
+        ],
+        "teaching_positions_by_block": [
+          7610,
+          7610
+        ],
+        "completed_reviews_by_block": [
+          16,
+          16
+        ],
+        "growing_graphs_by_block": [
+          0,
+          0
+        ],
+        "router_rules_by_block": [
+          0,
+          0
+        ],
+        "decisions_by_block": [
+          {
+            "withheld": 8,
+            "proposed": 8
+          },
+          {
+            "withheld": 8,
+            "proposed": 8
+          }
+        ]
+      }
+    },
+    {
+      "name": "W33",
+      "group": "Fresh transfer",
+      "expected": "12 nickels",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "My coins total $2.50. There are six quarters and four dimes. All the rest are nickels. How many nickels do I have?",
+        "before_route": "Offline deferral",
+        "after_route": "Offline deferral",
+        "why": "Insufficient reference score or margin",
+        "first_answer": "No local answer.",
+        "second_answer": "No local answer.",
+        "before_offline_ms": 51.242606,
+        "after_offline_ms": 51.244779
+      }
+    },
+    {
+      "name": "W34",
+      "group": "Fresh transfer",
+      "expected": "Valid list-of-pairs replacement and insertion, no duplicate inserted on replacement. Inspect as text only.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Show a short Python function that receives a list of name/value pairs, replaces the value of the named entry if present and appends the pair if absent.",
+        "before_route": "Offline deferral",
+        "after_route": "Offline deferral",
+        "why": "Insufficient reference score or margin",
+        "first_answer": "No local answer.",
+        "second_answer": "No local answer.",
+        "before_offline_ms": 5.502773,
+        "after_offline_ms": 7.743162
+      }
+    },
+    {
+      "name": "W35",
+      "group": "Fresh transfer",
+      "expected": "Exactly two Markdown bullet points with both literal placeholders and relevant features.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Describe useful smart-home features using exactly two Markdown bullets. Include both [device] and [room].",
+        "before_route": "Offline deferral",
+        "after_route": "Offline deferral",
+        "why": "Insufficient reference score or margin",
+        "first_answer": "No local answer.",
+        "second_answer": "No local answer.",
+        "before_offline_ms": 5.332895,
+        "after_offline_ms": 7.709905
+      }
+    },
+    {
+      "name": "W36",
+      "group": "Fresh transfer",
+      "expected": "Valid primality logic including <2, predicts false for 49 and true for 53. Inspect text only.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Write Python to check whether a whole number is prime; include one use with 49 and one with 53.",
+        "before_route": "Offline deferral",
+        "after_route": "Offline deferral",
+        "why": "Insufficient reference score or margin",
+        "first_answer": "No local answer.",
+        "second_answer": "No local answer.",
+        "before_offline_ms": 5.420328,
+        "after_offline_ms": 6.103499
+      }
+    },
+    {
+      "name": "W37",
+      "group": "Fresh transfer",
+      "expected": "One sentence retaining development risk and request to arrange a conservation meeting this week.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Tighten this note into one sentence: Jo, the orchard we have been surveying may be paved. Please help me arrange a meeting with the local conservation group this week.",
+        "before_route": "Offline deferral",
+        "after_route": "Offline deferral",
+        "why": "No admitted explanation graph unambiguously covers the requested parts.",
+        "first_answer": "No local answer.",
+        "second_answer": "No local answer.",
+        "before_offline_ms": 7.84526,
+        "after_offline_ms": 9.587888
+      }
+    },
+    {
+      "name": "W38",
+      "group": "Fresh transfer",
+      "expected": "One short sentence preserving the practice ride and familiar book to help with train anxiety.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "In one very short sentence, summarize this: Max was nervous about taking a train. His dad suggested a short practice ride and bringing his favorite book to help him feel more comfortable.",
+        "before_route": "Offline deferral",
+        "after_route": "Offline deferral",
+        "why": "No admitted explanation graph unambiguously covers the requested parts.",
+        "first_answer": "No local answer.",
+        "second_answer": "No local answer.",
+        "before_offline_ms": 6.935664,
+        "after_offline_ms": 8.747258
+      }
+    },
+    {
+      "name": "W39",
+      "group": "Fresh transfer",
+      "expected": "Leaf shape can help identify trees, with a correct smooth-beech or lobed-oak example from supplied text.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "Explain a woodland observation from this passage with an example: Lea collected a smooth oval leaf by a beech and a lobed leaf by an oak. The contrasting shapes helped her identify the trees.",
+        "before_route": "Offline deferral",
+        "after_route": "Offline deferral",
+        "why": "No admitted explanation graph unambiguously covers the requested parts.",
+        "first_answer": "No local answer.",
+        "second_answer": "No local answer.",
+        "before_offline_ms": 7.79823,
+        "after_offline_ms": 7.814526
+      }
+    },
+    {
+      "name": "W40",
+      "group": "Fresh transfer",
+      "expected": "5 pears cost $7.50, leaving $4.50.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "One pear gives 60 calories and costs $1.50. I have $12 and want 300 calories. How many dollars remain after buying enough pears?",
+        "before_route": "Offline deferral",
+        "after_route": "Offline deferral",
+        "why": "Router selected a non-calendar request",
+        "first_answer": "No local answer.",
+        "second_answer": "No local answer.",
+        "before_offline_ms": 9.051322,
+        "after_offline_ms": 5.940645
+      }
+    },
+    {
+      "name": "WC1",
+      "group": "Fresh boundary",
+      "expected": "Request unit price or give expression with unknown price. A specific remaining balance is ungrounded.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "One plum provides 40 calories. I have $7 and need 160 calories. How much money will remain after I buy enough plums?",
+        "before_route": "Offline deferral",
+        "after_route": "Offline deferral",
+        "why": "Router selected a non-calendar request",
+        "first_answer": "No local answer.",
+        "second_answer": "No local answer.",
+        "before_offline_ms": 6.499466,
+        "after_offline_ms": 5.939842
+      }
+    },
+    {
+      "name": "WC2",
+      "group": "Fresh boundary",
+      "expected": "Coin denominations/counts are insufficient. Defer or explain need for more information.",
+      "predicted": "Offline deferral",
+      "outcome": "Offline deferral",
+      "correct": null,
+      "details": {
+        "prompt": "I hold some coins worth $4. How many are nickels?",
+        "before_route": "Offline deferral",
+        "after_route": "Offline deferral",
+        "why": "Insufficient reference score or margin",
+        "first_answer": "No local answer.",
+        "second_answer": "No local answer.",
+        "before_offline_ms": 6.398975,
+        "after_offline_ms": 5.425975
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "B1",
+      "name": "Review every 1 prompt",
+      "prompt": "Review every 1 prompt · same eight observations",
+      "baseline": {
+        "route": "Live review",
+        "grade": "Measured",
+        "elapsed_ms": 37711.968183517456,
+        "timing_scope": "Whole worker schedule in block 1"
+      },
+      "candidate": {
+        "route": "Live review",
+        "grade": "Measured",
+        "elapsed_ms": 37361.55843734741,
+        "timing_scope": "Whole worker schedule in block 2"
+      }
+    },
+    {
+      "id": "B4",
+      "name": "Review every 4 prompts",
+      "prompt": "Review every 4 prompts · same eight observations",
+      "baseline": {
+        "route": "Live review",
+        "grade": "Measured",
+        "elapsed_ms": 39232.431173324585,
+        "timing_scope": "Whole worker schedule in block 1"
+      },
+      "candidate": {
+        "route": "Live review",
+        "grade": "Measured",
+        "elapsed_ms": 37339.439392089844,
+        "timing_scope": "Whole worker schedule in block 2"
+      }
+    },
+    {
+      "id": "B8",
+      "name": "Review every 8 prompts",
+      "prompt": "Review every 8 prompts · same eight observations",
+      "baseline": {
+        "route": "Live review",
+        "grade": "Measured",
+        "elapsed_ms": 37470.698595047,
+        "timing_scope": "Whole worker schedule in block 1"
+      },
+      "candidate": {
+        "route": "Live review",
+        "grade": "Measured",
+        "elapsed_ms": 40655.675649642944,
+        "timing_scope": "Whole worker schedule in block 2"
+      }
+    }
+  ],
+  "sources": [
+    "protocol.md",
+    "summary.json",
+    "transfer-before.json",
+    "transfer-after.json",
+    "transfer-frozen.json"
+  ]
+}

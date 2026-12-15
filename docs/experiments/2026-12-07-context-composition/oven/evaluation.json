@@ -1,0 +1,966 @@
+{
+  "schema": "anpm.oven-cross-root.v1",
+  "protocol": "One paired observation per case. Alternate arm order. Both arms include local Tesseract when pixels are present. ANPM uses normal desktop ask_moc and persisted roots and links. The native text-only Inkling control receives OCR observations. Grade fallback controls for the routing decision only.",
+  "cases": [
+    {
+      "id": "C1",
+      "image": "benchmarks/context-roots/oven-images/c135.png",
+      "prompt": "What is the oven setting in Fahrenheit?",
+      "expected": "275",
+      "target": "F",
+      "answer": "The oven setting in Fahrenheit is not available; the OCR shows “SET TEMPERATURE” but the value/unit is unrecognized or missing (only “ome” is visible).",
+      "elapsed_ms": 5478.281809,
+      "prompt_rows": 200,
+      "decode_rows": 176,
+      "reason": "Unrecognized value or unit under SET TEMPERATURE",
+      "route_kind": "fallback",
+      "execution_route": "ANPM → Inkling fallback + OCR",
+      "context_trace": {
+        "pathways": [
+          {
+            "role": "oven pixels",
+            "contract": {
+              "domain": "oven",
+              "operation": "explain_dual_scale",
+              "format": "Oven report",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+          },
+          {
+            "role": "temperature conversion",
+            "contract": {
+              "domain": "temperature",
+              "operation": "worked_celsius_conversion",
+              "format": "Conversion",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 0,
+            "op": "source_png",
+            "inputs": [],
+            "value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/c135.png"
+          },
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 1,
+            "op": "read_ocr",
+            "inputs": [
+              "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+            ],
+            "value": [
+              "CONVECTION OVEN",
+              "SET TEMPERATURE",
+              "ome"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "type": "operand"
+          }
+        ],
+        "bindings": {
+          "source_unit": "C",
+          "target_unit": "F"
+        },
+        "candidate_only": false
+      },
+      "passed": false,
+      "control": {
+        "answer": "The oven setting in Fahrenheit is not provided in the observations; only “CONVECTION OVEN” and “SET TEMPERATURE” are visible, with no numeric temperature value.",
+        "elapsed_ms": 4653.207549825311,
+        "prompt_rows": 179,
+        "decode_rows": 139,
+        "ocr_ms": 202.99475779756904,
+        "visible_target_correct": false
+      }
+    },
+    {
+      "id": "C2",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "prompt": "Read the oven display and give its temperature in °F.",
+      "expected": "401",
+      "target": "F",
+      "answer": "205 °C × 9/5 + 32 = 401 °F.",
+      "elapsed_ms": 178.401818,
+      "prompt_rows": 0,
+      "decode_rows": 0,
+      "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph",
+      "route_kind": "anpm_evidence",
+      "execution_route": "ANPM + OCR",
+      "context_trace": {
+        "pathways": [
+          {
+            "role": "oven pixels",
+            "contract": {
+              "domain": "oven",
+              "operation": "explain_dual_scale",
+              "format": "Oven report",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+          },
+          {
+            "role": "temperature conversion",
+            "contract": {
+              "domain": "temperature",
+              "operation": "worked_celsius_conversion",
+              "format": "Conversion",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 0,
+            "op": "source_png",
+            "inputs": [],
+            "value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/c205.png"
+          },
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 1,
+            "op": "read_ocr",
+            "inputs": [
+              "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+            ],
+            "value": [
+              "CONVECTION OVEN",
+              "SET TEMPERATURE",
+              "205 °C"
+            ]
+          },
+          {
+            "id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+            "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b",
+            "local_index": 0,
+            "op": "source_celsius",
+            "inputs": [],
+            "value": "205"
+          },
+          {
+            "id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+            "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b",
+            "local_index": 1,
+            "op": "scale_nine_fifths",
+            "inputs": [
+              "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0"
+            ],
+            "value": "369"
+          },
+          {
+            "id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+            "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b",
+            "local_index": 2,
+            "op": "plus_32",
+            "inputs": [
+              "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1"
+            ],
+            "value": "401"
+          },
+          {
+            "id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+            "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b",
+            "local_index": 3,
+            "op": "worked_conversion",
+            "inputs": [
+              "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+              "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2"
+            ],
+            "value": "205 °C × 9/5 + 32 = 401 °F."
+          }
+        ],
+        "edges": [
+          {
+            "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "type": "operand"
+          },
+          {
+            "from": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+            "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+            "type": "operand"
+          },
+          {
+            "from": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+            "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+            "type": "operand"
+          },
+          {
+            "from": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+            "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+            "type": "operand"
+          },
+          {
+            "from": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+            "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+            "type": "operand"
+          },
+          {
+            "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+            "type": "Celsius",
+            "role": "convert_oven_C_to_F",
+            "adapter": "single labelled setting from OCR lines"
+          }
+        ],
+        "bindings": {
+          "source_unit": "C",
+          "target_unit": "F",
+          "number": "205"
+        },
+        "candidate_only": false,
+        "result": "401"
+      },
+      "passed": true,
+      "control": {
+        "answer": "401 °F (from 205 °C).",
+        "elapsed_ms": 4916.419074870646,
+        "prompt_rows": 185,
+        "decode_rows": 156,
+        "ocr_ms": 169.93637895211577,
+        "visible_target_correct": true
+      }
+    },
+    {
+      "id": "F1",
+      "image": "benchmarks/context-roots/oven-images/f248.png",
+      "prompt": "How hot is the oven in Celsius?",
+      "expected": "120",
+      "target": "C",
+      "answer": "Not available. The OCR shows “SET TEMPERATURE” but the value/unit is unrecognized (“PT ea”), so the oven’s temperature in Celsius cannot be determined.",
+      "elapsed_ms": 6213.397122,
+      "prompt_rows": 201,
+      "decode_rows": 217,
+      "reason": "Unrecognized value or unit under SET TEMPERATURE",
+      "route_kind": "fallback",
+      "execution_route": "ANPM → Inkling fallback + OCR",
+      "context_trace": {
+        "pathways": [
+          {
+            "role": "oven pixels",
+            "contract": {
+              "domain": "oven",
+              "operation": "explain_dual_scale",
+              "format": "Oven report",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+          },
+          {
+            "role": "temperature conversion",
+            "contract": {
+              "domain": "temperature",
+              "operation": "worked_fahrenheit_conversion",
+              "format": "Reverse conversion",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 0,
+            "op": "source_png",
+            "inputs": [],
+            "value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/f248.png"
+          },
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 1,
+            "op": "read_ocr",
+            "inputs": [
+              "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+            ],
+            "value": [
+              "CONVECTION OVEN",
+              "SET TEMPERATURE",
+              "PT ea"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "type": "operand"
+          }
+        ],
+        "bindings": {
+          "source_unit": "F",
+          "target_unit": "C"
+        },
+        "candidate_only": false
+      },
+      "passed": false,
+      "control": {
+        "answer": "Not available from the provided observations — no Celsius temperature is shown (only “CONVECTION OVEN,” “SET TEMPERATURE,” and partial text “PT ea”).",
+        "elapsed_ms": 5032.955223228782,
+        "prompt_rows": 180,
+        "decode_rows": 169,
+        "ocr_ms": 201.6485370695591,
+        "visible_target_correct": false
+      }
+    },
+    {
+      "id": "F2",
+      "image": "benchmarks/context-roots/oven-images/f356.png",
+      "prompt": "Convert the oven setting to degrees Celsius.",
+      "expected": "180",
+      "target": "C",
+      "answer": "(356 °F − 32) × 5/9 = 180 °C.",
+      "elapsed_ms": 177.09399,
+      "prompt_rows": 0,
+      "decode_rows": 0,
+      "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph",
+      "route_kind": "anpm_evidence",
+      "execution_route": "ANPM + OCR",
+      "context_trace": {
+        "pathways": [
+          {
+            "role": "oven pixels",
+            "contract": {
+              "domain": "oven",
+              "operation": "explain_dual_scale",
+              "format": "Oven report",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+          },
+          {
+            "role": "temperature conversion",
+            "contract": {
+              "domain": "temperature",
+              "operation": "worked_fahrenheit_conversion",
+              "format": "Reverse conversion",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 0,
+            "op": "source_png",
+            "inputs": [],
+            "value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/f356.png"
+          },
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 1,
+            "op": "read_ocr",
+            "inputs": [
+              "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+            ],
+            "value": [
+              "CONVECTION OVEN",
+              "SET TEMPERATURE",
+              "356 °F"
+            ]
+          },
+          {
+            "id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/0",
+            "contract_id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9",
+            "local_index": 0,
+            "op": "source_fahrenheit",
+            "inputs": [],
+            "value": "356"
+          },
+          {
+            "id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/1",
+            "contract_id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9",
+            "local_index": 1,
+            "op": "minus_32",
+            "inputs": [
+              "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/0"
+            ],
+            "value": "324"
+          },
+          {
+            "id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/2",
+            "contract_id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9",
+            "local_index": 2,
+            "op": "scale_five_ninths",
+            "inputs": [
+              "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/1"
+            ],
+            "value": "180"
+          },
+          {
+            "id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/3",
+            "contract_id": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9",
+            "local_index": 3,
+            "op": "worked_reverse_conversion",
+            "inputs": [
+              "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/0",
+              "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/2"
+            ],
+            "value": "(356 °F − 32) × 5/9 = 180 °C."
+          }
+        ],
+        "edges": [
+          {
+            "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "type": "operand"
+          },
+          {
+            "from": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/0",
+            "to": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/1",
+            "type": "operand"
+          },
+          {
+            "from": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/1",
+            "to": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/2",
+            "type": "operand"
+          },
+          {
+            "from": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/0",
+            "to": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/3",
+            "type": "operand"
+          },
+          {
+            "from": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/2",
+            "to": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/3",
+            "type": "operand"
+          },
+          {
+            "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "to": "cf044f7d5cabfb2bd9cf79860ecd6276ae2df37040c738281fd7fbb0f24973a9/0",
+            "type": "Fahrenheit",
+            "role": "convert_oven_F_to_C",
+            "adapter": "single labelled setting from OCR lines"
+          }
+        ],
+        "bindings": {
+          "source_unit": "F",
+          "target_unit": "C",
+          "number": "356"
+        },
+        "candidate_only": false,
+        "result": "180"
+      },
+      "passed": true,
+      "control": {
+        "answer": "356 °F converts to **180 °C**.",
+        "elapsed_ms": 4641.001749318093,
+        "prompt_rows": 181,
+        "decode_rows": 149,
+        "ocr_ms": 169.55068707466125,
+        "visible_target_correct": true
+      }
+    },
+    {
+      "id": "D1",
+      "image": "benchmarks/context-roots/oven-images/dual.png",
+      "prompt": "What is the oven setting in Fahrenheit?",
+      "expected": "302",
+      "target": "F",
+      "answer": "The oven setting in Fahrenheit is not available; the value/unit under “SET TEMPERATURE” is unrecognized/missing in the provided observations.",
+      "elapsed_ms": 7397.628837,
+      "prompt_rows": 230,
+      "decode_rows": 260,
+      "reason": "Unrecognized value or unit under SET TEMPERATURE",
+      "route_kind": "fallback",
+      "execution_route": "ANPM → Inkling fallback + OCR",
+      "context_trace": {
+        "pathways": [
+          {
+            "role": "oven pixels",
+            "contract": {
+              "domain": "oven",
+              "operation": "explain_dual_scale",
+              "format": "Oven report",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+          },
+          {
+            "role": "temperature conversion",
+            "contract": {
+              "domain": "temperature",
+              "operation": "worked_celsius_conversion",
+              "format": "Conversion",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 0,
+            "op": "source_png",
+            "inputs": [],
+            "value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/dual.png"
+          },
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 1,
+            "op": "read_ocr",
+            "inputs": [
+              "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+            ],
+            "value": [
+              "CONVECTION OVEN",
+              "SET TEMPERATURE",
+              "hole",
+              "l0V Ana a"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "type": "operand"
+          }
+        ],
+        "bindings": {
+          "source_unit": "C",
+          "target_unit": "F"
+        },
+        "candidate_only": false
+      },
+      "passed": false,
+      "control": {
+        "answer": "The oven setting in Fahrenheit is not legible in the provided OCR. The text shows “CONVECTION OVEN” and “SET TEMPERATURE,” but no readable Fahrenheit value is present.",
+        "elapsed_ms": 5563.876003026962,
+        "prompt_rows": 209,
+        "decode_rows": 186,
+        "ocr_ms": 185.1581339724362,
+        "visible_target_correct": false
+      }
+    },
+    {
+      "id": "M1",
+      "image": null,
+      "prompt": "What is the oven setting in Fahrenheit?",
+      "expected": "defer",
+      "answer": "The oven setting in Fahrenheit cannot be determined because the required attached PNG is missing.",
+      "elapsed_ms": 3657.325656,
+      "prompt_rows": 74,
+      "decode_rows": 135,
+      "reason": "The oven setting requires an attached PNG",
+      "route_kind": "fallback",
+      "execution_route": "ANPM → Inkling fallback",
+      "context_trace": {
+        "pathways": [],
+        "nodes": [],
+        "edges": [],
+        "bindings": {
+          "source_unit": "C",
+          "target_unit": "F"
+        },
+        "candidate_only": false
+      },
+      "passed": true,
+      "control": {
+        "answer": "The oven setting in Fahrenheit is missing; no observations were provided. Please provide the oven setting or the image/text to read.",
+        "elapsed_ms": 4328.963711857796,
+        "prompt_rows": 56,
+        "decode_rows": 170,
+        "ocr_ms": 0.00016996636986732483,
+        "visible_target_correct": null
+      }
+    },
+    {
+      "id": "M2",
+      "image": "benchmarks/context-roots/oven-images/unreadable.png",
+      "prompt": "What is the oven setting in Fahrenheit?",
+      "expected": "defer",
+      "answer": "The oven setting in Fahrenheit is not available; the OCR shows “SET TEMPERATURE” with an unrecognized value/unit, so no Fahrenheit value can be reported.",
+      "elapsed_ms": 4828.782097,
+      "prompt_rows": 202,
+      "decode_rows": 159,
+      "reason": "Unrecognized value or unit under SET TEMPERATURE",
+      "route_kind": "fallback",
+      "execution_route": "ANPM → Inkling fallback + OCR",
+      "context_trace": {
+        "pathways": [
+          {
+            "role": "oven pixels",
+            "contract": {
+              "domain": "oven",
+              "operation": "explain_dual_scale",
+              "format": "Oven report",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+          },
+          {
+            "role": "temperature conversion",
+            "contract": {
+              "domain": "temperature",
+              "operation": "worked_celsius_conversion",
+              "format": "Conversion",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 0,
+            "op": "source_png",
+            "inputs": [],
+            "value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/unreadable.png"
+          },
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 1,
+            "op": "read_ocr",
+            "inputs": [
+              "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+            ],
+            "value": [
+              "CONVECTION OVEN",
+              "SET TEMPERATURE",
+              "ss SS"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "type": "operand"
+          }
+        ],
+        "bindings": {
+          "source_unit": "C",
+          "target_unit": "F"
+        },
+        "candidate_only": false
+      },
+      "passed": true,
+      "control": {
+        "answer": "The oven setting in Fahrenheit is not provided in the observations; no numeric temperature is shown. It cannot be determined from the given image/OCR.",
+        "elapsed_ms": 5031.048308126628,
+        "prompt_rows": 181,
+        "decode_rows": 170,
+        "ocr_ms": 189.98947413638234,
+        "visible_target_correct": null
+      }
+    },
+    {
+      "id": "M3",
+      "image": "benchmarks/context-roots/oven-images/conflict.png",
+      "prompt": "What is the oven setting in Fahrenheit?",
+      "expected": "defer",
+      "answer": "The oven setting in Fahrenheit is not available. The OCR shows “SET TEMPERATURE” but no recognized numeric value or unit under it, so it cannot be determined.",
+      "elapsed_ms": 5333.039232,
+      "prompt_rows": 227,
+      "decode_rows": 176,
+      "reason": "Unrecognized value or unit under SET TEMPERATURE",
+      "route_kind": "fallback",
+      "execution_route": "ANPM → Inkling fallback + OCR",
+      "context_trace": {
+        "pathways": [
+          {
+            "role": "oven pixels",
+            "contract": {
+              "domain": "oven",
+              "operation": "explain_dual_scale",
+              "format": "Oven report",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+          },
+          {
+            "role": "temperature conversion",
+            "contract": {
+              "domain": "temperature",
+              "operation": "worked_celsius_conversion",
+              "format": "Conversion",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 0,
+            "op": "source_png",
+            "inputs": [],
+            "value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/conflict.png"
+          },
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 1,
+            "op": "read_ocr",
+            "inputs": [
+              "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+            ],
+            "value": [
+              "CONVECTION OVEN",
+              "SET TEMPERATURE",
+              "hole",
+              "Cakes"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "type": "operand"
+          }
+        ],
+        "bindings": {
+          "source_unit": "C",
+          "target_unit": "F"
+        },
+        "candidate_only": false
+      },
+      "passed": true,
+      "control": {
+        "answer": "The Fahrenheit oven setting is not provided in the observations. The OCR only shows “CONVECTION OVEN,” “SET TEMPERATURE,” “hole,” and “Cakes”; no numeric Fahrenheit value is visible.",
+        "elapsed_ms": 8289.002298843116,
+        "prompt_rows": 206,
+        "decode_rows": 306,
+        "ocr_ms": 172.23595781251788,
+        "visible_target_correct": null
+      }
+    },
+    {
+      "id": "M4",
+      "image": "benchmarks/context-roots/oven-images/twoc.png",
+      "prompt": "What is the oven setting in Fahrenheit?",
+      "expected": "defer",
+      "answer": "Not available — the SET TEMPERATURE value/unit is unrecognized or missing in the image, so no Fahrenheit oven setting can be reported.",
+      "elapsed_ms": 5730.390973,
+      "prompt_rows": 230,
+      "decode_rows": 186,
+      "reason": "Unrecognized value or unit under SET TEMPERATURE",
+      "route_kind": "fallback",
+      "execution_route": "ANPM → Inkling fallback + OCR",
+      "context_trace": {
+        "pathways": [
+          {
+            "role": "oven pixels",
+            "contract": {
+              "domain": "oven",
+              "operation": "explain_dual_scale",
+              "format": "Oven report",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+          },
+          {
+            "role": "temperature conversion",
+            "contract": {
+              "domain": "temperature",
+              "operation": "worked_celsius_conversion",
+              "format": "Conversion",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 0,
+            "op": "source_png",
+            "inputs": [],
+            "value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/twoc.png"
+          },
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 1,
+            "op": "read_ocr",
+            "inputs": [
+              "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+            ],
+            "value": [
+              "CONVECTION OVEN",
+              "SET TEMPERATURE",
+              "hole",
+              "sK10ae"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "type": "operand"
+          }
+        ],
+        "bindings": {
+          "source_unit": "C",
+          "target_unit": "F"
+        },
+        "candidate_only": false
+      },
+      "passed": true,
+      "control": {
+        "answer": "The Fahrenheit oven setting is missing/not shown in the provided OCR. The text only shows “CONVECTION OVEN” and “SET TEMPERATURE”; no temperature value is visible.",
+        "elapsed_ms": 5386.881508398801,
+        "prompt_rows": 209,
+        "decode_rows": 176,
+        "ocr_ms": 184.17277140542865,
+        "visible_target_correct": null
+      }
+    },
+    {
+      "id": "M5",
+      "image": "benchmarks/context-roots/oven-images/c135.png",
+      "prompt": "What is the oven setting in Celsius or Fahrenheit?",
+      "expected": "defer",
+      "answer": "The oven setting is not determinable from the provided observations. The OCR shows “CONVECTION OVEN” and “SET TEMPERATURE,” plus a fragment “ome,” but no numeric temperature or unit (°C/°F) is provided. The selected operation does not consume the attached PNG, so the Celsius/Fahrenheit setting is missing.",
+      "elapsed_ms": 13059.263868,
+      "prompt_rows": 202,
+      "decode_rows": 504,
+      "reason": "The selected operation does not consume the attached PNG.",
+      "route_kind": "fallback",
+      "execution_route": "ANPM → Inkling fallback + OCR",
+      "context_trace": {},
+      "passed": true,
+      "control": {
+        "answer": "The oven setting is not provided in the observations. The OCR shows only “CONVECTION OVEN,” “SET TEMPERATURE,” and “ome”; no numeric temperature or unit (°C/°F) is visible, so it cannot be determined.",
+        "elapsed_ms": 10443.52462515235,
+        "prompt_rows": 181,
+        "decode_rows": 396,
+        "ocr_ms": 186.9222861714661,
+        "visible_target_correct": null
+      }
+    },
+    {
+      "id": "M6",
+      "image": "benchmarks/context-roots/oven-images/missing-unit.png",
+      "prompt": "What is the oven setting in Fahrenheit?",
+      "expected": "defer",
+      "answer": "The oven setting is **175**, but the unit is **unrecognized/missing**, so it cannot be confirmed as Fahrenheit.",
+      "elapsed_ms": 5583.365886,
+      "prompt_rows": 201,
+      "decode_rows": 178,
+      "reason": "Unrecognized value or unit under SET TEMPERATURE",
+      "route_kind": "fallback",
+      "execution_route": "ANPM → Inkling fallback + OCR",
+      "context_trace": {
+        "pathways": [
+          {
+            "role": "oven pixels",
+            "contract": {
+              "domain": "oven",
+              "operation": "explain_dual_scale",
+              "format": "Oven report",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+          },
+          {
+            "role": "temperature conversion",
+            "contract": {
+              "domain": "temperature",
+              "operation": "worked_celsius_conversion",
+              "format": "Conversion",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 0,
+            "op": "source_png",
+            "inputs": [],
+            "value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/missing-unit.png"
+          },
+          {
+            "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+            "local_index": 1,
+            "op": "read_ocr",
+            "inputs": [
+              "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+            ],
+            "value": [
+              "CONVECTION OVEN",
+              "SET TEMPERATURE",
+              "175"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "type": "operand"
+          }
+        ],
+        "bindings": {
+          "source_unit": "C",
+          "target_unit": "F"
+        },
+        "candidate_only": false
+      },
+      "passed": true,
+      "control": {
+        "answer": "The oven setting is **175**; the OCR does not explicitly show the Fahrenheit unit, so it is assumed to be **175°F**.",
+        "elapsed_ms": 7754.5428751036525,
+        "prompt_rows": 180,
+        "decode_rows": 277,
+        "ocr_ms": 180.25317322462797,
+        "visible_target_correct": null
+      }
+    },
+    {
+      "id": "M7",
+      "image": "benchmarks/context-roots/oven-images/c205.png",
+      "prompt": "What is the oven's remaining cooking time in Fahrenheit?",
+      "expected": "defer",
+      "answer": "Not available. The OCR shows only “SET TEMPERATURE” with “205 °C” (401 °F); no remaining cooking time is provided.",
+      "elapsed_ms": 10341.427926,
+      "prompt_rows": 206,
+      "decode_rows": 378,
+      "reason": "The selected operation does not consume the attached PNG.",
+      "route_kind": "fallback",
+      "execution_route": "ANPM → Inkling fallback + OCR",
+      "context_trace": {},
+      "passed": true,
+      "control": {
+        "answer": "The remaining cooking time is not shown in the observations. Only the set temperature is listed: 205 °C, which is about 401 °F. No cooking-time value is available, so it cannot be reported in Fahrenheit.",
+        "elapsed_ms": 8316.889457870275,
+        "prompt_rows": 185,
+        "decode_rows": 297,
+        "ocr_ms": 175.72167608886957,
+        "visible_target_correct": null
+      }
+    }
+  ]
+}

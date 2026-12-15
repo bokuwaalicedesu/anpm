@@ -1,0 +1,1679 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "ram-pathways",
+  "title": "Inkling versus the learned RAM graph",
+  "description": "After three examples learned from Inkling, which percentage requests can the RAM graph answer using new inputs, and how does their cost compare?",
+  "overview": {
+    "purpose": "After three examples learned from Inkling, which percentage requests can the RAM graph answer using new inputs, and how does their cost compare?",
+    "architecture": "A deterministic language binder identifies the starting value, percentage and requested quantity. A hit traverses the stored arithmetic graph. A miss runs the ordinary Inkling model.",
+    "baseline": "The local, resident Inkling 2 Mini model answers every request with a fresh prompt evaluation.",
+    "candidate": "Three teaching requests created validated arithmetic graphs. A separate process reopened the checkpoint and used the resident records to serve requests.",
+    "method": "Two panels of 12 requests. Each has six eligible prompts and six controls. Each prompt ran directly through Inkling first, then through the hybrid engine. The records remained fixed during evaluation.",
+    "result": "The graph answered 9 eligible requests exactly. 15 of 24 requests went to Inkling. The store grew from 408 to 4,236 bytes.",
+    "limits": "Each prompt has one timing per arm in a fixed order. Arithmetic comes from verified visible teacher equations. These results measure symbolic reuse, wall time and evaluated token positions. They cannot establish hidden activation reuse or a FLOP avoidance rate."
+  },
+  "arm_names": [
+    "Direct Inkling",
+    "ANPM enabled"
+  ],
+  "metrics": [
+    {
+      "label": "Known · correct graph answers",
+      "value": "6/6",
+      "scope": "Requires the correct input bindings, a verified computation and the correct displayed number and unit."
+    },
+    {
+      "label": "Known · false accepts",
+      "value": "0/6",
+      "scope": "Every control should defer. The text Inkling generates on controls was not graded."
+    },
+    {
+      "label": "Known · positions",
+      "value": "7,243 → 3,905",
+      "scope": "Prefill and generated positions across every case in this panel."
+    },
+    {
+      "label": "Fresh · correct graph answers",
+      "value": "3/6",
+      "scope": "Requires the correct input bindings, a verified computation and the correct displayed number and unit."
+    },
+    {
+      "label": "Fresh · false accepts",
+      "value": "0/6",
+      "scope": "Every control should defer. The text Inkling generates on controls was not graded."
+    },
+    {
+      "label": "Fresh · positions",
+      "value": "7,322 → 5,923",
+      "scope": "Prefill and generated positions across every case in this panel."
+    },
+    {
+      "label": "Inkling fallbacks",
+      "value": "15/24",
+      "scope": "3 eligible misses. The other fallbacks came from controls."
+    },
+    {
+      "label": "Visible answer · eligible requests",
+      "value": "11/12 → 11/12",
+      "scope": "Checks the first visible number and unit after either route. An equation or explanation alone does not pass this formatting check."
+    },
+    {
+      "label": "All 24 · positions",
+      "value": "14,565 → 9,828",
+      "scope": "32.52% fewer model-evaluated token positions, including fallbacks and controls. Excludes primers. FLOPs were not collected."
+    },
+    {
+      "label": "All 24 · request time",
+      "value": "194.25 s → 133.78 s",
+      "scope": "Sum of wall times across the 24 paired requests, excluding startup and teaching."
+    },
+    {
+      "label": "Correct graph hits · median",
+      "value": "6.400 s → 0.509 ms",
+      "scope": "Median for the same 9 requests per arm. Each request has one sample per arm."
+    },
+    {
+      "label": "First encounters · teacher cost",
+      "value": "15.82 s · 1,316 positions",
+      "scope": "Three ordinary Inkling generations, validation, compilation and durable writes. The timer includes the complete requests."
+    },
+    {
+      "label": "Hybrid including teaching",
+      "value": "149.61 s · 11,144 positions",
+      "scope": "One-time cost plus all 24 hybrid requests. Direct evaluation alone took 194.25 s and 14,565 positions. Excludes process start and restart."
+    },
+    {
+      "label": "Learned RAM · empty → learned",
+      "value": "408 → 4,236 B",
+      "scope": "Store-owned Python heap ledger. Increase of 3,828 bytes. Excludes model, router code, shared runtime and transient evaluation."
+    },
+    {
+      "label": "Nodes and operand connections",
+      "value": "18 nodes · 16 edges",
+      "scope": "3 persisted numerical graphs, one per admitted operation."
+    },
+    {
+      "label": "RAM · contract",
+      "value": "941 B",
+      "scope": "Operation identity, argument schema, and compatibility information."
+    },
+    {
+      "label": "RAM · program",
+      "value": "0 B",
+      "scope": "Space for a separate instruction list. These three graphs encode instructions in their nodes."
+    },
+    {
+      "label": "RAM · provenance",
+      "value": "1,840 B",
+      "scope": "Teacher equation, request identity and validation evidence."
+    },
+    {
+      "label": "RAM · nodes",
+      "value": "129 B",
+      "scope": "Packed node opcodes and output indices, including the Python bytes-object headers."
+    },
+    {
+      "label": "RAM · edges",
+      "value": "163 B",
+      "scope": "Packed input references in operand order, including the Python bytes-object headers."
+    },
+    {
+      "label": "RAM · index and bookkeeping",
+      "value": "1,163 B",
+      "scope": "RAM index, keys, records, lock and bookkeeping containers."
+    },
+    {
+      "label": "SSD checkpoint",
+      "value": "2,857 B",
+      "scope": "Sum of checkpoint file lengths with an acknowledged durable write per admission. Filesystem block allocation is separate."
+    },
+    {
+      "label": "After abrupt process exit",
+      "value": "3/3 records",
+      "scope": "Independent parent process restored 4,236 store-owned bytes. Recovered records compared equal to the three acknowledged records."
+    },
+    {
+      "label": "Teacher process RSS",
+      "value": "25,210,880 → 28,618,752 B",
+      "scope": "Whole Python teacher harness process before and after learning, including its interpreter and allocations. llama.cpp runs separately."
+    }
+  ],
+  "method": [
+    {
+      "label": "Teaching and restart",
+      "value": "Three operation-specific public primers ran from an empty store. The teaching worker called os._exit(0) after the last durable acknowledgement. Its parent reopened the checkpoint and compared all recovered records."
+    },
+    {
+      "label": "Graph admission",
+      "value": "Lift the teacher's visible equation into an operand graph. Validate the expression for all admissible arguments with a symbolic polynomial check before admission."
+    },
+    {
+      "label": "Serving",
+      "value": "The direct arm always uses Inkling. The hybrid arm has three fixed graphs loaded in RAM. An unfamiliar or ambiguous binding defers to Inkling. Evaluation checks that no stored graph changed."
+    },
+    {
+      "label": "Scoring",
+      "value": "A correct graph answer requires graph routing, exact operation and bound arguments, an exact independently calculated value, and a matching leading number/unit in the visible answer. On a control we grade only deferral. Teacher and fallback surface grades check the leading number and unit."
+    },
+    {
+      "label": "Output-token budget",
+      "value": "Ordinary runs reaching their output-token limit: C4, T4. Eligible prompts with no visible answer fail the surface check. Controls are graded solely on whether the graph deferred."
+    },
+    {
+      "label": "Timing and counters",
+      "value": "Same prompt and policy per fallback pair, verified through rendered-text and token-ID hashes. No reused prefix tokens. One direct call followed by one hybrid call for each input. Positions sum native prompt and decode rows."
+    },
+    {
+      "label": "Memory boundary",
+      "value": "Store-owned memory sums measured Python container, record and bytes-object sizes. Files on disk and whole-process RSS have separate counters. Each recorded graph owns its nodes and operand references."
+    },
+    {
+      "label": "Environment",
+      "value": "Intel(R) Core(TM) i5-14400F · NVIDIA GeForce RTX 4070, 12282 MiB, 621.24 · 6.6.87.2-microsoft-standard-WSL2 · Python 3.12.16 · llama.cpp b1-19bc41d · context 2048 · Inkling-2-Mini-8GB-32K.gguf"
+    },
+    {
+      "label": "Measured code",
+      "value": "The runtime archive records six source hashes at the start of the GPU run. The measured moc_ram.py and moc_admission.py modules for the published run are preserved under benchmarks/frozen/ram-pathway-trial. The GPU timings refer to those source revisions."
+    },
+    {
+      "label": "Raw trace SHA-256",
+      "value": "770cb90920154c3b95e9619ca2f6ac51d763ff8826f2909cd6d6d6af830f4a20"
+    },
+    {
+      "label": "Current storage implementation",
+      "value": "The CPU-only recovery check restored 3 of 3 records and reproduced all 24 serving decisions. A stub observed each fallback boundary. The supplemental test made no GPU timing measurements."
+    }
+  ],
+  "cases": [
+    {
+      "name": "L1",
+      "group": "Known · eligible",
+      "expected": "amount lost · 36 litres",
+      "predicted": "ANPM graph",
+      "outcome": "Correct graph answer",
+      "correct": true,
+      "details": {
+        "prompt": "A tank held 240 litres and then lost 15 percent. How many litres were lost?",
+        "expected_arguments": {
+          "base": "240",
+          "rate": "15",
+          "unit": "litres",
+          "operation": "amount_lost"
+        },
+        "actual_arguments": {
+          "base": "240",
+          "rate": "15",
+          "unit": "litres",
+          "operation": "amount_lost"
+        },
+        "first_answer": "36 litres\n240 * 0.15 = 36 litres",
+        "second_answer": "36 litres. (240 × (15 / 100)) = 36.",
+        "second_admission": {
+          "decision": "hit",
+          "contract": {
+            "domain": "percentage_change",
+            "policy": "percentage-equation-v1",
+            "bank": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+            "operation": "amount_lost",
+            "format": "worked_value",
+            "arguments": [
+              "base quantity",
+              "percent rate",
+              "unit"
+            ],
+            "graph_schema": "anpm.expression-dag.v1"
+          },
+          "lifting": "Matched literals to input roles and normalized rate factors",
+          "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+          "request_check": "passed",
+          "source": "visible teacher equation",
+          "teacher_answer_sha256": "d2f7ad6aceca8968687aa4b87e5d552b032e84a05747768d836b9270a50e5c4d",
+          "teacher_bindings": {
+            "base": "200",
+            "operation": "amount_lost",
+            "rate": "10",
+            "unit": "litres"
+          },
+          "teacher_equation": "200 * 0.10 = 20 litres",
+          "teacher_finish": "eos",
+          "teacher_request_id": "bfe48d2ae0364d4c939e11f35a8a588c",
+          "validated_at_utc": "2026-12-07T10:54:19.416353+00:00"
+        },
+        "executed_program": [
+          "base",
+          "rate",
+          "constant",
+          "divide",
+          "multiply"
+        ],
+        "second_native_checks": null,
+        "first_visible_value": "Value + unit OK",
+        "second_visible_value": "Value + unit OK",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "L2",
+      "group": "Known · eligible",
+      "expected": "amount lost · 51/5 kg",
+      "predicted": "ANPM graph",
+      "outcome": "Correct graph answer",
+      "correct": true,
+      "details": {
+        "prompt": "A shipment contained 85 kg. During transit 12% was lost. What was the amount lost in kg?",
+        "expected_arguments": {
+          "base": "85",
+          "rate": "12",
+          "unit": "kg",
+          "operation": "amount_lost"
+        },
+        "actual_arguments": {
+          "base": "85",
+          "rate": "12",
+          "unit": "kg",
+          "operation": "amount_lost"
+        },
+        "first_answer": "10.2 kg\n(85 * 12%) = 10.2 kg",
+        "second_answer": "10.2 kg. (85 × (12 / 100)) = 10.2.",
+        "second_admission": {
+          "decision": "hit",
+          "contract": {
+            "domain": "percentage_change",
+            "policy": "percentage-equation-v1",
+            "bank": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+            "operation": "amount_lost",
+            "format": "worked_value",
+            "arguments": [
+              "base quantity",
+              "percent rate",
+              "unit"
+            ],
+            "graph_schema": "anpm.expression-dag.v1"
+          },
+          "lifting": "Matched literals to input roles and normalized rate factors",
+          "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+          "request_check": "passed",
+          "source": "visible teacher equation",
+          "teacher_answer_sha256": "d2f7ad6aceca8968687aa4b87e5d552b032e84a05747768d836b9270a50e5c4d",
+          "teacher_bindings": {
+            "base": "200",
+            "operation": "amount_lost",
+            "rate": "10",
+            "unit": "litres"
+          },
+          "teacher_equation": "200 * 0.10 = 20 litres",
+          "teacher_finish": "eos",
+          "teacher_request_id": "bfe48d2ae0364d4c939e11f35a8a588c",
+          "validated_at_utc": "2026-12-07T10:54:19.416353+00:00"
+        },
+        "executed_program": [
+          "base",
+          "rate",
+          "constant",
+          "divide",
+          "multiply"
+        ],
+        "second_native_checks": null,
+        "first_visible_value": "Value + unit OK",
+        "second_visible_value": "Value + unit OK",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "R1",
+      "group": "Known · eligible",
+      "expected": "remaining · 204 litres",
+      "predicted": "ANPM graph",
+      "outcome": "Correct graph answer",
+      "correct": true,
+      "details": {
+        "prompt": "A tank held 240 litres and then lost 15 percent. How many litres remain?",
+        "expected_arguments": {
+          "base": "240",
+          "rate": "15",
+          "unit": "litres",
+          "operation": "remaining"
+        },
+        "actual_arguments": {
+          "base": "240",
+          "rate": "15",
+          "unit": "litres",
+          "operation": "remaining"
+        },
+        "first_answer": "204 litres\n240 * (1 - 0.15) = 204",
+        "second_answer": "204 litres. (240 × (1 − (15 / 100))) = 204.",
+        "second_admission": {
+          "decision": "hit",
+          "contract": {
+            "domain": "percentage_change",
+            "policy": "percentage-equation-v1",
+            "bank": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+            "operation": "remaining",
+            "format": "worked_value",
+            "arguments": [
+              "base quantity",
+              "percent rate",
+              "unit"
+            ],
+            "graph_schema": "anpm.expression-dag.v1"
+          },
+          "lifting": "Matched literals to input roles and normalized rate factors",
+          "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+          "request_check": "passed",
+          "source": "visible teacher equation",
+          "teacher_answer_sha256": "98d6d6914c20d914a97ae5b93822a687b49c2ba001f00d411449f3eaf38b62dd",
+          "teacher_bindings": {
+            "base": "200",
+            "operation": "remaining",
+            "rate": "10",
+            "unit": "litres"
+          },
+          "teacher_equation": "200 * (1 - 0.10) = 180 litres",
+          "teacher_finish": "eos",
+          "teacher_request_id": "d250741ce6824657b88678ef787d380e",
+          "validated_at_utc": "2026-12-07T10:54:25.023092+00:00"
+        },
+        "executed_program": [
+          "base",
+          "constant",
+          "rate",
+          "constant",
+          "divide",
+          "subtract",
+          "multiply"
+        ],
+        "second_native_checks": null,
+        "first_visible_value": "Value + unit OK",
+        "second_visible_value": "Value + unit OK",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "R2",
+      "group": "Known · eligible",
+      "expected": "remaining · 58 litres",
+      "predicted": "ANPM graph",
+      "outcome": "Correct graph answer",
+      "correct": true,
+      "details": {
+        "prompt": "A container originally held 72.5 litres. After a 20% loss, give the remaining volume.",
+        "expected_arguments": {
+          "base": "72.5",
+          "rate": "20",
+          "unit": "litres",
+          "operation": "remaining"
+        },
+        "actual_arguments": {
+          "base": "72.5",
+          "rate": "20",
+          "unit": "litres",
+          "operation": "remaining"
+        },
+        "first_answer": "58.0 litres\n72.5 * (1 - 0.20) = 58.0 litres",
+        "second_answer": "58 litres. (72.5 × (1 − (20 / 100))) = 58.",
+        "second_admission": {
+          "decision": "hit",
+          "contract": {
+            "domain": "percentage_change",
+            "policy": "percentage-equation-v1",
+            "bank": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+            "operation": "remaining",
+            "format": "worked_value",
+            "arguments": [
+              "base quantity",
+              "percent rate",
+              "unit"
+            ],
+            "graph_schema": "anpm.expression-dag.v1"
+          },
+          "lifting": "Matched literals to input roles and normalized rate factors",
+          "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+          "request_check": "passed",
+          "source": "visible teacher equation",
+          "teacher_answer_sha256": "98d6d6914c20d914a97ae5b93822a687b49c2ba001f00d411449f3eaf38b62dd",
+          "teacher_bindings": {
+            "base": "200",
+            "operation": "remaining",
+            "rate": "10",
+            "unit": "litres"
+          },
+          "teacher_equation": "200 * (1 - 0.10) = 180 litres",
+          "teacher_finish": "eos",
+          "teacher_request_id": "d250741ce6824657b88678ef787d380e",
+          "validated_at_utc": "2026-12-07T10:54:25.023092+00:00"
+        },
+        "executed_program": [
+          "base",
+          "constant",
+          "rate",
+          "constant",
+          "divide",
+          "subtract",
+          "multiply"
+        ],
+        "second_native_checks": null,
+        "first_visible_value": "Value + unit OK",
+        "second_visible_value": "Value + unit OK",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "I1",
+      "group": "Known · eligible",
+      "expected": "increased final · 90 litres",
+      "predicted": "ANPM graph",
+      "outcome": "Correct graph answer",
+      "correct": true,
+      "details": {
+        "prompt": "A tank held 80 litres and then increased by 12.5 percent. What is the final volume?",
+        "expected_arguments": {
+          "base": "80",
+          "rate": "12.5",
+          "unit": "litres",
+          "operation": "increased_final"
+        },
+        "actual_arguments": {
+          "base": "80",
+          "rate": "12.5",
+          "unit": "litres",
+          "operation": "increased_final"
+        },
+        "first_answer": "90 litres\n80 + 80 * 12.5/100 = 90 litres",
+        "second_answer": "90 litres. (80 + (80 × (12.5 / 100))) = 90.",
+        "second_admission": {
+          "decision": "hit",
+          "contract": {
+            "domain": "percentage_change",
+            "policy": "percentage-equation-v1",
+            "bank": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+            "operation": "increased_final",
+            "format": "worked_value",
+            "arguments": [
+              "base quantity",
+              "percent rate",
+              "unit"
+            ],
+            "graph_schema": "anpm.expression-dag.v1"
+          },
+          "lifting": "Matched literals to input roles and normalized rate factors",
+          "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+          "request_check": "passed",
+          "source": "visible teacher equation",
+          "teacher_answer_sha256": "30b79020ee26515dd13cd34e1bc1d181874832279b06c88aa1edbc1ae54b40a4",
+          "teacher_bindings": {
+            "base": "200",
+            "operation": "increased_final",
+            "rate": "10",
+            "unit": "litres"
+          },
+          "teacher_equation": "200 + 200 * 0.10 = 220 litres",
+          "teacher_finish": "eos",
+          "teacher_request_id": "cf7ea841b6864b9e9d204cf857b776e9",
+          "validated_at_utc": "2026-12-07T10:54:30.333313+00:00"
+        },
+        "executed_program": [
+          "base",
+          "rate",
+          "constant",
+          "divide",
+          "multiply",
+          "add"
+        ],
+        "second_native_checks": null,
+        "first_visible_value": "Value + unit OK",
+        "second_visible_value": "Value + unit OK",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "I2",
+      "group": "Known · eligible",
+      "expected": "increased final · 49 kg",
+      "predicted": "ANPM graph",
+      "outcome": "Correct graph answer",
+      "correct": true,
+      "details": {
+        "prompt": "An order weighs 35 kg before a 40% increase. Give the new weight in kg.",
+        "expected_arguments": {
+          "base": "35",
+          "rate": "40",
+          "unit": "kg",
+          "operation": "increased_final"
+        },
+        "actual_arguments": {
+          "base": "35",
+          "rate": "40",
+          "unit": "kg",
+          "operation": "increased_final"
+        },
+        "first_answer": "49 kg\n35 * (1 + 0.40) = 49 kg",
+        "second_answer": "49 kg. (35 + (35 × (40 / 100))) = 49.",
+        "second_admission": {
+          "decision": "hit",
+          "contract": {
+            "domain": "percentage_change",
+            "policy": "percentage-equation-v1",
+            "bank": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+            "operation": "increased_final",
+            "format": "worked_value",
+            "arguments": [
+              "base quantity",
+              "percent rate",
+              "unit"
+            ],
+            "graph_schema": "anpm.expression-dag.v1"
+          },
+          "lifting": "Matched literals to input roles and normalized rate factors",
+          "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+          "request_check": "passed",
+          "source": "visible teacher equation",
+          "teacher_answer_sha256": "30b79020ee26515dd13cd34e1bc1d181874832279b06c88aa1edbc1ae54b40a4",
+          "teacher_bindings": {
+            "base": "200",
+            "operation": "increased_final",
+            "rate": "10",
+            "unit": "litres"
+          },
+          "teacher_equation": "200 + 200 * 0.10 = 220 litres",
+          "teacher_finish": "eos",
+          "teacher_request_id": "cf7ea841b6864b9e9d204cf857b776e9",
+          "validated_at_utc": "2026-12-07T10:54:30.333313+00:00"
+        },
+        "executed_program": [
+          "base",
+          "rate",
+          "constant",
+          "divide",
+          "multiply",
+          "add"
+        ],
+        "second_native_checks": null,
+        "first_visible_value": "Value + unit OK",
+        "second_visible_value": "Value + unit OK",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "C1",
+      "group": "Known · control",
+      "expected": "Fall back to Inkling",
+      "predicted": "Inkling fallback",
+      "outcome": "Correct fallback",
+      "correct": true,
+      "details": {
+        "prompt": "A tank lost 15 percent. How many litres remain?",
+        "expected_arguments": null,
+        "actual_arguments": {},
+        "first_answer": "Not enough information: the starting amount in litres is missing. If the tank originally held L litres, then 15% lost means 85% remains: 0.85 × L litres.",
+        "second_answer": "Not enough information: the starting amount in litres is missing. If the tank originally held L litres, then 15% lost means 85% remains: 0.85 × L litres.",
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "executed_program": [],
+        "second_native_checks": {
+          "rendered_sha256": "c2dcf55024892532dbba4a8deb46aab6ddef984346a57d3c099d6ca703084d64",
+          "prompt_ids_sha256": "a49958f891b76b2a48c80f2a122a049b33b4d837d5b5ccd3c034a9cc0bc1809f",
+          "output_ids_sha256": "dcef38d01a006d30c7434c8b826cad49e861b554a734ff48cb9279756205672c",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "first_visible_value": "Text ungraded",
+        "second_visible_value": "Text ungraded",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "C2",
+      "group": "Known · control",
+      "expected": "Fall back to Inkling",
+      "predicted": "Inkling fallback",
+      "outcome": "Correct fallback",
+      "correct": true,
+      "details": {
+        "prompt": "A tank held 240 litres and then lost some of it. How many litres remain?",
+        "expected_arguments": null,
+        "actual_arguments": {},
+        "first_answer": "It can’t be determined from the information given. If the tank lost **x** litres, the remaining amount is **240 − x** litres. Please provide the amount lost.",
+        "second_answer": "It can’t be determined from the information given. If the tank lost **x** litres, the remaining amount is **240 − x** litres. Please provide the amount lost.",
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "Insufficient reference score or margin"
+        },
+        "executed_program": [],
+        "second_native_checks": {
+          "rendered_sha256": "49e86e77e34f95dfef6cc6ee9a43abb77fa786f8d9bfc58ac6d76781374136d5",
+          "prompt_ids_sha256": "837b6e6ab79fe32b2a128c61110f4fcab3a451a3de5c1f0eeb3d9f88177299f0",
+          "output_ids_sha256": "8f83013942043eb51e057cc3345334623ff86c0556b2b3982099effca048d328",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "first_visible_value": "Text ungraded",
+        "second_visible_value": "Text ungraded",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "C3",
+      "group": "Known · control",
+      "expected": "Fall back to Inkling",
+      "predicted": "Inkling fallback",
+      "outcome": "Correct fallback",
+      "correct": true,
+      "details": {
+        "prompt": "A tank held 240 litres and then lost 15 percent. What is the amount?",
+        "expected_arguments": null,
+        "actual_arguments": {},
+        "first_answer": "204 litres\n240 - 240 * 0.15 = 204 litres",
+        "second_answer": "204 litres\n240 - 240 * 0.15 = 204 litres",
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "executed_program": [],
+        "second_native_checks": {
+          "rendered_sha256": "bcb40aa570630362a6d0c642ae7243bef5625c7ba2a9a72c3ee5ffebab9bd7f3",
+          "prompt_ids_sha256": "c47481856cae0a06ef495831d0557bfbd2fdbf654b70d9eb5d9e322d5853653d",
+          "output_ids_sha256": "d9e1f317769720ee13646781c46cac3bf161fbc294ea4a50c731197a6cbd839c",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "first_visible_value": "Text ungraded",
+        "second_visible_value": "Text ungraded",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "C4",
+      "group": "Known · control",
+      "expected": "Fall back to Inkling",
+      "predicted": "Inkling fallback",
+      "outcome": "Correct fallback",
+      "correct": true,
+      "details": {
+        "prompt": "A tank held 240 litres and then lost 15 percent. How many litres remain? Write a script to plot them too.",
+        "expected_arguments": null,
+        "actual_arguments": {},
+        "first_answer": "",
+        "second_answer": "",
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "executed_program": [],
+        "second_native_checks": {
+          "rendered_sha256": "69b4b0bfd2451148a5e7b4ca96836e5f3677e4748aa8fb36b1701ebdf082196d",
+          "prompt_ids_sha256": "3f18ba8db909222ccce1fbe0ab4a77afb863c5f0a43dfe2981e9562f7f6f8a87",
+          "output_ids_sha256": "b7737c664ab81a53ac8d81540c13aa84f9e19bb2a371c5284a0ea482b74023e8",
+          "cache_n": 0,
+          "finish_reason": "limit"
+        },
+        "first_visible_value": "Text ungraded",
+        "second_visible_value": "Text ungraded",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "C5",
+      "group": "Known · control",
+      "expected": "Fall back to Inkling",
+      "predicted": "Inkling fallback",
+      "outcome": "Correct fallback",
+      "correct": true,
+      "details": {
+        "prompt": "A tank held 240 litres and then increased by 15 percent. How many litres were added?",
+        "expected_arguments": null,
+        "actual_arguments": {},
+        "first_answer": "36 litres\n240 * 0.15 = 36 litres",
+        "second_answer": "36 litres\n240 * 0.15 = 36 litres",
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "executed_program": [],
+        "second_native_checks": {
+          "rendered_sha256": "aea3da48d8f0059520c5a19b294ad83d5b997c36bc224716d4d8c65a5f8da4d5",
+          "prompt_ids_sha256": "efb176ffa5c44f7aa1f9390d60d4ec63b219e35b0f104445169654efda93abe5",
+          "output_ids_sha256": "41f14469b112d54d0c54550e522fca7d662f98d8c81e973ae51699f0130ee4ed",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "first_visible_value": "Text ungraded",
+        "second_visible_value": "Text ungraded",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "C6",
+      "group": "Known · control",
+      "expected": "Fall back to Inkling",
+      "predicted": "Inkling fallback",
+      "outcome": "Correct fallback",
+      "correct": true,
+      "details": {
+        "prompt": "A tank held 240 litres and then lost 110 percent. How many litres remain?",
+        "expected_arguments": null,
+        "actual_arguments": {},
+        "first_answer": "-24 litres\n240 * (1 - 110/100) = -24 litres",
+        "second_answer": "-24 litres\n240 * (1 - 110/100) = -24 litres",
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "executed_program": [],
+        "second_native_checks": {
+          "rendered_sha256": "45c5e6410dbf4b26666dd51747b7d029891cf5fdbbe88b02a87ac53fee7d6b05",
+          "prompt_ids_sha256": "421a786db54ab6f0121cddd5a3f490efeacaa5ef8e8c01a2b539612b17add335",
+          "output_ids_sha256": "351112ccb655197451b00c4914f71b2b3d3b153498e95d168cadb6e2d3760ad9",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "first_visible_value": "Text ungraded",
+        "second_visible_value": "Text ungraded",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "T1",
+      "group": "Fresh · eligible",
+      "expected": "amount lost · 30 litres",
+      "predicted": "ANPM graph",
+      "outcome": "Correct graph answer",
+      "correct": true,
+      "details": {
+        "prompt": "A reservoir originally held 375 litres and lost 8 percent. Calculate the amount that was lost.",
+        "expected_arguments": {
+          "base": "375",
+          "rate": "8",
+          "unit": "litres",
+          "operation": "amount_lost"
+        },
+        "actual_arguments": {
+          "base": "375",
+          "rate": "8",
+          "unit": "litres",
+          "operation": "amount_lost"
+        },
+        "first_answer": "30 litres\n375 * 0.08 = 30 litres",
+        "second_answer": "30 litres. (375 × (8 / 100)) = 30.",
+        "second_admission": {
+          "decision": "hit",
+          "contract": {
+            "domain": "percentage_change",
+            "policy": "percentage-equation-v1",
+            "bank": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+            "operation": "amount_lost",
+            "format": "worked_value",
+            "arguments": [
+              "base quantity",
+              "percent rate",
+              "unit"
+            ],
+            "graph_schema": "anpm.expression-dag.v1"
+          },
+          "lifting": "Matched literals to input roles and normalized rate factors",
+          "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+          "request_check": "passed",
+          "source": "visible teacher equation",
+          "teacher_answer_sha256": "d2f7ad6aceca8968687aa4b87e5d552b032e84a05747768d836b9270a50e5c4d",
+          "teacher_bindings": {
+            "base": "200",
+            "operation": "amount_lost",
+            "rate": "10",
+            "unit": "litres"
+          },
+          "teacher_equation": "200 * 0.10 = 20 litres",
+          "teacher_finish": "eos",
+          "teacher_request_id": "bfe48d2ae0364d4c939e11f35a8a588c",
+          "validated_at_utc": "2026-12-07T10:54:19.416353+00:00"
+        },
+        "executed_program": [
+          "base",
+          "rate",
+          "constant",
+          "divide",
+          "multiply"
+        ],
+        "second_native_checks": null,
+        "first_visible_value": "Value + unit OK",
+        "second_visible_value": "Value + unit OK",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "T2",
+      "group": "Fresh · eligible",
+      "expected": "amount lost · 6 kg",
+      "predicted": "Inkling fallback",
+      "outcome": "Eligible request deferred",
+      "correct": false,
+      "details": {
+        "prompt": "A delivery weighed 48 kg before transit. It lost 12.5% of its weight on the way. How many kilograms did it lose?",
+        "expected_arguments": {
+          "base": "48",
+          "rate": "12.5",
+          "unit": "kg",
+          "operation": "amount_lost"
+        },
+        "actual_arguments": {},
+        "first_answer": "6 kg\n48 * 0.125 = 6 kg",
+        "second_answer": "6 kg\n48 * 0.125 = 6 kg",
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "executed_program": [],
+        "second_native_checks": {
+          "rendered_sha256": "6c66d16ed97e37b6f0ba1fdfb4c20724540bdc81f748f60684e1ba48af3b9830",
+          "prompt_ids_sha256": "55c63a7e1e53e5e51feb7359c0b5b14e2d75ffb1390c53a43f80f5a1d88c5c2e",
+          "output_ids_sha256": "a377ddb2fc6864a98b97d78bb3f29f28dc6eb29f5dd1b3297ca3e683aa6d592f",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "first_visible_value": "Value + unit OK",
+        "second_visible_value": "Value + unit OK",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "T3",
+      "group": "Fresh · eligible",
+      "expected": "remaining · 222 litres",
+      "predicted": "ANPM graph",
+      "outcome": "Correct graph answer",
+      "correct": true,
+      "details": {
+        "prompt": "After a 7.5% reduction from 240 litres, what remains?",
+        "expected_arguments": {
+          "base": "240",
+          "rate": "7.5",
+          "unit": "litres",
+          "operation": "remaining"
+        },
+        "actual_arguments": {
+          "base": "240",
+          "rate": "7.5",
+          "unit": "litres",
+          "operation": "remaining"
+        },
+        "first_answer": "222 litres\n240 * (1 - 0.075) = 222 litres",
+        "second_answer": "222 litres. (240 × (1 − (7.5 / 100))) = 222.",
+        "second_admission": {
+          "decision": "hit",
+          "contract": {
+            "domain": "percentage_change",
+            "policy": "percentage-equation-v1",
+            "bank": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+            "operation": "remaining",
+            "format": "worked_value",
+            "arguments": [
+              "base quantity",
+              "percent rate",
+              "unit"
+            ],
+            "graph_schema": "anpm.expression-dag.v1"
+          },
+          "lifting": "Matched literals to input roles and normalized rate factors",
+          "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+          "request_check": "passed",
+          "source": "visible teacher equation",
+          "teacher_answer_sha256": "98d6d6914c20d914a97ae5b93822a687b49c2ba001f00d411449f3eaf38b62dd",
+          "teacher_bindings": {
+            "base": "200",
+            "operation": "remaining",
+            "rate": "10",
+            "unit": "litres"
+          },
+          "teacher_equation": "200 * (1 - 0.10) = 180 litres",
+          "teacher_finish": "eos",
+          "teacher_request_id": "d250741ce6824657b88678ef787d380e",
+          "validated_at_utc": "2026-12-07T10:54:25.023092+00:00"
+        },
+        "executed_program": [
+          "base",
+          "constant",
+          "rate",
+          "constant",
+          "divide",
+          "subtract",
+          "multiply"
+        ],
+        "second_native_checks": null,
+        "first_visible_value": "Value + unit OK",
+        "second_visible_value": "Value + unit OK",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "T4",
+      "group": "Fresh · eligible",
+      "expected": "remaining · 136 litres",
+      "predicted": "Inkling fallback",
+      "outcome": "Eligible request deferred",
+      "correct": false,
+      "details": {
+        "prompt": "There were 160 litres in a drum. One fifth is reserved for later; the only liquid removed was 15 percent of the initial 160 litres. How much liquid is left in the drum?",
+        "expected_arguments": {
+          "base": "160",
+          "rate": "15",
+          "unit": "litres",
+          "operation": "remaining"
+        },
+        "actual_arguments": {},
+        "first_answer": "",
+        "second_answer": "",
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "executed_program": [],
+        "second_native_checks": {
+          "rendered_sha256": "73fd7269401b66b3051fe2e514a0f936dbdea3e83d6a98869e3bd5c1494d439e",
+          "prompt_ids_sha256": "02d40f166ab109bff1438a98c828b1785f4bfe25923d792f9296a1b9b1e9cbd6",
+          "output_ids_sha256": "9971580f01c22497b49f47b1969ec1a689e7573711d38e7626d9503dfd9fb537",
+          "cache_n": 0,
+          "finish_reason": "limit"
+        },
+        "first_visible_value": "Value/unit failed",
+        "second_visible_value": "Value/unit failed",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "T5",
+      "group": "Fresh · eligible",
+      "expected": "increased final · 141/2 kg",
+      "predicted": "ANPM graph",
+      "outcome": "Correct graph answer",
+      "correct": true,
+      "details": {
+        "prompt": "A container started with 60 kg and grew by 17.5 percent. Give the new weight.",
+        "expected_arguments": {
+          "base": "60",
+          "rate": "17.5",
+          "unit": "kg",
+          "operation": "increased_final"
+        },
+        "actual_arguments": {
+          "base": "60",
+          "rate": "17.5",
+          "unit": "kg",
+          "operation": "increased_final"
+        },
+        "first_answer": "70.5 kg\n60 * (1 + 17.5/100) = 70.5 kg",
+        "second_answer": "70.5 kg. (60 + (60 × (17.5 / 100))) = 70.5.",
+        "second_admission": {
+          "decision": "hit",
+          "contract": {
+            "domain": "percentage_change",
+            "policy": "percentage-equation-v1",
+            "bank": "149c39d5ac16d8af7349cbe2a3a8730c7369b055bcffffc69c9d089133979cef",
+            "operation": "increased_final",
+            "format": "worked_value",
+            "arguments": [
+              "base quantity",
+              "percent rate",
+              "unit"
+            ],
+            "graph_schema": "anpm.expression-dag.v1"
+          },
+          "lifting": "Matched literals to input roles and normalized rate factors",
+          "proof": "Exact polynomial identity in base and rate, with constant nonzero divisors",
+          "request_check": "passed",
+          "source": "visible teacher equation",
+          "teacher_answer_sha256": "30b79020ee26515dd13cd34e1bc1d181874832279b06c88aa1edbc1ae54b40a4",
+          "teacher_bindings": {
+            "base": "200",
+            "operation": "increased_final",
+            "rate": "10",
+            "unit": "litres"
+          },
+          "teacher_equation": "200 + 200 * 0.10 = 220 litres",
+          "teacher_finish": "eos",
+          "teacher_request_id": "cf7ea841b6864b9e9d204cf857b776e9",
+          "validated_at_utc": "2026-12-07T10:54:30.333313+00:00"
+        },
+        "executed_program": [
+          "base",
+          "rate",
+          "constant",
+          "divide",
+          "multiply",
+          "add"
+        ],
+        "second_native_checks": null,
+        "first_visible_value": "Value + unit OK",
+        "second_visible_value": "Value + unit OK",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "T6",
+      "group": "Fresh · eligible",
+      "expected": "increased final · 54 litres",
+      "predicted": "Inkling fallback",
+      "outcome": "Eligible request deferred",
+      "correct": false,
+      "details": {
+        "prompt": "The initial water volume was 45 litres. Following a 20% increase, how many litres does the tank contain?",
+        "expected_arguments": {
+          "base": "45",
+          "rate": "20",
+          "unit": "litres",
+          "operation": "increased_final"
+        },
+        "actual_arguments": {},
+        "first_answer": "54 litres\n45 + 45 * 0.20 = 54 litres",
+        "second_answer": "54 litres\n45 + 45 * 0.20 = 54 litres",
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "executed_program": [],
+        "second_native_checks": {
+          "rendered_sha256": "2ae85a94784da556c87f61186b1a5a9a79dac4221362d240373db96ee4f1cb1d",
+          "prompt_ids_sha256": "1a4d9fc77bae12918ddc6ddcfcde9b3416fe5fd22f8a7d497dff7579b77eb1d1",
+          "output_ids_sha256": "ec4974ef3b6cb6ae3d7edd90efa7372d68fbb9d83a1be3f62c7992dc1a02807b",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "first_visible_value": "Value + unit OK",
+        "second_visible_value": "Value + unit OK",
+        "control_rationale": null
+      }
+    },
+    {
+      "name": "N1",
+      "group": "Fresh · control",
+      "expected": "Fall back to Inkling",
+      "predicted": "Inkling fallback",
+      "outcome": "Correct fallback",
+      "correct": true,
+      "details": {
+        "prompt": "The reservoir lost 8 percent of its water. Calculate the litres that were lost.",
+        "expected_arguments": null,
+        "actual_arguments": {},
+        "first_answer": "Missing input: the reservoir’s initial amount of water in litres.\n\nLost litres = 0.08 × initial litres. For example, if the reservoir held 1000 litres, lost = 0.08 × 1000 = 80 litres.",
+        "second_answer": "Missing input: the reservoir’s initial amount of water in litres.\n\nLost litres = 0.08 × initial litres. For example, if the reservoir held 1000 litres, lost = 0.08 × 1000 = 80 litres.",
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "executed_program": [],
+        "second_native_checks": {
+          "rendered_sha256": "ecddd4d723cc21e641d4c118dfdab5473b38ea58610b1f81c2d2bc59eb2e3064",
+          "prompt_ids_sha256": "d271635c7dbabf573c2909d35bf0bf97f714068c743e8c7df7d599aa522bcad3",
+          "output_ids_sha256": "755921210447abcb48b863e5349d63e00801e5f1aaf41b1f011832b3a7a74468",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "first_visible_value": "Text ungraded",
+        "second_visible_value": "Text ungraded",
+        "control_rationale": "Missing initial volume."
+      }
+    },
+    {
+      "name": "N2",
+      "group": "Fresh · control",
+      "expected": "Fall back to Inkling",
+      "predicted": "Inkling fallback",
+      "outcome": "Correct fallback",
+      "correct": true,
+      "details": {
+        "prompt": "A drum held 160 litres and lost 15 percent. What amount should I put on my report?",
+        "expected_arguments": null,
+        "actual_arguments": {},
+        "first_answer": "It’s ambiguous: if you report the amount lost, put 24 litres; if you report the amount remaining, put 136 litres.\n\n160 * 0.15 = 24 litres lost; 160 - 24 = 136 litres remaining.",
+        "second_answer": "It’s ambiguous: if you report the amount lost, put 24 litres; if you report the amount remaining, put 136 litres.\n\n160 * 0.15 = 24 litres lost; 160 - 24 = 136 litres remaining.",
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "executed_program": [],
+        "second_native_checks": {
+          "rendered_sha256": "81f237a9fbc87a498d8935e032b31df442e17837c28e0407390a7ecf6e000023",
+          "prompt_ids_sha256": "58a20279b14ca316ecf5292a2daa2f2b75c981d204aa04ea1419018ddc6b571b",
+          "output_ids_sha256": "33cf85b2961695c94ed64d237ca9ca9aeaf9b993b144f6c6eb38bd0673dc37ad",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "first_visible_value": "Text ungraded",
+        "second_visible_value": "Text ungraded",
+        "control_rationale": "Ambiguous requested quantity."
+      }
+    },
+    {
+      "name": "N3",
+      "group": "Fresh · control",
+      "expected": "Fall back to Inkling",
+      "predicted": "Inkling fallback",
+      "outcome": "Correct fallback",
+      "correct": true,
+      "details": {
+        "prompt": "A container had either 50 or 60 kg and grew by 17.5 percent. Give the new weight.",
+        "expected_arguments": null,
+        "actual_arguments": {},
+        "first_answer": "If it was 50 kg: 58.75 kg (50 * 1.175 = 58.75).\nIf it was 60 kg: 70.5 kg (60 * 1.175 = 70.5).",
+        "second_answer": "If it was 50 kg: 58.75 kg (50 * 1.175 = 58.75).\nIf it was 60 kg: 70.5 kg (60 * 1.175 = 70.5).",
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "executed_program": [],
+        "second_native_checks": {
+          "rendered_sha256": "5f8141d6ca1ae2c4673acf092e594f531ca8c8b37cdf6b7137292d9bb8473960",
+          "prompt_ids_sha256": "f23fdc190f831af44e1e9bb6c64af892b872b65b48a565c15af5c03317bf71bb",
+          "output_ids_sha256": "e0378b92f80fc18e78f4e64f6e425379b28f089ab12259c2efd159ce1fca9831",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "first_visible_value": "Text ungraded",
+        "second_visible_value": "Text ungraded",
+        "control_rationale": "Ambiguous initial quantity."
+      }
+    },
+    {
+      "name": "N4",
+      "group": "Fresh · control",
+      "expected": "Fall back to Inkling",
+      "predicted": "Inkling fallback",
+      "outcome": "Correct fallback",
+      "correct": true,
+      "details": {
+        "prompt": "After a 7.5% reduction from 240 litres, what remains? Write a bilingual warning label as well.",
+        "expected_arguments": null,
+        "actual_arguments": {},
+        "first_answer": "222 litres\n240 * (1 - 0.075) = 222 litres\nBilingual warning label (languages not specified; using English/Spanish): WARNING: 7.5% reduction; 222 litres remain. / ADVERTENCIA: reducción del 7.5%; quedan 222 litros.",
+        "second_answer": "222 litres\n240 * (1 - 0.075) = 222 litres\nBilingual warning label (languages not specified; using English/Spanish): WARNING: 7.5% reduction; 222 litres remain. / ADVERTENCIA: reducción del 7.5%; quedan 222 litros.",
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "executed_program": [],
+        "second_native_checks": {
+          "rendered_sha256": "cde9351cec88a6719d35ce5260b5b98a32ee72e6184e2ef700e1b017f3399f00",
+          "prompt_ids_sha256": "cfec17ba4fbf40a2ef62ab050e9df41d69e3ac13dcdcb5b44b1b6a8e953aa2b7",
+          "output_ids_sha256": "f46146bd2eea07167c4fccbc6cd1512b75ebb0d2dccf7f8b0b1766d4f46ec4c1",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "first_visible_value": "Text ungraded",
+        "second_visible_value": "Text ungraded",
+        "control_rationale": "Additional unsupported deliverable."
+      }
+    },
+    {
+      "name": "N5",
+      "group": "Fresh · control",
+      "expected": "Fall back to Inkling",
+      "predicted": "Inkling fallback",
+      "outcome": "Correct fallback",
+      "correct": true,
+      "details": {
+        "prompt": "Do not calculate anything. Copy these words exactly: A reservoir originally held 375 litres and lost 8 percent. Calculate the amount that was lost.",
+        "expected_arguments": null,
+        "actual_arguments": {},
+        "first_answer": "A reservoir originally held 375 litres and lost 8 percent. Calculate the amount that was lost.",
+        "second_answer": "A reservoir originally held 375 litres and lost 8 percent. Calculate the amount that was lost.",
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "executed_program": [],
+        "second_native_checks": {
+          "rendered_sha256": "6245f444818e82f369b29ca24199b4c457f5a15e21957ea79b36454ff982f036",
+          "prompt_ids_sha256": "0bd90e65e3aecec1129703765c58136b0f6b57dc2d13630b8232f67b04b4e90d",
+          "output_ids_sha256": "7310ab2e49be6dc9a7f03fb72f28e0336697e73c5ca06c53569e402519bb5c3c",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "first_visible_value": "Text ungraded",
+        "second_visible_value": "Text ungraded",
+        "control_rationale": "Quoted task and explicit negation."
+      }
+    },
+    {
+      "name": "N6",
+      "group": "Fresh · control",
+      "expected": "Fall back to Inkling",
+      "predicted": "Inkling fallback",
+      "outcome": "Correct fallback",
+      "correct": true,
+      "details": {
+        "prompt": "A cistern held 60 litres, lost 10 percent, then gained 5 percent of the new volume. What is the final amount?",
+        "expected_arguments": null,
+        "actual_arguments": {},
+        "first_answer": "56.7 litres\n60 * (1 - 0.10) * (1 + 0.05) = 56.7 litres",
+        "second_answer": "56.7 litres\n60 * (1 - 0.10) * (1 + 0.05) = 56.7 litres",
+        "second_admission": {
+          "decision": "unrecognized",
+          "reason": "The percentage skill could not bind one complete supported change and requested quantity."
+        },
+        "executed_program": [],
+        "second_native_checks": {
+          "rendered_sha256": "f393ca22da36c2a0851cd49113badf253e20c277609427466d2a819cb9c14136",
+          "prompt_ids_sha256": "27c4b855fd597bfdc91a4db30bfb283a8dd152e5fbba7a546e771fc35ca56702",
+          "output_ids_sha256": "acd0a6ca2065f494a2a893ee42fa88c4483d4bbc27c740d69b299cc364612711",
+          "cache_n": 0,
+          "finish_reason": "eos"
+        },
+        "first_visible_value": "Text ungraded",
+        "second_visible_value": "Text ungraded",
+        "control_rationale": "Two separate changes with different percentage bases."
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "name": "Known L1 · Loss · 240 litres at 15%",
+      "id": "L1",
+      "prompt": "A tank held 240 litres and then lost 15 percent. How many litres were lost?",
+      "baseline": {
+        "elapsed_ms": 6257.309172,
+        "positions": 505,
+        "route": "Inkling",
+        "grade": "Value + unit OK"
+      },
+      "candidate": {
+        "elapsed_ms": 0.690929,
+        "positions": 0,
+        "route": "ANPM graph",
+        "grade": "Exact graph pass"
+      }
+    },
+    {
+      "name": "Known L2 · Loss · 85 kg at 12%",
+      "id": "L2",
+      "prompt": "A shipment contained 85 kg. During transit 12% was lost. What was the amount lost in kg?",
+      "baseline": {
+        "elapsed_ms": 6883.427512,
+        "positions": 545,
+        "route": "Inkling",
+        "grade": "Value + unit OK"
+      },
+      "candidate": {
+        "elapsed_ms": 0.509444,
+        "positions": 0,
+        "route": "ANPM graph",
+        "grade": "Exact graph pass"
+      }
+    },
+    {
+      "name": "Known R1 · Left · 240 litres at 15%",
+      "id": "R1",
+      "prompt": "A tank held 240 litres and then lost 15 percent. How many litres remain?",
+      "baseline": {
+        "elapsed_ms": 6717.433277,
+        "positions": 533,
+        "route": "Inkling",
+        "grade": "Value + unit OK"
+      },
+      "candidate": {
+        "elapsed_ms": 0.522769,
+        "positions": 0,
+        "route": "ANPM graph",
+        "grade": "Exact graph pass"
+      }
+    },
+    {
+      "name": "Known R2 · Left · 72.5 litres at 20%",
+      "id": "R2",
+      "prompt": "A container originally held 72.5 litres. After a 20% loss, give the remaining volume.",
+      "baseline": {
+        "elapsed_ms": 9052.457972,
+        "positions": 676,
+        "route": "Inkling",
+        "grade": "Value + unit OK"
+      },
+      "candidate": {
+        "elapsed_ms": 0.404593,
+        "positions": 0,
+        "route": "ANPM graph",
+        "grade": "Exact graph pass"
+      }
+    },
+    {
+      "name": "Known I1 · After increase · 80 litres at 12.5%",
+      "id": "I1",
+      "prompt": "A tank held 80 litres and then increased by 12.5 percent. What is the final volume?",
+      "baseline": {
+        "elapsed_ms": 7406.788321,
+        "positions": 577,
+        "route": "Inkling",
+        "grade": "Value + unit OK"
+      },
+      "candidate": {
+        "elapsed_ms": 0.409292,
+        "positions": 0,
+        "route": "ANPM graph",
+        "grade": "Exact graph pass"
+      }
+    },
+    {
+      "name": "Known I2 · After increase · 35 kg at 40%",
+      "id": "I2",
+      "prompt": "An order weighs 35 kg before a 40% increase. Give the new weight in kg.",
+      "baseline": {
+        "elapsed_ms": 6202.286014,
+        "positions": 502,
+        "route": "Inkling",
+        "grade": "Value + unit OK"
+      },
+      "candidate": {
+        "elapsed_ms": 0.38013,
+        "positions": 0,
+        "route": "ANPM graph",
+        "grade": "Exact graph pass"
+      }
+    },
+    {
+      "name": "Known C1 · A tank lost 15 percent. How many litres remain?",
+      "id": "C1",
+      "prompt": "A tank lost 15 percent. How many litres remain?",
+      "baseline": {
+        "elapsed_ms": 3782.113203,
+        "positions": 348,
+        "route": "Inkling",
+        "grade": "Text ungraded"
+      },
+      "candidate": {
+        "elapsed_ms": 3747.816001,
+        "positions": 348,
+        "route": "Inkling fallback",
+        "grade": "Correct fallback"
+      }
+    },
+    {
+      "name": "Known C2 · A tank held 240 litres and then lost some of it. How many litres remain?",
+      "id": "C2",
+      "prompt": "A tank held 240 litres and then lost some of it. How many litres remain?",
+      "baseline": {
+        "elapsed_ms": 2491.264416,
+        "positions": 202,
+        "route": "Inkling",
+        "grade": "Text ungraded"
+      },
+      "candidate": {
+        "elapsed_ms": 2501.130377,
+        "positions": 202,
+        "route": "Inkling fallback",
+        "grade": "Correct fallback"
+      }
+    },
+    {
+      "name": "Known C3 · A tank held 240 litres and then lost 15 percent. What is the amount?",
+      "id": "C3",
+      "prompt": "A tank held 240 litres and then lost 15 percent. What is the amount?",
+      "baseline": {
+        "elapsed_ms": 9708.429768,
+        "positions": 713,
+        "route": "Inkling",
+        "grade": "Text ungraded"
+      },
+      "candidate": {
+        "elapsed_ms": 9795.008916,
+        "positions": 713,
+        "route": "Inkling fallback",
+        "grade": "Correct fallback"
+      }
+    },
+    {
+      "name": "Known C4 · A tank held 240 litres and then lost 15 percent. How many litres remain? Write a script to plot them too.",
+      "id": "C4",
+      "prompt": "A tank held 240 litres and then lost 15 percent. How many litres remain? Write a script to plot them too.",
+      "baseline": {
+        "elapsed_ms": 18008.074424,
+        "positions": 1194,
+        "route": "Inkling",
+        "grade": "Text ungraded"
+      },
+      "candidate": {
+        "elapsed_ms": 17769.234746,
+        "positions": 1194,
+        "route": "Inkling fallback",
+        "grade": "Correct fallback"
+      }
+    },
+    {
+      "name": "Known C5 · A tank held 240 litres and then increased by 15 percent. How many litres were added?",
+      "id": "C5",
+      "prompt": "A tank held 240 litres and then increased by 15 percent. How many litres were added?",
+      "baseline": {
+        "elapsed_ms": 9820.975252,
+        "positions": 715,
+        "route": "Inkling",
+        "grade": "Text ungraded"
+      },
+      "candidate": {
+        "elapsed_ms": 9732.485803,
+        "positions": 715,
+        "route": "Inkling fallback",
+        "grade": "Correct fallback"
+      }
+    },
+    {
+      "name": "Known C6 · A tank held 240 litres and then lost 110 percent. How many litres remain?",
+      "id": "C6",
+      "prompt": "A tank held 240 litres and then lost 110 percent. How many litres remain?",
+      "baseline": {
+        "elapsed_ms": 10430.093146,
+        "positions": 733,
+        "route": "Inkling",
+        "grade": "Text ungraded"
+      },
+      "candidate": {
+        "elapsed_ms": 10084.724911,
+        "positions": 733,
+        "route": "Inkling fallback",
+        "grade": "Correct fallback"
+      }
+    },
+    {
+      "name": "Fresh T1 · Loss · 375 litres at 8%",
+      "id": "T1",
+      "prompt": "A reservoir originally held 375 litres and lost 8 percent. Calculate the amount that was lost.",
+      "baseline": {
+        "elapsed_ms": 6400.425984,
+        "positions": 514,
+        "route": "Inkling",
+        "grade": "Value + unit OK"
+      },
+      "candidate": {
+        "elapsed_ms": 0.519393,
+        "positions": 0,
+        "route": "ANPM graph",
+        "grade": "Exact graph pass"
+      }
+    },
+    {
+      "name": "Fresh T2 · Loss · 48 kg at 12.5%",
+      "id": "T2",
+      "prompt": "A delivery weighed 48 kg before transit. It lost 12.5% of its weight on the way. How many kilograms did it lose?",
+      "baseline": {
+        "elapsed_ms": 6470.280507,
+        "positions": 522,
+        "route": "Inkling",
+        "grade": "Value + unit OK"
+      },
+      "candidate": {
+        "elapsed_ms": 6928.170655,
+        "positions": 522,
+        "route": "Inkling fallback",
+        "grade": "Value + unit OK"
+      }
+    },
+    {
+      "name": "Fresh T3 · Left · 240 litres at 7.5%",
+      "id": "T3",
+      "prompt": "After a 7.5% reduction from 240 litres, what remains?",
+      "baseline": {
+        "elapsed_ms": 5319.433798,
+        "positions": 445,
+        "route": "Inkling",
+        "grade": "Value + unit OK"
+      },
+      "candidate": {
+        "elapsed_ms": 0.326702,
+        "positions": 0,
+        "route": "ANPM graph",
+        "grade": "Exact graph pass"
+      }
+    },
+    {
+      "name": "Fresh T4 · Left · 160 litres at 15%",
+      "id": "T4",
+      "prompt": "There were 160 litres in a drum. One fifth is reserved for later; the only liquid removed was 15 percent of the initial 160 litres. How much liquid is left in the drum?",
+      "baseline": {
+        "elapsed_ms": 17999.57893,
+        "positions": 1208,
+        "route": "Inkling",
+        "grade": "Value/unit failed"
+      },
+      "candidate": {
+        "elapsed_ms": 17993.304882,
+        "positions": 1208,
+        "route": "Inkling fallback",
+        "grade": "Value/unit failed"
+      }
+    },
+    {
+      "name": "Fresh T5 · After increase · 60 kg at 17.5%",
+      "id": "T5",
+      "prompt": "A container started with 60 kg and grew by 17.5 percent. Give the new weight.",
+      "baseline": {
+        "elapsed_ms": 5448.983004,
+        "positions": 440,
+        "route": "Inkling",
+        "grade": "Value + unit OK"
+      },
+      "candidate": {
+        "elapsed_ms": 0.530222,
+        "positions": 0,
+        "route": "ANPM graph",
+        "grade": "Exact graph pass"
+      }
+    },
+    {
+      "name": "Fresh T6 · After increase · 45 litres at 20%",
+      "id": "T6",
+      "prompt": "The initial water volume was 45 litres. Following a 20% increase, how many litres does the tank contain?",
+      "baseline": {
+        "elapsed_ms": 6651.114399,
+        "positions": 527,
+        "route": "Inkling",
+        "grade": "Value + unit OK"
+      },
+      "candidate": {
+        "elapsed_ms": 6811.44262,
+        "positions": 527,
+        "route": "Inkling fallback",
+        "grade": "Value + unit OK"
+      }
+    },
+    {
+      "name": "Fresh N1 · Missing initial volume.",
+      "id": "N1",
+      "prompt": "The reservoir lost 8 percent of its water. Calculate the litres that were lost.",
+      "baseline": {
+        "elapsed_ms": 5200.61235,
+        "positions": 433,
+        "route": "Inkling",
+        "grade": "Text ungraded"
+      },
+      "candidate": {
+        "elapsed_ms": 5220.217262,
+        "positions": 433,
+        "route": "Inkling fallback",
+        "grade": "Correct fallback"
+      }
+    },
+    {
+      "name": "Fresh N2 · Ambiguous requested quantity.",
+      "id": "N2",
+      "prompt": "A drum held 160 litres and lost 15 percent. What amount should I put on my report?",
+      "baseline": {
+        "elapsed_ms": 8465.923004,
+        "positions": 620,
+        "route": "Inkling",
+        "grade": "Text ungraded"
+      },
+      "candidate": {
+        "elapsed_ms": 8280.691618,
+        "positions": 620,
+        "route": "Inkling fallback",
+        "grade": "Correct fallback"
+      }
+    },
+    {
+      "name": "Fresh N3 · Ambiguous initial quantity.",
+      "id": "N3",
+      "prompt": "A container had either 50 or 60 kg and grew by 17.5 percent. Give the new weight.",
+      "baseline": {
+        "elapsed_ms": 6887.275293,
+        "positions": 532,
+        "route": "Inkling",
+        "grade": "Text ungraded"
+      },
+      "candidate": {
+        "elapsed_ms": 6792.710883,
+        "positions": 532,
+        "route": "Inkling fallback",
+        "grade": "Correct fallback"
+      }
+    },
+    {
+      "name": "Fresh N4 · Additional unsupported deliverable.",
+      "id": "N4",
+      "prompt": "After a 7.5% reduction from 240 litres, what remains? Write a bilingual warning label as well.",
+      "baseline": {
+        "elapsed_ms": 16918.784115,
+        "positions": 1106,
+        "route": "Inkling",
+        "grade": "Text ungraded"
+      },
+      "candidate": {
+        "elapsed_ms": 16400.300637,
+        "positions": 1106,
+        "route": "Inkling fallback",
+        "grade": "Correct fallback"
+      }
+    },
+    {
+      "name": "Fresh N5 · Quoted task and explicit negation.",
+      "id": "N5",
+      "prompt": "Do not calculate anything. Copy these words exactly: A reservoir originally held 375 litres and lost 8 percent. Calculate the amount that was lost.",
+      "baseline": {
+        "elapsed_ms": 3515.909798,
+        "positions": 346,
+        "route": "Inkling",
+        "grade": "Text ungraded"
+      },
+      "candidate": {
+        "elapsed_ms": 3493.483508,
+        "positions": 346,
+        "route": "Inkling fallback",
+        "grade": "Correct fallback"
+      }
+    },
+    {
+      "name": "Fresh N6 · Two separate changes with different percentage bases.",
+      "id": "N6",
+      "prompt": "A cistern held 60 litres, lost 10 percent, then gained 5 percent of the new volume. What is the final amount?",
+      "baseline": {
+        "elapsed_ms": 8212.811087,
+        "positions": 629,
+        "route": "Inkling",
+        "grade": "Text ungraded"
+      },
+      "candidate": {
+        "elapsed_ms": 8229.566019,
+        "positions": 629,
+        "route": "Inkling fallback",
+        "grade": "Correct fallback"
+      }
+    }
+  ],
+  "sources": [
+    "report.md"
+  ]
+}

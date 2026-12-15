@@ -1,0 +1,13 @@
+# Independent test of automatic numerical dendrite discovery
+
+The evaluator sealed the fixture at 2026-12-07 14:07:38 UTC before examining the new matcher. SHA-256 is `bfa863696a1477dbaed1c0399bade4c8f15b046c9fe51a9ef6d80736a5e70ffb`. The fixture contains five previously accepted Inkling expression graphs, their original source identifiers and hashes, thirteen isolated pair decisions, two group comparisons, and three cases where a single numerical observation would misleadingly suggest equivalence.
+
+The unit of analysis is an internal site in a directed acyclic graph. It has an ordered operation and ordered inputs. Inputs have semantic roles. A purchase discount's second parameter is a percent. A flat fee's second parameter is USD. A shared expression that preserves the base quantity's unit may specialize to a price when the caller establishes USD. This fixture evaluates numerical relationships. It does not evaluate language binding or OCR.
+
+For each pair, load the original graph and its qualifying observation into a new isolated store. Apply only the specified mutation for a negative case. Run actual discovery and inspect the persisted connections. Normalize edge orientation for the pair comparison while checking that the runtime can resolve its chosen donor. A full run also checks overlapping sites across more than two records, restart recovery and duplicate registration. Repeated paths from a receiver to the same site cannot earn extra credit.
+
+For the positive cases, compare exact ordered role trees and compute each side's polynomial over independent base, percent and fee variables. Four changes of input cover fractional quantities, a fractional rate, zero and one hundred percent. Check the discovered site and the final output independently. A single 50% example makes amount lost and amount remaining coincide. A 100% example masks reversed subtraction and reciprocal errors. The fixture records counterexamples which separate each pair. Missing evidence or a wrong whole equation invalidates the supplying record.
+
+All results are small, purposeful examples. Graphs were admitted by an earlier Inkling run. Materializing those original admissions for this controlled study costs zero new teacher positions. Arithmetic-site reuse and Inkling avoidance are distinct measurements. Compare full composite outputs and actual executed arithmetic counts under exact changes of input. Report any missed and incorrect links, even if a graph's final output can still be computed locally.
+
+[Sealed inputs](../../../benchmarks/dendrite-discovery/heldout-v1.json) · [Independent polynomial and changed-input checks](oracle.json)

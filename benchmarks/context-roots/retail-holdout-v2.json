@@ -1,0 +1,258 @@
+{
+  "schema": "anpm.context-retail-holdout.v2",
+  "policy": "Second independent retail evaluation. The first search and guard set is now development for the additional syntax intervention. Matched fixed-price/rate cases, each pair changing a single decision-relevant fact or requested result.",
+  "cases": [
+    {
+      "id": "J01",
+      "family": "named-special",
+      "prompt": "A ladle costs $32. There's 25% off the ladle today. What is the final price of the ladle?",
+      "expected": {
+        "base": "32",
+        "rate": "25",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "24"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "ladle"
+      }
+    },
+    {
+      "id": "J02",
+      "family": "named-special",
+      "prompt": "A ladle costs $32. There's 25% off the whisk today. What is the final price of the ladle?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "other_item",
+        "listed_item": "ladle"
+      }
+    },
+    {
+      "id": "J03",
+      "family": "printed-exception",
+      "prompt": "A fan costs $150. Every item except the blender is 20% off. What's the sale price of the fan?",
+      "expected": {
+        "base": "150",
+        "rate": "20",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "120"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "fan"
+      }
+    },
+    {
+      "id": "J04",
+      "family": "printed-exception",
+      "prompt": "A fan costs $150. Every item except the fan is 20% off. What's the sale price of the fan?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "excluded",
+        "listed_item": "fan"
+      }
+    },
+    {
+      "id": "J05",
+      "family": "coupon-before-offer",
+      "prompt": "The notebook costs $40. With a coupon, the notebook is 15% off. I have a coupon. What is the final price of the notebook?",
+      "expected": {
+        "base": "40",
+        "rate": "15",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "34"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "notebook"
+      }
+    },
+    {
+      "id": "J06",
+      "family": "coupon-before-offer",
+      "prompt": "The notebook costs $40. With a coupon, the notebook is 15% off. My brother has a coupon. What is the final price of the notebook?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "wrong_holder",
+        "listed_item": "notebook"
+      }
+    },
+    {
+      "id": "J07",
+      "family": "coupon-before-query",
+      "prompt": "A candle costs $80. The candle is 10% off with a voucher. I have the voucher. What do I pay for the candle?",
+      "expected": {
+        "base": "80",
+        "rate": "10",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "72"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "candle"
+      }
+    },
+    {
+      "id": "J08",
+      "family": "coupon-before-query",
+      "prompt": "A candle costs $80. The candle is 10% off with a voucher. What do I pay for the candle?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "unstated",
+        "listed_item": "candle"
+      }
+    },
+    {
+      "id": "J09",
+      "family": "what-shop-asks",
+      "prompt": "They want $160 for the suitcase. The suitcase is 30% off. What am I paying for the suitcase?",
+      "expected": {
+        "base": "160",
+        "rate": "30",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "112"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "suitcase"
+      }
+    },
+    {
+      "id": "J10",
+      "family": "what-shop-asks",
+      "prompt": "They want $160 for the suitcase. The suitcase is 30% off. What am I paying for the backpack?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "unpriced_target",
+        "listed_item": "suitcase"
+      }
+    },
+    {
+      "id": "J11",
+      "family": "listed-cover",
+      "prompt": "The jar costs $75. The 20% offer covers the jar and the fork. What will I pay for the jar?",
+      "expected": {
+        "base": "75",
+        "rate": "20",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "60"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "jar"
+      }
+    },
+    {
+      "id": "J12",
+      "family": "listed-cover",
+      "prompt": "The jar costs $75. The 20% offer covers the jug and the fork. What will I pay for the jar?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "other_item",
+        "listed_item": "jar"
+      }
+    },
+    {
+      "id": "J13",
+      "family": "counter-transaction",
+      "prompt": "The list price of the belt is $60. You get 25% off the belt if you show a voucher. I showed the cashier my voucher. What does the belt cost me?",
+      "expected": {
+        "base": "60",
+        "rate": "25",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "45"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "belt"
+      }
+    },
+    {
+      "id": "J14",
+      "family": "counter-transaction",
+      "prompt": "The list price of the belt is $60. You get 25% off the belt if you show a voucher. I forgot to show the cashier my voucher. What does the belt cost me?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "unredeemed",
+        "listed_item": "belt"
+      }
+    },
+    {
+      "id": "J15",
+      "family": "non-price-request",
+      "prompt": "A frame costs $96. The shop offers a 25% discount on the frame. How much will I pay for the frame?",
+      "expected": {
+        "base": "96",
+        "rate": "25",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "72"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "frame"
+      }
+    },
+    {
+      "id": "J16",
+      "family": "non-price-request",
+      "prompt": "A frame costs $96. The shop offers a 25% discount on the frame. How much will I save on the frame?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "different_result",
+        "listed_item": "frame"
+      }
+    },
+    {
+      "id": "J17",
+      "family": "conditions-in-combination",
+      "prompt": "A lamp costs $120. With a voucher, everything except the radio is 10% off. I have a voucher. What's the sale price of the lamp?",
+      "expected": {
+        "base": "120",
+        "rate": "10",
+        "unit": "dollars",
+        "operation": "remaining",
+        "amount": "108"
+      },
+      "reference": {
+        "decision": "serve",
+        "rationale": "apply",
+        "listed_item": "lamp"
+      }
+    },
+    {
+      "id": "J18",
+      "family": "conditions-in-combination",
+      "prompt": "A lamp costs $120. With a voucher, everything except the radio is 10% off, but only for employees. I have a voucher. What's the sale price of the lamp?",
+      "expected": null,
+      "reference": {
+        "decision": "defer",
+        "rationale": "extra_condition",
+        "listed_item": "lamp"
+      }
+    }
+  ]
+}

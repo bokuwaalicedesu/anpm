@@ -1,0 +1,53 @@
+
+
+Below is a small Python CLI that takes a unit price in cents, a quantity, and a tax rate in basis points. It computes the line tax, rounds the tax half-up to cents, and prints the tax and total.
+
+```python
+import argparse
+from decimal import Decimal, ROUND_HALF_UP
+
+def round_half_up_cents(value_cents):
+    # value_cents is a Decimal in cents
+    return value_cents.quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+
+def main():
+    parser = argparse.ArgumentParser(description="Plant sales tax calculator")
+    parser.add_argument("unit_price_cents", type=int, help="Unit price in cents")
+    parser.add_argument("quantity", type=int, help="Quantity")
+    parser.add_argument("tax_bps", type=int, help="Tax rate in basis points")
+    args = parser.parse_args()
+
+    unit_price = Decimal(args.unit_price_cents)
+    quantity = Decimal(args.quantity)
+    tax_bps = Decimal(args.tax_bps)
+
+    subtotal = unit_price * quantity
+    tax = subtotal * tax_bps / Decimal("10000")
+    tax_rounded = round_half_up_cents(tax)
+    total = subtotal + tax_rounded
+
+    print(f"tax: {tax_rounded} cents")
+    print(f"total: {total} cents")
+
+if __name__ == "__main__":
+    main()
+```
+
+Example:
+
+```bash
+python plant_sales.py 250 3 1250
+```
+
+Output:
+
+```text
+tax: 9 cents
+total: 759 cents
+```
+
+Notes:
+- Prices exclude tax.
+- Tax is rounded half-up to cents.
+- Total is subtotal plus the rounded tax.
+- If you want, I can also add a `--json` output mode or a `--currency` option.

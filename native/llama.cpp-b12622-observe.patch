@@ -1,0 +1,147 @@
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -12,6 +12,7 @@
+ #include "server-schema.h"
+ #include "server-slot-sched.h"
+ #include "server-stream.h"
++#include "inkling-observer.h"
+ 
+ #include "build-info.h"
+ #include "common.h"
+@@ -265,6 +266,7 @@
+ };
+ 
+ struct server_slot {
++    std::shared_ptr<observed_inference> anpm;
+     int id;
+ 
+     llama_context * ctx_tgt = nullptr;
+@@ -439,6 +441,7 @@
+ 
+         spec_is_replay = false;
+ 
++        anpm.reset();
+         last_nl_pos    = 0;
+         generated      = {};
+         has_new_line   = false;
+@@ -1033,6 +1036,7 @@
+ //
+ 
+ struct server_context_impl {
++    inference_observer observer;
+     friend struct server_context;
+ 
+ public:
+@@ -2083,6 +2087,8 @@
+             send_partial_response(slot, {}, false, true);
+         }
+ 
++        slot.anpm = observer.take(slot.task->id);
++        if (slot.anpm) observer.begin(*slot.anpm);
+         // reset server kill-switch counter
+         n_empty_consecutive = 0;
+ 
+@@ -2095,6 +2101,16 @@
+         const std::string token_str = result.text_to_send;
+         slot.sampled = result.tok;
+ 
++        if (slot.anpm && observer.tracing()) {
++            auto & run = *slot.anpm;
++            const int index = static_cast<int>(slot.stats.n_gen) - 1;
++            json e = {{"kind","token"},{"index",index},{"token_id",result.tok},
++                {"position",slot.task->n_tokens()+index},{"from_id","n"+std::to_string(index)},
++                {"to_id","n"+std::to_string(index+1)}};
++            const std::string piece = common_token_to_piece(ctx_tgt, result.tok, true);
++            if (validate_utf8(piece) == piece.size()) e["piece"] = piece;
++            observer.event(run, std::move(e));
++        }
+         slot.generated.append(token_str, result.tok);
+         if (slot.task->params.return_tokens) {
+             slot.generated_tokens.push_back(result.tok);
+@@ -2357,6 +2373,11 @@
+     }
+ 
+     void send_final_response(server_slot & slot) {
++        if (slot.anpm) {
++            const char * reason = slot.stop == STOP_TYPE_EOS ? "eos" :
++                slot.stop == STOP_TYPE_WORD ? "word" : slot.stop == STOP_TYPE_LIMIT ? "limit" : "none";
++            observer.finish(*slot.anpm, reason);
++        }
+         auto res = std::make_unique<server_task_result_cmpl_final>();
+ 
+         res->id      = slot.task->id;
+@@ -3611,6 +3632,14 @@
+ #endif
+ 
+                 if (ok) {
++                    // Count actual successfully submitted neural rows before post_decode can release the slot.
++                    for (int row = off; row < off + n_tokens; ++row) {
++                        const auto & t = batch.tokens[row];
++                        if (auto & run = slots[t.id_slot].anpm) {
++                            if (t.is_prompt) ++run->prompt_rows;
++                            else ++run->decode_rows;
++                        }
++                    }
+                     // move the head of the batch forward with the number of tokens we just processed
+                     off_next = off + n_tokens;
+ 
+@@ -5294,8 +5323,22 @@
+     }
+ 
+     int32_t sse_ping_interval = params.sse_ping_interval;
++    std::shared_ptr<observed_inference> observed;
++    struct anpm_cleanup {
++        inference_observer & observer;
++        int task = -1;
++        ~anpm_cleanup() { if (task >= 0) observer.unbind(task); }
++    } binding{ctx_server.observer};
+ 
+     try {
++        json original;
++        if (!req.body.empty()) {
++            original = json::parse(req.body);
++            if (original.is_object() && original.contains("anpm_mode") && original.at("anpm_mode") != "control") {
++                res->error(format_error_response("This Inkling endpoint only supports ordinary inference.", ERROR_TYPE_INVALID_REQUEST));
++                return res;
++            }
++        }
+         std::vector<server_task> tasks;
+ 
+         const auto & prompt = data.at("prompt");
+@@ -5355,6 +5398,20 @@
+                 }
+             }
+ 
++            if (res_type == TASK_RESPONSE_TYPE_OAI_CHAT && original.is_object() && !task.params.stream &&
++                    inputs.size() == 1 && task.params.n_cmpl == 1 && !task.tokens.has_mtmd) {
++                observed = std::make_shared<observed_inference>();
++                auto & r = *observed;
++                r.id = original.value("anpm_request_id", completion_id);
++                r.name_space = original.value("anpm_namespace", std::string("default"));
++                if (r.id.size() > 128 || r.name_space.size() > 128) {
++                    res->error(format_error_response("Observation IDs must be at most 128 bytes.", ERROR_TYPE_INVALID_REQUEST));
++                    return res;
++                }
++                r.prompt = task.tokens.get_text_tokens();
++                binding.task = task.id;
++                ctx_server.observer.bind(task.id, observed);
++            }
+             tasks.push_back(std::move(task));
+         }
+ 
+@@ -5383,6 +5440,7 @@
+             GGML_ASSERT(!arr.empty() && "empty results");
+             if (arr.size() == 1) {
+                 // if single request, return single object instead of array
++                if (observed && !observed->result.is_null()) arr[0]["anpm"] = observed->result;
+                 res->ok(arr[0]);
+             } else if (res_type == TASK_RESPONSE_TYPE_OAI_CHAT || res_type == TASK_RESPONSE_TYPE_OAI_CMPL) {
+                 // if multiple results in OAI format, we need to re-format them
+@@ -5665,6 +5723,7 @@
+         { "bos_token",                   meta.bos_token_str },
+         { "eos_token",                   meta.eos_token_str },
+         { "build_info",                  meta.build_info },
++        { "anpm_runtime",                "inkling-observer-v1" },
+         { "is_sleeping",                 is_sleeping },
+         { "cors_proxy_enabled",          params.ui_mcp_proxy },
+     };

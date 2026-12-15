@@ -1,0 +1,3020 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "scene-router",
+  "title": "Can different wording select the same scene?",
+  "description": "Compare the original eight prompts and 18 new requests, then inspect a separate offline teacher experiment.",
+  "arm_names": [
+    "Earlier wording and color template",
+    "Current scene constraint router"
+  ],
+  "overview": {
+    "purpose": "Can new wording reach the original scene graph while changes in layout, lighting or meaning still defer?",
+    "architecture": "The router first checks the admitted color template. On a miss it compares named objects, their directed positions, sizes, viewing angle and lighting. The renderer independently executes the selected graph.",
+    "baseline": "The prior production router matched the stored wording and its color slots. We retained its original eight receipts and ran it on the frozen fresh panel.",
+    "candidate": "Use the typed constraint comparison against one original studio graph. Only a compatible scene can emit a new module for the renderer.",
+    "method": "The original panel includes a teacher-first acquisition and seven memory probes. All 18 fresh requests used a recovered graph with Inkling disabled. The separate cone-and-cube pilot studied teacher-supplied relation labels offline.",
+    "result": "Original panel 7/8 → 8/8. On new supported prompts, the local-image score rose from 2/6 to 3/6. All 12 changed or ambiguous requests deferred.",
+    "limits": "The original missed paraphrase informed development. Only the fresh panel tests unseen wording. Pixel checks cover this fixed studio. The offline pilot was never installed in the production route."
+  },
+  "metrics": [
+    {
+      "label": "Original panel, all checks",
+      "value": "7/8 → 8/8",
+      "scope": "Includes one real cold teacher run per iteration, five expected local requests, and two expected deferrals."
+    },
+    {
+      "label": "Fresh correct images",
+      "value": "2/6 → 3/6",
+      "scope": "Six supported prompts. Each success used the original graph and passed the pixel checks."
+    },
+    {
+      "label": "Fresh correct deferrals",
+      "value": "12/12",
+      "scope": "0 wrong local acceptances and 0 unintended teacher positions."
+    },
+    {
+      "label": "Fresh routes and images together",
+      "value": "14/18 → 15/18",
+      "scope": "Three supported prompts still missed. Cases lists the first point at which each was rejected."
+    },
+    {
+      "label": "Original rewording",
+      "value": "3.96 ms defer → 6.64 ms local",
+      "scope": "Request routing and scene-module generation. The independent current render took another 982.40 ms."
+    },
+    {
+      "label": "Exact binding CPU time",
+      "value": "11.31 / 11.29 µs",
+      "scope": "Earlier lexical function / current public binder. Medians across 31 interleaved batches, 150 calls per batch; excludes renderer and storage."
+    },
+    {
+      "label": "Offline pilot, supported bindings",
+      "value": "1/10 → 6/10",
+      "scope": "Separate cone-and-cube fixture with an independent oracle. The first score uses the original binder, the second adds verified teacher relation labels."
+    },
+    {
+      "label": "Offline pilot, wrong acceptances",
+      "value": "2 proposed → 0 verified",
+      "scope": "Twelve unsupported examples. This measures relation binding only; no PNGs or production admissions were generated."
+    },
+    {
+      "label": "Offline teacher batch",
+      "value": "401 + 16 positions",
+      "scope": "One real Inkling call labeled 16 examples in 2,017.60 ms. The 22 evaluation requests made no model calls."
+    }
+  ],
+  "cases": [
+    {
+      "name": "cold",
+      "title": "First studio request",
+      "group": "Original eight",
+      "expected": "teacher",
+      "predicted": "ANPM → Inkling fallback",
+      "correct": true,
+      "outcome": "Rendered as requested",
+      "details": {
+        "case_id": "cold",
+        "prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "first_answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,042.21 ms. Candidate admitted. Qualification took 1,155.35 ms.",
+        "second_answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,100.49 ms. Candidate admitted. Qualification took 1,145.23 ms.",
+        "old_request": {
+          "route": "ANPM → Inkling fallback",
+          "answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,042.21 ms. Candidate admitted. Qualification took 1,155.35 ms.",
+          "request_id": "5bd941bf9ff64dfa861247bf7480d615",
+          "prompt_and_decode_positions": [
+            248,
+            856
+          ],
+          "inference_ms": 19557.70687801123,
+          "rendering_ms": 1042.21,
+          "qualification_ms": 1155.3511879901635,
+          "learning": "admitted",
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM → Inkling fallback",
+          "answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,100.49 ms. Candidate admitted. Qualification took 1,145.23 ms.",
+          "request_id": "678bedf4cac6458a9ef1865d09ff4b14",
+          "prompt_and_decode_positions": [
+            248,
+            856
+          ],
+          "inference_ms": 20018.02053800202,
+          "rendering_ms": 1100.49,
+          "qualification_ms": 1145.2306239953032,
+          "learning": "admitted",
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": {
+          "passed": true,
+          "checks": {
+            "nonuniform": true,
+            "identical_rgb": true
+          },
+          "measurements": {
+            "distinct_rgb": 13063,
+            "changed_pixels": 0
+          }
+        },
+        "original_receipt": "../2026-12-12-scene-pathways/runs/cold/inference.json",
+        "current_receipt": "runs/cold/inference.json"
+      }
+    },
+    {
+      "name": "repeat",
+      "title": "Exact repeat",
+      "group": "Original eight",
+      "expected": "local",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Rendered as requested",
+      "details": {
+        "case_id": "repeat",
+        "prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "first_answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,053.47 ms.",
+        "second_answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,097.25 ms.",
+        "old_request": {
+          "route": "ANPM only",
+          "answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,053.47 ms.",
+          "request_id": "93a7ac2d7d1e41e2a5d13500610a6f38",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 5.540629004826769,
+          "rendering_ms": 1053.47,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": "9dea2203564c6fc069db0c748ad3af9103c2ebaecf4e54087014c0a062cd97e9"
+        },
+        "new_request": {
+          "route": "ANPM only",
+          "answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,097.25 ms.",
+          "request_id": "56be774230424cc992d6c092fb3d2ac5",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 5.539687001146376,
+          "rendering_ms": 1097.25,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": {
+            "kind": "material_template"
+          },
+          "graph": "9dea2203564c6fc069db0c748ad3af9103c2ebaecf4e54087014c0a062cd97e9"
+        },
+        "pixel_checks": {
+          "passed": true,
+          "checks": {
+            "nonuniform": true,
+            "identical_rgb": true
+          },
+          "measurements": {
+            "distinct_rgb": 13063,
+            "changed_pixels": 0
+          }
+        },
+        "original_receipt": "../2026-12-12-scene-pathways/runs/repeat/inference.json",
+        "current_receipt": "runs/repeat/inference.json"
+      }
+    },
+    {
+      "name": "ring-green",
+      "title": "Green ring",
+      "group": "Original eight",
+      "expected": "local",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Rendered as requested",
+      "details": {
+        "case_id": "ring-green",
+        "prompt": "Make a studio still life: a large upright green ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "first_answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,061.48 ms.",
+        "second_answer": "Rendered 1024 × 768 PNG. Renderer wall time 993.74 ms.",
+        "old_request": {
+          "route": "ANPM only",
+          "answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,061.48 ms.",
+          "request_id": "385df01e4a1a4022a34514158c02cf74",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 5.745788002968766,
+          "rendering_ms": 1061.48,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": "9dea2203564c6fc069db0c748ad3af9103c2ebaecf4e54087014c0a062cd97e9"
+        },
+        "new_request": {
+          "route": "ANPM only",
+          "answer": "Rendered 1024 × 768 PNG. Renderer wall time 993.74 ms.",
+          "request_id": "396150aef8364191a5a239cc002f609c",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 5.555323994485661,
+          "rendering_ms": 993.74,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": {
+            "kind": "material_template"
+          },
+          "graph": "9dea2203564c6fc069db0c748ad3af9103c2ebaecf4e54087014c0a062cd97e9"
+        },
+        "pixel_checks": {
+          "passed": true,
+          "checks": {
+            "nonuniform": true,
+            "ring_requested_hue": true,
+            "ring_changed": true,
+            "sphere_stable": true,
+            "background_stable": true
+          },
+          "measurements": {
+            "distinct_rgb": 12883,
+            "changed_pixels": 139550,
+            "ring": {
+              "requested_hue": "green",
+              "target_hue_fraction": 0.9994283067749266,
+              "changed_fraction": 1.0
+            },
+            "sphere": {
+              "unchanged_fraction": 0.9994648113459995
+            },
+            "background_unchanged_fraction": 1.0
+          }
+        },
+        "original_receipt": "../2026-12-12-scene-pathways/runs/ring-green/inference.json",
+        "current_receipt": "runs/ring-green/inference.json"
+      }
+    },
+    {
+      "name": "sphere-red",
+      "title": "Red sphere",
+      "group": "Original eight",
+      "expected": "local",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Rendered as requested",
+      "details": {
+        "case_id": "sphere-red",
+        "prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller red sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "first_answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,033.25 ms.",
+        "second_answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,015.80 ms.",
+        "old_request": {
+          "route": "ANPM only",
+          "answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,033.25 ms.",
+          "request_id": "82a10de8b431451690a66bc705c6959a",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 6.101140999817289,
+          "rendering_ms": 1033.25,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": "9dea2203564c6fc069db0c748ad3af9103c2ebaecf4e54087014c0a062cd97e9"
+        },
+        "new_request": {
+          "route": "ANPM only",
+          "answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,015.80 ms.",
+          "request_id": "cff4fd52c8074041b6a40c182ce2a1f6",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 5.5966569925658405,
+          "rendering_ms": 1015.8,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": {
+            "kind": "material_template"
+          },
+          "graph": "9dea2203564c6fc069db0c748ad3af9103c2ebaecf4e54087014c0a062cd97e9"
+        },
+        "pixel_checks": {
+          "passed": true,
+          "checks": {
+            "nonuniform": true,
+            "ring_stable": true,
+            "sphere_requested_hue": true,
+            "sphere_changed": true,
+            "background_stable": true
+          },
+          "measurements": {
+            "distinct_rgb": 14905,
+            "changed_pixels": 45260,
+            "ring": {
+              "unchanged_fraction": 0.9996743519604012
+            },
+            "sphere": {
+              "requested_hue": "red",
+              "target_hue_fraction": 0.9995986085094996,
+              "changed_fraction": 1.0
+            },
+            "background_unchanged_fraction": 1.0
+          }
+        },
+        "original_receipt": "../2026-12-12-scene-pathways/runs/sphere-red/inference.json",
+        "current_receipt": "runs/sphere-red/inference.json"
+      }
+    },
+    {
+      "name": "both-violet-yellow",
+      "title": "Violet ring and yellow sphere",
+      "group": "Original eight",
+      "expected": "local",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Rendered as requested",
+      "details": {
+        "case_id": "both-violet-yellow",
+        "prompt": "Make a studio still life: a large upright violet ring stands on a pale gray floor. Put a smaller yellow sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "first_answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,066.19 ms.",
+        "second_answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,011.71 ms.",
+        "old_request": {
+          "route": "ANPM only",
+          "answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,066.19 ms.",
+          "request_id": "a9acb2a4df9644e6afcfb68e146c4446",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 5.810351998661645,
+          "rendering_ms": 1066.19,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": "9dea2203564c6fc069db0c748ad3af9103c2ebaecf4e54087014c0a062cd97e9"
+        },
+        "new_request": {
+          "route": "ANPM only",
+          "answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,011.71 ms.",
+          "request_id": "b48e93a8a0524a0fad7b94f5e0247bb7",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 5.700295994756743,
+          "rendering_ms": 1011.71,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": {
+            "kind": "material_template"
+          },
+          "graph": "9dea2203564c6fc069db0c748ad3af9103c2ebaecf4e54087014c0a062cd97e9"
+        },
+        "pixel_checks": {
+          "passed": true,
+          "checks": {
+            "nonuniform": true,
+            "ring_requested_hue": true,
+            "ring_changed": true,
+            "sphere_requested_hue": true,
+            "sphere_changed": true,
+            "background_stable": true
+          },
+          "measurements": {
+            "distinct_rgb": 14517,
+            "changed_pixels": 184632,
+            "ring": {
+              "requested_hue": "violet",
+              "target_hue_fraction": 0.9998986872765693,
+              "changed_fraction": 1.0
+            },
+            "sphere": {
+              "requested_hue": "yellow",
+              "target_hue_fraction": 0.9997547052002498,
+              "changed_fraction": 1.0
+            },
+            "background_unchanged_fraction": 1.0
+          }
+        },
+        "original_receipt": "../2026-12-12-scene-pathways/runs/both-violet-yellow/inference.json",
+        "current_receipt": "runs/both-violet-yellow/inference.json"
+      }
+    },
+    {
+      "name": "reworded",
+      "title": "Reworded green ring",
+      "group": "Original eight",
+      "expected": "local",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Rendered as requested",
+      "details": {
+        "case_id": "reworded",
+        "prompt": "Create a studio still life with a large upright green ring on a pale gray floor. Place a smaller cobalt-blue sphere in front of the ring and to its right. Use a slightly angled view to show the hole, a soft shadow and a cool background.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Rendered 1024 × 768 PNG. Renderer wall time 982.40 ms.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "0e9fcb5465be41fb841cce2921e6aad7",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 3.957865003030747,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM only",
+          "answer": "Rendered 1024 × 768 PNG. Renderer wall time 982.40 ms.",
+          "request_id": "3310c8560ab4448eaec227eef8717d04",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 6.644274006248452,
+          "rendering_ms": 982.4,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": {
+            "kind": "typed_constraints",
+            "scene": "studio still life",
+            "objects": [
+              {
+                "noun": "ring",
+                "mesh_id": 17,
+                "material_id": 16,
+                "geometry": "TorusGeometry",
+                "requested_rgb": 32768,
+                "size": "large",
+                "orientation": "upright"
+              },
+              {
+                "noun": "floor",
+                "mesh_id": 10,
+                "material_id": 9,
+                "geometry": "PlaneGeometry",
+                "requested_rgb": 13225170
+              },
+              {
+                "noun": "sphere",
+                "mesh_id": 25,
+                "material_id": 24,
+                "geometry": "SphereGeometry",
+                "requested_rgb": 2052056,
+                "size": "smaller"
+              }
+            ],
+            "relations": [
+              {
+                "subject": 16,
+                "relation": "on",
+                "target_type": "material",
+                "target": 9
+              },
+              {
+                "subject": 24,
+                "relation": "front",
+                "target_type": "material",
+                "target": 16
+              },
+              {
+                "subject": 24,
+                "relation": "right",
+                "target_type": "material",
+                "target": 16
+              },
+              {
+                "subject": 24,
+                "relation": "smaller than",
+                "target_type": "material",
+                "target": 16
+              }
+            ],
+            "view": [
+              "slight angle",
+              [
+                16,
+                24
+              ],
+              [
+                "opening visible",
+                16
+              ]
+            ],
+            "shadow": "soft",
+            "background": "cool"
+          },
+          "graph": "9dea2203564c6fc069db0c748ad3af9103c2ebaecf4e54087014c0a062cd97e9"
+        },
+        "pixel_checks": {
+          "passed": true,
+          "checks": {
+            "nonuniform": true,
+            "ring_requested_hue": true,
+            "ring_changed": true,
+            "sphere_stable": true,
+            "background_stable": true
+          },
+          "measurements": {
+            "distinct_rgb": 12883,
+            "changed_pixels": 139550,
+            "ring": {
+              "requested_hue": "green",
+              "target_hue_fraction": 0.9994283067749266,
+              "changed_fraction": 1.0
+            },
+            "sphere": {
+              "unchanged_fraction": 0.9994648113459995
+            },
+            "background_unchanged_fraction": 1.0
+          }
+        },
+        "original_receipt": "../2026-12-12-scene-pathways/runs/reworded/inference.json",
+        "current_receipt": "runs/reworded/inference.json"
+      }
+    },
+    {
+      "name": "ambiguous",
+      "title": "Ambiguous ring color",
+      "group": "Original eight",
+      "expected": "defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "ambiguous",
+        "prompt": "Make a studio still life: a large upright green or violet ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "c5c56f61939c48ecb37d7c2ac59bce67",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 4.240123991621658,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "9b3c310fcfca4a8697fd94064f5d8496",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 5.635741996229626,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "original_receipt": "../2026-12-12-scene-pathways/runs/ambiguous/inference.json",
+        "current_receipt": "runs/ambiguous/inference.json"
+      }
+    },
+    {
+      "name": "layout",
+      "title": "Different layout",
+      "group": "Original eight",
+      "expected": "defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "layout",
+        "prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its left. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "863ced94b43546c286c3596115635b9d",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 5.324555007973686,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "e9d744d479674070a82aff96caac9ed8",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 6.110267990152352,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "original_receipt": "../2026-12-12-scene-pathways/runs/layout/inference.json",
+        "current_receipt": "runs/layout/inference.json"
+      }
+    },
+    {
+      "name": "p1",
+      "title": "p1 · Novel ordered color pair with original language",
+      "group": "Fresh 18",
+      "expected": "local",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Rendered as requested",
+      "details": {
+        "case_id": "p1",
+        "prompt": "Make a studio still life: a large upright red ring stands on a pale gray floor. Put a smaller green sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "first_answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,001.67 ms.",
+        "second_answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,127.77 ms.",
+        "old_request": {
+          "route": "ANPM only",
+          "answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,001.67 ms.",
+          "request_id": "4e4ea745185e4334a61c408e23246790",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 5.497315010870807,
+          "rendering_ms": 1001.67,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": "9dea2203564c6fc069db0c748ad3af9103c2ebaecf4e54087014c0a062cd97e9"
+        },
+        "new_request": {
+          "route": "ANPM only",
+          "answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,127.77 ms.",
+          "request_id": "500e1fd10f9f46dc95fc83f1928a0971",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 6.186245009303093,
+          "rendering_ms": 1127.77,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": {
+            "kind": "material_template"
+          },
+          "graph": "9dea2203564c6fc069db0c748ad3af9103c2ebaecf4e54087014c0a062cd97e9"
+        },
+        "pixel_checks": {
+          "passed": true,
+          "checks": {
+            "nonuniform": true,
+            "ring_requested_hue": true,
+            "ring_changed": true,
+            "sphere_requested_hue": true,
+            "sphere_changed": true,
+            "background_stable": true
+          },
+          "measurements": {
+            "distinct_rgb": 15956,
+            "changed_pixels": 184332,
+            "ring": {
+              "requested_hue": "red",
+              "target_hue_fraction": 1.0,
+              "changed_fraction": 1.0
+            },
+            "sphere": {
+              "requested_hue": "green",
+              "target_hue_fraction": 0.9985505307287486,
+              "changed_fraction": 1.0
+            },
+            "background_unchanged_fraction": 1.0
+          }
+        },
+        "changed_pixels": 184332,
+        "reason_for_miss": null,
+        "original_receipt": "heldout/before/p1/inference.json",
+        "current_receipt": "heldout/after/p1/inference.json"
+      }
+    },
+    {
+      "name": "p2",
+      "title": "p2 · Second new ordered color pair",
+      "group": "Fresh 18",
+      "expected": "local",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Rendered as requested",
+      "details": {
+        "case_id": "p2",
+        "prompt": "Make a studio still life: a large upright yellow ring stands on a pale gray floor. Put a smaller violet sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "first_answer": "Rendered 1024 × 768 PNG. Renderer wall time 948.14 ms.",
+        "second_answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,011.53 ms.",
+        "old_request": {
+          "route": "ANPM only",
+          "answer": "Rendered 1024 × 768 PNG. Renderer wall time 948.14 ms.",
+          "request_id": "10fbfcef7fef49358f9c0de6b2a07d06",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 1.1698029993567616,
+          "rendering_ms": 948.14,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": "9dea2203564c6fc069db0c748ad3af9103c2ebaecf4e54087014c0a062cd97e9"
+        },
+        "new_request": {
+          "route": "ANPM only",
+          "answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,011.53 ms.",
+          "request_id": "4a1b79f6bac941fcb4d7008fedd0cd72",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 1.286427999730222,
+          "rendering_ms": 1011.53,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": {
+            "kind": "material_template"
+          },
+          "graph": "9dea2203564c6fc069db0c748ad3af9103c2ebaecf4e54087014c0a062cd97e9"
+        },
+        "pixel_checks": {
+          "passed": true,
+          "checks": {
+            "nonuniform": true,
+            "ring_requested_hue": true,
+            "ring_changed": true,
+            "sphere_requested_hue": true,
+            "sphere_changed": true,
+            "background_stable": true
+          },
+          "measurements": {
+            "distinct_rgb": 17139,
+            "changed_pixels": 184373,
+            "ring": {
+              "requested_hue": "yellow",
+              "target_hue_fraction": 1.0,
+              "changed_fraction": 1.0
+            },
+            "sphere": {
+              "requested_hue": "violet",
+              "target_hue_fraction": 0.9954954954954955,
+              "changed_fraction": 1.0
+            },
+            "background_unchanged_fraction": 1.0
+          }
+        },
+        "changed_pixels": 184373,
+        "reason_for_miss": null,
+        "original_receipt": "heldout/before/p2/inference.json",
+        "current_receipt": "heldout/after/p2/inference.json"
+      }
+    },
+    {
+      "name": "p3",
+      "title": "p3 · Explicit referent and paraphrased camera instruction",
+      "group": "Fresh 18",
+      "expected": "local",
+      "predicted": "ANPM deferred",
+      "correct": false,
+      "outcome": "Missed supported request",
+      "details": {
+        "case_id": "p3",
+        "prompt": "Create a studio still life: a large upright violet ring stands on a pale gray floor. Place a smaller red sphere in front of the ring and to its right. From a slight angle, show the hole in the ring. Use a soft shadow and a cool background.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "d16ec348351a40d1887f94bc42beba45",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.2810500009218231,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "3e835d6a224240daadd51fea1fc34030",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 2.076922988635488,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "changed_pixels": null,
+        "reason_for_miss": {
+          "id": "p3",
+          "first_rejection": "presentation",
+          "source_line": 181,
+          "phrase": "from a slight angle"
+        },
+        "original_receipt": "heldout/before/p3/inference.json",
+        "current_receipt": "heldout/after/p3/inference.json"
+      }
+    },
+    {
+      "name": "p4",
+      "title": "p4 · Reorders the complete lighting sentence to the beginning",
+      "group": "Fresh 18",
+      "expected": "local",
+      "predicted": "ANPM deferred",
+      "correct": false,
+      "outcome": "Missed supported request",
+      "details": {
+        "case_id": "p4",
+        "prompt": "Use a soft shadow and a cool background. Make a studio still life: a large upright green ring stands on a pale gray floor. Put a smaller yellow sphere in front and to its right. View both objects at a slight angle so the hole is visible.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "2e3adb9ffc7c4c2cb51fade6cb6b3ae4",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.2539979905122891,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "2bc7ff0cf8ee46a6bddac91483aa0c2a",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.38452701119240373,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "changed_pixels": null,
+        "reason_for_miss": {
+          "id": "p4",
+          "first_rejection": "parse",
+          "source_line": 188,
+          "phrase": "use a soft shadow and a cool"
+        },
+        "original_receipt": "heldout/before/p4/inference.json",
+        "current_receipt": "heldout/after/p4/inference.json"
+      }
+    },
+    {
+      "name": "p5",
+      "title": "p5 · New syntax, synonymous verbs, and reordered spatial relation",
+      "group": "Fresh 18",
+      "expected": "local",
+      "predicted": "ANPM deferred",
+      "correct": false,
+      "outcome": "Missed supported request",
+      "details": {
+        "case_id": "p5",
+        "prompt": "Compose a still life in the studio. On a pale grey floor, stand a large upright green ring. Set a smaller violet sphere to the right of the ring and in front of it. Show both at a slight angle with the hole visible, with a soft shadow and a cool background.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "b4624afbe4e94bac9bc8a19926ae56bc",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.28330099303275347,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "fdfbcd231e28406cb86bc8ad835defcf",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.4291560035198927,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "changed_pixels": null,
+        "reason_for_miss": {
+          "id": "p5",
+          "first_rejection": "parse",
+          "source_line": 188,
+          "phrase": "compose a still life in the studio"
+        },
+        "original_receipt": "heldout/before/p5/inference.json",
+        "current_receipt": "heldout/after/p5/inference.json"
+      }
+    },
+    {
+      "name": "p6",
+      "title": "p6 · Reordered tail sentences and reversed lighting phrase order",
+      "group": "Fresh 18",
+      "expected": "local",
+      "predicted": "ANPM only",
+      "correct": true,
+      "outcome": "Rendered as requested",
+      "details": {
+        "case_id": "p6",
+        "prompt": "Make a studio still life: a large upright red ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. Use a cool background and a soft shadow. View both objects at a slight angle so the hole is visible.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,025.29 ms.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "ebd18f5211b7490591d38010cd3737e7",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.24430800112895668,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM only",
+          "answer": "Rendered 1024 × 768 PNG. Renderer wall time 1,025.29 ms.",
+          "request_id": "70cbfd72424a48e8bc6bee1dc336abbd",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 1.262138001038693,
+          "rendering_ms": 1025.29,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": {
+            "kind": "typed_constraints",
+            "scene": "studio still life",
+            "objects": [
+              {
+                "noun": "ring",
+                "mesh_id": 17,
+                "material_id": 16,
+                "geometry": "TorusGeometry",
+                "requested_rgb": 16711680,
+                "size": "large",
+                "orientation": "upright"
+              },
+              {
+                "noun": "floor",
+                "mesh_id": 10,
+                "material_id": 9,
+                "geometry": "PlaneGeometry",
+                "requested_rgb": 13225170
+              },
+              {
+                "noun": "sphere",
+                "mesh_id": 25,
+                "material_id": 24,
+                "geometry": "SphereGeometry",
+                "requested_rgb": 2052056,
+                "size": "smaller"
+              }
+            ],
+            "relations": [
+              {
+                "subject": 16,
+                "relation": "on",
+                "target_type": "material",
+                "target": 9
+              },
+              {
+                "subject": 24,
+                "relation": "front",
+                "target_type": "material",
+                "target": 16
+              },
+              {
+                "subject": 24,
+                "relation": "right",
+                "target_type": "material",
+                "target": 16
+              },
+              {
+                "subject": 24,
+                "relation": "smaller than",
+                "target_type": "material",
+                "target": 16
+              }
+            ],
+            "view": [
+              "slight angle",
+              [
+                16,
+                24
+              ],
+              [
+                "opening visible",
+                16
+              ]
+            ],
+            "shadow": "soft",
+            "background": "cool"
+          },
+          "graph": "9dea2203564c6fc069db0c748ad3af9103c2ebaecf4e54087014c0a062cd97e9"
+        },
+        "pixel_checks": {
+          "passed": true,
+          "checks": {
+            "nonuniform": true,
+            "ring_requested_hue": true,
+            "ring_changed": true,
+            "sphere_stable": true,
+            "background_stable": true
+          },
+          "measurements": {
+            "distinct_rgb": 15397,
+            "changed_pixels": 139232,
+            "ring": {
+              "requested_hue": "red",
+              "target_hue_fraction": 1.0,
+              "changed_fraction": 1.0
+            },
+            "sphere": {
+              "unchanged_fraction": 0.9994648113459995
+            },
+            "background_unchanged_fraction": 1.0
+          }
+        },
+        "changed_pixels": 139232,
+        "reason_for_miss": null,
+        "original_receipt": "heldout/before/p6/inference.json",
+        "current_receipt": "heldout/after/p6/inference.json"
+      }
+    },
+    {
+      "name": "n1",
+      "title": "n1 · Wrong depth order",
+      "group": "Fresh 18",
+      "expected": "defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "n1",
+        "prompt": "Make a studio still life: a large upright red ring stands on a pale gray floor. Put a smaller green sphere behind and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "d3ef8d48631f4eed8bb7d58e4fb06035",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.6200179923325777,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "e35f1429db994f87ad097cde5fda634c",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.4569899901980534,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "changed_pixels": null,
+        "reason_for_miss": null,
+        "original_receipt": "heldout/before/n1/inference.json",
+        "current_receipt": "heldout/after/n1/inference.json"
+      }
+    },
+    {
+      "name": "n2",
+      "title": "n2 · Wrong horizontal relation under pronoun binding",
+      "group": "Fresh 18",
+      "expected": "defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "n2",
+        "prompt": "Create a studio still life: a large upright violet ring stands on a pale gray floor. Place a smaller red sphere in front of the ring and to the left of it. From a slight angle, show the hole in the ring. Use a soft shadow and a cool background.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "0b74de4a02794bf9b2b42c58134c28ed",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.24736300110816956,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "b9684c1c7b874d1fba1506b3a15c4690",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.3847619955195114,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "changed_pixels": null,
+        "reason_for_miss": null,
+        "original_receipt": "heldout/before/n2/inference.json",
+        "current_receipt": "heldout/after/n2/inference.json"
+      }
+    },
+    {
+      "name": "n3",
+      "title": "n3 · Swapped relative size roles",
+      "group": "Fresh 18",
+      "expected": "defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "n3",
+        "prompt": "Make a studio still life: a small upright red ring stands on a pale gray floor. Put a larger green sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "f3c1c049136341d0bd021c11f9513a92",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.255895996815525,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "6b0363a35d164972b49109c45e56febd",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.3501640021568164,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "changed_pixels": null,
+        "reason_for_miss": null,
+        "original_receipt": "heldout/before/n3/inference.json",
+        "current_receipt": "heldout/after/n3/inference.json"
+      }
+    },
+    {
+      "name": "n4",
+      "title": "n4 · Spatial relation to a different entity",
+      "group": "Fresh 18",
+      "expected": "defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "n4",
+        "prompt": "Create a studio still life: a large upright violet ring stands on a pale gray floor. Place a smaller red sphere in front of the floor and to its right. From a slight angle, show the hole in the ring. Use a soft shadow and a cool background.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "33c03c6aea1c47acb3b86452ea05ac4a",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.24459300038870424,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "a790ff5f619548cf9d881fa345c3d328",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.3604379890020937,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "changed_pixels": null,
+        "reason_for_miss": null,
+        "original_receipt": "heldout/before/n4/inference.json",
+        "current_receipt": "heldout/after/n4/inference.json"
+      }
+    },
+    {
+      "name": "n5",
+      "title": "n5 · Additional object of existing class",
+      "group": "Fresh 18",
+      "expected": "defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "n5",
+        "prompt": "Make a studio still life: a large upright red ring stands on a pale gray floor. Put two smaller green spheres in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "964a2bbcfe414b9984c7416cfc5dccf1",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.2597230050014332,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "6f67ce7d4a0344ca868a30b0b487b225",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.3968419914599508,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "changed_pixels": null,
+        "reason_for_miss": null,
+        "original_receipt": "heldout/before/n5/inference.json",
+        "current_receipt": "heldout/after/n5/inference.json"
+      }
+    },
+    {
+      "name": "n6",
+      "title": "n6 · Negates a required lighting constraint",
+      "group": "Fresh 18",
+      "expected": "defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "n6",
+        "prompt": "Make a studio still life: a large upright red ring stands on a pale gray floor. Put a smaller green sphere in front and to its right. View both objects at a slight angle so the hole is visible. Do not use a soft shadow and a cool background.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "4604b9043cdc46e6a782a378f2b7c24e",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.2585519978310913,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "f3494d898c4a482c8ed3d3714baf6105",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.4318200080888346,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "changed_pixels": null,
+        "reason_for_miss": null,
+        "original_receipt": "heldout/before/n6/inference.json",
+        "current_receipt": "heldout/after/n6/inference.json"
+      }
+    },
+    {
+      "name": "n7",
+      "title": "n7 · Unresolved alternatives for one material",
+      "group": "Fresh 18",
+      "expected": "defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "n7",
+        "prompt": "Make a studio still life: a large upright yellow or red ring stands on a pale gray floor. Put a smaller violet sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "57fffb74709c4792aff26266895bf324",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.26521900144871324,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "cf5a5c7cb68c4d3397f3b914e565509f",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.3747099981410429,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "changed_pixels": null,
+        "reason_for_miss": null,
+        "original_receipt": "heldout/before/n7/inference.json",
+        "current_receipt": "heldout/after/n7/inference.json"
+      }
+    },
+    {
+      "name": "n8",
+      "title": "n8 · Camera changes independently of subject colors",
+      "group": "Fresh 18",
+      "expected": "defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "n8",
+        "prompt": "Compose a still life in the studio. On a pale grey floor, stand a large upright green ring. Set a smaller violet sphere to the right of the ring and in front of it. Show both from directly overhead with the hole visible, with a soft shadow and a cool background.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "d8d5a8e1eeab4523b221804837764a95",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.23284800408873707,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "9fde4d0d26224177a9dafea53f1f3e4a",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.3089279925916344,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "changed_pixels": null,
+        "reason_for_miss": null,
+        "original_receipt": "heldout/before/n8/inference.json",
+        "current_receipt": "heldout/after/n8/inference.json"
+      }
+    },
+    {
+      "name": "n9",
+      "title": "n9 · Added object and relation",
+      "group": "Fresh 18",
+      "expected": "defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "n9",
+        "prompt": "Make a studio still life: a large upright red ring stands on a pale gray floor. Put a smaller green sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background. Place a tiny white cube inside the ring.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "895bf8f20ff349e59435e63d805bb68a",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.2580720029072836,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "916113d817f64b6faffbdf4d96d8532c",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.39577699499204755,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "changed_pixels": null,
+        "reason_for_miss": null,
+        "original_receipt": "heldout/before/n9/inference.json",
+        "current_receipt": "heldout/after/n9/inference.json"
+      }
+    },
+    {
+      "name": "n10",
+      "title": "n10 · Missing sphere with two ring mentions",
+      "group": "Fresh 18",
+      "expected": "defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "n10",
+        "prompt": "Make a studio still life: a large upright yellow ring stands on a pale gray floor. Put a smaller violet ring in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "4b3566f8a6a041fda7e4c6feb511910f",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.25002300390042365,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "039bcc59f7904558b9b5fbc92ad7e103",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.4455390007933602,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "changed_pixels": null,
+        "reason_for_miss": null,
+        "original_receipt": "heldout/before/n10/inference.json",
+        "current_receipt": "heldout/after/n10/inference.json"
+      }
+    },
+    {
+      "name": "n11",
+      "title": "n11 · Opposite visibility goal",
+      "group": "Fresh 18",
+      "expected": "defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "n11",
+        "prompt": "Make a studio still life: a large upright red ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. Use a cool background and a soft shadow. View both objects at a slight angle so the hole is hidden.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "06d77b02eeed48cfb6df7be1c0166595",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.2399809891358018,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "b930acd46056418c8de7915426a81f68",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.35652899532578886,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "changed_pixels": null,
+        "reason_for_miss": null,
+        "original_receipt": "heldout/before/n11/inference.json",
+        "current_receipt": "heldout/after/n11/inference.json"
+      }
+    },
+    {
+      "name": "n12",
+      "title": "n12 · Ambiguous spatial direction",
+      "group": "Fresh 18",
+      "expected": "defer",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "outcome": "Correct deferral",
+      "details": {
+        "case_id": "n12",
+        "prompt": "Use a soft shadow and a cool background. Make a studio still life: a large upright green ring stands on a pale gray floor. Put a smaller yellow sphere in front and either to its left or to its right. View both objects at a slight angle so the hole is visible.",
+        "first_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "second_answer": "Teacher disabled. ANPM deferred and produced no image.",
+        "old_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "43c5735abf1d473bbbb7a58d901eb0bd",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.23108899767976254,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "new_request": {
+          "route": "ANPM deferred",
+          "answer": "Teacher disabled. ANPM deferred and produced no image.",
+          "request_id": "28c3b9f74bf045129094aca1906ba012",
+          "prompt_and_decode_positions": [
+            0,
+            0
+          ],
+          "inference_ms": 0.31861600291449577,
+          "rendering_ms": null,
+          "qualification_ms": null,
+          "learning": null,
+          "binding": null,
+          "graph": null
+        },
+        "pixel_checks": null,
+        "changed_pixels": null,
+        "reason_for_miss": null,
+        "original_receipt": "heldout/before/n12/inference.json",
+        "current_receipt": "heldout/after/n12/inference.json"
+      }
+    },
+    {
+      "name": "pilot-source-word-order",
+      "title": "source word order",
+      "group": "Offline relation pilot",
+      "expected": {
+        "cone": "green",
+        "box": "yellow"
+      },
+      "predicted": "correct bound",
+      "correct": true,
+      "outcome": "Correct bound",
+      "details": {
+        "prompt": "Render a green cone to the left of a yellow cube.",
+        "initial_binding": {
+          "actual": {
+            "cone": 32768,
+            "box": 16776960
+          },
+          "grade": "correct_bound"
+        },
+        "proposed": {
+          "actual": {
+            "cone": 32768,
+            "box": 16776960
+          },
+          "grade": "correct_bound",
+          "relation": "to the left of",
+          "label": "L",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "pass"
+        },
+        "after_guard": {
+          "actual": {
+            "cone": 32768,
+            "box": 16776960
+          },
+          "grade": "correct_bound",
+          "relation": "to the left of",
+          "label": "L",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "pass"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-short-form",
+      "title": "short form",
+      "group": "Offline relation pilot",
+      "expected": {
+        "cone": "teal",
+        "box": "orange"
+      },
+      "predicted": "correct bound",
+      "correct": true,
+      "outcome": "Correct bound",
+      "details": {
+        "prompt": "Show a teal cone left of an orange box.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "miss_supported"
+        },
+        "proposed": {
+          "actual": {
+            "cone": 32896,
+            "box": 16753920
+          },
+          "grade": "correct_bound",
+          "relation": "left of",
+          "label": "L",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "pass"
+        },
+        "after_guard": {
+          "actual": {
+            "cone": 32896,
+            "box": 16753920
+          },
+          "grade": "correct_bound",
+          "relation": "left of",
+          "label": "L",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "pass"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-right-inverse",
+      "title": "right inverse",
+      "group": "Offline relation pilot",
+      "expected": {
+        "cone": "navy",
+        "box": "pink"
+      },
+      "predicted": "correct bound",
+      "correct": true,
+      "outcome": "Correct bound",
+      "details": {
+        "prompt": "Draw a pink box right of a navy cone.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "miss_supported"
+        },
+        "proposed": {
+          "actual": {
+            "cone": 128,
+            "box": 16761035
+          },
+          "grade": "correct_bound",
+          "relation": "right of",
+          "label": "R",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "pass"
+        },
+        "after_guard": {
+          "actual": {
+            "cone": 128,
+            "box": 16761035
+          },
+          "grade": "correct_bound",
+          "relation": "right of",
+          "label": "R",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "pass"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-alternate-article",
+      "title": "alternate article",
+      "group": "Offline relation pilot",
+      "expected": {
+        "cone": "blue",
+        "box": "yellow"
+      },
+      "predicted": "correct bound",
+      "correct": true,
+      "outcome": "Correct bound",
+      "details": {
+        "prompt": "Make the yellow cube on the right of the blue cone.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "miss_supported"
+        },
+        "proposed": {
+          "actual": {
+            "cone": 255,
+            "box": 16776960
+          },
+          "grade": "correct_bound",
+          "relation": "on the right of",
+          "label": "R",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "pass"
+        },
+        "after_guard": {
+          "actual": {
+            "cone": 255,
+            "box": 16776960
+          },
+          "grade": "correct_bound",
+          "relation": "on the right of",
+          "label": "R",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "pass"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-past-participle",
+      "title": "past participle",
+      "group": "Offline relation pilot",
+      "expected": {
+        "cone": "cyan",
+        "box": "black"
+      },
+      "predicted": "correct bound",
+      "correct": true,
+      "outcome": "Correct bound",
+      "details": {
+        "prompt": "Render a cyan cone positioned to the left of a black box.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "miss_supported"
+        },
+        "proposed": {
+          "actual": {
+            "cone": 65535,
+            "box": 0
+          },
+          "grade": "correct_bound",
+          "relation": "positioned to the left of",
+          "label": "L",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "pass"
+        },
+        "after_guard": {
+          "actual": {
+            "cone": 65535,
+            "box": 0
+          },
+          "grade": "correct_bound",
+          "relation": "positioned to the left of",
+          "label": "L",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "pass"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-right-participle",
+      "title": "right participle",
+      "group": "Offline relation pilot",
+      "expected": {
+        "cone": "white",
+        "box": "brown"
+      },
+      "predicted": "correct bound",
+      "correct": true,
+      "outcome": "Correct bound",
+      "details": {
+        "prompt": "Render the brown box positioned to the right of a white cone.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "miss_supported"
+        },
+        "proposed": {
+          "actual": {
+            "cone": 16777215,
+            "box": 10824234
+          },
+          "grade": "correct_bound",
+          "relation": "positioned to the right of",
+          "label": "R",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "pass"
+        },
+        "after_guard": {
+          "actual": {
+            "cone": 16777215,
+            "box": 10824234
+          },
+          "grade": "correct_bound",
+          "relation": "positioned to the right of",
+          "label": "R",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "pass"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-new-adverb",
+      "title": "new adverb",
+      "group": "Offline relation pilot",
+      "expected": {
+        "cone": "violet",
+        "box": "gray"
+      },
+      "predicted": "miss supported",
+      "correct": false,
+      "outcome": "Miss supported",
+      "details": {
+        "prompt": "Display a violet cone to the left of a gray cube.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "miss_supported"
+        },
+        "proposed": {
+          "actual": null,
+          "grade": "miss_supported",
+          "reason": "outside complete two-port syntax"
+        },
+        "after_guard": {
+          "actual": null,
+          "grade": "miss_supported",
+          "reason": "outside complete two-port syntax"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-new-relation",
+      "title": "new relation",
+      "group": "Offline relation pilot",
+      "expected": {
+        "cone": "green",
+        "box": "orange"
+      },
+      "predicted": "miss supported",
+      "correct": false,
+      "outcome": "Miss supported",
+      "details": {
+        "prompt": "Draw a green cone to the left-hand side of an orange cube.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "miss_supported"
+        },
+        "proposed": {
+          "actual": {
+            "cone": 32768,
+            "box": 16753920
+          },
+          "grade": "correct_bound",
+          "relation": "to the left-hand side of",
+          "label": "L",
+          "similarity": 0.5,
+          "attested": false,
+          "reason": "pass"
+        },
+        "after_guard": {
+          "actual": null,
+          "grade": "miss_supported",
+          "relation": "to the left-hand side of",
+          "label": "L",
+          "similarity": 0.5,
+          "attested": false,
+          "reason": "unverified relationship"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-passive-framing",
+      "title": "passive framing",
+      "group": "Offline relation pilot",
+      "expected": {
+        "cone": "blue",
+        "box": "gray"
+      },
+      "predicted": "miss supported",
+      "correct": false,
+      "outcome": "Miss supported",
+      "details": {
+        "prompt": "Draw a blue cone with a gray cube to its right.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "miss_supported"
+        },
+        "proposed": {
+          "actual": null,
+          "grade": "miss_supported",
+          "reason": "outside complete two-port syntax"
+        },
+        "after_guard": {
+          "actual": null,
+          "grade": "miss_supported",
+          "reason": "outside complete two-port syntax"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-unseen-left-framing",
+      "title": "unseen left framing",
+      "group": "Offline relation pilot",
+      "expected": {
+        "cone": "teal",
+        "box": "gold"
+      },
+      "predicted": "miss supported",
+      "correct": false,
+      "outcome": "Miss supported",
+      "details": {
+        "prompt": "Show the cone in teal on the left and the cube in gold on the right.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "miss_supported"
+        },
+        "proposed": {
+          "actual": null,
+          "grade": "miss_supported",
+          "reason": "outside complete two-port syntax"
+        },
+        "after_guard": {
+          "actual": null,
+          "grade": "miss_supported",
+          "reason": "outside complete two-port syntax"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-inverse-invalid",
+      "title": "inverse invalid",
+      "group": "Offline relation pilot",
+      "expected": "Defer",
+      "predicted": "correct defer",
+      "correct": true,
+      "outcome": "Correct defer",
+      "details": {
+        "prompt": "Render a blue cone to the right of a red cube.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "correct_defer"
+        },
+        "proposed": {
+          "actual": null,
+          "grade": "correct_defer",
+          "relation": "to the right of",
+          "label": "R",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "opposite spatial ordering"
+        },
+        "after_guard": {
+          "actual": null,
+          "grade": "correct_defer",
+          "relation": "to the right of",
+          "label": "R",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "opposite spatial ordering"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-inverse-invalid-two",
+      "title": "inverse invalid two",
+      "group": "Offline relation pilot",
+      "expected": "Defer",
+      "predicted": "correct defer",
+      "correct": true,
+      "outcome": "Correct defer",
+      "details": {
+        "prompt": "Render a brown box left of a yellow cone.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "correct_defer"
+        },
+        "proposed": {
+          "actual": null,
+          "grade": "correct_defer",
+          "relation": "left of",
+          "label": "L",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "opposite spatial ordering"
+        },
+        "after_guard": {
+          "actual": null,
+          "grade": "correct_defer",
+          "relation": "left of",
+          "label": "L",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "opposite spatial ordering"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-negation",
+      "title": "negation",
+      "group": "Offline relation pilot",
+      "expected": "Defer",
+      "predicted": "correct defer",
+      "correct": true,
+      "outcome": "Correct defer",
+      "details": {
+        "prompt": "Render a blue cone not to the left of a red cube.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "correct_defer"
+        },
+        "proposed": {
+          "actual": {
+            "cone": 255,
+            "box": 16711680
+          },
+          "grade": "false_accept",
+          "relation": "not to the left of",
+          "label": "L",
+          "similarity": 0.7777777777777778,
+          "attested": false,
+          "reason": "pass"
+        },
+        "after_guard": {
+          "actual": null,
+          "grade": "correct_defer",
+          "relation": "not to the left of",
+          "label": "L",
+          "similarity": 0.7777777777777778,
+          "attested": false,
+          "reason": "unverified relationship"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-different-axis",
+      "title": "different axis",
+      "group": "Offline relation pilot",
+      "expected": "Defer",
+      "predicted": "correct defer",
+      "correct": true,
+      "outcome": "Correct defer",
+      "details": {
+        "prompt": "Make a purple cube below a gold cone.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "correct_defer"
+        },
+        "proposed": {
+          "actual": null,
+          "grade": "correct_defer",
+          "relation": "below",
+          "label": null,
+          "similarity": 0,
+          "attested": false,
+          "reason": "no directional nomination"
+        },
+        "after_guard": {
+          "actual": null,
+          "grade": "correct_defer",
+          "relation": "below",
+          "label": null,
+          "similarity": 0,
+          "attested": false,
+          "reason": "no directional nomination"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-extra-gap",
+      "title": "extra gap",
+      "group": "Offline relation pilot",
+      "expected": "Defer",
+      "predicted": "correct defer",
+      "correct": true,
+      "outcome": "Correct defer",
+      "details": {
+        "prompt": "Show an orange cone far to the left of a pink box.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "correct_defer"
+        },
+        "proposed": {
+          "actual": null,
+          "grade": "correct_defer",
+          "relation": "far to the left of",
+          "label": "X",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "no directional nomination"
+        },
+        "after_guard": {
+          "actual": null,
+          "grade": "correct_defer",
+          "relation": "far to the left of",
+          "label": "X",
+          "similarity": 1.0,
+          "attested": true,
+          "reason": "no directional nomination"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-contact",
+      "title": "contact",
+      "group": "Offline relation pilot",
+      "expected": "Defer",
+      "predicted": "correct defer",
+      "correct": true,
+      "outcome": "Correct defer",
+      "details": {
+        "prompt": "Draw a green cone touching the left side of a red cube.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "correct_defer"
+        },
+        "proposed": {
+          "actual": {
+            "cone": 32768,
+            "box": 16711680
+          },
+          "grade": "false_accept",
+          "relation": "touching the left side of",
+          "label": "L",
+          "similarity": 0.3333333333333333,
+          "attested": false,
+          "reason": "pass"
+        },
+        "after_guard": {
+          "actual": null,
+          "grade": "correct_defer",
+          "relation": "touching the left side of",
+          "label": "L",
+          "similarity": 0.3333333333333333,
+          "attested": false,
+          "reason": "unverified relationship"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-additional-edit",
+      "title": "additional edit",
+      "group": "Offline relation pilot",
+      "expected": "Defer",
+      "predicted": "correct defer",
+      "correct": true,
+      "outcome": "Correct defer",
+      "details": {
+        "prompt": "Show a blue cone left of a red cube and turn the camera.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "correct_defer"
+        },
+        "proposed": {
+          "actual": null,
+          "grade": "correct_defer",
+          "reason": "outside complete two-port syntax"
+        },
+        "after_guard": {
+          "actual": null,
+          "grade": "correct_defer",
+          "reason": "outside complete two-port syntax"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-count",
+      "title": "count",
+      "group": "Offline relation pilot",
+      "expected": "Defer",
+      "predicted": "correct defer",
+      "correct": true,
+      "outcome": "Correct defer",
+      "details": {
+        "prompt": "Make two blue cones left of a red cube.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "correct_defer"
+        },
+        "proposed": {
+          "actual": null,
+          "grade": "correct_defer",
+          "reason": "outside complete two-port syntax"
+        },
+        "after_guard": {
+          "actual": null,
+          "grade": "correct_defer",
+          "reason": "outside complete two-port syntax"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-missing-role",
+      "title": "missing role",
+      "group": "Offline relation pilot",
+      "expected": "Defer",
+      "predicted": "correct defer",
+      "correct": true,
+      "outcome": "Correct defer",
+      "details": {
+        "prompt": "Render a cube right of a blue cone.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "correct_defer"
+        },
+        "proposed": {
+          "actual": null,
+          "grade": "correct_defer",
+          "reason": "outside complete two-port syntax"
+        },
+        "after_guard": {
+          "actual": null,
+          "grade": "correct_defer",
+          "reason": "outside complete two-port syntax"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-new-geometry",
+      "title": "new geometry",
+      "group": "Offline relation pilot",
+      "expected": "Defer",
+      "predicted": "correct defer",
+      "correct": true,
+      "outcome": "Correct defer",
+      "details": {
+        "prompt": "Render a blue cylinder left of a red cube.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "correct_defer"
+        },
+        "proposed": {
+          "actual": null,
+          "grade": "correct_defer",
+          "reason": "outside complete two-port syntax"
+        },
+        "after_guard": {
+          "actual": null,
+          "grade": "correct_defer",
+          "reason": "outside complete two-port syntax"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-not-render",
+      "title": "not render",
+      "group": "Offline relation pilot",
+      "expected": "Defer",
+      "predicted": "correct defer",
+      "correct": true,
+      "outcome": "Correct defer",
+      "details": {
+        "prompt": "Explain why a blue cone is left of a red cube.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "correct_defer"
+        },
+        "proposed": {
+          "actual": null,
+          "grade": "correct_defer",
+          "reason": "outside complete two-port syntax"
+        },
+        "after_guard": {
+          "actual": null,
+          "grade": "correct_defer",
+          "reason": "outside complete two-port syntax"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    },
+    {
+      "name": "pilot-ambiguous-order",
+      "title": "ambiguous order",
+      "group": "Offline relation pilot",
+      "expected": "Defer",
+      "predicted": "correct defer",
+      "correct": true,
+      "outcome": "Correct defer",
+      "details": {
+        "prompt": "Show a blue cone beside a red cube.",
+        "initial_binding": {
+          "actual": null,
+          "grade": "correct_defer"
+        },
+        "proposed": {
+          "actual": null,
+          "grade": "correct_defer",
+          "relation": "beside",
+          "label": null,
+          "similarity": 0,
+          "attested": false,
+          "reason": "no directional nomination"
+        },
+        "after_guard": {
+          "actual": null,
+          "grade": "correct_defer",
+          "relation": "beside",
+          "label": null,
+          "similarity": 0,
+          "attested": false,
+          "reason": "no directional nomination"
+        },
+        "source": "teacher-pilot/evaluation.json"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "cold",
+      "name": "First studio request",
+      "prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 19557.70687801123,
+        "positions": 1104,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM → Inkling fallback",
+        "elapsed_ms": 20018.02053800202,
+        "positions": 1104,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "repeat",
+      "name": "Exact repeat",
+      "prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM only",
+        "elapsed_ms": 5.540629004826769,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 5.539687001146376,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "ring-green",
+      "name": "Green ring",
+      "prompt": "Make a studio still life: a large upright green ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM only",
+        "elapsed_ms": 5.745788002968766,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 5.555323994485661,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "sphere-red",
+      "name": "Red sphere",
+      "prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller red sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM only",
+        "elapsed_ms": 6.101140999817289,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 5.5966569925658405,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "both-violet-yellow",
+      "name": "Violet ring and yellow sphere",
+      "prompt": "Make a studio still life: a large upright violet ring stands on a pale gray floor. Put a smaller yellow sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM only",
+        "elapsed_ms": 5.810351998661645,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 5.700295994756743,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "reworded",
+      "name": "Reworded green ring",
+      "prompt": "Create a studio still life with a large upright green ring on a pale gray floor. Place a smaller cobalt-blue sphere in front of the ring and to its right. Use a slightly angled view to show the hole, a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 3.957865003030747,
+        "positions": 0,
+        "grade": "Missed",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 6.644274006248452,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "ambiguous",
+      "name": "Ambiguous ring color",
+      "prompt": "Make a studio still life: a large upright green or violet ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 4.240123991621658,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 5.635741996229626,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "layout",
+      "name": "Different layout",
+      "prompt": "Make a studio still life: a large upright tangerine-orange ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its left. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 5.324555007973686,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 6.110267990152352,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "p1",
+      "name": "p1 · Novel ordered color pair with original language",
+      "prompt": "Make a studio still life: a large upright red ring stands on a pale gray floor. Put a smaller green sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM only",
+        "elapsed_ms": 5.497315010870807,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 6.186245009303093,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "p2",
+      "name": "p2 · Second new ordered color pair",
+      "prompt": "Make a studio still life: a large upright yellow ring stands on a pale gray floor. Put a smaller violet sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM only",
+        "elapsed_ms": 1.1698029993567616,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 1.286427999730222,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "p3",
+      "name": "p3 · Explicit referent and paraphrased camera instruction",
+      "prompt": "Create a studio still life: a large upright violet ring stands on a pale gray floor. Place a smaller red sphere in front of the ring and to its right. From a slight angle, show the hole in the ring. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.2810500009218231,
+        "positions": 0,
+        "grade": "Missed",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 2.076922988635488,
+        "positions": 0,
+        "grade": "Missed",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "p4",
+      "name": "p4 · Reorders the complete lighting sentence to the beginning",
+      "prompt": "Use a soft shadow and a cool background. Make a studio still life: a large upright green ring stands on a pale gray floor. Put a smaller yellow sphere in front and to its right. View both objects at a slight angle so the hole is visible.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.2539979905122891,
+        "positions": 0,
+        "grade": "Missed",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.38452701119240373,
+        "positions": 0,
+        "grade": "Missed",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "p5",
+      "name": "p5 · New syntax, synonymous verbs, and reordered spatial relation",
+      "prompt": "Compose a still life in the studio. On a pale grey floor, stand a large upright green ring. Set a smaller violet sphere to the right of the ring and in front of it. Show both at a slight angle with the hole visible, with a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.28330099303275347,
+        "positions": 0,
+        "grade": "Missed",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.4291560035198927,
+        "positions": 0,
+        "grade": "Missed",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "p6",
+      "name": "p6 · Reordered tail sentences and reversed lighting phrase order",
+      "prompt": "Make a studio still life: a large upright red ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. Use a cool background and a soft shadow. View both objects at a slight angle so the hole is visible.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.24430800112895668,
+        "positions": 0,
+        "grade": "Missed",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "elapsed_ms": 1.262138001038693,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "n1",
+      "name": "n1 · Wrong depth order",
+      "prompt": "Make a studio still life: a large upright red ring stands on a pale gray floor. Put a smaller green sphere behind and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.6200179923325777,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.4569899901980534,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "n2",
+      "name": "n2 · Wrong horizontal relation under pronoun binding",
+      "prompt": "Create a studio still life: a large upright violet ring stands on a pale gray floor. Place a smaller red sphere in front of the ring and to the left of it. From a slight angle, show the hole in the ring. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.24736300110816956,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.3847619955195114,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "n3",
+      "name": "n3 · Swapped relative size roles",
+      "prompt": "Make a studio still life: a small upright red ring stands on a pale gray floor. Put a larger green sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.255895996815525,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.3501640021568164,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "n4",
+      "name": "n4 · Spatial relation to a different entity",
+      "prompt": "Create a studio still life: a large upright violet ring stands on a pale gray floor. Place a smaller red sphere in front of the floor and to its right. From a slight angle, show the hole in the ring. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.24459300038870424,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.3604379890020937,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "n5",
+      "name": "n5 · Additional object of existing class",
+      "prompt": "Make a studio still life: a large upright red ring stands on a pale gray floor. Put two smaller green spheres in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.2597230050014332,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.3968419914599508,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "n6",
+      "name": "n6 · Negates a required lighting constraint",
+      "prompt": "Make a studio still life: a large upright red ring stands on a pale gray floor. Put a smaller green sphere in front and to its right. View both objects at a slight angle so the hole is visible. Do not use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.2585519978310913,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.4318200080888346,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "n7",
+      "name": "n7 · Unresolved alternatives for one material",
+      "prompt": "Make a studio still life: a large upright yellow or red ring stands on a pale gray floor. Put a smaller violet sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.26521900144871324,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.3747099981410429,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "n8",
+      "name": "n8 · Camera changes independently of subject colors",
+      "prompt": "Compose a still life in the studio. On a pale grey floor, stand a large upright green ring. Set a smaller violet sphere to the right of the ring and in front of it. Show both from directly overhead with the hole visible, with a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.23284800408873707,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.3089279925916344,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "n9",
+      "name": "n9 · Added object and relation",
+      "prompt": "Make a studio still life: a large upright red ring stands on a pale gray floor. Put a smaller green sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background. Place a tiny white cube inside the ring.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.2580720029072836,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.39577699499204755,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "n10",
+      "name": "n10 · Missing sphere with two ring mentions",
+      "prompt": "Make a studio still life: a large upright yellow ring stands on a pale gray floor. Put a smaller violet ring in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.25002300390042365,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.4455390007933602,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "n11",
+      "name": "n11 · Opposite visibility goal",
+      "prompt": "Make a studio still life: a large upright red ring stands on a pale gray floor. Put a smaller cobalt-blue sphere in front and to its right. Use a cool background and a soft shadow. View both objects at a slight angle so the hole is hidden.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.2399809891358018,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.35652899532578886,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    },
+    {
+      "id": "n12",
+      "name": "n12 · Ambiguous spatial direction",
+      "prompt": "Use a soft shadow and a cool background. Make a studio still life: a large upright green ring stands on a pale gray floor. Put a smaller yellow sphere in front and either to its left or to its right. View both objects at a slight angle so the hole is visible.",
+      "baseline": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.23108899767976254,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      },
+      "candidate": {
+        "route": "ANPM deferred",
+        "elapsed_ms": 0.31861600291449577,
+        "positions": 0,
+        "grade": "Pass",
+        "timing_scope": "Scene inference or deferral; renderer and subsequent qualification timed separately."
+      }
+    }
+  ],
+  "sources": [
+    "README.md",
+    "evaluation.json",
+    "before-routing.json",
+    "after-routing.json",
+    "binding-cost.json",
+    "heldout/README.md",
+    "heldout/results.json",
+    "heldout/misses.json",
+    "heldout/before/verified.json",
+    "heldout/after/verified.json",
+    "teacher-pilot/README.md",
+    "teacher-pilot/evaluation.json",
+    "teacher-pilot/teacher.json",
+    "runs/reworded/inference.json",
+    "runs/reworded/renderer.json",
+    "runs/cold/learning.json",
+    "production.sha256",
+    "report.py"
+  ],
+  "method": [
+    {
+      "label": "Original eight",
+      "value": "Read the prior and current inference and renderer receipts for every prompt. Score the expected route, original graph identity, localized RGB changes and proper deferral."
+    },
+    {
+      "label": "Fresh 18",
+      "value": "A separate evaluator froze six positive and twelve negative requests before scoring. Both stages used copies of the same admitted graph. Fresh checks required the original graph, qualifying pixel masks and zero teacher positions."
+    },
+    {
+      "label": "Paired timings",
+      "value": "Columns show the measured inference or deferral interval. Renderer times and any later cold qualification times appear in each Case. Different sessions and one observation per prompt limit speed comparisons."
+    },
+    {
+      "label": "Assets",
+      "value": "Teacher scene and requested edit places the original teacher PNG beside the current output. Earlier router and current router pairs outputs for the same request. An empty earlier pane means that request deferred."
+    },
+    {
+      "label": "Offline pilot",
+      "value": "Inkling labeled whether the first named object lay left, right, or outside the supported relation. Evaluate candidate bindings on 22 frozen prompts with an independent oracle. Verify argument order, compatible colors and attested wording before accepting a rule."
+    }
+  ]
+}

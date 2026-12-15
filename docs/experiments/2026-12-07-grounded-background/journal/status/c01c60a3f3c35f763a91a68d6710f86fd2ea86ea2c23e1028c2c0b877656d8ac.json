@@ -1,0 +1,267 @@
+{
+  "job_id": "c01c60a3f3c35f763a91a68d6710f86fd2ea86ea2c23e1028c2c0b877656d8ac",
+  "status": "admitted",
+  "started_at": "2026-12-07T12:13:17.746453+00:00",
+  "attempts": 1,
+  "result": {
+    "status": "admitted",
+    "contract": {
+      "domain": "retail",
+      "operation": "priced_subtotal",
+      "format": "Receipt",
+      "policy": "grounded-typed-v1"
+    },
+    "learning": {
+      "admitted": true,
+      "reason": "Verified answer and accepted teacher-proposed operand graph",
+      "contract": {
+        "domain": "retail",
+        "operation": "priced_subtotal",
+        "format": "Receipt",
+        "policy": "grounded-typed-v1"
+      },
+      "program": [
+        "bag_count",
+        "retail_quote",
+        "unit_price",
+        "multiply_price",
+        "quote_receipt"
+      ],
+      "graph": {
+        "schema": "anpm.grounded-dag.v1",
+        "nodes": [
+          {
+            "op": "bag_count",
+            "inputs": []
+          },
+          {
+            "op": "retail_quote",
+            "inputs": []
+          },
+          {
+            "op": "unit_price",
+            "inputs": [
+              1
+            ]
+          },
+          {
+            "op": "multiply_price",
+            "inputs": [
+              2,
+              0
+            ]
+          },
+          {
+            "op": "quote_receipt",
+            "inputs": [
+              1,
+              0,
+              3
+            ]
+          }
+        ],
+        "output": 4
+      }
+    },
+    "grade": {
+      "pass": true,
+      "checks": {
+        "completed": true,
+        "shop": true,
+        "bag": true,
+        "unit_quote": true,
+        "eight_bag_subtotal": true,
+        "attributed": true
+      },
+      "artifact_probe": null
+    },
+    "compiler_attempts": [
+      {
+        "proposed_graph": {
+          "schema": "anpm.grounded-dag.v1",
+          "nodes": [
+            {
+              "op": "bag_count",
+              "inputs": []
+            },
+            {
+              "op": "retail_quote",
+              "inputs": []
+            },
+            {
+              "op": "unit_price",
+              "inputs": [
+                1
+              ]
+            },
+            {
+              "op": "multiply_price",
+              "inputs": [
+                2,
+                0
+              ]
+            },
+            {
+              "op": "quote_receipt",
+              "inputs": [
+                1,
+                0,
+                3
+              ]
+            }
+          ],
+          "output": 4
+        },
+        "teacher": {
+          "usage": {
+            "completion_tokens": 1314,
+            "prompt_tokens": 623,
+            "total_tokens": 1937,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 623,
+            "prompt_ms": 1067.746,
+            "prompt_per_token_ms": 1.7138780096308188,
+            "prompt_per_second": 583.4720991696527,
+            "predicted_n": 1314,
+            "predicted_ms": 23061.488,
+            "predicted_per_token_ms": 17.563966488956588,
+            "predicted_per_second": 56.93474766242317
+          },
+          "finish": "stop",
+          "answer": "{\"nodes\":[{\"op\":\"bag_count\",\"inputs\":[]},{\"op\":\"retail_quote\",\"inputs\":[]},{\"op\":\"unit_price\",\"inputs\":[1]},{\"op\":\"multiply_price\",\"inputs\":[2,0]},{\"op\":\"quote_receipt\",\"inputs\":[1,0,3]}]}",
+          "elapsed_ms": 24137.128110975027,
+          "system": "Compile the visible answer into the smallest reusable array of instructions in topological order. Use this exact typed vocabulary. An input reference is a ZERO-BASED INDEX of an earlier instruction with the required output type. The first node is 0. List operands in signature order. Share identical nodes. Sources take an empty inputs list. Return only JSON with a nodes array. The last node produces the requested output. Do not store this instance's answer or values. For subtraction, first_operand reads the minuend indicated on the panel, second_operand the subtrahend.\nbag_count() -> Count\nretail_quote() -> Quote\nunit_price(Quote) -> Price\nmultiply_price(Price, Count) -> Subtotal\nquote_receipt(Quote, Count, Subtotal) -> Receipt\nsource_png() -> Image\nread_ocr(Image) -> OCR lines\noven_readout(OCR lines) -> Display pair\nequivalent_scales(Display pair) -> Oven report\nsource_celsius() -> Celsius\nscale_nine_fifths(Celsius) -> Fahrenheit difference\nplus_32(Fahrenheit difference) -> Fahrenheit\nworked_conversion(Celsius, Fahrenheit) -> Conversion\nsketch_tabs(OCR lines) -> Tab specification\nrender_tabs(Tab specification) -> Tabbed page\nreference_instant() -> Instant\nrequest_zone() -> Zone\nlocal_date(Instant, Zone) -> Local date\nadd_one_day(Local date) -> Requested date\nweekday(Requested date) -> Weekday\nsvg_ticket(Zone, Weekday) -> Ticket\ntuner_readouts(OCR lines) -> Tuner pair\nfirst_operand(Tuner pair) -> Frequency\nsecond_operand(Tuner pair) -> Frequency\nsubtract_mhz(Frequency, Frequency) -> Difference\nrender_logger(Tuner pair, Difference) -> Radio script",
+          "user": "Requested output type: Receipt\nUser's original request: For a shopping comparison, get the latest quoted price for oats and calculate the subtotal for eight bags.\nVisible teacher answer:\nVendor: Janie's Mill\nBag size: 1 pound bag\nQuoted price: USD 6.55 per bag\nQuantity: 8 bags\nSubtotal before tax/shipping: USD 52.40 (6.55 × 8)\nSource: https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats (feed: https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats.js; fetched 2026-12-07T11:20:53.684544+00:00)\n\nNote: US retail list price per bag; excludes tax, shipping, and unquoted discounts."
+        },
+        "validation": {
+          "admitted": true,
+          "reason": "Verified answer and accepted teacher-proposed operand graph",
+          "contract": {
+            "domain": "retail",
+            "operation": "priced_subtotal",
+            "format": "Receipt",
+            "policy": "grounded-typed-v1"
+          },
+          "program": [
+            "bag_count",
+            "retail_quote",
+            "unit_price",
+            "multiply_price",
+            "quote_receipt"
+          ],
+          "graph": {
+            "schema": "anpm.grounded-dag.v1",
+            "nodes": [
+              {
+                "op": "bag_count",
+                "inputs": []
+              },
+              {
+                "op": "retail_quote",
+                "inputs": []
+              },
+              {
+                "op": "unit_price",
+                "inputs": [
+                  1
+                ]
+              },
+              {
+                "op": "multiply_price",
+                "inputs": [
+                  2,
+                  0
+                ]
+              },
+              {
+                "op": "quote_receipt",
+                "inputs": [
+                  1,
+                  0,
+                  3
+                ]
+              }
+            ],
+            "output": 4
+          }
+        },
+        "candidate_behavior": [
+          {
+            "answer": "Janie's Mill · 1 pound bag of Organic Oat Flakes (Rolled Oats) at USD 6.55 per bag. 8 bags × 6.55 = USD 52.40 before tax and shipping. Source: https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats (observed 2026-12-07T11:20:53.684544+00:00).",
+            "artifact": null,
+            "grade": {
+              "pass": true,
+              "checks": {
+                "completed": true,
+                "shop": true,
+                "bag": true,
+                "unit_quote": true,
+                "eight_bag_subtotal": true,
+                "attributed": true
+              },
+              "artifact_probe": null
+            },
+            "nodes": [
+              {
+                "node": 0,
+                "op": "bag_count",
+                "inputs": [],
+                "output": "8"
+              },
+              {
+                "node": 1,
+                "op": "retail_quote",
+                "inputs": [],
+                "output": {
+                  "merchant": "Janie's Mill",
+                  "price": "6.55",
+                  "currency": "USD",
+                  "size": "1 pound bag"
+                }
+              },
+              {
+                "node": 2,
+                "op": "unit_price",
+                "inputs": [
+                  1
+                ],
+                "output": "6.55"
+              },
+              {
+                "node": 3,
+                "op": "multiply_price",
+                "inputs": [
+                  2,
+                  0
+                ],
+                "output": "52.40"
+              },
+              {
+                "node": 4,
+                "op": "quote_receipt",
+                "inputs": [
+                  1,
+                  0,
+                  3
+                ],
+                "output": "Janie's Mill · 1 pound bag of Organic Oat Flakes (Rolled Oats) at USD 6.55 per bag. 8 bags × 6.55 = USD 52.40 before tax and shipping. Source: https://www.janiesmill.com/products/organic-oat-flakes-rolled-oats (observed 2026-12-07T11:20:53.684544+00:00)."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "compiler_positions": 1937,
+    "compiler_ms": 24137.128110975027
+  },
+  "training_ms": 186125.970025,
+  "finished_at": "2026-12-07T12:16:19.942995+00:00",
+  "background_wait_ms": 161643.488227,
+  "background_model_ms": 24137.810903,
+  "background_calls": 1
+}

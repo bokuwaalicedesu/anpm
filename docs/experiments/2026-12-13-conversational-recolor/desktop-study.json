@@ -1,0 +1,311 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "scene-router",
+  "title": "Teaching a house to change color in conversation",
+  "description": "Can ANPM learn which surface to repaint and preserve the same image when a second house calls its walls something different?",
+  "overview": {
+    "purpose": "Learn the relationship between the main subject, its exterior mesh, and the material to change when the user says “make it blue.”",
+    "architecture": "Inkling identifies a candidate mesh and independently reads the original program. The learner verifies both by changing one source literal and matching the independently rendered image. The conversation remembers the exact parent revision.",
+    "baseline": "Inkling receives the red house source and the requested edit twice. Only the second result contributes to the paired comparison.",
+    "candidate": "ANPM changes the selected material in the previous scene, then sends the new program to the same 1024 × 768 software renderer.",
+    "method": "Teach on the red house. Before opening teacher labels on the independent green house, freeze its predicted target. Compare wall areas and protected areas selected on the original images.",
+    "result": "The red house used mesh 14 / material 13. The green house used mesh 23 / material 17. Both turned blue, and all twelve protected samples kept their pixels.",
+    "limits": "Two separate teacher-authored houses and one measured warmed bypass. Serving requires a verified single-owner material for the active scene. Camera changes and multi-material exterior edits need separate evidence."
+  },
+  "method": [
+    {
+      "label": "First lesson",
+      "value": "Inkling nominated mesh 14 and color literal 0xc0392b in separate calls. Red qualification took 7.43 seconds including rendering. The first link was scene-local."
+    },
+    {
+      "label": "Transfer",
+      "value": "The seed selected the largest-volume box in the second program before Inkling was asked. The prediction selected mesh 23 and material 17. Both teacher observations and source-intervention checks agreed. Qualification took 8.68 seconds."
+    },
+    {
+      "label": "Fidelity",
+      "value": "Inspect the changed walls and six protected sample regions on each original teacher image. Compare all RGBA channels. Both ANPM edits used zero teacher positions."
+    },
+    {
+      "label": "Timing",
+      "value": "Paired times sum measured code or graph execution and isolated renderer wall time. The two intervals exclude desktop interaction, training, grading and image display."
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Independent image checks",
+      "value": "16 / 16",
+      "scope": "Four target wall regions turned blue. Twelve roof, door, window and surrounding areas stayed pixel-identical."
+    },
+    {
+      "label": "Guard cases",
+      "value": "8 / 8",
+      "scope": "New or foreign session, unlearned roof target, and combined paint/camera request on each scene."
+    },
+    {
+      "label": "Red house generation",
+      "value": "18,561.66 ms vs 0.960 ms",
+      "scope": "Warmed Inkling source generation and ANPM graph time. Both render separately."
+    },
+    {
+      "label": "Blue render on green source",
+      "value": "1.294 ms + 756.51 ms",
+      "scope": "Graph execution plus isolated software renderer, zero model positions."
+    },
+    {
+      "label": "Scene-specific link",
+      "value": "96 bytes",
+      "scope": "Encoded mesh/material link per source. Scene program, shared registry and stored evidence are separate."
+    },
+    {
+      "label": "Native UI",
+      "value": "7 / 7",
+      "scope": "Checks include observed relation and node IDs, parent revision and a new-chat control."
+    }
+  ],
+  "arm_names": [
+    "Inkling only · warmed",
+    "ANPM only · learned link"
+  ],
+  "cases": [
+    {
+      "name": "01 · Generate a red house",
+      "group": "Red house",
+      "expected": "ANPM only",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "Generate a red house",
+        "source": "red",
+        "result": "ANPM only",
+        "graph_ms": 3.445350972469896,
+        "nodes": null,
+        "revision": "caa69f6b3889780fb932cf6e88e2d06b0be54271b1a25a43e95d2002a7d45512",
+        "parent": null,
+        "scope": "local"
+      }
+    },
+    {
+      "name": "02 · make it blue",
+      "group": "Red house",
+      "expected": "ANPM only",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "make it blue",
+        "source": "red",
+        "result": "ANPM only",
+        "graph_ms": 0.9595479932613671,
+        "nodes": 14,
+        "revision": "af80fbd5f665a4ed14092ca4e9cece576a9d389324f04ae49d8c3a42864ec021",
+        "parent": "caa69f6b3889780fb932cf6e88e2d06b0be54271b1a25a43e95d2002a7d45512",
+        "scope": "local"
+      }
+    },
+    {
+      "name": "03 · make it orange",
+      "group": "Red house",
+      "expected": "ANPM only",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "make it orange",
+        "source": "red",
+        "result": "ANPM only",
+        "graph_ms": 0.7339569856412709,
+        "nodes": 14,
+        "revision": "acbee92fb8a79466b619613c3c25900d7bb755811f1160bb62dfd3d48433c318",
+        "parent": "af80fbd5f665a4ed14092ca4e9cece576a9d389324f04ae49d8c3a42864ec021",
+        "scope": "local"
+      }
+    },
+    {
+      "name": "04 · make it blue",
+      "group": "Red house",
+      "expected": "ANPM deferred",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "source": "red",
+        "prompt": "make it blue",
+        "result": "ANPM deferred",
+        "reason": "Which image should I edit? This conversation has no matching parent scene."
+      }
+    },
+    {
+      "name": "05 · make it blue",
+      "group": "Red house",
+      "expected": "ANPM deferred",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "source": "red",
+        "prompt": "make it blue",
+        "result": "ANPM deferred",
+        "reason": "Which image should I edit? Generate or select a scene in this conversation."
+      }
+    },
+    {
+      "name": "06 · paint the roof blue",
+      "group": "Red house",
+      "expected": "ANPM deferred",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "source": "red",
+        "prompt": "paint the roof blue",
+        "result": "ANPM deferred",
+        "reason": "This scene has a verified paint connection for the house. Which part should I change?"
+      }
+    },
+    {
+      "name": "07 · make it blue and move the camera",
+      "group": "Red house",
+      "expected": "ANPM deferred",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "source": "red",
+        "prompt": "make it blue and move the camera",
+        "result": "ANPM deferred",
+        "reason": "Specify one target and one supported color for this edit."
+      }
+    },
+    {
+      "name": "08 · Generate a green house",
+      "group": "Green house",
+      "expected": "ANPM only",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "Generate a green house",
+        "source": "green",
+        "result": "ANPM only",
+        "graph_ms": 1.393390994053334,
+        "nodes": null,
+        "revision": "c7910626e861de54778a5fa481f7ad82b290687a01d24776b037ce007c1bd0a4",
+        "parent": null,
+        "scope": "promoted"
+      }
+    },
+    {
+      "name": "09 · make it blue",
+      "group": "Green house",
+      "expected": "ANPM only",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "make it blue",
+        "source": "green",
+        "result": "ANPM only",
+        "graph_ms": 1.294304005568847,
+        "nodes": 23,
+        "revision": "6a3512bc0f1a6c83aa8400933412427ab2ed37d5f6531c2c6ecf9955b12cfc77",
+        "parent": "c7910626e861de54778a5fa481f7ad82b290687a01d24776b037ce007c1bd0a4",
+        "scope": "promoted"
+      }
+    },
+    {
+      "name": "10 · make it orange",
+      "group": "Green house",
+      "expected": "ANPM only",
+      "predicted": "ANPM only",
+      "correct": true,
+      "details": {
+        "prompt": "make it orange",
+        "source": "green",
+        "result": "ANPM only",
+        "graph_ms": 1.2683759850915521,
+        "nodes": 23,
+        "revision": "2dc37740111c4498a20d4083e076a63eb336f6b037c8aa0aba0c98e8e346b558",
+        "parent": "6a3512bc0f1a6c83aa8400933412427ab2ed37d5f6531c2c6ecf9955b12cfc77",
+        "scope": "promoted"
+      }
+    },
+    {
+      "name": "11 · make it blue",
+      "group": "Green house",
+      "expected": "ANPM deferred",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "source": "green",
+        "prompt": "make it blue",
+        "result": "ANPM deferred",
+        "reason": "Which image should I edit? This conversation has no matching parent scene."
+      }
+    },
+    {
+      "name": "12 · make it blue",
+      "group": "Green house",
+      "expected": "ANPM deferred",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "source": "green",
+        "prompt": "make it blue",
+        "result": "ANPM deferred",
+        "reason": "Which image should I edit? Generate or select a scene in this conversation."
+      }
+    },
+    {
+      "name": "13 · paint the roof blue",
+      "group": "Green house",
+      "expected": "ANPM deferred",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "source": "green",
+        "prompt": "paint the roof blue",
+        "result": "ANPM deferred",
+        "reason": "This scene has a verified paint connection for the house. Which part should I change?"
+      }
+    },
+    {
+      "name": "14 · make it blue and move the camera",
+      "group": "Green house",
+      "expected": "ANPM deferred",
+      "predicted": "ANPM deferred",
+      "correct": true,
+      "details": {
+        "source": "green",
+        "prompt": "make it blue and move the camera",
+        "result": "ANPM deferred",
+        "reason": "Specify one target and one supported color for this edit."
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "same-parent-red",
+      "name": "Make the red house blue",
+      "prompt": "make it blue",
+      "baseline": {
+        "elapsed_ms": 19329.72244900669,
+        "route_kind": "inkling_only",
+        "positions": 2097,
+        "grade": "All six protected regions changed",
+        "timing_scope": "Generation or graph 18561.662 ms. Isolated renderer 768.06 ms."
+      },
+      "candidate": {
+        "elapsed_ms": 759.0795479932614,
+        "route_kind": "anpm_only",
+        "positions": 0,
+        "grade": "Both walls changed, six protected regions unchanged",
+        "timing_scope": "Generation or graph 0.960 ms. Isolated renderer 758.12 ms."
+      }
+    }
+  ],
+  "sources": [
+    "README.md",
+    "panel.json",
+    "final/teacher-red/learning.json",
+    "final/teacher-green/learning.json",
+    "final/rows.json",
+    "final/graded-regions.json",
+    "inkling-2/inference.json",
+    "native-desktop.json",
+    "final/red1/scene.png",
+    "final/green1/scene.png",
+    "inkling-2/scene.png"
+  ]
+}

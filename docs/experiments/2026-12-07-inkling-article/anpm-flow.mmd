@@ -1,0 +1,18 @@
+flowchart TB
+    P["User prompt"] --> F["Learned task observer<br/>Which operations does this request need?"]
+    F -.-> T["Predicted labels in the trace<br/>e.g. lookup, calculate, explain"]
+    P --> B["Bind inputs for a supported procedure"]
+    B --> A{"Compatible procedure<br/>already admitted?"}
+    A -->|Yes| G["ANPM runs the stored steps<br/>with the new inputs"]
+    A -->|No| I["Inkling 2 Mini answers<br/>ordinary llama.cpp inference"]
+    I -.-> V["If a candidate and an oracle exist,<br/>test the procedure on changed inputs"]
+    V -.->|Pass| S[("Admitted procedures")]
+    S -.-> A
+    classDef plain fill:#fafbf9,stroke:#687b75,color:#17332d
+    classDef learned fill:#edf1ff,stroke:#526aa2,color:#243960
+    classDef pathway fill:#e4f4e9,stroke:#237853,color:#164f37
+    classDef native fill:#fff2dc,stroke:#94661c,color:#624619
+    class P,B,A plain
+    class F,T learned
+    class G,V,S pathway
+    class I native

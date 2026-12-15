@@ -1,0 +1,215 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "concept-first",
+  "title": "Recolor the ring in its original scene",
+  "description": "Can a full restatement preserve the previous image while editing only its ring?",
+  "overview": {
+    "purpose": "Recover the user's original orange-ring scene and change one material to blue.",
+    "architecture": "Use a sealed previous scene only when its entire non-color template, conversation, canvas, and exclusive target port match.",
+    "baseline": "The original ambiguous lookup sent the whole scene to Inkling.",
+    "candidate": "ANPM reuses the previous scene graph and updates the already grounded ring material.",
+    "method": "Reopen the 14 scenes visible at the original miss. Render at the same resolution on the software backend and compare every output pixel with an independent mesh-ID mask.",
+    "result": "139,569 ring pixels changed. All 646,854 protected pixels remained identical. Nine controls declined the parent.",
+    "limits": "This study measures material-only, template-bound restatements. The selection rule is authored. The earlier graph and colors came from a validated teacher lesson."
+  },
+  "arm_names": [
+    "Original teacher fallback",
+    "ANPM revision"
+  ],
+  "pairs": [
+    {
+      "name": "Blue ring and red sphere",
+      "id": "ring",
+      "prompt": "Make a studio still life: a large upright blue ring stands on a pale gray floor. Put a smaller red sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+      "baseline": {
+        "route_kind": "fallback",
+        "elapsed_ms": 19282.1684,
+        "positions": 1333,
+        "grade": "Changed layout"
+      },
+      "candidate": {
+        "route_kind": "anpm_only",
+        "elapsed_ms": 5.09891,
+        "positions": 0,
+        "grade": "Only ring changed"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Changed ring pixels",
+      "value": "139,569",
+      "scope": "139,578 visible ring pixels including mixed edges"
+    },
+    {
+      "label": "Changed protected pixels",
+      "value": "0",
+      "scope": "646,854 protected pixels"
+    },
+    {
+      "label": "Software render",
+      "value": "958.46 ms",
+      "scope": "1024 × 768 with SwiftShader"
+    },
+    {
+      "label": "Teacher-trained edit on a third scene",
+      "value": "92,590 ring pixels",
+      "scope": "0 changes outside the ring across 693,842 protected pixels. Zero Inkling positions."
+    }
+  ],
+  "cases": [
+    {
+      "name": "different-chat",
+      "group": "Guard tests",
+      "expected": false,
+      "predicted": false,
+      "correct": true,
+      "details": {
+        "prompt": "Make a studio still life: a large upright blue ring stands on a pale gray floor. Put a smaller red sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "why": "Several admitted scenes match this request.",
+        "route": "ANPM deferred"
+      }
+    },
+    {
+      "name": "new-composition",
+      "group": "Guard tests",
+      "expected": false,
+      "predicted": false,
+      "correct": true,
+      "details": {
+        "prompt": "Make a new studio still life: a large upright blue ring stands on a pale gray floor. Put a smaller red sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "why": "No admitted scene binds every requested feature.",
+        "route": "ANPM deferred"
+      }
+    },
+    {
+      "name": "changed-placement",
+      "group": "Guard tests",
+      "expected": false,
+      "predicted": false,
+      "correct": true,
+      "details": {
+        "prompt": "Make a studio still life: a large upright blue ring stands on a pale gray floor. Put a smaller red sphere in front and to its left. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "why": "No admitted scene binds every requested feature.",
+        "route": "ANPM deferred"
+      }
+    },
+    {
+      "name": "changed-shape",
+      "group": "Guard tests",
+      "expected": false,
+      "predicted": false,
+      "correct": true,
+      "details": {
+        "prompt": "Make a studio still life: a large upright blue cylinder stands on a pale gray floor. Put a smaller red sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "why": "No admitted scene binds every requested feature.",
+        "route": "ANPM deferred"
+      }
+    },
+    {
+      "name": "changed-viewpoint",
+      "group": "Guard tests",
+      "expected": false,
+      "predicted": false,
+      "correct": true,
+      "details": {
+        "prompt": "Make a studio still life: a large upright blue ring stands on a pale gray floor. Put a smaller red sphere in front and to its right. View both objects from overhead so the hole is visible. Use a soft shadow and a cool background.",
+        "why": "No admitted scene binds every requested feature.",
+        "route": "ANPM deferred"
+      }
+    },
+    {
+      "name": "negated-color",
+      "group": "Guard tests",
+      "expected": false,
+      "predicted": false,
+      "correct": true,
+      "details": {
+        "prompt": "Make a studio still life: a large upright ring that is not blue stands on a pale gray floor. Put a smaller red sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "why": "No admitted scene binds every requested feature.",
+        "route": "ANPM deferred"
+      }
+    },
+    {
+      "name": "conditional-color",
+      "group": "Guard tests",
+      "expected": false,
+      "predicted": false,
+      "correct": true,
+      "details": {
+        "prompt": "Make a studio still life: a large upright blue ring stands on a pale gray floor. Put a smaller red sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background. Make the ring blue only if the sphere is red.",
+        "why": "No admitted scene binds every requested feature.",
+        "route": "ANPM deferred"
+      }
+    },
+    {
+      "name": "changed-canvas",
+      "group": "Guard tests",
+      "expected": false,
+      "predicted": false,
+      "correct": true,
+      "details": {
+        "prompt": "Make a studio still life: a large upright blue ring stands on a pale gray floor. Put a smaller red sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "why": "No admitted scene binds every requested feature.",
+        "route": "ANPM deferred"
+      }
+    },
+    {
+      "name": "two-color-changes",
+      "group": "Guard tests",
+      "expected": false,
+      "predicted": false,
+      "correct": true,
+      "details": {
+        "prompt": "Make a studio still life: a large upright blue ring stands on a pale gray floor. Put a smaller green sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "why": "Several admitted scenes match this request.",
+        "route": "ANPM deferred"
+      }
+    },
+    {
+      "name": "new-color",
+      "group": "Same scene",
+      "expected": true,
+      "predicted": true,
+      "correct": true,
+      "details": {
+        "prompt": "Make a studio still life: a large upright teal ring stands on a pale gray floor. Put a smaller red sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "why": null,
+        "route": "ANPM only"
+      }
+    },
+    {
+      "name": "repeat",
+      "group": "Same scene",
+      "expected": true,
+      "predicted": true,
+      "correct": true,
+      "details": {
+        "prompt": "Make a studio still life: a large upright blue ring stands on a pale gray floor. Put a smaller red sphere in front and to its right. View both objects at a slight angle so the hole is visible. Use a soft shadow and a cool background.",
+        "why": null,
+        "route": "ANPM only"
+      }
+    }
+  ],
+  "method": [
+    {
+      "label": "Generation",
+      "value": "Use one archived ordinary teacher fallback and one ANPM-enabled run with teacher calls blocked."
+    },
+    {
+      "label": "Pixel grading",
+      "value": "Generate separate ring and sphere ID colors with the original camera and verify every protected RGBA pixel."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "check.py",
+    "verify.py",
+    "before/replay.json",
+    "after/replay.json",
+    "pixels.json",
+    "controls.json",
+    "teaching/transfer.json",
+    "native-review.json"
+  ]
+}

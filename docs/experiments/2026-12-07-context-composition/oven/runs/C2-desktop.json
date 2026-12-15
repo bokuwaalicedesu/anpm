@@ -1,0 +1,408 @@
+{
+  "id": "17be0520571e4a8798a236a9bee9da39",
+  "created_at": "2026-12-07T22:53:02.502+09:00",
+  "prompt": "Read the oven display and give its temperature in °F.",
+  "instant": "2026-12-07T00:00:00+00:00",
+  "clock_source": "fixture",
+  "default_zone": "Asia/Tokyo",
+  "variant": "oven_temperature_composition",
+  "graph": {
+    "primitives": {}
+  },
+  "training_junctions": [],
+  "new_junctions": [],
+  "route": "moc",
+  "accepted": true,
+  "answer": "205 °C × 9/5 + 32 = 401 °F.",
+  "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph",
+  "bindings": {
+    "source_unit": "C",
+    "target_unit": "F",
+    "number": "205"
+  },
+  "router_work": {},
+  "program": [
+    "source_png",
+    "read_ocr",
+    "source_celsius",
+    "scale_nine_fifths",
+    "plus_32",
+    "worked_conversion"
+  ],
+  "candidate_program": [],
+  "prompt_rows": 0,
+  "decode_rows": 0,
+  "stages": [
+    {
+      "name": "bind",
+      "label": "Bind request and supplied evidence",
+      "status": "ok",
+      "details": {
+        "domain": "oven",
+        "evidence": {
+          "attachment": "c205.png"
+        },
+        "authority": "Grounded request grammar"
+      },
+      "elapsed_us": 178379.592
+    },
+    {
+      "name": "plan",
+      "label": "Link oven setting to temperature conversion",
+      "status": "ok",
+      "details": {
+        "pathways": [
+          {
+            "role": "oven pixels",
+            "contract": {
+              "domain": "oven",
+              "operation": "explain_dual_scale",
+              "format": "Oven report",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+          },
+          {
+            "role": "temperature conversion",
+            "contract": {
+              "domain": "temperature",
+              "operation": "worked_celsius_conversion",
+              "format": "Conversion",
+              "policy": "grounded-typed-v1"
+            },
+            "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b"
+          }
+        ],
+        "edges": [
+          {
+            "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+            "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "type": "operand"
+          },
+          {
+            "from": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+            "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+            "type": "operand"
+          },
+          {
+            "from": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+            "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+            "type": "operand"
+          },
+          {
+            "from": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+            "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+            "type": "operand"
+          },
+          {
+            "from": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+            "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+            "type": "operand"
+          },
+          {
+            "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+            "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+            "type": "Celsius",
+            "role": "convert_oven_C_to_F",
+            "adapter": "single labelled setting from OCR lines"
+          }
+        ],
+        "reason": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph"
+      },
+      "elapsed_us": 1.77
+    },
+    {
+      "name": "admission",
+      "label": "oven pixels",
+      "status": "ok",
+      "details": {
+        "decision": "hit",
+        "contract": {
+          "domain": "oven",
+          "operation": "explain_dual_scale",
+          "format": "Oven report",
+          "policy": "grounded-typed-v1"
+        },
+        "execution_route": "ANPM + OCR"
+      },
+      "elapsed_us": 2.374
+    },
+    {
+      "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+      "label": "Source png",
+      "status": "ok",
+      "details": {
+        "node": 0,
+        "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+        "operation": "source_png",
+        "operand_nodes": [],
+        "output_value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/c205.png",
+        "candidate_only": false
+      },
+      "elapsed_us": 2.733
+    },
+    {
+      "name": "node_a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+      "label": "Read ocr",
+      "status": "ok",
+      "details": {
+        "node": 1,
+        "node_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+        "operation": "read_ocr",
+        "operand_nodes": [
+          "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+        ],
+        "output_value": [
+          "CONVECTION OVEN",
+          "SET TEMPERATURE",
+          "205 °C"
+        ],
+        "candidate_only": false
+      },
+      "elapsed_us": 1.366
+    },
+    {
+      "name": "admission",
+      "label": "temperature conversion",
+      "status": "ok",
+      "details": {
+        "decision": "hit",
+        "contract": {
+          "domain": "temperature",
+          "operation": "worked_celsius_conversion",
+          "format": "Conversion",
+          "policy": "grounded-typed-v1"
+        },
+        "execution_route": "ANPM + OCR"
+      },
+      "elapsed_us": 1.32
+    },
+    {
+      "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+      "label": "Source celsius",
+      "status": "ok",
+      "details": {
+        "node": 0,
+        "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+        "operation": "source_celsius",
+        "operand_nodes": [],
+        "output_value": "205",
+        "candidate_only": false
+      },
+      "elapsed_us": 1.158
+    },
+    {
+      "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+      "label": "Scale nine fifths",
+      "status": "ok",
+      "details": {
+        "node": 1,
+        "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+        "operation": "scale_nine_fifths",
+        "operand_nodes": [
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0"
+        ],
+        "output_value": "369",
+        "candidate_only": false
+      },
+      "elapsed_us": 0.758
+    },
+    {
+      "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+      "label": "Plus 32",
+      "status": "ok",
+      "details": {
+        "node": 2,
+        "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+        "operation": "plus_32",
+        "operand_nodes": [
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1"
+        ],
+        "output_value": "401",
+        "candidate_only": false
+      },
+      "elapsed_us": 0.499
+    },
+    {
+      "name": "node_1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+      "label": "Worked conversion",
+      "status": "ok",
+      "details": {
+        "node": 3,
+        "node_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+        "operation": "worked_conversion",
+        "operand_nodes": [
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2"
+        ],
+        "output_value": "205 °C × 9/5 + 32 = 401 °F.",
+        "candidate_only": false
+      },
+      "elapsed_us": 0.447
+    },
+    {
+      "name": "native",
+      "label": "Inkling inference",
+      "status": "skipped",
+      "details": {
+        "execution": "The admitted oven OCR export supplied a labelled setting to the linked temperature graph"
+      },
+      "elapsed_us": 1.866
+    },
+    {
+      "name": "finish",
+      "label": "Answer from oven and temperature pathways",
+      "status": "ok",
+      "details": {
+        "answer": "205 °C × 9/5 + 32 = 401 °F."
+      },
+      "elapsed_us": 0.251
+    }
+  ],
+  "skill": "oven",
+  "evidence": {
+    "attachment": "c205.png"
+  },
+  "graph_policy": "grounded-typed-v1",
+  "context_trace": {
+    "pathways": [
+      {
+        "role": "oven pixels",
+        "contract": {
+          "domain": "oven",
+          "operation": "explain_dual_scale",
+          "format": "Oven report",
+          "policy": "grounded-typed-v1"
+        },
+        "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2"
+      },
+      {
+        "role": "temperature conversion",
+        "contract": {
+          "domain": "temperature",
+          "operation": "worked_celsius_conversion",
+          "format": "Conversion",
+          "policy": "grounded-typed-v1"
+        },
+        "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+        "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+        "local_index": 0,
+        "op": "source_png",
+        "inputs": [],
+        "value": "/home/david/projects/anpm/benchmarks/context-roots/oven-images/c205.png"
+      },
+      {
+        "id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+        "contract_id": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2",
+        "local_index": 1,
+        "op": "read_ocr",
+        "inputs": [
+          "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0"
+        ],
+        "value": [
+          "CONVECTION OVEN",
+          "SET TEMPERATURE",
+          "205 °C"
+        ]
+      },
+      {
+        "id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+        "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b",
+        "local_index": 0,
+        "op": "source_celsius",
+        "inputs": [],
+        "value": "205"
+      },
+      {
+        "id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+        "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b",
+        "local_index": 1,
+        "op": "scale_nine_fifths",
+        "inputs": [
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0"
+        ],
+        "value": "369"
+      },
+      {
+        "id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+        "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b",
+        "local_index": 2,
+        "op": "plus_32",
+        "inputs": [
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1"
+        ],
+        "value": "401"
+      },
+      {
+        "id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+        "contract_id": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b",
+        "local_index": 3,
+        "op": "worked_conversion",
+        "inputs": [
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+          "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2"
+        ],
+        "value": "205 °C × 9/5 + 32 = 401 °F."
+      }
+    ],
+    "edges": [
+      {
+        "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/0",
+        "to": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+        "type": "operand"
+      },
+      {
+        "from": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+        "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+        "type": "operand"
+      },
+      {
+        "from": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/1",
+        "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+        "type": "operand"
+      },
+      {
+        "from": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+        "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+        "type": "operand"
+      },
+      {
+        "from": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/2",
+        "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/3",
+        "type": "operand"
+      },
+      {
+        "from": "a7e73c0b9f8a85fc650e7ad1dc86e2b2a0c71961ede6a79b525d2a6bbdf8aec2/1",
+        "to": "1f147bc99bac8b15f7fd07d8e501669be2dc3651d52608004d02870af1bfde8b/0",
+        "type": "Celsius",
+        "role": "convert_oven_C_to_F",
+        "adapter": "single labelled setting from OCR lines"
+      }
+    ],
+    "bindings": {
+      "source_unit": "C",
+      "target_unit": "F",
+      "number": "205"
+    },
+    "candidate_only": false,
+    "result": "401"
+  },
+  "admission": {
+    "decision": "hit",
+    "contract": {
+      "domain": "temperature",
+      "operation": "worked_celsius_conversion",
+      "format": "Conversion",
+      "policy": "grounded-typed-v1"
+    },
+    "execution_route": "ANPM + OCR"
+  },
+  "route_kind": "anpm_evidence",
+  "execution_route": "ANPM + OCR",
+  "elapsed_ms": 178.401818
+}

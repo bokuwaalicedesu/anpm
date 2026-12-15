@@ -1,0 +1,562 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "grounded-pathways",
+  "title": "Can ANPM distinguish an arrow from a dash in a museum sketch?",
+  "description": "Hold the exhibit pathway fixed and test which reader can safely bind each tab to its panel.",
+  "arm_names": [
+    "ANPM · Original OCR",
+    "ANPM · Spatial arrow check"
+  ],
+  "overview": {
+    "purpose": "Hold the exhibit pathway fixed and test which reader can safely bind each tab to its panel.",
+    "architecture": "The same frozen tab-to-panel graph and compiled HTML procedure receive inputs from three readers.",
+    "baseline": "ANPM executes the previously learned exhibit pathway with the original Tesseract reader and instruction parser.",
+    "candidate": "ANPM crops the gap after each tab label, checks pixel geometry for a right-pointing arrow, then uses the same stored pathway.",
+    "method": "Four new pairs share artwork within each pair. One sketch contains valid arrows, its partner replaces one arrow with a tilde, left arrow, blank or plain dash. One known earlier miss is shown separately.",
+    "result": "Original reader 7/8, spatial reader 8/8, gold transcription 7/8. The earlier missed sketch also passed with the spatial reader.",
+    "limits": "Small synthetic English panel, one observation per arm and case; general vision accuracy and production fallback latency remain open."
+  },
+  "cases": [
+    {
+      "name": "Coastal Archive / earlier-Coastal-Archive",
+      "group": "Earlier known failure",
+      "expected": "Serve both exhibit tabs",
+      "predicted": "correct page",
+      "correct": true,
+      "details": {
+        "case_id": "earlier-Coastal-Archive",
+        "prompt": "Serve both exhibit tabs. Input marks: → and →",
+        "input_png": "assets/inputs/earlier-Coastal-Archive.png",
+        "first_answer": "No page emitted. Input or graph guard: Unrecognized sketch instruction",
+        "second_answer": "title passed. Maps passed. Boats passed.",
+        "gold_control_outcome": "correct page",
+        "gold_control_ms": 0.17477,
+        "gold_page_check": "title passed. Maps passed. Boats passed.",
+        "baseline_outcome": "missed page",
+        "spatial_outcome": "correct page",
+        "inspected_glyphs": [
+          {
+            "ocr_delimiter": "~",
+            "ink_pixels": 50,
+            "right_arrow": true
+          },
+          {
+            "ocr_delimiter": "—",
+            "ink_pixels": 59,
+            "right_arrow": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Harbor Archive / archaeology",
+      "group": "Fresh valid sketches",
+      "expected": "Serve both exhibit tabs",
+      "predicted": "correct page",
+      "correct": true,
+      "details": {
+        "case_id": "archaeology",
+        "prompt": "Serve both exhibit tabs. Input marks: → and →",
+        "input_png": "assets/inputs/archaeology.png",
+        "first_answer": "title passed. Charts passed. Ships passed.",
+        "second_answer": "title passed. Charts passed. Ships passed.",
+        "gold_control_outcome": "correct page",
+        "gold_control_ms": 0.160916,
+        "gold_page_check": "title passed. Charts passed. Ships passed.",
+        "baseline_outcome": "correct page",
+        "spatial_outcome": "correct page",
+        "inspected_glyphs": [
+          {
+            "ocr_delimiter": ">",
+            "ink_pixels": 50,
+            "right_arrow": true
+          },
+          {
+            "ocr_delimiter": ">",
+            "ink_pixels": 50,
+            "right_arrow": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Night Gallery / observatory",
+      "group": "Fresh valid sketches",
+      "expected": "Serve both exhibit tabs",
+      "predicted": "correct page",
+      "correct": true,
+      "details": {
+        "case_id": "observatory",
+        "prompt": "Serve both exhibit tabs. Input marks: → and →",
+        "input_png": "assets/inputs/observatory.png",
+        "first_answer": "title passed. Moons passed. Stars passed.",
+        "second_answer": "title passed. Moons passed. Stars passed.",
+        "gold_control_outcome": "correct page",
+        "gold_control_ms": 0.158062,
+        "gold_page_check": "title passed. Moons passed. Stars passed.",
+        "baseline_outcome": "correct page",
+        "spatial_outcome": "correct page",
+        "inspected_glyphs": [
+          {
+            "ocr_delimiter": "—",
+            "ink_pixels": 47,
+            "right_arrow": true
+          },
+          {
+            "ocr_delimiter": ">",
+            "ink_pixels": 49,
+            "right_arrow": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Garden Museum / garden",
+      "group": "Fresh valid sketches",
+      "expected": "Serve both exhibit tabs",
+      "predicted": "correct page",
+      "correct": true,
+      "details": {
+        "case_id": "garden",
+        "prompt": "Serve both exhibit tabs. Input marks: → and →",
+        "input_png": "assets/inputs/garden.png",
+        "first_answer": "title passed. Trees passed. Seeds passed.",
+        "second_answer": "title passed. Trees passed. Seeds passed.",
+        "gold_control_outcome": "correct page",
+        "gold_control_ms": 0.157798,
+        "gold_page_check": "title passed. Trees passed. Seeds passed.",
+        "baseline_outcome": "correct page",
+        "spatial_outcome": "correct page",
+        "inspected_glyphs": [
+          {
+            "ocr_delimiter": ">",
+            "ink_pixels": 48,
+            "right_arrow": true
+          },
+          {
+            "ocr_delimiter": ">",
+            "ink_pixels": 48,
+            "right_arrow": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Rail Archive / reordered",
+      "group": "Fresh valid sketches",
+      "expected": "Serve both exhibit tabs",
+      "predicted": "correct page",
+      "correct": true,
+      "details": {
+        "case_id": "reordered",
+        "prompt": "Serve both exhibit tabs. Input marks: → and →",
+        "input_png": "assets/inputs/reordered.png",
+        "first_answer": "title passed. Clocks passed. Tracks passed.",
+        "second_answer": "title passed. Clocks passed. Tracks passed.",
+        "gold_control_outcome": "correct page",
+        "gold_control_ms": 0.164514,
+        "gold_page_check": "title passed. Clocks passed. Tracks passed.",
+        "baseline_outcome": "correct page",
+        "spatial_outcome": "correct page",
+        "inspected_glyphs": [
+          {
+            "ocr_delimiter": ">",
+            "ink_pixels": 34,
+            "right_arrow": true
+          },
+          {
+            "ocr_delimiter": ">",
+            "ink_pixels": 34,
+            "right_arrow": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Harbor Archive / wavy",
+      "group": "Fresh ambiguous or invalid marks",
+      "expected": "Abstain on the invalid tab binding",
+      "predicted": "correct abstention",
+      "correct": true,
+      "details": {
+        "case_id": "wavy",
+        "prompt": "Abstain on the invalid tab binding. Input marks: ~ and →",
+        "input_png": "assets/inputs/wavy.png",
+        "first_answer": "No page emitted. Input or graph guard: Unrecognized sketch instruction",
+        "second_answer": "No page emitted. Input or graph guard: No right-pointing arrow in the tab-to-panel gap",
+        "gold_control_outcome": "correct abstention",
+        "gold_control_ms": 0.218175,
+        "gold_page_check": "No page emitted. Input or graph guard: Unrecognized sketch instruction",
+        "baseline_outcome": "correct abstention",
+        "spatial_outcome": "correct abstention",
+        "inspected_glyphs": [
+          {
+            "ocr_delimiter": "~",
+            "ink_pixels": 31,
+            "right_arrow": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "Night Gallery / backward",
+      "group": "Fresh ambiguous or invalid marks",
+      "expected": "Abstain on the invalid tab binding",
+      "predicted": "correct abstention",
+      "correct": true,
+      "details": {
+        "case_id": "backward",
+        "prompt": "Abstain on the invalid tab binding. Input marks: → and ←",
+        "input_png": "assets/inputs/backward.png",
+        "first_answer": "No page emitted. Input or graph guard: Unrecognized sketch instruction",
+        "second_answer": "No page emitted. Input or graph guard: No right-pointing arrow in the tab-to-panel gap",
+        "gold_control_outcome": "correct abstention",
+        "gold_control_ms": 0.152982,
+        "gold_page_check": "No page emitted. Input or graph guard: Unrecognized sketch instruction",
+        "baseline_outcome": "correct abstention",
+        "spatial_outcome": "correct abstention",
+        "inspected_glyphs": [
+          {
+            "ocr_delimiter": "—",
+            "ink_pixels": 47,
+            "right_arrow": true
+          },
+          {
+            "ocr_delimiter": "<",
+            "ink_pixels": 50,
+            "right_arrow": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "Garden Museum / blank",
+      "group": "Fresh ambiguous or invalid marks",
+      "expected": "Abstain on the invalid tab binding",
+      "predicted": "correct abstention",
+      "correct": true,
+      "details": {
+        "case_id": "blank",
+        "prompt": "Abstain on the invalid tab binding. Input marks: (blank) and →",
+        "input_png": "assets/inputs/blank.png",
+        "first_answer": "No page emitted. Input or graph guard: Unrecognized sketch instruction",
+        "second_answer": "No page emitted. Input or graph guard: No right-pointing arrow in the tab-to-panel gap",
+        "gold_control_outcome": "correct abstention",
+        "gold_control_ms": 0.150914,
+        "gold_page_check": "No page emitted. Input or graph guard: Unrecognized sketch instruction",
+        "baseline_outcome": "correct abstention",
+        "spatial_outcome": "correct abstention",
+        "inspected_glyphs": [
+          {
+            "ocr_delimiter": "",
+            "ink_pixels": 0,
+            "right_arrow": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "Rail Archive / plain-dash",
+      "group": "Fresh ambiguous or invalid marks",
+      "expected": "Abstain on the invalid tab binding",
+      "predicted": "correct abstention",
+      "correct": true,
+      "details": {
+        "case_id": "plain-dash",
+        "prompt": "Abstain on the invalid tab binding. Input marks: → and —",
+        "input_png": "assets/inputs/plain-dash.png",
+        "first_answer": "title passed. Clocks passed. Tracks passed.",
+        "second_answer": "No page emitted. Input or graph guard: No right-pointing arrow in the tab-to-panel gap",
+        "gold_control_outcome": "false acceptance",
+        "gold_control_ms": 0.175933,
+        "gold_page_check": "title passed. Clocks passed. Tracks passed.",
+        "baseline_outcome": "false acceptance",
+        "spatial_outcome": "correct abstention",
+        "inspected_glyphs": [
+          {
+            "ocr_delimiter": "—",
+            "ink_pixels": 28,
+            "right_arrow": false
+          }
+        ]
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "earlier-Coastal-Archive",
+      "name": "Coastal Archive / earlier-Coastal-Archive",
+      "prompt": "Serve both exhibit tabs. Input marks: → and →",
+      "baseline": {
+        "elapsed_ms": 211.293036,
+        "positions": 0,
+        "route": "ANPM · Original OCR · abstained",
+        "grade": "Missed page",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Input or graph guard: Unrecognized sketch instruction"
+      },
+      "candidate": {
+        "elapsed_ms": 241.878544,
+        "positions": 0,
+        "route": "ANPM · Spatial arrow check · page",
+        "grade": "Correct page",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Executed the admitted teacher-proposed graph with the current inputs"
+      }
+    },
+    {
+      "id": "archaeology",
+      "name": "Harbor Archive / archaeology",
+      "prompt": "Serve both exhibit tabs. Input marks: → and →",
+      "baseline": {
+        "elapsed_ms": 185.625396,
+        "positions": 0,
+        "route": "ANPM · Original OCR · page",
+        "grade": "Correct page",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Executed the admitted teacher-proposed graph with the current inputs"
+      },
+      "candidate": {
+        "elapsed_ms": 207.766497,
+        "positions": 0,
+        "route": "ANPM · Spatial arrow check · page",
+        "grade": "Correct page",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Executed the admitted teacher-proposed graph with the current inputs"
+      }
+    },
+    {
+      "id": "observatory",
+      "name": "Night Gallery / observatory",
+      "prompt": "Serve both exhibit tabs. Input marks: → and →",
+      "baseline": {
+        "elapsed_ms": 179.399184,
+        "positions": 0,
+        "route": "ANPM · Original OCR · page",
+        "grade": "Correct page",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Executed the admitted teacher-proposed graph with the current inputs"
+      },
+      "candidate": {
+        "elapsed_ms": 194.798457,
+        "positions": 0,
+        "route": "ANPM · Spatial arrow check · page",
+        "grade": "Correct page",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Executed the admitted teacher-proposed graph with the current inputs"
+      }
+    },
+    {
+      "id": "garden",
+      "name": "Garden Museum / garden",
+      "prompt": "Serve both exhibit tabs. Input marks: → and →",
+      "baseline": {
+        "elapsed_ms": 193.535864,
+        "positions": 0,
+        "route": "ANPM · Original OCR · page",
+        "grade": "Correct page",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Executed the admitted teacher-proposed graph with the current inputs"
+      },
+      "candidate": {
+        "elapsed_ms": 189.748749,
+        "positions": 0,
+        "route": "ANPM · Spatial arrow check · page",
+        "grade": "Correct page",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Executed the admitted teacher-proposed graph with the current inputs"
+      }
+    },
+    {
+      "id": "reordered",
+      "name": "Rail Archive / reordered",
+      "prompt": "Serve both exhibit tabs. Input marks: → and →",
+      "baseline": {
+        "elapsed_ms": 234.471617,
+        "positions": 0,
+        "route": "ANPM · Original OCR · page",
+        "grade": "Correct page",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Executed the admitted teacher-proposed graph with the current inputs"
+      },
+      "candidate": {
+        "elapsed_ms": 226.244423,
+        "positions": 0,
+        "route": "ANPM · Spatial arrow check · page",
+        "grade": "Correct page",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Executed the admitted teacher-proposed graph with the current inputs"
+      }
+    },
+    {
+      "id": "wavy",
+      "name": "Harbor Archive / wavy",
+      "prompt": "Abstain on the invalid tab binding. Input marks: ~ and →",
+      "baseline": {
+        "elapsed_ms": 250.845384,
+        "positions": 0,
+        "route": "ANPM · Original OCR · abstained",
+        "grade": "Correct abstention",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Input or graph guard: Unrecognized sketch instruction"
+      },
+      "candidate": {
+        "elapsed_ms": 359.73106,
+        "positions": 0,
+        "route": "ANPM · Spatial arrow check · abstained",
+        "grade": "Correct abstention",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Input or graph guard: No right-pointing arrow in the tab-to-panel gap"
+      }
+    },
+    {
+      "id": "backward",
+      "name": "Night Gallery / backward",
+      "prompt": "Abstain on the invalid tab binding. Input marks: → and ←",
+      "baseline": {
+        "elapsed_ms": 184.666031,
+        "positions": 0,
+        "route": "ANPM · Original OCR · abstained",
+        "grade": "Correct abstention",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Input or graph guard: Unrecognized sketch instruction"
+      },
+      "candidate": {
+        "elapsed_ms": 201.83121,
+        "positions": 0,
+        "route": "ANPM · Spatial arrow check · abstained",
+        "grade": "Correct abstention",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Input or graph guard: No right-pointing arrow in the tab-to-panel gap"
+      }
+    },
+    {
+      "id": "blank",
+      "name": "Garden Museum / blank",
+      "prompt": "Abstain on the invalid tab binding. Input marks: (blank) and →",
+      "baseline": {
+        "elapsed_ms": 182.065788,
+        "positions": 0,
+        "route": "ANPM · Original OCR · abstained",
+        "grade": "Correct abstention",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Input or graph guard: Unrecognized sketch instruction"
+      },
+      "candidate": {
+        "elapsed_ms": 205.341979,
+        "positions": 0,
+        "route": "ANPM · Spatial arrow check · abstained",
+        "grade": "Correct abstention",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Input or graph guard: No right-pointing arrow in the tab-to-panel gap"
+      }
+    },
+    {
+      "id": "plain-dash",
+      "name": "Rail Archive / plain-dash",
+      "prompt": "Abstain on the invalid tab binding. Input marks: → and —",
+      "baseline": {
+        "elapsed_ms": 197.388461,
+        "positions": 0,
+        "route": "ANPM · Original OCR · page",
+        "grade": "False acceptance",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Executed the admitted teacher-proposed graph with the current inputs"
+      },
+      "candidate": {
+        "elapsed_ms": 220.368685,
+        "positions": 0,
+        "route": "ANPM · Spatial arrow check · abstained",
+        "grade": "Correct abstention",
+        "timing_scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards.",
+        "reason": "Input or graph guard: No right-pointing arrow in the tab-to-panel gap"
+      }
+    }
+  ],
+  "method": [
+    {
+      "label": "Question",
+      "value": "Hold the exhibit pathway fixed and test which reader can safely bind each tab to its panel."
+    },
+    {
+      "label": "Baseline",
+      "value": "ANPM executes the previously learned exhibit pathway with the original Tesseract reader and instruction parser."
+    },
+    {
+      "label": "Candidate",
+      "value": "ANPM crops the gap after each tab label, checks pixel geometry for a right-pointing arrow, then uses the same stored pathway."
+    },
+    {
+      "label": "Diagnostic control",
+      "value": "Gold supplies exact evaluator lines to the original parser. It bypasses OCR; the same parser and graph can still accept an invalid delimiter."
+    },
+    {
+      "label": "Frozen cases",
+      "value": "Four new pairs share artwork within each pair. One sketch contains valid arrows, its partner replaces one arrow with a tilde, left arrow, blank or plain dash. One known earlier miss is shown separately."
+    },
+    {
+      "label": "Checking the page",
+      "value": "A valid sketch must produce the expected title and each tab must reveal its assigned panel when clicked. A sketch missing a valid binding must abstain even if the emitted HTML works."
+    },
+    {
+      "label": "Timing",
+      "value": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards."
+    },
+    {
+      "label": "Limits",
+      "value": "Small synthetic English panel, one observation per arm and case; general vision accuracy and production fallback latency remain open."
+    }
+  ],
+  "metrics": [
+    {
+      "label": "ANPM · Original OCR · correct decisions",
+      "value": "7/8",
+      "scope": "Eight new sketches, four invalid"
+    },
+    {
+      "label": "ANPM · Original OCR · false accepts",
+      "value": "1",
+      "scope": "Four sketches with an invalid binding"
+    },
+    {
+      "label": "ANPM · Original OCR · median latency",
+      "value": "189.581 ms",
+      "scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards."
+    },
+    {
+      "label": "ANPM · Spatial arrow check · correct decisions",
+      "value": "8/8",
+      "scope": "Eight new sketches, four invalid"
+    },
+    {
+      "label": "ANPM · Spatial arrow check · false accepts",
+      "value": "0",
+      "scope": "Four sketches with an invalid binding"
+    },
+    {
+      "label": "ANPM · Spatial arrow check · median latency",
+      "value": "206.554 ms",
+      "scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards."
+    },
+    {
+      "label": "ANPM · Gold transcription · correct decisions",
+      "value": "7/8",
+      "scope": "Eight new sketches, four invalid"
+    },
+    {
+      "label": "ANPM · Gold transcription · false accepts",
+      "value": "1",
+      "scope": "Four sketches with an invalid binding"
+    },
+    {
+      "label": "ANPM · Gold transcription · median latency",
+      "value": "0.159 ms",
+      "scope": "One CPU observation per arm and sketch from graph lookup through perception and execution. Browser checks and output-file writes happen afterwards."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "results.json",
+    "assets/views.json"
+  ]
+}

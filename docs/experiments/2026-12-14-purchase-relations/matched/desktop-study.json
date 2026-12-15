@@ -1,0 +1,120 @@
+{
+  "schema": "anpm.desktop-study.v1",
+  "iteration": "purchase-relations",
+  "title": "How long did each route take to answer?",
+  "description": "Identical purchases with Inkling alone and ANPM alone.",
+  "overview": {
+    "purpose": "Measure the same complete question on each route.",
+    "baseline": "Ask Inkling twice with ANPM bypassed. Count the second wall time.",
+    "candidate": "Warm the reader once. Count the median of five ANPM requests with Inkling disconnected.",
+    "method": "Select the first newly solved input in each panel. If only prior successes exist, label the first of those as a retained result.",
+    "limits": "Few selected requests and unequal repetition counts. Inkling can include explanatory text alongside the price.",
+    "result": "RP01 · Previous eight misses  2.710 s / 2.631 ms  U02 · Untouched fresh purchases  3.798 s / 4.207 ms"
+  },
+  "arm_names": [
+    "Inkling alone",
+    "ANPM alone"
+  ],
+  "method": [],
+  "cases": [
+    {
+      "name": "RP01 · Previous eight misses",
+      "group": "Previous eight misses",
+      "expected": "Per-unit price $7.00",
+      "predicted": "Correct price",
+      "correct": true,
+      "details": {
+        "case_id": "RP01",
+        "prompt": "A store bought four pans and three racks for $53. Each pan cost $8. What did one rack cost?",
+        "inkling_answer": "One rack cost **$7**.\n\n(4 pans × $8 = $32; $53 − $32 = $21; $21 ÷ 3 racks = $7)",
+        "local_answer": "$7.00",
+        "native_prompt_positions": 98,
+        "native_decode_positions": 145,
+        "cached_prompt_positions": 0
+      }
+    },
+    {
+      "name": "U02 · Untouched fresh purchases",
+      "group": "Untouched fresh purchases",
+      "expected": "Unit price $1.75",
+      "predicted": "Correct price",
+      "correct": true,
+      "details": {
+        "case_id": "U02",
+        "prompt": "Four bagels and three coffees cost $17.50 in all. Each coffee was $3.50. What was the price of one bagel?",
+        "inkling_answer": "One bagel costs **$1.75**.\n\nCalculation: 3 coffees × $3.50 = $10.50; $17.50 − $10.50 = $7.00; $7.00 ÷ 4 = $1.75.",
+        "local_answer": "$1.75",
+        "native_prompt_positions": 105,
+        "native_decode_positions": 212,
+        "cached_prompt_positions": 0
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": "RP01",
+      "name": "RP01 · Previous eight misses",
+      "prompt": "A store bought four pans and three racks for $53. Each pan cost $8. What did one rack cost?",
+      "baseline": {
+        "route": "Inkling only",
+        "grade": "Correct price",
+        "positions": 243,
+        "elapsed_ms": 2710.032337985467,
+        "answer": "One rack cost **$7**.\n\n(4 pans × $8 = $32; $53 − $32 = $21; $21 ÷ 3 racks = $7)",
+        "reason": "ANPM bypassed. This call reused 0 cached prompt positions.",
+        "timing_scope": "Second identical bypass, wall time"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 2.6306920044589788,
+        "timing_scope": "Median of five warm local requests",
+        "reason": "The purchase totals $53.00. ANPM subtracted 4 × $8.00 for pans and divided the remainder among 3 racks.",
+        "answer": "$7.00"
+      }
+    },
+    {
+      "id": "U02",
+      "name": "U02 · Untouched fresh purchases",
+      "prompt": "Four bagels and three coffees cost $17.50 in all. Each coffee was $3.50. What was the price of one bagel?",
+      "baseline": {
+        "route": "Inkling only",
+        "grade": "Correct price",
+        "positions": 317,
+        "elapsed_ms": 3798.275289009325,
+        "answer": "One bagel costs **$1.75**.\n\nCalculation: 3 coffees × $3.50 = $10.50; $17.50 − $10.50 = $7.00; $7.00 ÷ 4 = $1.75.",
+        "reason": "ANPM bypassed. This call reused 0 cached prompt positions.",
+        "timing_scope": "Second identical bypass, wall time"
+      },
+      "candidate": {
+        "route": "ANPM only",
+        "grade": "Price + roles",
+        "positions": 0,
+        "elapsed_ms": 4.20694999047555,
+        "timing_scope": "Median of five warm local requests",
+        "reason": "The purchase totals $17.50. ANPM subtracted 3 × $3.50 for coffees and divided the remainder among 4 bagels.",
+        "answer": "$1.75"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "label": "RP01 · Previous eight misses",
+      "value": "2.710 s / 2.631 ms",
+      "scope": "Inkling-only wall time and median ANPM-only wall time."
+    },
+    {
+      "label": "U02 · Untouched fresh purchases",
+      "value": "3.798 s / 4.207 ms",
+      "scope": "Inkling-only wall time and median ANPM-only wall time."
+    }
+  ],
+  "sources": [
+    "final-reserve-inkling.json",
+    "final-reserve-offline.json",
+    "final-unseen-inkling.json",
+    "final-unseen-offline.json",
+    "native-grades.json"
+  ]
+}

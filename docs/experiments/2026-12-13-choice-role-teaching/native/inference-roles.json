@@ -1,0 +1,351 @@
+{
+  "run": {
+    "id": "775214ebb1cb4dabab6d508e88436f8d",
+    "created_at": "2026-12-13T18:23:14.593+09:00",
+    "prompt": "In Mindmaster, pegs of 5 distinct colors are placed into 3 slots to form secret codes. Slots must all be filled, and colors may be used more than once. How many possible secret codes are there?",
+    "instant": "2026-12-13T09:23:14.591495+00:00",
+    "clock_source": "live",
+    "default_zone": "Asia/Tokyo",
+    "variant": "ordered_independent_choices",
+    "artifact_sha256": "34116f38637a150cc751d31f46992aa0ccc0113ee36aea9522b283a74a868da1",
+    "graph": {
+      "primitives": {
+        "explicit_date": {
+          "input_type": "frame",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 32,
+          "example_id": "demo-049"
+        },
+        "iso": {
+          "input_type": "date",
+          "output_type": "text",
+          "provenance": "supplied calendar primitive",
+          "training_count": 64,
+          "example_id": "demo-001"
+        },
+        "local_date": {
+          "input_type": "frame",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 54,
+          "example_id": "demo-001"
+        },
+        "shift_days": {
+          "input_type": "date",
+          "output_type": "date",
+          "provenance": "supplied calendar primitive",
+          "training_count": 32,
+          "example_id": "demo-017"
+        },
+        "weekday_iso": {
+          "input_type": "date",
+          "output_type": "text",
+          "provenance": "supplied calendar primitive",
+          "training_count": 22,
+          "example_id": "demo-065"
+        }
+      },
+      "training_programs": [
+        [
+          "explicit_date",
+          "iso"
+        ],
+        [
+          "explicit_date",
+          "weekday_iso"
+        ],
+        [
+          "local_date",
+          "iso"
+        ],
+        [
+          "local_date",
+          "shift_days",
+          "iso"
+        ],
+        [
+          "local_date",
+          "weekday_iso"
+        ]
+      ],
+      "training_junctions": [
+        [
+          "explicit_date",
+          "iso"
+        ],
+        [
+          "explicit_date",
+          "weekday_iso"
+        ],
+        [
+          "local_date",
+          "iso"
+        ],
+        [
+          "local_date",
+          "shift_days"
+        ],
+        [
+          "local_date",
+          "weekday_iso"
+        ],
+        [
+          "shift_days",
+          "iso"
+        ]
+      ]
+    },
+    "training_junctions": [
+      [
+        "explicit_date",
+        "iso"
+      ],
+      [
+        "explicit_date",
+        "weekday_iso"
+      ],
+      [
+        "local_date",
+        "iso"
+      ],
+      [
+        "local_date",
+        "shift_days"
+      ],
+      [
+        "local_date",
+        "weekday_iso"
+      ],
+      [
+        "shift_days",
+        "iso"
+      ]
+    ],
+    "new_junctions": [],
+    "route": "moc",
+    "accepted": true,
+    "answer": "125",
+    "reason": null,
+    "bindings": {
+      "choices": 5,
+      "slots": 3,
+      "repetition": true,
+      "ordered": true,
+      "empty_slots": false
+    },
+    "router_work": {},
+    "program": [
+      "choices_per_position",
+      "ordered_position_count",
+      "integer_power"
+    ],
+    "candidate_program": [],
+    "prompt_rows": 0,
+    "decode_rows": 0,
+    "stages": [
+      {
+        "name": "learned_choice_roles",
+        "label": "Teacher-verified wording · choices and slots",
+        "status": "ok",
+        "details": {
+          "kind": "learned_choice_clauses",
+          "rule_id": "599352b56f1d427c3d5e5997eed52699ea2b408c492082e1ecedc0fa4109f5e2",
+          "target_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37",
+          "operation": "count_ordered_independent_choices",
+          "clauses": [
+            {
+              "clause": 0,
+              "variant": 1,
+              "clause_id": "edaf83dd851460bd9a8336d4a2191673a4c05918938e01075f9165dcb569180b",
+              "function": "operands"
+            },
+            {
+              "clause": 1,
+              "variant": 1,
+              "clause_id": "da659c546d346db8d61983d0360f64c0fbf697f9065b6956667734bcc504c6a7",
+              "function": "applicability"
+            },
+            {
+              "clause": 2,
+              "variant": 0,
+              "clause_id": "bd011b205675d006c3a2a55f244c9af1df9c07f331bd6fcb68c1ddb9196fee9b",
+              "function": "requested result"
+            }
+          ],
+          "choices": {
+            "kind": "count",
+            "source": "5",
+            "start": 23,
+            "end": 24,
+            "value": 5
+          },
+          "slots": {
+            "kind": "count",
+            "source": "3",
+            "start": 57,
+            "end": 58,
+            "value": 3
+          }
+        },
+        "elapsed_us": 15330.331
+      },
+      {
+        "name": "bind",
+        "label": "Bind ordered, filled positions and repeatable choices",
+        "status": "ok",
+        "details": {
+          "choices": 5,
+          "slots": 3,
+          "repetition": true,
+          "ordered": true,
+          "empty_slots": false
+        },
+        "elapsed_us": 0.941
+      },
+      {
+        "name": "admission",
+        "label": "Load the qualified finite-choice graph",
+        "status": "ok",
+        "details": {
+          "decision": "hit",
+          "contract": {
+            "domain": "basic_math",
+            "operation": "count_ordered_independent_choices",
+            "policy": "nonempty-positions-with-replacement-v1"
+          },
+          "receipt_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37"
+        },
+        "elapsed_us": 4.742
+      },
+      {
+        "name": "choice_node_0",
+        "label": "choices_per_position",
+        "status": "ok",
+        "details": {
+          "node": 0,
+          "operation": "choices_per_position",
+          "operand_nodes": [],
+          "input_value": [],
+          "output_value": 5
+        },
+        "elapsed_us": 3.299
+      },
+      {
+        "name": "choice_node_1",
+        "label": "ordered_position_count",
+        "status": "ok",
+        "details": {
+          "node": 1,
+          "operation": "ordered_position_count",
+          "operand_nodes": [],
+          "input_value": [],
+          "output_value": 3
+        },
+        "elapsed_us": 1.484
+      },
+      {
+        "name": "choice_node_2",
+        "label": "integer_power",
+        "status": "ok",
+        "details": {
+          "node": 2,
+          "operation": "integer_power",
+          "operand_nodes": [
+            0,
+            1
+          ],
+          "input_value": [
+            5,
+            3
+          ],
+          "output_value": 125
+        },
+        "elapsed_us": 1.697
+      },
+      {
+        "name": "finish",
+        "label": "Return the number of possible ordered outcomes",
+        "status": "ok",
+        "details": {
+          "answer": "125"
+        },
+        "elapsed_us": 2.52
+      }
+    ],
+    "foreground_teacher_calls": [],
+    "router_binding": {
+      "kind": "learned_choice_clauses",
+      "rule_id": "599352b56f1d427c3d5e5997eed52699ea2b408c492082e1ecedc0fa4109f5e2",
+      "target_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37",
+      "operation": "count_ordered_independent_choices",
+      "clauses": [
+        {
+          "clause": 0,
+          "variant": 1,
+          "clause_id": "edaf83dd851460bd9a8336d4a2191673a4c05918938e01075f9165dcb569180b",
+          "function": "operands"
+        },
+        {
+          "clause": 1,
+          "variant": 1,
+          "clause_id": "da659c546d346db8d61983d0360f64c0fbf697f9065b6956667734bcc504c6a7",
+          "function": "applicability"
+        },
+        {
+          "clause": 2,
+          "variant": 0,
+          "clause_id": "bd011b205675d006c3a2a55f244c9af1df9c07f331bd6fcb68c1ddb9196fee9b",
+          "function": "requested result"
+        }
+      ],
+      "choices": {
+        "kind": "count",
+        "source": "5",
+        "start": 23,
+        "end": 24,
+        "value": 5
+      },
+      "slots": {
+        "kind": "count",
+        "source": "3",
+        "start": 57,
+        "end": 58,
+        "value": 3
+      }
+    },
+    "admission": {
+      "decision": "hit",
+      "contract": {
+        "domain": "basic_math",
+        "operation": "count_ordered_independent_choices",
+        "policy": "nonempty-positions-with-replacement-v1"
+      },
+      "receipt_contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37"
+    },
+    "compiled_graph": {
+      "schema": "anpm.grounded-dag.v1",
+      "output": 2,
+      "nodes": [
+        {
+          "op": "choices_per_position",
+          "inputs": []
+        },
+        {
+          "op": "ordered_position_count",
+          "inputs": []
+        },
+        {
+          "op": "integer_power",
+          "inputs": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "contract_id": "480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37",
+    "elapsed_ms": 15.356469
+  },
+  "shown": "Routing\nRecognize the requested concepts and bind quantities, units and requested outputs. A supported compound request gets a plan with ordered dependencies.\nWhat to look for in a trace\nThe planner can select one conditional branch, or bind independent clauses separately. An unclear binding can defer to Inkling.\nSelected request\nTeacher-verified wording\nChoices available per slot\n5  ←  “5”\nSlots to fill\n3  ←  “3”\nCalculation\n5 raised to the power 3\nVerified clauses used\n1. Supplies the two counts (teacher rewrite)\n2. Checks permitted assignments (teacher rewrite)\n3. Names the requested output (source wording)\nVerified wording record\n599352b56f1d427c3d5e5997eed52699ea2b408c492082e1ecedc0fa4109f5e2\nCounting pathway\n480b3f57e881e4c5b69e2ed4397225ec4dbcb05751fea65c6d3916f66e120a37\n\n"
+}
